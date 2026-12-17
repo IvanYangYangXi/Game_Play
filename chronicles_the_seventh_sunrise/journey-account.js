@@ -68,7 +68,7 @@ const JourneyAccount = (() => {
     const cfg=(await r.json()).cloud
     if(cfg.gameId!==id)throw new Error('游戏配置不匹配')
     const base=(cfg.endpoint||'')+'/api/game/'+id
-    const check=await fetch(base+'/health',{cache:'no-store',credentials:'include',signal:AbortSignal.timeout(4000)})
+    const check=await fetch(base+'/health',{cache:'no-store',credentials:'include',signal:AbortSignal.timeout(10000)})
     if(!check.ok||(await check.json()).gameId!==id)throw new Error('账号服务未连接')
     api=ShanqueCloud.createGameClient(base)
     available=true

@@ -17,10 +17,12 @@
 
 ## 山雀云
 
-两款游戏共用一套邮箱账号，分别存档。无需账号可直接试玩。游戏服务使用山雀引擎 52847dc 或更新版本，在仓库根目录运行：
+暖阳牧场与浮灯纪行共用 Supabase 邮箱账号，游戏进度分开保存。免登录可直接试玩，浮灯纪行首次登录时可选导入本机主线、第二章和教学记录。若云端已有记录，优先读取云端。收到确认邮件时请按邮件提示确认后再回游戏登录。
+
+GitHub Pages 只托管静态内容。两份 game.json 的 cloud.endpoint 指向山雀云 Edge Function，登记的正式来源为 https://ivanyangyangxi.github.io。自行托管时请先登记自己的来源，再切换运行地址。本地独立试玩请用单独副本，把两份 cloud.endpoint 留空后运行：
 
 ```sh
 aige cloud serve warm_ranch chronicles_the_seventh_sunrise --port 7391 --data ../game-data
 ```
 
-服务端设置 AIGE_DATABASE_URL 可连接 Supabase PostgreSQL；只在托管平台配置该变量，不提交数据库信息。GitHub Pages 只承载静态内容，独立域名部署时需要把两份 game.json 的 cloud.endpoint 配置为山雀云的 HTTPS 根地址，并在服务端登记网页来源，推荐同源部署。未连接后台时仅保留本机游玩。浮灯纪行在首次邮箱登录时可勾选导入本机主线、第二章和教学记录，已有云存档不会覆盖。
+本地库不与线上互通。不要把数据库连接、密钥或 OAuth 数据放进发布目录。

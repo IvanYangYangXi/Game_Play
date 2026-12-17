@@ -93,6 +93,6 @@
       "friends": true,
       "guests": true
     },
-    "endpoint": ""
+    "endpoint": "https://cydjvgbjvgtcvthtqhpn.supabase.co/functions/v1/shanque-cloud"
   }
 }
