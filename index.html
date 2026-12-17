@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Play · 游戏馆</title>
+<title>山雀游戏工坊 · ShanQue Game Play</title>
 <link rel="icon" type="image/png" href="./shanque-128.png"><link rel="apple-touch-icon" href="./shanque_emo.png">
 <script>
   // Bookmarks shared before the collection had its own home.
@@ -46,10 +46,37 @@ h1{margin-top:10px;font-size:clamp(38px,10vw,60px)}.subtitle{font-size:18px}
 p{font-size:14px;margin:19px 0 24px}.links{gap:18px;font-size:14px}
 .links .play{width:100%;justify-content:space-between}footer{gap:8px}
 }
+header{flex-wrap:wrap;gap:10px}.brand small{display:block;letter-spacing:.06em;margin-top:7px;font-weight:400}
+button,input{font:inherit;color:inherit;padding:8px 13px;border:1px solid transparent;background:none;border-radius:7px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button:disabled{opacity:.55}
+#join,#submit{background:var(--gold);color:#091924;font-weight:bold}
+#signin{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+#account{width:min(92vw,390px);padding:26px;border:1px solid #f2ca8e55;background:#10242c;color:var(--paper);border-radius:16px}
+#account::backdrop{background:#030b11bb}#close{float:right;font-size:23px;padding:0 10px}
+#account h2{margin:0 0 18px}#accountEmail{overflow-wrap:anywhere;color:var(--muted);margin-bottom:12px}
+#account input{display:block;width:100%;background:#091821;border-color:#ffffff33;margin:6px 0 14px}
+#feedback,#network{color:var(--gold);font-size:14px}#network{text-align:center}
+#submit{display:block;width:100%;margin:18px 0 10px}
+@media(max-width:420px){.brand{gap:7px;letter-spacing:.05em}.brand small{font-size:11px}nav button{padding:7px 9px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><img src="./shanque-128.png" width="38" height="38" alt="山雀">GAME PLAY</div><small>游戏馆</small></header>
+<header><div class="brand"><img src="./shanque-128.png" width="42" height="42" alt=""><div>山雀游戏工坊<small>ShanQue Game Play</small></div></div><nav><button id="signin">登录</button> <button id="join">注册</button></nav></header>
+<div id="network" role="status"></div>
+<dialog id="account"><form>
+<button type="button" id="close" aria-label="关闭">×</button>
+<h2 id="formTitle"></h2>
+<div id="accountEmail" data-for="profile"></div>
+<label data-for="login register forgot">邮箱账号<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label data-for="verify reset">邮箱验证码<input id="otp" autocomplete="one-time-code" required></label>
+<label data-for="login register reset">密码<input id="password" type="password" minlength="6" maxlength="128" required></label>
+<label data-for="profile">工坊用户名<input id="nickname" maxlength="24" required><small>游戏默认使用这个名字，也可以在游戏内另取昵称。</small></label>
+<div id="feedback" role="status"></div><button id="submit">登录</button>
+<button type="button" id="logout" data-for="profile">退出登录</button>
+<button type="button" data-mode="login" data-for="register forgot reset pending verify">返回登录</button>
+<button type="button" data-mode="register" data-for="login">注册账号</button>
+<button type="button" data-mode="forgot" data-for="login">忘记密码？</button>
+</form></dialog>
 <main>
   <article>
     <img src="./warm_ranch/cover.jpg" alt="狐耳农夫在晨曦山谷的菜畦旁" fetchpriority="high">
@@ -57,7 +84,7 @@ p{font-size:14px;margin:19px 0 24px}.links{gap:18px;font-size:14px}
       <div class="meta">3D 牧场经营　 /　 触屏与键鼠</div>
       <h1>暖阳牧场</h1><div class="subtitle">晨曦山谷的第一天</div>
       <p>和狐耳农夫一起开垦菜畦、养鸡采蜜。<br>把清晨收获的蔬果，变成小镇餐厅的拿手菜。</p>
-      <div class="links"><a class="play" href="./warm_ranch/">进入牧场 <span aria-hidden="true">→</span></a></div>
+      <div class="links"><a target="_blank" rel="noopener" class="play" href="./warm_ranch/">进入牧场 <span aria-hidden="true">→</span></a></div>
     </div>
   </article>
   <article>
@@ -67,14 +94,16 @@ p{font-size:14px;margin:19px 0 24px}.links{gap:18px;font-size:14px}
       <h1>浮灯纪行</h1><div class="subtitle">第七次日出</div>
       <p>第七次日出前，给一座被海淹没的城市送信。<br>和穗一起，搭上开往海上站台的电车。</p>
       <div class="links">
-        <a class="play" href="./chronicles_the_seventh_sunrise/">开始游戏 <span aria-hidden="true">→</span></a>
-        <a href="./chronicles_the_seventh_sunrise/#school">新手教学</a>
-        <a href="./chronicles_the_seventh_sunrise/review/">放映室</a>
+        <a target="_blank" rel="noopener" class="play" href="./chronicles_the_seventh_sunrise/">开始游戏 <span aria-hidden="true">→</span></a>
+        <a target="_blank" rel="noopener" href="./chronicles_the_seventh_sunrise/#school">新手教学</a>
+        <a target="_blank" rel="noopener" href="./chronicles_the_seventh_sunrise/review/">放映室</a>
         <a href="https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/Sunrail-V18.zip" download>离线版 ↓</a>
       </div>
     </div>
   </article>
 </main>
 <footer><span>支持触屏和键鼠，手机推荐横屏游玩。</span><a href="https://github.com/IvanYangYangXi/Game_Play">GitHub ↗</a></footer>
+<script src="./chronicles_the_seventh_sunrise/shanque-cloud.js"></script>
+<script src="./workshop.js"></script><script src="./setup.js"></script><script src="./account.js"></script>
 </body>
 </html>

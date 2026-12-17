@@ -11,7 +11,7 @@ const JourneyAccount = (() => {
     const label=document.querySelector('[data-journey-status]')
     if(label)label.textContent=message
   }
-  const summary=()=>user?(issue||'云端存档'):'免登录 · 本机存档'
+  const summary=()=>user?(issue||(window.workshop?.domestic?'本机存档':'云端存档')):'免登录 · 本机存档'
   function flush(keepalive=false){
     clearTimeout(timer)
     if(blocked)return Promise.resolve(false)
@@ -36,7 +36,7 @@ const JourneyAccount = (() => {
           return false
         }
       }
-      status('已同步到云端')
+      status(window.workshop?.domestic?'已保存到本机':'已同步到云端')
       return true
     })().finally(()=>{writing=null})
     return writing
@@ -63,6 +63,15 @@ const JourneyAccount = (() => {
   }
   async function connect(){
     if(location.protocol==='file:')return
+    if(window.workshop?.domestic){
+      const account=await workshop.current()
+      if(account&&!account.guest){
+        api={auth:workshop,cloud:workshop.localSave(account.id)}
+        await restore(account)
+      }
+      available=true
+      return
+    }
     const r=await fetch('./game.json',{cache:'no-store',signal:AbortSignal.timeout(4000)})
     if(!r.ok)throw new Error('未配置服务')
     const cfg=(await r.json()).cloud
@@ -75,7 +84,11 @@ const JourneyAccount = (() => {
     supportsEmail=health.emailVerification===true
     available=true
     const account=await api.auth.current()
-    if(account&&!account.guest)await restore(account)
+    if(account&&!account.guest){
+      const named=window.workshop?await workshop.current():account
+      if(named?.id!==account.id)throw Error('请刷新账号')
+      await restore(named)
+    }
   }
   const ready=connect().catch(()=>{issue='云端未连接，当前使用本机进度'})
   addEventListener('pagehide',()=>{void flush(true)})
@@ -94,6 +107,8 @@ const JourneyAccount = (() => {
       <button type="button" data-resend>重新发送确认邮件</button>
     </div>
     <output aria-live="polite"></output>
+    <button type="button" data-alias>游戏昵称</button>
+    <button type="button" data-forgot>忘记密码？</button>
     <button type="submit" class="primary">登录并读取旅程</button>
     <button type="button" data-mode>注册邮箱账号</button>
     <button type="button" data-recover>未收到确认邮件？</button>
@@ -124,7 +139,11 @@ const JourneyAccount = (() => {
     }catch(err){message.textContent=err.message;if(err.status===429)nextSend=Date.now()+60000}
     finally{working=false;throttle()}
   }
+  q('[data-forgot]').onclick=()=>location.assign('../#forgot')
+  q('[data-alias]').onclick=async()=>{if(!working&&user){user=await workshop.editName(user);render()}}
   function render(){
+    q('[data-alias]').hidden=!user||!window.workshop
+    q('[data-forgot]').hidden=!!user||!window.workshop
     q('[data-confirm]').hidden=!confirming
     q('[data-recover]').hidden=!supportsEmail||!available||!!user||confirming
     form.elements.password.parentElement.hidden=confirming
@@ -142,7 +161,7 @@ const JourneyAccount = (() => {
     q('form > button:last-child').textContent=user?'返回标题':'免登录游玩'
     message.textContent=available?issue:'账号服务暂未连接，可免登录游玩。'
   }
-  function open(){confirming=false;register=false;form.reset();render();sheet.showModal()}
+  function open(){if(window.workshop?.domestic&&!user){location.assign("../#account");return}confirming=false;register=false;form.reset();render();sheet.showModal()}
   q('[data-mode]').onclick=()=>{if(!working){register=confirming?false:!register;confirming=false;render();message.textContent=''}}
   sheet.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
     if(working)return

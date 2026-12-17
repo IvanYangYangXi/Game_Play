@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>邮箱确认 · 山雀游戏馆</title>
+<title>邮箱确认 · 山雀游戏工坊</title>
 <script>
   // Only interpret the outcome. Remove the Auth redirect before loading any resources.
+  let recovery;
   function outcome(){
   const fragment = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
   const failed = [fragment,query].some(p=>p.has('error')||p.has('error_code')||p.has('error_description'));
   const returned = !!fragment.get('access_token')||!!query.get('code');
+  recovery=!failed&&fragment.get('type')==='recovery'&&fragment.get('access_token');
   history.replaceState(null,'',location.pathname);
   return {failed,returned};
   }
@@ -23,16 +25,33 @@ small{letter-spacing:.17em;color:#dfbd82}h1{font-size:28px;line-height:1.4;margi
 </style>
 </head>
 <body><main>
-<small>山雀游戏馆　/　邮箱确认</small>
+<small>山雀游戏工坊　/　邮箱确认</small>
 <h1>返回游戏完成登录</h1>
 <p>请回到游戏，使用注册邮箱和密码登录。若仍提示邮箱未确认，请在登录页选择「未收到确认邮件？」重新发送。</p>
-<a href="../chronicles_the_seventh_sunrise/">返回浮灯纪行</a><a href="../warm_ranch/">返回暖阳牧场</a>
+<form hidden><label>新密码 <input type="password" minlength="6" maxlength="128" autocomplete="new-password" required></label><button>保存密码</button></form>
+<a href="../#account">返回工坊登录</a><a href="../chronicles_the_seventh_sunrise/">返回浮灯纪行</a><a href="../warm_ranch/">返回暖阳牧场</a>
 </main>
 <script>
 const title=document.querySelector('h1'), details=document.querySelector('p');
 const neutral=[title.textContent,details.textContent];
 function show({failed,returned}){
-if(failed){
+const form=document.querySelector('form');form.hidden=!recovery;
+if(recovery){
+ title.textContent='重设密码';details.textContent='输入至少 6 位新密码。';
+ form.onsubmit=async e=>{
+ e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;
+ const host='inappropriate-viper-d2b70a2b84b5-1253638853.tcloudbaseapp.com';
+const pub='sb_publishable_ewNkO_IMSj7pLfOLL3yg0Q_HhMp-SBH';
+const base='https://cydjvgbjvgtcvthtqhpn.supabase.co';
+
+ try{
+ if(location.hostname===host)throw Error();
+ const res=await fetch(base+'/auth/v1/user',{method:'PUT',headers:{apikey:pub,Authorization:'Bearer '+recovery,'Content-Type':'application/json'},body:JSON.stringify({password:form.querySelector('input').value})});
+ if(!res.ok)throw Error();
+ recovery=null;form.reset();form.hidden=true;title.textContent='密码已更新';details.textContent='请返回工坊，使用新密码登录。'
+ }catch{details.textContent='未能修改密码，请检查密码要求或重新申请重置邮件。'}finally{btn.disabled=false}
+ };
+}else if(failed){
   title.textContent='确认链接无效或已过期';
   details.textContent='如果已点过一次，请先尝试密码登录。仍提示未确认时，回到游戏选择「未收到确认邮件？」，重新发送并使用最新邮件。';
 }else if(returned){
