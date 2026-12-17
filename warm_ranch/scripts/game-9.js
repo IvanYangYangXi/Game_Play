@@ -688,7 +688,7 @@
       body = "<p>" + escape(user.name) + " · " + (user.guest ? "游客牧场" : "账号牧场") + " · " + (flags?.saves ? "服务器存档" : "本机存档") + '</p><div class="row">' + (flags?.leaderboard ? btn("board", "🏆 排行榜") : "") + (flags?.rewards ? btn("checkin", "📅 每日签到", true, "") : "") + '</div><br><div class="stats">' + ["游戏天数", "金币", "收获次数", "操作总数", "游玩时长", "记录条数"].map((k, i) => "<div><b>" + ["第 " + s.day + " 天", s.coins, s.harvests, s.actions, Math.floor(s.seconds / 60) + " 分", s.history.length][i] + "</b>" + k + "</div>").join("") + '</div><h4>最近动态</h4><div class="records">' + s.history.slice(0, 12).map(([ts, msg]) => {
         const d = new Date(ts);
         return d.getMonth() + 1 + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " · " + escape(msg);
-      }).join("<br>") + '</div><div class="row">' + btn("close", "继续经营") + btn("save", "立即保存", true, "") + (flags ? (!user.guest && w.workshop ? btn("alias","游戏昵称") : "") + btn("logout", user.guest ? "返回登录页" : "退出登录", true, "") : "") + "</div>";
+      }).join("<br>") + '</div><div class="row">' + btn("close", "继续经营") + btn("save", "立即保存", true, "") + (flags ? (!user.guest && user.nickname ? btn("alias","游戏昵称") : "") + btn("logout", user.guest ? "返回登录页" : "退出登录", true, "") : "") + "</div>";
     } else if (what === "sleep") {
       title = "🌙 结束这一天";
       body = "<p>已浇水的作物会生长一天，体力将恢复，今日订单会刷新。还有 " + s.beds.filter((b) => b.plant >= 0 && !b.wet).length + ' 块种植地没浇水。</p><div class="row">' + btn("next", "睡到明天") + btn("close", "再逛逛", true, "") + "</div>";
@@ -702,9 +702,10 @@
 
   // scripts/main.ts
   function start(host, world) {
-    const w = host.window, doc = w.document, root = doc.createElement("div"), services = (0, import_sdk2.gameServices)(), { auth, cloud } = services;
+    const w = host.window, doc = w.document, root = doc.createElement("div"), baseServices = (0, import_sdk2.gameServices)(), { auth, cloud } = baseServices;
+    let services = baseServices;
     const domestic = w.workshop?.domestic;
-    const flags = domestic ? {guests:true} : host.cloud?.features, offline = !flags;
+    const flags = domestic ? {guests:true,saves:true,leaderboard:true,rewards:true} : host.cloud?.features, offline = !flags;
     let staticOnly = false;
     let local = offline || !flags?.saves, localGuest = false;
     const localSlot = /* @__PURE__ */ __name((id) => {
@@ -754,7 +755,7 @@
       if(domestic){
         for(const field of form.querySelectorAll(".tabs,label,.enter"))field.hidden=true;
         $(".login p").textContent="使用山雀游戏工坊账号登录";
-        $(".legal").textContent="进度按账号保存在此浏览器。";
+        $(".legal").textContent="账号进度同步至山雀云，游客进度留在本机。";
         return;
       }
       confirming = mode === "confirm";
@@ -847,7 +848,7 @@
         for (const row of top) {
           const div = doc.createElement("div");
           div.className = "item";
-          div.textContent = "#" + row.rank + "　" + row.avatar + " " + row.nickname + (user?.id === row.id ? "（我）" : "") + "　" + row.score;
+          div.textContent = "#" + row.rank + "　" + row.avatar + " " + row.nickname + (row.mine || user?.id === row.id ? "（我）" : "") + "　" + row.score;
           container.append(div);
         }
       } catch {
@@ -912,7 +913,8 @@
           $(".error").textContent = "";
           return;
         }
-        const loaded = await (0, import_sdk2.openSave)(fresh, { service: local ? localSlot(account.id) : cloud, onState(state) {
+        services = domestic && !local ? w.workshop.servicesFor(account.id) : baseServices;
+        const loaded = await (0, import_sdk2.openSave)(fresh, { service: local ? localSlot(account.id) : services.cloud, onState(state) {
           if (state === "conflict" || state === "expired" || state === "rejected") {
             conflict = true;
             show("conflict");
