@@ -688,7 +688,7 @@
       body = "<p>" + escape(user.name) + " · " + (user.guest ? "游客牧场" : "账号牧场") + " · " + (flags?.saves ? "服务器存档" : "本机存档") + '</p><div class="row">' + (flags?.leaderboard ? btn("board", "🏆 排行榜") : "") + (flags?.rewards ? btn("checkin", "📅 每日签到", true, "") : "") + '</div><br><div class="stats">' + ["游戏天数", "金币", "收获次数", "操作总数", "游玩时长", "记录条数"].map((k, i) => "<div><b>" + ["第 " + s.day + " 天", s.coins, s.harvests, s.actions, Math.floor(s.seconds / 60) + " 分", s.history.length][i] + "</b>" + k + "</div>").join("") + '</div><h4>最近动态</h4><div class="records">' + s.history.slice(0, 12).map(([ts, msg]) => {
         const d = new Date(ts);
         return d.getMonth() + 1 + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + " · " + escape(msg);
-      }).join("<br>") + '</div><div class="row">' + btn("close", "继续经营") + btn("save", "立即保存", true, "") + (flags ? btn("logout", user.guest ? "返回登录页" : "退出登录", true, "") : "") + "</div>";
+      }).join("<br>") + '</div><div class="row">' + btn("close", "继续经营") + btn("save", "立即保存", true, "") + (flags ? (!user.guest && w.workshop ? btn("alias","游戏昵称") : "") + btn("logout", user.guest ? "返回登录页" : "退出登录", true, "") : "") + "</div>";
     } else if (what === "sleep") {
       title = "🌙 结束这一天";
       body = "<p>已浇水的作物会生长一天，体力将恢复，今日订单会刷新。还有 " + s.beds.filter((b) => b.plant >= 0 && !b.wet).length + ' 块种植地没浇水。</p><div class="row">' + btn("next", "睡到明天") + btn("close", "再逛逛", true, "") + "</div>";
@@ -703,7 +703,8 @@
   // scripts/main.ts
   function start(host, world) {
     const w = host.window, doc = w.document, root = doc.createElement("div"), services = (0, import_sdk2.gameServices)(), { auth, cloud } = services;
-    const flags = host.cloud?.features, offline = !flags;
+    const domestic = w.workshop?.domestic;
+    const flags = domestic ? {guests:true} : host.cloud?.features, offline = !flags;
     let staticOnly = false;
     let local = offline || !flags?.saves, localGuest = false;
     const localSlot = /* @__PURE__ */ __name((id) => {
@@ -726,7 +727,7 @@
     let supportsEmail = false;
     async function checkEmailSupport() {
       const cfg = host.cloud;
-      if (!cfg?.endpoint?.endsWith("/functions/v1/shanque-cloud")) return;
+      if (domestic || !cfg?.endpoint?.endsWith("/functions/v1/shanque-cloud")) return;
       try {
         const res = await w.fetch(cfg.endpoint + "/api/game/" + cfg.gameId + "/health", { cache: "no-store", signal: w.AbortSignal.timeout(1e4) });
         const health = res.ok ? await res.json() : null;
@@ -750,6 +751,12 @@
     }
     __name(countdown, "countdown");
     function authMode(mode, tip = "") {
+      if(domestic){
+        for(const field of form.querySelectorAll(".tabs,label,.enter"))field.hidden=true;
+        $(".login p").textContent="使用山雀游戏工坊账号登录";
+        $(".legal").textContent="进度按账号保存在此浏览器。";
+        return;
+      }
       confirming = mode === "confirm";
       register = mode === "register";
       for (const b of form.querySelectorAll(".tabs button")) b.classList.toggle("active", b.dataset.do === mode);
@@ -883,16 +890,22 @@
         if (offline) account = { id: "offline", name: "本机玩家", guest: false };
         else if (mode === "guest") {
           try {
-            if (staticOnly) throw new Error("本机存档");
+            if (domestic || staticOnly) throw new Error("本机存档");
             account = await auth.guest();
           } catch {
             localGuest = true;
             account = { id: "device", name: "本机游客", guest: true };
           }
-        } else if (mode === "resume") account = await auth.current();
+        } else if (domestic) account = await w.workshop.current();
+        else if (mode === "resume") account = await auth.current();
         else {
           account = register ? await auth.register(name, password, confirmPath) : await auth.login(name, password);
           if ((await auth.current())?.id !== account.id) throw new Error("浏览器未能保留登录状态，请在系统浏览器中打开游戏。");
+        }
+        if (!offline && !domestic && account && !account.guest && w.workshop) {
+          const named = await w.workshop.current();
+          if (named?.id !== account.id) throw Error("账号已变化，请刷新");
+          account = named;
         }
         local = localGuest || offline || !flags?.saves;
         if (!account) {
@@ -956,7 +969,7 @@
           toast("进度尚未同步，请稍后重试");
           return;
         }
-        if (!localGuest) await auth.logout();
+        if (!localGuest) await (domestic ? w.workshop : auth).logout();
         authMode("login");
         file?.dispose();
         file = void 0;
@@ -1185,6 +1198,16 @@
         w.location.reload();
         return;
       }
+      if (op === "alias") {
+        const before=user;
+        void w.workshop.editName(user).then(named=>{
+          if(user!==before)return;
+          user=named;
+          $("[data-do=profile]").textContent="👤 "+user.name;
+          show("profile");
+        });
+        return;
+      }
       if (op === "logout") {
         void logout();
         return;
@@ -1364,6 +1387,13 @@
     if (local) $(".login p").textContent = "游戏进度保存在本机";
     authMode("login");
     void checkEmailSupport();
+    if(w.workshop){
+      const link=doc.createElement("a");
+      link.href=domestic?"../#account":"../#forgot";
+      link.textContent=domestic?"前往工坊登录或注册":"忘记密码？";
+      link.style.color="inherit";
+      form.insertBefore(link,$("[data-do=guest]"));
+    }
     void enter("resume");
     return { step, dispose() {
       cancelTick();
