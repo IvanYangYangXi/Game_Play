@@ -123,6 +123,13 @@ b.gear-q1,b.gear-q2,b.gear-q3{color:var(--grade)}
  .gear-list{overflow:visible}
 }
 #fv-carry:empty{display:none}#carry-choice[aria-pressed=true]{color:#ffdc91;border-color:#ceaa68;background:#463729}.fv section{min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a78d61 #12222b}.fv.solo section{max-height:91vh}.fv section div{flex-shrink:0}
+.fv section{justify-content:safe center;gap:clamp(5px,1.15vh,13px);padding:clamp(10px,1.4vw,26px)}
+.fv section>div{align-items:center}.fv .fv-heading{justify-content:space-between}.fv section h2{line-height:1.2;white-space:nowrap}
+.fv section button,.fv section select,#fv-frame{font-size:clamp(11px,.92vw,15px);padding:.45em .63em;white-space:nowrap}
+.fv section output{font:clamp(11px,.93vw,14px)/1.45 Consolas,monospace;font-variant-numeric:tabular-nums}
+.fv section label{color:#bed3d7;font-size:clamp(11px,.93vw,14px);margin-left:auto}
+#fv-frame{width:6.8em;border:1px solid #4f5e61;border-radius:4px;background:#0b1a23;color:#ffe4ac;user-select:text}
+#fv-stride{color:#ffda95}.fv section>*{flex-shrink:0}
 @media (max-height:760px){.fv section{gap:6px;padding:12px}.fv section button{padding:.46em .62em}.fv section h2{font-size:20px}}
 
 
