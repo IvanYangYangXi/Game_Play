@@ -11,7 +11,7 @@ const JourneyAccount = (() => {
     const label=document.querySelector('[data-journey-status]')
     if(label)label.textContent=message
   }
-  const summary=()=>user?(issue||(window.workshop?.domestic?'本机存档':'云端存档')):'免登录 · 本机存档'
+  const summary=()=>user?(issue||('云端存档')):'免登录 · 本机存档'
   function flush(keepalive=false){
     clearTimeout(timer)
     if(blocked)return Promise.resolve(false)
@@ -36,7 +36,7 @@ const JourneyAccount = (() => {
           return false
         }
       }
-      status(window.workshop?.domestic?'已保存到本机':'已同步到云端')
+      status('已同步到云端')
       return true
     })().finally(()=>{writing=null})
     return writing
@@ -66,7 +66,7 @@ const JourneyAccount = (() => {
     if(window.workshop?.domestic){
       const account=await workshop.current()
       if(account&&!account.guest){
-        api={auth:workshop,cloud:workshop.localSave(account.id)}
+        api={auth:workshop,cloud:workshop.servicesFor(account.id).cloud}
         await restore(account)
       }
       available=true
