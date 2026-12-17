@@ -634,10 +634,10 @@
 <div class="tabs"><button type="button" class="active" data-do="login">登录</button><button type="button" data-do="register">注册</button></div>
 <label>邮箱<input type="email" name="account" placeholder="请输入邮箱地址" required autocomplete="email" inputmode="email" maxlength="254"></label>
 <label class="password">密码<input name="password" type="password" required placeholder="至少 6 位" autocomplete="current-password" minlength="6" maxlength="128"></label>
-<div class="confirmation" hidden><label>注册验证码<input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" placeholder="输入最新邮件中的数字" disabled></label>
+<div class="confirmation" hidden>
 <button type="button" class="link" data-do="resend">重新发送确认邮件</button></div>
 <button class="green enter" type="submit">进入牧场</button>
-<button type="button" class="link" data-do="confirm" hidden>已有验证码 / 未收到确认邮件</button>
+<button type="button" class="link" data-do="confirm" hidden>未收到确认邮件？</button>
 <button type="button" class="link" data-do="guest">免登录游玩</button>
 <div class="error" role="status"></div>
 <p class="legal">山雀云 · 邮箱账号可跨设备续玩。<br>免登录进度与邮箱存档分开。</p>
@@ -737,7 +737,6 @@
     }
     __name(checkEmailSupport, "checkEmailSupport");
     const resend = $("[data-do=resend]");
-    const codeField = form.elements.namedItem("otp");
     const emailField = form.elements.namedItem("account");
     const passField = form.elements.namedItem("password");
     let confirming = false, nextSend = 0, cancelTick = /* @__PURE__ */ __name(() => {
@@ -756,17 +755,15 @@
       for (const b of form.querySelectorAll(".tabs button")) b.classList.toggle("active", b.dataset.do === mode);
       $(".confirmation").hidden = !confirming;
       $(".password").hidden = confirming;
-      codeField.required = confirming;
-      codeField.disabled = !confirming;
-      codeField.value = "";
+      
       passField.disabled = confirming;
       passField.autocomplete = register ? "new-password" : "current-password";
       $("[data-do=confirm]").hidden = !supportsEmail || confirming || staticOnly;
-      $(".enter").textContent = confirming ? "验证并进入牧场" : register ? "注册并进入牧场" : "进入牧场";
+      $(".enter").textContent = confirming ? "已确认，去登录" : register ? (supportsEmail ? '发送确认邮件' : '注册并进入牧场') : "进入牧场";
       $(".error").textContent = tip;
       if (confirming) {
         passField.value = "";
-        codeField.focus();
+        emailField.focus();
         countdown();
       }
     }
@@ -778,7 +775,7 @@
       $(".error").textContent = "正在重新发送…";
       try {
         await auth.resendSignup(emailField.value.trim(), confirmPath);
-        codeField.value = "";
+        
         nextSend = import_sdk2.clock.now() + 6e4;
         $(".error").textContent = "若邮箱仍待确认，请查收最新邮件。已确认可点「登录」。";
       } catch (e) {
@@ -894,7 +891,7 @@
           }
         } else if (mode === "resume") account = await auth.current();
         else {
-          account = confirming ? await auth.verifySignup(name, codeField.value) : register ? await auth.register(name, password, confirmPath) : await auth.login(name, password);
+          account = register ? await auth.register(name, password, confirmPath) : await auth.login(name, password);
           if ((await auth.current())?.id !== account.id) throw new Error("浏览器未能保留登录状态，请在系统浏览器中打开游戏。");
         }
         local = localGuest || offline || !flags?.saves;
@@ -934,7 +931,7 @@
         const code = err.code;
         if (code === "email_pending" || code === "email_unconfirmed") {
           if (code === "email_pending") nextSend = import_sdk2.clock.now() + 6e4;
-          authMode("confirm", err.message);
+          authMode('confirm','请点击最新邮件中的确认链接，再回到游戏用邮箱和密码登录。');
           return;
         }
         if (mode === "resume" && !host.cloud?.endpoint && [404, 405].includes(err.status ?? 0)) {
@@ -1140,7 +1137,7 @@
     __name(hud, "hud");
     form.onsubmit = (e) => {
       e.preventDefault();
-      void enter("form");
+      if(busy)return; if(confirming){authMode('login');passField.focus();return;} void enter('form');
     };
     root.onclick = (e) => {
       const button = e.target.closest("button");
@@ -1148,7 +1145,7 @@
       if (!button || !button.dataset.do || busy) return;
       const [op, arg] = button.dataset.do.split(":"), i = Number(arg);
       if (op === "confirm") {
-        authMode(op, "输入邮箱和验证码，若邮件中是链接，请先确认再点「登录」。");
+        authMode(op, "填写注册邮箱，选择「重新发送确认邮件」。");
         return;
       }
       if (op === "resend") {

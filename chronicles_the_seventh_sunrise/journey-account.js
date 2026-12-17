@@ -91,13 +91,12 @@ const JourneyAccount = (() => {
       <label class="take"><input type="checkbox" name="take">云端还没有存档时，带上本机进度</label>
     </div>
     <div data-confirm hidden>
-      <label>注册验证码<input name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" placeholder="输入最新邮件中的数字"></label>
       <button type="button" data-resend>重新发送确认邮件</button>
     </div>
     <output aria-live="polite"></output>
     <button type="submit" class="primary">登录并读取旅程</button>
     <button type="button" data-mode>注册邮箱账号</button>
-    <button type="button" data-recover>已有验证码 / 未收到确认邮件</button>
+    <button type="button" data-recover>未收到确认邮件？</button>
     <button type="button" data-close>免登录游玩</button>
   </form>`
   document.body.append(sheet)
@@ -111,16 +110,16 @@ const JourneyAccount = (() => {
     if(remaining>0)setTimeout(throttle,1000)
   }
   function confirmView(text){
-    confirming=true;register=false;form.elements.password.value='';form.elements.otp.value=''
-    render();message.textContent=text;form.elements.otp.focus()
+    confirming=true;register=false;form.elements.password.value=''
+    render();message.textContent=text;form.elements.email.focus()
   }
-  q('[data-recover]').onclick=()=>{if(!working)confirmView('输入注册邮箱和验证码。邮件是链接时，请先完成确认，再返回密码登录。')}
+  q('[data-recover]').onclick=()=>{if(!working)confirmView('填写注册邮箱，选择「重新发送确认邮件」。')}
   q('[data-resend]').onclick=async()=>{
     if(working||nextSend>Date.now()||!form.elements.email.reportValidity())return
     working=true;q('[data-resend]').disabled=true;message.textContent='正在重新发送…'
     try{
       await api.auth.resendSignup(form.elements.email.value.trim(),confirmPath)
-      form.elements.otp.value='';nextSend=Date.now()+60000
+      nextSend=Date.now()+60000
       message.textContent='若邮箱仍待确认，请查收最新邮件。已经确认过？返回密码登录即可。'
     }catch(err){message.textContent=err.message;if(err.status===429)nextSend=Date.now()+60000}
     finally{working=false;throttle()}
@@ -129,17 +128,15 @@ const JourneyAccount = (() => {
     q('[data-confirm]').hidden=!confirming
     q('[data-recover]').hidden=!supportsEmail||!available||!!user||confirming
     form.elements.password.parentElement.hidden=confirming
-    form.elements.otp.required=confirming
     q('h2').textContent=confirming?'确认注册邮箱':!available?'本机旅程':user?'我的旅程':register?'邮箱注册':'邮箱登录'
     q('[data-description]').textContent=!available?'当前进度保存在此浏览器。':user?user.name+' · '+summary():'与暖阳牧场共用一个账号，两款游戏分别保存进度。'
     q('[data-fields]').hidden=!!user||!available
     for(const input of form.querySelectorAll('input'))input.disabled=!!user
     form.elements.password.disabled=!!user||confirming
-    form.elements.otp.disabled=!confirming
     form.elements.password.autocomplete=register?'new-password':'current-password'
-    q('[data-mode]').hidden=!!user||!available
+    q('[data-mode]').hidden=!!user||!available||confirming
     q('[data-mode]').textContent=confirming?'返回密码登录':register?'已有账号，去登录':'注册邮箱账号'
-    q('.primary').textContent=confirming?'验证并进入游戏':user?'保存并退出登录':register?'注册并进入游戏':'登录并读取旅程'
+    q('.primary').textContent=confirming?'已确认，去登录':user?'保存并退出登录':register&&supportsEmail?'发送确认邮件':register?'注册并进入游戏':'登录并读取旅程'
     q('.primary').hidden=!available
     q('.primary').disabled=!available||blocked
     q('form > button:last-child').textContent=user?'返回标题':'免登录游玩'
@@ -158,6 +155,7 @@ const JourneyAccount = (() => {
   form.onsubmit=async e=>{
     e.preventDefault()
     if(!available||working||blocked)return
+    if(confirming){confirming=false;render();form.elements.password.focus();return}
     working=true;q('.primary').disabled=true;message.textContent='正在连接山雀云…'
     try{
       if(user){
@@ -165,8 +163,7 @@ const JourneyAccount = (() => {
         await api.auth.logout()
       }else{
         const name=form.elements.email.value.trim(),password=form.elements.password.value
-        const account=confirming?await api.auth.verifySignup(name,form.elements.otp.value):
-          register?await api.auth.register(name,password,confirmPath):await api.auth.login(name,password)
+        const account=register?await api.auth.register(name,password,confirmPath):await api.auth.login(name,password)
         const session=await api.auth.current()
         if(session?.id!==account.id)throw new Error('浏览器未保留登录，请在同站点打开游戏。')
         if(form.elements.take.checked){
@@ -186,7 +183,7 @@ const JourneyAccount = (() => {
       working=false;q('.primary').disabled=blocked
       if(err.code==='email_pending'||err.code==='email_unconfirmed'){
         if(err.code==='email_pending'){nextSend=Date.now()+60000;throttle()}
-        confirmView(err.message);return
+        confirmView('请点击最新邮件中的确认链接，再回到游戏用邮箱和密码登录。');return
       }
       message.textContent=err.name==='TypeError'?'未能连接，请稍后重试':err.message
     }

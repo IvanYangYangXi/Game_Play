@@ -9,7 +9,7 @@
 
 ## 邮箱注册
 
-两款游戏共用山雀云账号。Supabase 的 Confirm sign up 模板可用 `{{ .Token }}` 发送数字验证码，也可用 `{{ .ConfirmationURL }}` 发送链接。链接模式应在 URL Configuration 中允许 `https://ivanyangyangxi.github.io/Game_Play/confirm/`，并检查 Site URL 的默认回跳。保留 [确认页](./confirm/)；此页只展示结果，玩家返回游戏后用密码登录。验证码与重发入口需要已升级的山雀云服务。
+两款游戏共用山雀云账号。注册只使用邮件确认链接。请在 Supabase 的 URL Configuration 中将 Site URL 和允许回跳的网址设为 `https://ivanyangyangxi.github.io/Game_Play/confirm/`。保留[确认页](./confirm/)，玩家确认后回游戏用密码登录。重发后请只打开最新一封邮件。
 
 ## 添加和更新游戏
 

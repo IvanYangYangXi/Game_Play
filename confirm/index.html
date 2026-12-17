@@ -10,7 +10,7 @@
   function outcome(){
   const fragment = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
   const failed = [fragment,query].some(p=>p.has('error')||p.has('error_code')||p.has('error_description'));
-  const returned = fragment.has('access_token')||query.has('code')||fragment.get('type')==='signup';
+  const returned = !!fragment.get('access_token')||!!query.get('code');
   history.replaceState(null,'',location.pathname);
   return {failed,returned};
   }
@@ -25,7 +25,7 @@ small{letter-spacing:.17em;color:#dfbd82}h1{font-size:28px;line-height:1.4;margi
 <body><main>
 <small>山雀游戏馆　/　邮箱确认</small>
 <h1>返回游戏完成登录</h1>
-<p>请回到游戏，使用注册邮箱和密码登录。若仍提示邮箱未确认，请在登录页选择「已有验证码 / 未收到确认邮件」重新发送。</p>
+<p>请回到游戏，使用注册邮箱和密码登录。若仍提示邮箱未确认，请在登录页选择「未收到确认邮件？」重新发送。</p>
 <a href="../chronicles_the_seventh_sunrise/">返回浮灯纪行</a><a href="../warm_ranch/">返回暖阳牧场</a>
 </main>
 <script>
@@ -34,7 +34,7 @@ const neutral=[title.textContent,details.textContent];
 function show({failed,returned}){
 if(failed){
   title.textContent='确认链接无效或已过期';
-  details.textContent='如果已点过一次，请先尝试密码登录。仍提示未确认时，回到游戏选择「已有验证码 / 未收到确认邮件」，重新发送并使用最新邮件。';
+  details.textContent='如果已点过一次，请先尝试密码登录。仍提示未确认时，回到游戏选择「未收到确认邮件？」，重新发送并使用最新邮件。';
 }else if(returned){
   title.textContent='邮箱确认完成';
   details.textContent='请回到原来的游戏窗口，选择「登录」，输入注册邮箱和密码。两款游戏共用账号，进度分别保存。';
