@@ -1,0 +1,54 @@
+/* Sunrail's three voices. The speaker name and line remain actual text. */
+.story-plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;will-change:transform,opacity}
+.story-drift{animation:story-dissolve .42s ease-out both,story-drift 11s ease-in-out both}
+@keyframes story-dissolve{to{opacity:1}}
+@keyframes story-drift{from{transform:scale(1.045)}to{transform:translate3d(var(--pan),-1%,0) scale(1.12)}}
+.cinema[data-kind]{animation:none;--ink:#fcd38f}
+.cinema[data-kind]:has(.story-plate){background:#050d14}
+.cinema[data-kind]:after{background:linear-gradient(#050b10 0 7%,#03080e38 7.1%,transparent 28% 53%,#03080ee6 92%,#050b10 92.1%);box-shadow:inset 0 0 15vmin #01060c66}
+.cinema[data-kind] p{max-height:33vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:pretty;line-height:1.64;letter-spacing:.065em;text-shadow:0 2px 6px #000,0 1px 2px #000}
+.cinema[data-kind] p b{display:block;font:600 clamp(12px,1.04vw,18px)/1.6 "Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:.19em;margin-bottom:.6em}
+.cinema[data-kind] p b:before,.cinema[data-kind] p b:after{content:"";display:inline-block;vertical-align:middle;width:2.6em;height:1px;margin:0 .85em;background:linear-gradient(90deg,transparent,currentColor);opacity:.72}
+.cinema[data-kind] p b:after{transform:scaleX(-1)}
+.cinema[data-kind="dialogue"] p span,.story-talk[data-kind="dialogue"] .dialog p{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;letter-spacing:.032em}
+.cinema[data-kind="narration"],.story-talk[data-kind="narration"]{--ink:#e8dbc2}
+.cinema[data-kind="inner"],.story-talk[data-kind="inner"]{--ink:#aee4ea}
+.cinema[data-kind="inner"] p,.story-talk[data-kind="inner"] .dialog p{font-family:"KaiTi","STKaiti","SimSun",serif;color:#d7f6fa;letter-spacing:.09em}
+.cinema[data-kind="inner"]:after{box-shadow:inset 0 0 28vmin #133f50aa,inset 0 0 10vmin #030d15}
+.story-talk{--ink:#ffcf87;background:linear-gradient(transparent 36%,#020c1559 56%,#040d16ed 100%);padding:0 0 5.5vh}
+.story-talk .dialog{width:min(940px,91vw);padding:1.5em clamp(23px,4vw,64px) 1.08em;border:0;border-left:2px solid var(--ink);background:linear-gradient(100deg,#08141df5,#0d202bf2 62%,#08151dd9);box-shadow:0 10px 55px #0004}
+.story-talk .dialog .npcpic{width:98px;top:-83px;border:2px solid #f2d29b;box-shadow:0 5px 20px #0005}
+.story-talk .dialog .split{justify-content:flex-start;gap:.8em;position:relative}
+.story-talk .dialog .split small{margin-left:auto;letter-spacing:.1em;color:#c3ccd0;font-weight:400}
+.story-talk .dialog h2,.story-talk .dialog em{color:var(--ink)}
+.story-talk .dialog em{font:12px "Microsoft YaHei",sans-serif;letter-spacing:.22em}
+.story-talk .dialog em:empty{display:none}
+.story-talk .dialog p{line-height:1.76;margin:.6em 0 .35em;min-height:3.52em;overflow-wrap:anywhere;max-height:42vh;overflow:auto;white-space:pre-wrap;text-wrap:pretty}
+.story-talk .dialog footer{color:#ddccb0;letter-spacing:.08em}
+.story-talk:not([data-kind="dialogue"]){background:linear-gradient(transparent 29%,#030b1233 54%,#030b12f7 100%)}
+.story-talk:not([data-kind="dialogue"]) .dialog{background:transparent;border:none;text-shadow:0 1px 4px #000,0 2px 10px #000;box-shadow:none;width:min(1040px,94vw);text-align:center}
+.story-talk:not([data-kind="dialogue"]) .split{justify-content:center}
+.story-talk:not([data-kind="dialogue"]) .split small{position:absolute;right:0}
+.story-talk:not([data-kind="dialogue"]) h2{font:600 clamp(13px,1.16vw,18px)/1.55 "Microsoft YaHei",sans-serif;letter-spacing:.22em}
+.story-talk:not([data-kind="dialogue"]) .split:before,.story-talk:not([data-kind="dialogue"]) .split:after{content:"";width:clamp(20px,5vw,65px);height:1px;background:linear-gradient(90deg,transparent,var(--ink));opacity:.72}
+.story-talk:not([data-kind="dialogue"]) .split:after{transform:scaleX(-1)}
+.story-talk:not([data-kind="dialogue"]) p{font-size:clamp(17px,1.69vw,26px);text-wrap:balance;letter-spacing:.06em}
+.story-talk[data-kind="narration"] p{font-family:"STSong","SimSun",serif;color:#fff6e8}
+.story-talk .dialog .row{justify-content:center;margin:.94em 0 0}
+.story-talk .dialog .row button{min-height:42px}
+@media(max-height:560px),(max-width:650px){
+ .cinema[data-kind] footer{bottom:1%;right:2%;font-size:11px}
+ .cinema[data-kind] footer button{padding:4px 7px}
+ .cinema[data-kind] p{bottom:15%;line-height:1.42}
+ .cinema[data-kind] i{bottom:max(8%,31px)}
+ .story-talk{padding-bottom:2vh}
+ .story-talk .dialog,.story-talk .dialog:has(.npcpic){padding:14px 18px 12px}
+ .story-talk .dialog .npcpic{width:53px;left:15px;top:-47px;border-width:1px}
+ .story-talk .dialog h2{font-size:17px}
+ .story-talk .dialog p,.story-talk:not([data-kind="dialogue"]) p{font-size:16px;line-height:1.54;min-height:2.9em;max-height:36vh}
+ .story-talk .dialog .row{gap:6px}
+ .story-talk .dialog .row button{font-size:13px;padding:7px 12px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .story-drift,.storyart{animation:none;opacity:1}
+}
