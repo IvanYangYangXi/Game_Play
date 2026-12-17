@@ -1,4 +1,72 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>浮灯纪行 · 第七次日出</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="roster.css"><link rel="stylesheet" href="storycut.css"><link rel="stylesheet" href="coach.css"></head><body>
-<canvas id="world"></canvas><div id="overlay"></div><div id="ui"></div><div id="screen"></div><div id="toast"></div>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="seal" viewBox="0 0 100 100"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="30" stroke-width="3"/><circle cx="50" cy="50" r="23"/><path d="M10 50h80M50 10v80M21 21l58 58M21 79l58-58" stroke-width="2"/></g><path fill="currentColor" d="M50 0l5 30-5 13-5-13zm0 100l5-30-5-13-5 13zM0 50l30 5 13-5-13-5zm100 0l-30 5-13-5 13-5zM31 42h38L50 54zm0 3l19 13 19-13v16H31z"/></symbol></svg>
-<div id="loading">浮灯港　 /　准备进站</div><script src="runtime.js"></script><script src="story.js"></script><script src="world.js"></script><script src="stage.js"></script><script src="crossing.js"></script><script src="deliveries.js"></script><script src="atelier.js"></script><script src="groom.js"></script><script src="regalia.js"></script><script src="wardrobe.js"></script><script src="acting6.js"></script><script src="carry9.js"></script><script src="motion.js"></script><script src="encounter.js"></script><script src="training.js"></script><script src="storycut.js"></script><script src="reel.js"></script><script src="atlas.js"></script><script src="fieldtest.js"></script><script src="salon.js"></script><script src="roster.js"></script><script src="afterglow.js"></script><script src="blocking9.js"></script><script src="flourish.js"></script><script src="ember.js"></script><script src="viewlock.js"></script><script src="pointer.js"></script><script src="bearing.js"></script><script src="particle.js"></script><script src="spells6.js"></script><script src="study6.js"></script><script src="fiveview.js"></script><script src="soundbank.js"></script><script src="soundstage.js"></script><script src="impact11.js"></script><script src="response11.js"></script><script src="coach.js"></script><script src="game.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Play · 游戏馆</title>
+<link rel="icon" href="data:,">
+<script>
+  // Bookmarks shared before the collection had its own home.
+  if (/^#(?:school|motion(?:\/\d{1,2}(?:\/\d{1,4})?)?)$/.test(location.hash) ||
+      /^1[3-6][a-z]?$/i.test(new URLSearchParams(location.search).get("v") || "")) {
+    location.replace("./chronicles_the_seventh_sunrise/" + location.search + location.hash);
+  }
+</script>
+<style>
+:root{color-scheme:dark;--paper:#fbf4e4;--gold:#f2ca8e;--muted:#9caeb3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#18282f,transparent 67%),#090f13;color:var(--paper);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main,header,footer{width:min(1180px,90vw);margin:auto}
+header,footer,.links,.brand{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between}
+header{padding:34px 0 28px}
+.brand{gap:14px;font:bold 18px/1 Arial,sans-serif;letter-spacing:.19em}
+svg{color:var(--gold)}
+small,footer{font-size:13px;color:var(--muted)}
+header small{letter-spacing:.24em}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid white;outline-offset:5px}
+article{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:clamp(480px,45vw,620px);padding:6%;border:1px solid #e2d1a42b;border-radius:16px;background:#0b1b24;margin-bottom:28px}
+article img,article:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center;z-index:-2}
+article:before{content:"";z-index:-1;background:linear-gradient(90deg,#07141bf5 0%,#07151dbe 27%,transparent 65%),linear-gradient(0deg,#040d15a0,transparent 43%)}
+.meta{color:var(--gold);letter-spacing:.14em;font-size:13px}
+h1{font:normal clamp(50px,5.8vw,84px)/1.25 "STSong","SimSun",serif;letter-spacing:.11em;margin:22px 0 3px}
+.subtitle{font:normal 22px/1.6 "STSong","SimSun",serif;letter-spacing:.38em}
+p{color:#d3dcdb;line-height:1.95;margin:28px 0 34px;font-size:16px;text-shadow:0 1px 6px #07141b}
+.links{gap:24px;flex-wrap:wrap}
+.links a:hover,footer a:hover{color:var(--gold)}
+.links .play{display:flex;align-items:center;gap:28px;background:var(--gold);color:#0a1820;padding:13px 24px;border-radius:5px;font-weight:bold}
+.links .play:hover{background:#ffe2b4;color:#0a1820}
+footer{border-top:1px solid #9caaa52b;padding:22px 0 28px;flex-wrap:wrap}
+@media(max-width:760px){
+header{padding:22px 0}.brand{font-size:15px}
+article{min-height:0;padding:0 6% 8%;align-items:end;padding-top:57vw}
+article img{height:66vw;object-position:75% top}
+article:before{background:linear-gradient(180deg,transparent 30vw,#0b1b24 65vw)}
+h1{margin-top:10px;font-size:clamp(38px,10vw,60px)}.subtitle{font-size:18px}
+p{font-size:14px;margin:19px 0 24px}.links{gap:18px;font-size:14px}
+.links .play{width:100%;justify-content:space-between}footer{gap:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 22h34M7 27h24M14 32h10M8 22a11 11 0 0 1 22 0M19 2v5M4 7l4 4M34 7l-4 4"/></svg>GAME PLAY</div><small>游戏馆</small></header>
+<main>
+  <article>
+    <img src="./chronicles_the_seventh_sunrise/cover.webp" alt="穗站在日落时分的浮灯港，海面下沉着一辆亮灯的电车" fetchpriority="high">
+    <div>
+      <div class="meta">3D 动作冒险　 /　 中文配音</div>
+      <h1>浮灯纪行</h1><div class="subtitle">第七次日出</div>
+      <p>第七次日出前，给一座被海淹没的城市送信。<br>和穗一起，搭上开往海上站台的电车。</p>
+      <div class="links">
+        <a class="play" href="./chronicles_the_seventh_sunrise/">开始游戏 <span aria-hidden="true">→</span></a>
+        <a href="./chronicles_the_seventh_sunrise/#school">新手教学</a>
+        <a href="./chronicles_the_seventh_sunrise/review/">放映室</a>
+        <a href="./chronicles_the_seventh_sunrise/Sunrail-V16.zip" download>离线版 ↓</a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer><span>推荐使用桌面浏览器，搭配键盘和鼠标游玩。</span><a href="https://github.com/IvanYangYangXi/Game_Play">GitHub ↗</a></footer>
+</body>
+</html>

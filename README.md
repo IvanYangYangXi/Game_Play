@@ -1,13 +1,15 @@
-# 浮灯纪行 · 第七次日出
+# Game Play · 游戏馆
 
-[开始旅程](https://ivanyangyangxi.github.io/Game_Play/) · [放映室](https://ivanyangyangxi.github.io/Game_Play/review/) · [离线版](https://ivanyangyangxi.github.io/Game_Play/Sunrail-V16.zip)
+[打开游戏馆](https://ivanyangyangxi.github.io/Game_Play/)
 
-[穗 · 五机位审片](https://ivanyangyangxi.github.io/Game_Play/?v=16#motion/11/17) · 24 段动作，可定位源帧，按 1 / 2 / 3 / 5 帧步进。点选单一路画面放大，再点返回。左右转在末帧停下，点击播放重看。
+| 游戏 | 在线试玩 | 更多 |
+| --- | --- | --- |
+| 浮灯纪行 · 第七次日出 | [进入游戏](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/) | [新手教学](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/#school) · [放映室](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/review/) · [离线版](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/Sunrail-V16.zip) |
 
-桌面 Edge 或 Chrome 浏览器，请开启 WebGL 2。下载后解压，双击 Sunrail.html 或 Start-Sunrail.cmd。首次点击或按键开启音频。存档随浏览器和访问地址独立保存。
+## 添加和更新游戏
 
-[新手教学](https://ivanyangyangxi.github.io/Game_Play/#school) · 标题可进入 4 课 15 步实操。点选单步、练习本课或继续未完成步骤；第一课按 G 切换 2D 俯视与 3D 第三人称；第三课支持慢练和原速。X 重练、N 跳过、Esc 暂停。跳过不会计作掌握，可在结课时集中补练。F1 查阅操作，第一条主线按 H 收起或恢复提示。进度独立保存在本机，不影响主线装备、物资或任务。
+每个游戏占用一个独立的一级目录，使用固定的英文项目名。版本更新复用原目录，避免已有链接失效。
 
-WASD 移动、G 切换视角（鼠标灵敏度为 V14 的 30%）、Alt 临时释放鼠标、F 交谈。左键连击或蓄力、空格格挡、右键闪避、Tab 协防、E 特技、Q 终技。标题 → 实战试演 → 05 格挡练习。
-
-本仓库仅存放 V16 网站发行文件。穗由 Qwen3-TTS Serena 合成，汐岚、砾和小满使用 Qwen3-TTS 定制普通话配音。其余台词使用 Kokoro 合成；音乐使用 VSCO 2 Community Edition 的 CC0 采样重新编曲。画面包含生成式美术。Three.js 许可见 THREE-LICENSE.txt。
+1. 将发行版放到 `<游戏目录>/`，入口为 `index.html`。脚本、模型、音频、放映室、下载包和许可随游戏放置，用相对路径引用。
+2. 在根目录 `index.html` 的 `main` 内新增一张游戏卡片，在本表补充链接。更新单个游戏时，发布脚本只写入它自己的子目录。
+3. 以 `/Game_Play/<游戏目录>/` 为基路径测试访问，核对存档键名与其他游戏隔离。保留根目录的 `.nojekyll` 和用于旧版书签的 `404.html`。
