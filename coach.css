@@ -1,0 +1,36 @@
+.title .menu .school-link{display:flex;align-items:center;justify-content:space-between;width:93%;padding:9px 6%;margin:11px auto 0;border:1px solid #f5d69985;background:linear-gradient(110deg,#0c202bdd,#0f27308c);font-size:clamp(14px,1.14vw,18px);letter-spacing:.19em;color:#ffe3b1}
+.school-link small{letter-spacing:.08em;font:12px "Microsoft YaHei",sans-serif;color:#d8e1db}
+.school-link:hover{background:#24404d!important;border-color:#ffe0a0!important}
+.title .menu:has(.school-link) .sub{margin-bottom:5vh}
+.title .menu:has(.school-link) .links{margin-top:1.1vh}
+.school{width:min(940px,94vw);border:1px solid #d6b98469;background:radial-gradient(ellipse at 8% -10%,#244754,#101f29 61%,#0a1820)}
+.school .head{align-items:center}.school h2{margin:2px 0 12px;font-size:30px}.school small{color:#d7bb88}
+.lesson-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;border-block:1px solid #ffe3b92b;padding:21px 0}
+.lesson-tab,.lesson-index{display:flex;gap:12px;align-items:center;width:100%;font:14px "Microsoft YaHei",sans-serif;background:#ffffff05;text-align:left;padding:14px;margin-bottom:6px;border:1px solid transparent;color:#c9d8da}
+.lesson-tab span,.lesson-index span+span{flex:1}.lesson-tab small,.lesson-tab em,.lesson-index span{font:13px Consolas;color:#dabc85}.lesson-tab em{font-size:12px;color:#9ab2b7}
+.lesson-tab.selected{color:#102838;background:#eec58c}.lesson-tab.selected :is(small,em){color:#634621}.lesson-count{margin:22px 11px;color:#b7cbcd;font-size:13px}.lesson-count .meter,.coach .meter{height:3px;background:#415160;margin-top:8px}
+.lesson-grid h3{font:24px SimSun,serif;color:#ffe4b7}.lesson-grid article>p{margin:5px 0 12px;font-size:13px}
+.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:15px}
+.lesson-index{margin:0;padding:11px 10px;gap:7px;background:#203542;border-color:#39505a;font-size:13px;color:#eef3ef}
+.lesson-index b{margin-left:auto;font-size:12px;font-weight:400;color:#f5cd8d}
+.lesson-index:disabled{opacity:1;cursor:default;filter:none}
+.lesson-index.stamped span{color:#82e0bd}.lesson-tab:not(.selected):hover,.lesson-index:enabled:hover{background:#36535c;border-color:#e5c68e}
+.lesson-note{display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:13px;color:#c8d6d8;line-height:1.68;padding:8px 0;border-top:1px solid #bcccd521}
+.lesson-note b{color:#e9c895;font-weight:500}.lesson-bar{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center;justify-content:flex-end}.lesson-bar button:first-child{margin-right:auto}
+.school .lesson-bottom{font-size:12px;color:#91abb4;margin:14px 0 0}
+.graduate{margin:20px 0;padding:18px 26px;background:#122c35;border-left:2px solid #e6c892}.graduate strong{font:34px Georgia;color:#f1cb8b}
+#ui .coach{--signal:#f0ce93;position:absolute;top:3.5%;right:2%;width:min(326px,38vw);padding:15px 19px;background:linear-gradient(118deg,#0a1a23f3,#122835ea);border-top:2px solid var(--signal);box-shadow:0 9px 34px #02070e2e;line-height:1.55}
+.coach-head{display:flex;justify-content:space-between;color:var(--signal);letter-spacing:.12em;font-size:12px}.coach-head b{font:14px Consolas}.coach-title{margin:7px 0 9px;font:600 21px/1.4 "Microsoft YaHei",sans-serif;color:white}
+.coach kbd{display:inline-block;border:1px solid #ffdd9c99;padding:2px 10px;color:var(--signal);font:600 15px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.06em;box-shadow:0 2px 0 #ffdda134;background:#0c1a24;border-radius:4px}
+.coach p{margin:11px 0;font-size:14px;color:#e3ebec}.coach-keys{font-size:12px;color:#b4c7cf;margin-top:10px}
+#ui .coach.won{--signal:#95eac8;background:linear-gradient(110deg,#102a2ef5,#124637de)}
+#ui .coach.red{--signal:#ff957e;background:#451d1dee}#ui .coach.gold{--signal:#ffcf66;background:#422c10ed}
+.coach:is(.red,.gold,.won) p{font-weight:700;color:var(--signal)}
+#ui .coach-hint{margin-top:9px;padding-top:8px;border-top:1px solid #d6b88957;font-size:13px;color:#f8d9a1;line-height:1.6}
+#ui .coach-hint small{display:block;color:#bed2d7;letter-spacing:.03em;font-size:11px;margin-top:3px}
+@media(max-height:620px),(max-width:920px){.lesson-grid{grid-template-columns:165px 1fr;gap:16px;padding:12px 0}.lesson-tab{gap:6px;padding:10px}.lesson-index{font-size:12px;padding:8px 5px}.lesson-note{grid-template-columns:86px 1fr;padding:5px 0;font-size:12px}.school h2{font-size:23px;margin-bottom:4px}.school .lesson-bottom{margin-top:7px}.lesson-bar{margin-top:12px}#ui .coach{width:min(280px,39vw);padding:9px 12px}.coach-title{font-size:17px;margin:4px 0}.coach p,.coach kbd{font-size:12px;margin:5px 0}.coach-keys{font-size:10px;margin-top:6px}.title .menu .school-link{padding:6px 5%}.title .menu:has(.school-link) .sub{margin-bottom:3vh}}
+@media(max-width:680px){.lesson-grid{display:block}.lesson-grid aside{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px}.lesson-tab{font-size:12px;margin:0;padding:8px}.lesson-count{display:none}.lesson-index b{display:none}.lesson-bar button{font-size:12px;padding:7px 10px}#ui .coach{width:min(255px,52vw)}.school-link small{font-size:10px}.coach-head{letter-spacing:0}}
+.lesson-signals{display:flex;gap:12px;padding:1px 0 12px;color:#ffdd84;font-size:13px;flex-wrap:wrap}
+.lesson-signals span{flex:auto;display:flex;align-items:center;gap:14px}
+.lesson-signals i{font:22px/1 Georgia;text-align:center;width:44px;text-shadow:0 0 8px currentColor;background:radial-gradient(ellipse at center,currentColor,transparent 70%) center/100% 2px no-repeat}
+.lesson-signals span+span{color:#ff9183}.lesson-signals span+span i{font-size:16px;background:none}
