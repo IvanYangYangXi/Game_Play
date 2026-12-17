@@ -98,3 +98,15 @@ body{overscroll-behavior:none}
  .touch-on .reply11,.touch-on .searching,.touch-on .charge-read{bottom:7%;max-width:33vw}
 }
 @media(max-width:600px) and (orientation:landscape){#touch-deck{--joy:92px;--u:43px}.touch-on #ui .coach .coach-title{font-size:12px}#touch-deck [data-pad=walk]{left:var(--sl);bottom:calc(var(--sb) + var(--joy) + 4vh)}}
+
+#ui .utility { flex-wrap:wrap; max-width:49%; }
+#ui .utility .hud-touch { color:#ffe0a0; }
+@media(max-width:700px) {
+  #touch-deck .pad-top { gap:4px; }
+  #touch-deck .pad-top button { padding:0 6px; min-width:40px; font-size:12px; }
+  #ui .utility { max-width:44%; }
+}
+@media(max-width:400px) {
+  #touch-deck .pad-top { top:calc(var(--st) + 62px); }
+  .touch-on #ui :is(.quest,.coach) { top:calc(var(--st) + 106px); }
+}
