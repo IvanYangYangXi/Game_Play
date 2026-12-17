@@ -1,0 +1,98 @@
+{
+  "format": "aige.game/1",
+  "name": "cozy-valley",
+  "displayName": "暖阳牧场物语 3D",
+  "engineVersion": "0.1.0",
+  "startScene": "scenes/main.scene.json",
+  "scenes": [
+    "scenes/main.scene.json"
+  ],
+  "assets": [],
+  "settings": {
+    "physics": {
+      "format": "aige.settings.physics/1",
+      "gravity": [
+        0,
+        -9.81,
+        0
+      ]
+    },
+    "rendering": {
+      "format": "aige.settings.rendering/1",
+      "tier": "auto",
+      "toneMapping": "aces",
+      "exposure": 1
+    },
+    "input": {
+      "format": "aige.input/1",
+      "actions": {
+        "move": {
+          "type": "axis2",
+          "keys": [
+            {
+              "up": "KeyW",
+              "down": "KeyS",
+              "left": "KeyA",
+              "right": "KeyD"
+            },
+            {
+              "up": "ArrowUp",
+              "down": "ArrowDown",
+              "left": "ArrowLeft",
+              "right": "ArrowRight"
+            }
+          ]
+        },
+        "jump": {
+          "type": "button",
+          "keys": [
+            "Space"
+          ]
+        },
+        "interact": {
+          "type": "button",
+          "keys": [
+            "KeyE"
+          ]
+        },
+        "attack": {
+          "type": "button",
+          "keys": [
+            "Mouse0"
+          ]
+        },
+        "dash": {
+          "type": "button",
+          "keys": [
+            "ShiftLeft"
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "buildId": 7,
+    "url": "scripts/game-7.js",
+    "components": []
+  },
+  "tables": {},
+  "ui": [],
+  "navmeshes": [],
+  "errorReport": null,
+  "builtAt": "2026-12-17T09:56:51.341Z",
+  "orientation": "any",
+  "cloud": {
+    "emailOnly": true,
+    "gameId": "g_4f8845c74f0744c9b55448b885b38930",
+    "features": {
+      "saves": true,
+      "leaderboard": true,
+      "stats": true,
+      "rewards": true,
+      "achievements": true,
+      "friends": true,
+      "guests": true
+    },
+    "endpoint": ""
+  }
+}

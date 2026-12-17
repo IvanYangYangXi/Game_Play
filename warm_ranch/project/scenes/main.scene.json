@@ -1,0 +1,994 @@
+{
+  "format": "aige.scene/1",
+  "id": "s_01MA1GC34PQQ281WZQK0EH6XN3",
+  "settings": {
+    "camera": "topdown",
+    "background": "#a4e2ff"
+  },
+  "entities": [
+    {
+      "id": "e_01MA1GC34NX4CV2X8WQAYFP3Y3",
+      "name": "Ground",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [0, -0.05, 0],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [76, 0.1, 76],
+          "color": "#9cd865",
+          "roughness": 0.95,
+          "metallic": 0,
+          "castShadow": false,
+          "material": null
+        },
+        "RigidBody": {
+          "type": "fixed",
+          "mass": 0,
+          "linearDamping": 0,
+          "angularDamping": 0.05,
+          "gravityScale": 1,
+          "lockRotation": false
+        },
+        "Collider": {
+          "shape": "auto",
+          "size": [1, 1, 1],
+          "offset": [0, 0, 0],
+          "friction": 0.8,
+          "restitution": 0,
+          "sensor": false
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKC",
+      "name": "Sun",
+      "parent": null,
+      "components": {
+        "Transform": {
+          "pos": [0, 10, 0],
+          "rot": [35, 0, 32],
+          "scale": [1, 1, 1]
+        },
+        "Light": {
+          "type": "directional",
+          "color": "#fff2cd",
+          "intensity": 1.68,
+          "range": 0,
+          "angle": 45,
+          "castShadow": true
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKD",
+      "name": "SkyLight",
+      "parent": null,
+      "components": {
+        "Transform": {
+          "pos": [0, 6, 0],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "SkyLight": {
+          "mode": "colors",
+          "up": "#fff9ec",
+          "down": "#d3af8a",
+          "east": "#ffefbe",
+          "west": "#d4edfc",
+          "south": "#fff1dd",
+          "north": "#e3f2ff",
+          "texture": null,
+          "intensity": 0.38,
+          "background": false,
+          "backgroundBlur": 0
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKE",
+      "name": "MainCamera",
+      "parent": null,
+      "components": {
+        "Transform": {
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Camera": {
+          "fov": 43,
+          "near": 0.1,
+          "far": 500,
+          "main": true
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKF",
+      "name": "Fox",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [0, 0.05, 0],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKG",
+      "name": "Courtyard",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [0, 0.005, 0],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [11.3, 0.035, 11.3],
+          "color": "#f3d392",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKH",
+      "name": "Garden0",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-2.46, 0.035, -2.46],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKJ",
+      "name": "Garden1",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [2.46, 0.035, -2.46],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKK",
+      "name": "Garden2",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-2.46, 0.035, 2.46],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKM",
+      "name": "Garden3",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [2.46, 0.035, 2.46],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKN",
+      "name": "Cottage",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-7.5, 0, -5.7],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKP",
+      "name": "Tank",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-6.35, 0, -2.6],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKQ",
+      "name": "Coop",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-6.9, 0, 2.25],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKR",
+      "name": "Hive",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [6.6, 0, 2.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKS",
+      "name": "Kitchen",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-6.2, 0, -0.3],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKT",
+      "name": "Chest",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-5.2, 0, -6.45],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKV",
+      "name": "Tree0",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-2.6, 0, -7.7],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKW",
+      "name": "Tree1",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [3.6, 0, -8.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKX",
+      "name": "Tree2",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [7, 0, -4.2],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKY",
+      "name": "Tree3",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [8, 0, -0.3],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XKZ",
+      "name": "Tree4",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [7.3, 0, 6.5],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM0",
+      "name": "Tree5",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-8.4, 0, 5.3],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM1",
+      "name": "Tree6",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-9, 0, 0.2],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM2",
+      "name": "Tree7",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [0.8, 0, 8.4],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM3",
+      "name": "Tree8",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [10, 0, 4],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM4",
+      "name": "Tree9",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-6, 0, 8.2],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM5",
+      "name": "Rock0",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [0.45, 0, -7.25],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM6",
+      "name": "Rock1",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [5.7, 0, -6.45],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM7",
+      "name": "Rock2",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [6.45, 0, -2],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM8",
+      "name": "Rock3",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [8.65, 0, 3.2],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XM9",
+      "name": "Rock4",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-7, 0, 6.6],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMA",
+      "name": "Rock5",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-8.8, 0, -2.4],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMB",
+      "name": "Rock6",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [4.25, 0, 7.3],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMC",
+      "name": "Rock7",
+      "parent": null,
+      "tags": ["anchor"],
+      "components": {
+        "Transform": {
+          "pos": [-2.5, 0, 7.6],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMD",
+      "name": "FencePost0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-4.4, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XME",
+      "name": "FenceRail0_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-3.72, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMF",
+      "name": "FenceRail0_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-3.72, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMG",
+      "name": "FencePost1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-3.04, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMH",
+      "name": "FenceRail1_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-2.36, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMJ",
+      "name": "FenceRail1_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-2.36, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMK",
+      "name": "FencePost2",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-1.68, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMM",
+      "name": "FenceRail2_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-1, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMN",
+      "name": "FenceRail2_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-1, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMP",
+      "name": "FencePost3",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [-0.32, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMQ",
+      "name": "FenceRail3_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [0.36, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMR",
+      "name": "FenceRail3_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [0.36, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMS",
+      "name": "FencePost4",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [1.04, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMT",
+      "name": "FenceRail4_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [1.72, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMV",
+      "name": "FenceRail4_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [1.72, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMW",
+      "name": "FencePost5",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [2.4, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMX",
+      "name": "FenceRail5_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [3.08, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMY",
+      "name": "FenceRail5_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [3.08, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XMZ",
+      "name": "FencePost6",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [3.76, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XN0",
+      "name": "FenceRail6_0",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [4.44, 0.31, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XN1",
+      "name": "FenceRail6_1",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [4.44, 0.67, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [1.36, 0.13, 0.1],
+          "color": "#d49354",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    },
+    {
+      "id": "e_01MA1GC34PQQ281WZQK0EH6XN2",
+      "name": "FencePost7",
+      "parent": null,
+      "tags": ["static"],
+      "components": {
+        "Transform": {
+          "pos": [5.12, 0.46, -6.1],
+          "rot": [0, 0, 0],
+          "scale": [1, 1, 1]
+        },
+        "Primitive": {
+          "shape": "box",
+          "size": [0.16, 0.92, 0.16],
+          "color": "#a86b39",
+          "roughness": 0.91,
+          "metallic": 0,
+          "castShadow": true,
+          "material": null
+        }
+      }
+    }
+  ]
+}

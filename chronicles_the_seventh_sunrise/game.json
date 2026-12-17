@@ -1,0 +1,13 @@
+{
+  "name": "sunrail",
+  "displayName": "浮灯纪行 · 第七次日出",
+  "cloud": {
+    "gameId": "chronicles_the_seventh_sunrise",
+    "endpoint": "",
+    "emailOnly": true,
+    "features": {
+      "saves": true,
+      "guests": true
+    }
+  }
+}

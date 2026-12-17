@@ -1,0 +1,20 @@
+#journey-account{width:min(420px,92vw);max-height:92dvh;margin:auto;padding:0;border:1px solid #f5daa16b;border-radius:15px;background:linear-gradient(150deg,#203b48,#0a1923 78%);color:#fff1d6;box-shadow:0 24px 90px #02091199;overflow:auto;overscroll-behavior:contain}
+#journey-account::backdrop{background:#04101db3;backdrop-filter:blur(6px)}
+#journey-account form{padding:clamp(20px,4vw,32px);text-align:left}
+#journey-account header{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#edcc90;letter-spacing:.15em}
+#journey-account button{font:inherit;cursor:pointer;display:block;border:none;color:#ffe6b5;background:none;min-height:34px;padding:4px 10px}
+#journey-account header button{font-size:24px;line-height:1}
+#journey-account h2{font:600 28px/1.4 "STSong","SimSun",serif;margin:18px 0 8px;letter-spacing:.1em}
+#journey-account p{color:#c8d4d5;font-size:13px;line-height:1.7;margin:0 0 16px;overflow-wrap:anywhere}
+#journey-account label{display:block;margin:13px 0;font-size:13px;color:#e9ddc3}
+#journey-account input:not([type=checkbox]){display:block;font:15px system-ui;user-select:text;margin-top:7px;padding:11px 12px;width:100%;color:#fff7de;background:#081823bb;border:1px solid #c9b78966;border-radius:7px;outline-color:#ffdc90}
+#journey-account .take{display:flex;gap:8px;align-items:center;cursor:pointer}
+#journey-account input[type=checkbox]{accent-color:#edc884}
+#journey-account output{display:block;font-size:13px;color:#ffbd97;min-height:22px}
+#journey-account form>button{width:100%;font-size:14px;text-align:center}
+#journey-account button.primary{margin:10px 0 12px;padding:12px 14px;background:#f0cf90;border-radius:7px;color:#1d2b31;font-weight:bold;clip-path:none}
+#journey-account button:hover{filter:brightness(1.15)}
+#journey-account button:disabled{opacity:.48;cursor:default}
+#journey-account [hidden]{display:none!important}
+.title .actions .account-link{font-size:13px;letter-spacing:.06em;background:#0918259c;color:#ffe8b8;border:1px solid #eacc836b;padding:0 15px;border-radius:30px}
+@media(max-width:600px){.title .actions .account-link{padding:0 9px;font-size:12px}.title .corner{max-width:31vw}.title .corner:after{display:none}}
