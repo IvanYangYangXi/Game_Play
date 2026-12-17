@@ -1,0 +1,100 @@
+/* The deck is a sibling of the frequently redrawn HUD. */
+#world,#touch-deck,#modelTurn{touch-action:none;-webkit-touch-callout:none}
+button{touch-action:manipulation}
+body{overscroll-behavior:none}
+#touch-deck[hidden],#touch-deck [hidden],.clean-view #touch-deck,
+.touch-on #ui :is(.tools,.utility,.hint,.coach-keys,.coach-hint),.touch-on #rail-mouse{display:none!important}
+:root{--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right));--st:max(9px,env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom))}
+#touch-deck{position:fixed;inset:0;z-index:3;pointer-events:none;--u:clamp(44px,min(7vw,14vh),66px);--joy:clamp(102px,min(17vw,31vh),156px);--rim:#ffe2aaac;--glass:linear-gradient(145deg,#254352cc,#071420d9);-webkit-tap-highlight-color:transparent}
+#touch-deck button,#pad-stick{position:absolute;pointer-events:auto;touch-action:none;color:#fff2d3;border:1px solid var(--rim);background:var(--glass);box-shadow:inset 0 0 0 3px #10223088,0 3px 12px #07111840;text-align:center;outline-offset:2px}
+#touch-deck button{font:600 clamp(11px,1.5vw,14px)/1.15 "Microsoft Yahei",sans-serif;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--u);height:var(--u);transition:background .1s,border-color .12s;gap:2px}
+#touch-deck button>*{pointer-events:none}
+#touch-deck svg{width:43%;height:43%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#touch-deck .lit{color:#ffdf96;border-color:#ffdc8a;background:linear-gradient(145deg,#66431dda,#2f241ddd);box-shadow:inset 0 0 0 3px #5d3d20a6,0 0 14px #ffb33666}
+#touch-deck button.down,#touch-deck button:active{background:#f8d599;color:#102332;transform:scale(.94);box-shadow:0 0 16px #ffce788c}
+#pad-stick{border-radius:50%;width:var(--joy);height:var(--joy);left:calc(var(--sl) + 2.3vw);bottom:calc(var(--sb) + 3vh);background:radial-gradient(#07152022 38%,#10233077 39%,#0b203177 66%,#fee9b233 67%);display:grid;place-items:center;border-color:#ffedc38c}
+#pad-stick:before,#pad-stick:after{content:'';position:absolute;width:76%;height:1px;background:linear-gradient(90deg,#ffe7b982,transparent 35% 65%,#ffe7b982)}
+#pad-stick:after{transform:rotate(90deg)}
+#pad-stick i{width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 40% 30%,#ffedc0e0,#c0955eca);box-shadow:0 0 0 4px #ffe7a82b,0 4px 16px #04121d66;border:1px solid #fff1c7;z-index:1}
+#pad-stick.down{border-color:#ffdf9e;background-color:#0d243655}
+#touch-deck [data-pad=walk]{left:calc(var(--sl) + 2.3vw + var(--joy) + 5px);bottom:calc(var(--sb) + 3vh);font-size:12px}
+.pad-top{display:flex;position:absolute;top:var(--st);right:var(--sr);gap:6px}
+#touch-deck .pad-top button,#touch-deck [data-pad=target]{width:auto;min-width:49px;height:38px;padding:0 11px;position:relative;border-radius:12px;font-size:13px}
+#touch-deck [data-pad=target]{position:absolute;top:var(--st);right:calc(var(--sr) + 190px)}
+.pad-actions{position:absolute;bottom:var(--sb);right:var(--sr);width:calc(var(--u)*3.85);height:calc(var(--u)*3.15)}
+#touch-deck:not(.combat) .pad-actions{display:none}
+#touch-deck [data-pad=attack]{right:calc(var(--u)*.22);bottom:calc(var(--u)*.47);width:calc(var(--u)*1.38);height:calc(var(--u)*1.38);font-size:15px;border:2px solid #f6d49a;background:linear-gradient(155deg,#5c4936cf,#201810dd);color:#ffe4aa}
+#touch-deck [data-pad=attack].down,#touch-deck [data-pad=attack].lit{background:#f6d397;color:#102332}
+#touch-deck [data-pad=dodge]{right:calc(var(--u)*1.69);bottom:0}
+#touch-deck [data-pad=guard]{right:calc(var(--u)*2.66);bottom:calc(var(--u)*.71)}
+#touch-deck [data-pad=skill]{right:calc(var(--u)*1.62);bottom:calc(var(--u)*1.18)}
+#touch-deck [data-pad=ult]{right:calc(var(--u)*.68);bottom:calc(var(--u)*2.03)}
+#touch-deck [data-pad=swap]{right:calc(var(--u)*2.6);bottom:calc(var(--u)*1.96)}
+#touch-deck [data-pad=use]{right:calc(var(--sr) + 4vw);bottom:calc(var(--sb) + 5vh);width:calc(var(--u)*1.32);height:calc(var(--u)*1.32);font-size:15px}
+#touch-deck.combat [data-pad=use]{right:calc(var(--sr) + var(--u)*3.9);bottom:calc(var(--sb) + var(--u)*.44);width:var(--u);height:var(--u);font-size:12px}
+.touch-on #ui .party{top:var(--st);left:var(--sl);zoom:1;display:flex;gap:6px}
+.touch-on #ui .member:is(.active,:not(.active)){width:45px;margin:0;padding:0;background:none;display:block;opacity:1}
+.touch-on #ui .member:is(.active,:not(.active)) .portrait{width:39px;height:39px;margin:auto;display:block;border-width:1px;box-shadow:0 1px 7px #0009}
+.touch-on #ui .member.active .portrait{border:2px solid #ffdf97;box-shadow:0 0 0 3px #f8c46e55}
+.touch-on #ui .member label{display:block;pointer-events:none}
+.touch-on #ui .member .split,.touch-on #ui .quest small,.touch-on #ui .quest p+p{display:none}
+.touch-on #ui .member:is(.active,:not(.active)) .meter{height:4px;margin:4px 0 0}
+.touch-on #ui .member .meter:last-child:not(:nth-child(2)){height:3px;margin-top:2px}
+.touch-on #ui .quest,.touch-on #ui .coach{zoom:1;right:var(--sr);top:calc(var(--st) + 45px);padding:5px 10px;width:min(295px,36vw);max-width:none;line-height:1.4}
+.touch-on #ui .quest h3{font-size:13px}.touch-on #ui .quest p{font-size:12px;margin:1px 0}
+.touch-on #ui .coach .coach-title{font:600 14px/1.4 "Microsoft YaHei",sans-serif;display:inline;margin:0 7px 0 0}
+.touch-on #ui .coach kbd{font-size:11px;padding:0 5px;box-shadow:none}
+.touch-on #ui .coach p{margin:3px 0;font-size:12px}
+.touch-on #ui .coach-head{font-size:10px}
+.touch-on #ui .coach-head b{font-size:12px}
+.touch-on #ui .party button{touch-action:none}
+.touch-on #toast{max-width:48vw;padding:5px 12px;top:12%;font-size:12px}
+.touch-on .reply11,.touch-on .searching,.touch-on .charge-read{bottom:12%;font-size:13px;min-width:0;padding:6px 14px;max-width:38vw}
+.title .actions .touch-switch{background:#0918259c;color:#ffe8b8;border:1px solid #eacc836b;padding:5px 12px;border-radius:30px;min-height:36px;font-size:13px;letter-spacing:0}
+.touch-on .touch-switch{color:#16262e!important;background:#f3d39c!important}
+.touch-on .title .actions{top:var(--st);right:var(--sr)}
+.touch-on .title .corner{top:var(--st);left:var(--sl)}
+.touch-on .panel{overscroll-behavior:contain;max-height:calc(100dvh - var(--st) - var(--sb));padding:18px}
+.touch-on .panel button{min-height:38px}
+.touch-on .panel .head{gap:8px}
+.touch-on #journey-account input:not([type=checkbox]){font-size:16px}
+@media(max-width:700px){
+ .title .actions{right:var(--sr);left:var(--sl);justify-content:flex-end;gap:6px;top:var(--st)}
+ .title .corner{display:none}
+ .title .actions button,.title .actions .touch-switch{font-size:12px;padding:5px 9px;min-height:35px}
+ .title .actions .circle{width:34px;padding:0}
+ .title .bottom>span:first-child{display:none}
+ .title .bottom{bottom:var(--sb)}
+ .touch-on .panel .row{flex-wrap:wrap}
+ .touch-on .panel .split{flex-wrap:wrap}
+ .touch-on .panel h2{font-size:21px}
+}
+@media(orientation:portrait){
+ #touch-deck{--u:clamp(44px,12.9vw,64px);--joy:clamp(90px,27vw,145px)}
+ .touch-on #ui .quest,.touch-on #ui .coach{top:calc(var(--st) + 66px);width:min(84vw,325px)}
+ .touch-on #ui .quest{width:72vw}
+ #touch-deck [data-pad=walk]{left:calc(var(--sl) + var(--joy)*.32);bottom:calc(var(--sb) + var(--joy) + 4.5vh)}
+ #touch-deck.combat [data-pad=use]{right:var(--sr);bottom:calc(var(--sb) + var(--u)*3.35)}
+ .touch-on .reply11,.touch-on .searching,.touch-on .charge-read{bottom:32%;max-width:79vw}
+ .touch-on #toast{top:25%;max-width:86vw;width:max-content}
+ #touch-deck [data-pad=target]{top:calc(var(--st) + 166px);right:var(--sr)}
+ .touch-on #ui .member:is(.active,:not(.active)){width:39px}
+ .touch-on #ui .party{gap:4px}
+ #touch-deck .pad-top button{min-width:42px;padding:0 7px;font-size:12px}
+ .title .menu:has(.school-link){bottom:max(11%,calc(var(--sb) + 39px))}
+}
+@media(max-height:485px) and (orientation:landscape){
+ .title .menu{--mark:min(40vw,71vh);top:52%;left:max(6%,var(--sl))}
+ .title .menu:has(.school-link) .sub{margin-bottom:2vh}
+ .title .menu .primary,.title .menu .school-link{padding:7px 5%;margin-top:6px}
+ .title .menu .links{margin-top:3px}.title .bottom{display:none}
+ .title .corner{font-size:11px}.title .actions{gap:5px}
+ .touch-on #ui .coach-head,.touch-on #ui .quest h3{display:none}
+ .touch-on #ui .coach,.touch-on #ui .quest{width:min(260px,38vw);padding:4px 8px}
+ .touch-on #ui .coach p{line-height:1.3}
+ .touch-on #toast{top:var(--st);max-width:37vw}
+ .touch-on .panel .head h2{margin:0}
+ .touch-on .panel{padding:12px 16px}
+ .touch-on .reply11,.touch-on .searching,.touch-on .charge-read{bottom:7%;max-width:33vw}
+}
+@media(max-width:600px) and (orientation:landscape){#touch-deck{--joy:92px;--u:43px}.touch-on #ui .coach .coach-title{font-size:12px}#touch-deck [data-pad=walk]{left:var(--sl);bottom:calc(var(--sb) + var(--joy) + 4vh)}}
