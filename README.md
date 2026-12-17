@@ -7,6 +7,10 @@
 | 暖阳牧场 | [进入牧场](./warm_ranch/) | 3D 经营 · 触屏与键鼠 |
 | 浮灯纪行 · 第七次日出 | [进入游戏](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/) | [新手教学](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/#school) · [放映室](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/review/) · [离线版](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/Sunrail-V18.zip) |
 
+## 邮箱注册
+
+两款游戏共用山雀云账号。Supabase 的 Confirm sign up 模板可用 `{{ .Token }}` 发送数字验证码，也可用 `{{ .ConfirmationURL }}` 发送链接。链接模式应在 URL Configuration 中允许 `https://ivanyangyangxi.github.io/Game_Play/confirm/`，并检查 Site URL 的默认回跳。保留 [确认页](./confirm/)；此页只展示结果，玩家返回游戏后用密码登录。验证码与重发入口需要已升级的山雀云服务。
+
 ## 添加和更新游戏
 
 每个游戏占用一个独立的一级目录，使用固定的英文项目名。版本更新复用原目录，避免已有链接失效。

@@ -53,18 +53,20 @@ var ShanqueCloud = (() => {
     };
   }
   var ServiceError = class extends Error {
-    constructor(status, message) {
+    constructor(status, message, code) {
       super(message);
       this.status = status;
+      this.code = code;
     }
     status;
+    code;
   };
   function createGameClient(resolveBase, getWindow = () => window) {
     let owner;
     async function request(route, body, keepalive = false) {
       const prefix = typeof resolveBase === "string" ? resolveBase : resolveBase();
       const w = getWindow();
-      if (owner && body && !["login", "register", "guest", "logout"].includes(route)) body = { ...body, owner };
+      if (owner && body && !["login", "register", "verify", "resend", "guest", "logout"].includes(route)) body = { ...body, owner };
       const res = await w.fetch(prefix + "/" + route, {
         credentials: "include",
         cache: "no-store",
@@ -73,9 +75,9 @@ var ShanqueCloud = (() => {
         ...body === void 0 ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
       });
       const json = await res.json().catch(() => null);
-      if (!res.ok || !json) throw new ServiceError(res.status, json?.error ?? "\u8D26\u53F7\u670D\u52A1\u4E0D\u53EF\u7528");
+      if (!res.ok || !json) throw new ServiceError(res.status, json?.error ?? "\u8D26\u53F7\u670D\u52A1\u4E0D\u53EF\u7528", json?.code);
       if (route === "me") owner = json.user?.id;
-      if (["login", "register", "guest"].includes(route)) owner = json.id;
+      if (["login", "register", "verify", "guest"].includes(route)) owner = json.id;
       if (route === "logout") owner = void 0;
       return json;
     }
@@ -83,7 +85,9 @@ var ShanqueCloud = (() => {
       ...cloudModules(request),
       auth: {
         current: () => request("me").then((r) => r.user),
-        register: (name, password) => request("register", { name, password }),
+        register: (name, password, confirmPath) => request("register", { name, password, confirmPath }),
+        verifySignup: (name, otp) => request("verify", { name, otp: otp.trim() }),
+        resendSignup: (name, confirmPath) => request("resend", { name, confirmPath }),
         login: (name, password) => request("login", { name, password }),
         guest: () => request("guest", {}),
         logout: () => request("logout", {})

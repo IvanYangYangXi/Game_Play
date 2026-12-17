@@ -18,3 +18,7 @@
 #journey-account [hidden]{display:none!important}
 .title .actions .account-link{font-size:13px;letter-spacing:.06em;background:#0918259c;color:#ffe8b8;border:1px solid #eacc836b;padding:0 15px;border-radius:30px}
 @media(max-width:600px){.title .actions .account-link{padding:0 9px;font-size:12px}.title .corner{max-width:31vw}.title .corner:after{display:none}}
+#journey-account [data-resend]{font-size:13px;text-decoration:underline;padding-left:0}
+#journey-account input[name=otp]{letter-spacing:.18em;font-variant-numeric:tabular-nums}
+#journey-account[open]{touch-action:pan-y}
+#journey-account [data-confirm] label{margin-bottom:0}

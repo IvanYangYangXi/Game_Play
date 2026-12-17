@@ -71,15 +71,15 @@
     }
   },
   "scripts": {
-    "buildId": 7,
-    "url": "scripts/game-7.js",
+    "buildId": 9,
+    "url": "scripts/game-9.js",
     "components": []
   },
   "tables": {},
   "ui": [],
   "navmeshes": [],
   "errorReport": null,
-  "builtAt": "2026-12-17T09:56:51.341Z",
+  "builtAt": "2026-12-17T13:32:51.699Z",
   "orientation": "any",
   "cloud": {
     "emailOnly": true,
