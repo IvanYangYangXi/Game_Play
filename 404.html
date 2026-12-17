@@ -1,16 +1,16 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>游戏馆 · 页面已迁移</title>
-<link rel="icon" type="image/png" href="/Game_Play/shanque-128.png"><link rel="apple-touch-icon" href="/Game_Play/shanque_emo.png">
+<link rel="icon" type="image/png" href="/shanque-128.png"><link rel="apple-touch-icon" href="/shanque_emo.png">
 <style>body{color:#f5ebda;background:#0c171d;padding:12vh 8vw;font:17px/1.8 system-ui,sans-serif}a{color:#f2ca8e}</style>
 <h1>找不到这个页面</h1>
-<p><a href="/Game_Play/">返回游戏馆</a>　 <a href="/Game_Play/chronicles_the_seventh_sunrise/">进入浮灯纪行</a></p>
+<p><a href="/">返回游戏馆</a>　 <a href="/chronicles_the_seventh_sunrise/">进入浮灯纪行</a></p>
 <script>
-const old=location.pathname.match(/^\/Game_Play\/(review(?:\/(?:[\w.-]+)?)?|Sunrail-V1[3-6]\.zip)$/i)
+const old=location.pathname.match(/^\/(review(?:\/(?:[\w.-]+)?)?|Sunrail-V1[3-6]\.zip)$/i)
 if(old){
   const path=old[1]==='review'?'review/':old[1]
-  const next='/Game_Play/chronicles_the_seventh_sunrise/'+path+location.search+location.hash
+  const next='/chronicles_the_seventh_sunrise/'+path+location.search+location.hash
   document.querySelector('h1').textContent='《浮灯纪行》已迁移'
   const link=document.querySelectorAll('a')[1];link.href=next;link.textContent=path.endsWith('.zip')?'下载离线包':'前往放映室'
-  location.replace(next)
+  location.replace(path.endsWith('.zip')?'https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/'+path:next)
 }
 </script></html>

@@ -102,7 +102,7 @@ const JourneyAccount = (() => {
   document.body.append(sheet)
   const q=s=>sheet.querySelector(s),form=q('form'),message=q('output')
   let register=false,working=false,confirming=false,nextSend=0
-  const confirmPath='/Game_Play/confirm/'
+  const confirmPath='/confirm/'
   function throttle(){
     const remaining=Math.ceil((nextSend-Date.now())/1000)
     q('[data-resend]').disabled=working||remaining>0
