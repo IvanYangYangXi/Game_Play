@@ -1,4 +1,4 @@
-# Game Play · 游戏馆
+# <img src="./shanque_emo.png" width="40" alt="山雀"> Game Play · 游戏馆
 
 [打开游戏馆](https://ivanyangyangxi.github.io/Game_Play/)
 
@@ -13,7 +13,7 @@
 
 1. 将发行版放到 `<游戏目录>/`，入口为 `index.html`。脚本、模型、音频、放映室、下载包和许可随游戏放置，用相对路径引用。
 2. 在根目录 `index.html` 的 `main` 内新增一张游戏卡片，在本表补充链接。更新单个游戏时，发布脚本只写入它自己的子目录。
-3. 以 `/Game_Play/<游戏目录>/` 为基路径测试访问，核对存档键名与其他游戏隔离。保留根目录的 `.nojekyll` 和用于旧版书签的 `404.html`。
+3. 以 `/Game_Play/<游戏目录>/` 为基路径测试访问，核对存档键名与其他游戏隔离。保留根目录的品牌原图 `shanque_emo.png` 和网页图标 `shanque-128.png`，游戏入口按目录深度相对引用。保留 `.nojekyll` 和用于旧版书签的 `404.html`。
 
 ## 山雀云
 
