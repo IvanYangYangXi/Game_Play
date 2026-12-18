@@ -8,7 +8,12 @@ body{position:fixed;inset:0;height:100%;height:100dvh}
 #rail-entry h2{font:600 clamp(21px,4vmin,28px)/1.3 serif;margin:9px 0 18px;letter-spacing:.08em}
 #rail-entry p{font-size:13px;color:#c5d2d3;line-height:1.6;margin:14px 0 0}
 #rail-entry button{border:1px solid #e6ce9b80;border-radius:12px;padding:14px 8px;background:#ffffff06;touch-action:manipulation}
-#rail-entry button:focus,#rail-entry button:hover{background:#ffdf9a;color:#12242e;outline:0}
+#rail-entry button{color:#fff6dc;background:#183441;transition:transform .12s}
+#rail-entry button,#rail-entry button :is(b,span){-webkit-text-fill-color:currentColor;text-shadow:none;opacity:1}
+#rail-entry button :is(b,span){color:inherit}
+#rail-entry button:is(:focus,:active,[aria-pressed="true"]){background:#ffdf9a;color:#102330;border-color:#fff2c2;outline:2px solid #ffcf70;outline-offset:2px}
+@media(hover:hover){#rail-entry button:hover{background:#ffdf9a;color:#102330}}
+.rail-stun{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
 #rail-entry button span{display:block;font-size:12px;margin-top:5px}
 #rail-entry>button{margin-top:16px;width:100%}
 .rail-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
