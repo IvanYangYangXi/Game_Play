@@ -1,0 +1,26 @@
+{
+  "name": "浮灯纪行 · 第七次日出",
+  "short_name": "浮灯纪行",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#10212b",
+  "theme_color": "#10212b",
+  "icons": [
+    {
+      "src": "../shanque_emo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "../shanque-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
