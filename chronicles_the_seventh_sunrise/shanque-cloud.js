@@ -63,7 +63,12 @@ var ShanqueCloud = (() => {
   };
   function createGameClient(resolveBase, getWindow = () => window) {
     let owner;
-    async function request(route, body, keepalive = false) {
+    function request(route,body,keepalive=false) {
+      const usage=getWindow().SQUsage;
+      const name=route.startsWith('save/')?(body?'save':'load'):route.replaceAll('/','.');
+      return usage?usage.measure('game-api',name,()=>send(route,body,keepalive)):send(route,body,keepalive);
+    }
+    async function send(route, body, keepalive) {
       const prefix = typeof resolveBase === "string" ? resolveBase : resolveBase();
       const w = getWindow();
       if (owner && body && !["login", "register", "verify", "resend", "guest", "logout"].includes(route)) body = { ...body, owner };
