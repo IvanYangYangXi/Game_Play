@@ -79,7 +79,12 @@ const JourneyAccount = (() => {
     const cfg=(await r.json()).cloud
     if(cfg.gameId!==id)throw new Error('游戏配置不匹配')
     const base=(cfg.endpoint||'')+'/api/game/'+id
-    const check=await fetch(base+'/health',{cache:'no-store',credentials:'include',signal:AbortSignal.timeout(10000)})
+    const probe=async()=>{
+      const res=await fetch(base+'/health',{cache:'no-store',credentials:'include',signal:AbortSignal.timeout(10000)})
+      if(!res.ok)throw Object.assign(Error('账号服务未连接'),{status:res.status})
+      return res
+    }
+    const check=window.SQUsage?await SQUsage.measure('game-api','health',probe):await probe()
     const health=check.ok?await check.json():null
     if(expired)return
     if(health?.gameId!==id)throw new Error('账号服务未连接')
