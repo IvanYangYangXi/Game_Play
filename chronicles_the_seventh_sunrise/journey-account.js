@@ -4,93 +4,99 @@ const JourneyAccount = (() => {
   const chapter='sunrail.chapter.v1', school='sunrail.school.v1'
   const allowed=k=>k===chapter||k===school||/^sunrail\.afterglow\.v1\.[01]{0,6}$/.test(k)
   const slots=Object.create(null)
-  let user=null,api,revision=0,dirty=false,writing=null,timer,blocked=false,issue='',available=false,supportsEmail=false
+  let user=null,api,queue,blocked=false,expired=false,localError=false,issue='',available=false,supportsEmail=false
   const read=k=>user?slots[k]??null:localStorage.getItem(k)
   const status=message=>{
     issue=message
     const label=document.querySelector('[data-journey-status]')
     if(label)label.textContent=message
   }
-  const summary=()=>user?(issue||('云端存档')):'免登录 · 本机存档'
-  function flush(keepalive=false){
-    clearTimeout(timer)
-    if(blocked)return Promise.resolve(false)
-    if(writing)return writing
-    if(!user||!dirty)return Promise.resolve(true)
-    writing=(async()=>{
-      while(dirty){
-        dirty=false
-        try{
-          const result=await api.cloud.save({version:1,slots},revision,'main',keepalive)
-          revision=result.revision
-        }catch(err){
-          dirty=true
-          if([401,409,413].includes(err.status)){
-            blocked=true
-            status(err.status===413?'存档过大，未同步':'账号或版本已变化，请重新载入')
-          }else{
-            status('暂未同步 · 正在重试')
-            timer=setTimeout(()=>flush(),4500)
-          }
-          if(typeof toast==='function')toast(issue)
-          return false
-        }
-      }
-      status('已同步到云端')
-      return true
-    })().finally(()=>{writing=null})
-    return writing
-  }
+  const summary=()=>user?(issue||('云端存档')):(issue||'免登录 · 本机存档')
+  function flush(keepalive=false){return queue?queue.flush(keepalive):Promise.resolve(true)}
   function write(k,value){
     if(!allowed(k))throw new Error('不是旅程存档')
     if(!user){localStorage.setItem(k,value);return}
-    slots[k]=value;dirty=true
-    if(!blocked){status('正在同步…');clearTimeout(timer);timer=setTimeout(()=>flush(),260)}
+    if(slots[k]===value)return
+    slots[k]=value
+    queue.changed()
   }
-  async function restore(account){
-    const loaded=await api.cloud.load('main')
-    if(loaded.data){
-      const data=loaded.data
+  function valid(data){
+    if(!data)return false
       if(data.version!==1||!data.slots||typeof data.slots!=='object')throw new Error('存档格式不兼容')
       for(const [k,v] of Object.entries(data.slots)){
         if(!allowed(k)||typeof v!=='string')throw new Error('无效的旅程存档')
         const record=JSON.parse(v)
         if(k===chapter&&(!Array.isArray(record.choices)||!Array.isArray(record.level)||!Array.isArray(record.bag)))throw new Error('主线存档异常')
       }
-      Object.assign(slots,data.slots)
+    return true
+  }
+  async function restore(account){
+    if(expired)return
+    const loaded=await api.cloud.load('main')
+    if(expired)return
+    if(loaded.data!=null&&!valid(loaded.data))throw Error('无效存档')
+    let journal,draft
+    try{
+      journal={storage:localStorage,key:'sq.pending.v1:'+id+':'+account.id+':main'}
+      draft=ShanQueWorkshop.recoverDraft(loaded,journal,valid)
+    }catch{
+      journal=undefined;localError=true
+      status('本机备份不可用，请确认云同步结果')
     }
-    revision=loaded.revision;user=account
+    Object.assign(slots,(draft?.data||loaded.data)?.slots)
+    user=account
+    queue=ShanQueWorkshop.saveQueue({version:1,slots},loaded.revision,{
+      journal,restored:draft?.conflict===false,delayMs:2000,
+      after(ms,fn){const timer=setTimeout(fn,ms);return ()=>clearTimeout(timer)},
+      send:(data,revision,keepalive)=>api.cloud.save(data,revision,'main',keepalive),
+      onLocalError(){localError=true;status('本机备份失败')},
+      onState(state){
+        blocked=['expired','conflict','rejected'].includes(state)
+        const label={pending:'等待同步',saved:'已同步到云端',offline:'未同步 · 网络恢复后可手动重试',
+          expired:'登录已过期',conflict:'另一设备已更新，请重新载入',rejected:'云端未接受存档'}[state]
+        status(label+(state==='saved'?'':localError?' · 本机备份失败':' · 已暂存本机'))
+        if(sheet.open)render()
+        if((state==='offline'||blocked)&&typeof toast==='function')toast(issue)
+      }
+    })
+    if(draft?.conflict)status('已读取云端进度，未同步版本已独立备份')
   }
   async function connect(){
     if(location.protocol==='file:')return
     if(window.workshop?.domestic){
       const account=await workshop.current()
+      if(expired)return
       if(account&&!account.guest){
         api={auth:workshop,cloud:workshop.servicesFor(account.id).cloud}
         await restore(account)
       }
-      available=true
+      if(!expired)available=true
       return
     }
     const r=await fetch('./game.json',{cache:'no-store',signal:AbortSignal.timeout(4000)})
+    if(expired)return
     if(!r.ok)throw new Error('未配置服务')
     const cfg=(await r.json()).cloud
     if(cfg.gameId!==id)throw new Error('游戏配置不匹配')
     const base=(cfg.endpoint||'')+'/api/game/'+id
     const check=await fetch(base+'/health',{cache:'no-store',credentials:'include',signal:AbortSignal.timeout(10000)})
     const health=check.ok?await check.json():null
+    if(expired)return
     if(health?.gameId!==id)throw new Error('账号服务未连接')
     api=ShanqueCloud.createGameClient(base)
     supportsEmail=health.emailVerification===true
-    available=true
     const account=await api.auth.current()
+    if(expired)return
     if(account&&!account.guest){
       const named=window.workshop?await workshop.current():account
       if(named?.id!==account.id)throw Error('请刷新账号')
       await restore(named)
     }
+    if(!expired)available=true
   }
-  const ready=connect().catch(()=>{issue='云端未连接，当前使用本机进度'})
+  const ready=Promise.resolve().then(()=>ShanQueWorkshop.deadline(connect(),5500)).catch(()=>{
+    expired=true;available=false;issue='云端未连接 · 本机游客进度'
+  })
   addEventListener('pagehide',()=>{void flush(true)})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)void flush(true)})
   const sheet=document.createElement('dialog')
@@ -107,6 +113,7 @@ const JourneyAccount = (() => {
       <button type="button" data-resend>重新发送确认邮件</button>
     </div>
     <output aria-live="polite"></output>
+    <button type="button" data-sync>立即同步</button>
     <button type="button" data-alias>游戏昵称</button>
     <button type="button" data-forgot>忘记密码？</button>
     <button type="submit" class="primary">登录并读取旅程</button>
@@ -140,8 +147,14 @@ const JourneyAccount = (() => {
     finally{working=false;throttle()}
   }
   q('[data-forgot]').onclick=()=>location.assign('../#forgot')
+  q('[data-sync]').onclick=async()=>{
+    if(!user||working||blocked)return
+    working=true
+    try{await flush()}finally{working=false;render()}
+  }
   q('[data-alias]').onclick=async()=>{if(!working&&user){user=await workshop.editName(user);render()}}
   function render(){
+    q('[data-sync]').hidden=!user||blocked
     q('[data-alias]').hidden=!user||!window.workshop
     q('[data-forgot]').hidden=!!user||!window.workshop
     q('[data-confirm]').hidden=!confirming
@@ -161,7 +174,7 @@ const JourneyAccount = (() => {
     q('form > button:last-child').textContent=user?'返回标题':'免登录游玩'
     message.textContent=available?issue:'账号服务暂未连接，可免登录游玩。'
   }
-  function open(){if(window.workshop?.domestic&&!user){location.assign("../#account");return}confirming=false;register=false;form.reset();render();sheet.showModal()}
+  function open(){if(available&&window.workshop?.domestic&&!user){location.assign("../#account");return}confirming=false;register=false;form.reset();render();sheet.showModal()}
   q('[data-mode]').onclick=()=>{if(!working){register=confirming?false:!register;confirming=false;render();message.textContent=''}}
   sheet.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
     if(working)return
