@@ -2,7 +2,7 @@
 const home=new URL('/Game_Play/',location.origin)
 async function include(name){
   const tag=document.createElement('script')
-  tag.dataset.game='kao_chang_diary'
+  // Use the workshop's profile endpoint. Diary progress stays in its own local slot.
   tag.src=new URL(name,home).href
   await new Promise((resolve,reject)=>{
     tag.onload=resolve
