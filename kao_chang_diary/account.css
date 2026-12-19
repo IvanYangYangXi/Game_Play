@@ -16,3 +16,8 @@ body:has(iframe.aige-template[data-phase="level"]) #workshopNav{display:flex}
 #account #submit{display:block;width:100%;margin:18px 0 10px}
 #feedback,#network{color:#f2ca8e;font-size:14px}
 #network:not(:empty){position:absolute;top:100%;left:0;width:100%;text-align:center;background:#10242c}
+
+@media(min-width:800px){
+  #workshopNav{left:8px;top:8px;transform:none;width:calc(50vw - 198px);max-width:360px;flex-wrap:wrap;border-radius:10px}
+}
+#workshopNav button{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
