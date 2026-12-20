@@ -1,10 +1,11 @@
 (async () => {
+  const version = new URL(document.currentScript.src).search
   const frame = document.querySelector('iframe')
   const loading = document.querySelector('#loading')
   const warning = document.querySelector('#warning')
   const key = 'kao-chang-diary:run:v1'
   async function read(file) {
-    const response = await fetch('./' + file)
+    const response = await fetch('./' + file + version)
     if (!response.ok) throw Error(file)
     return file.endsWith('json') ? response.json() : response.text()
   }
