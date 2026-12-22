@@ -4,13 +4,14 @@
 
 | 游戏 | 在线试玩 | 更多 |
 | --- | --- | --- |
+| 烤肠摊日记 · 富士山夜摊 | [开始营业](https://ivanyangyangxi.github.io/Game_Play/fuji_grill/) | 竖屏经营 · 本机存档 |
 | 夜市小摊日记 | [进入夜市](https://ivanyangyangxi.github.io/Game_Play/kao_chang_diary/) | 竖屏经营 · 本机存档 |
 | 暖阳牧场 | [进入牧场](./warm_ranch/) | 3D 经营 · 触屏与键鼠 |
 | 浮灯纪行 · 第七次日出 | [进入游戏](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/) | [新手教学](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/#school) · [放映室](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/review/) · [离线版](https://ivanyangyangxi.github.io/Game_Play/chronicles_the_seventh_sunrise/Sunrail-V18.zip) |
 
 ## 邮箱注册
 
-三款游戏共用山雀云账号。夜市小摊日记无需登录即可试玩，进度仅保存在当前浏览器。注册只使用邮件确认链接。请在 Supabase 的 URL Configuration 中将 Site URL 和允许回跳的网址设为 `https://ivanyangyangxi.github.io/Game_Play/confirm/`。保留[确认页](./confirm/)，玩家确认后回游戏用密码登录。重发后请只打开最新一封邮件。
+暖阳牧场、浮灯纪行和夜市小摊日记共用山雀云账号。烤肠摊日记与夜市小摊日记均可免登录试玩，进度分别保存在当前浏览器。注册只使用邮件确认链接。请在 Supabase 的 URL Configuration 中将 Site URL 和允许回跳的网址设为 `https://ivanyangyangxi.github.io/Game_Play/confirm/`。保留[确认页](./confirm/)，玩家确认后回游戏用密码登录。重发后请只打开最新一封邮件。
 
 ## 添加和更新游戏
 
