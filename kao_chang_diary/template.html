@@ -2516,7 +2516,7 @@ body #maskGacha #gachaCards .contract-card,body #maskShop #shopCards .build-card
 #costDetails .fatal{color:#aa2812;font-weight:bold}
 .signer{position:absolute;right:3%;top:2%;height:21vh;aspect-ratio:1;background:url(./assets/007-cast.png) 50% 100%/300% 200%}
 #stall #stockPanel .canvas-awning,#stall #toolsDrawer .canvas-awning{margin:-14px -14px 10px;order:-1}
-#stall:has(#stockPanel.open,#toolsDrawer.open):after{content:'';position:absolute;inset:0;z-index:58;pointer-events:auto}
+#stall:has(#stockPanel.open,#toolsDrawer.open,#simPanel.open):after{content:'';position:absolute;inset:0;z-index:58;pointer-events:auto}
 #tutTip .canvas-awning{height:15px;margin-bottom:9px}
 #tutTip .canvas-awning i{display:none}
 .warmLamp .lampGlow{position:absolute;inset:0;background:radial-gradient(ellipse at var(--lamp-x) 23%,#ffd56566,transparent 50%);pointer-events:none}
@@ -2650,8 +2650,8 @@ body #btnStockEntry #stockBadge{display:none!important}
 #nest #room[data-house="2"]{background-position:50% 66.63%}
 #nest #room[data-house="3"]{background-position:50% 99.95%}
 #nest #room[data-house="3"].zoomed{background-size:185% 740%;background-position:54% 91%}
-#room button.furn.piece-art,#goods i.piece-art{background-image:url(./assets/010-items.png)!important;background-repeat:no-repeat!important;image-rendering:pixelated}
-#room button.furn.prop-art,#goods i.prop-art{background-image:url(./assets/objects.png)!important}
+#room .place-preview.piece-art,#room button.furn.piece-art,#goods i.piece-art{background-image:url(./assets/010-items.png)!important;background-repeat:no-repeat!important;image-rendering:pixelated}
+#room .place-preview.prop-art,#room button.furn.prop-art,#goods i.prop-art{background-image:url(./assets/objects.png)!important}
 #room .guest-cat{clip-path:inset(0 0 18% 0 round 40%)}
 #maskHome #collection .home-layout{display:block!important}
 body #nest #lifeNav button.shop-entry{background:#236450!important}
@@ -2667,6 +2667,46 @@ body #furnitureStore #goods button[aria-pressed=true]{background:#ffc260!importa
 body #furnitureStore #buyPiece{background:#216052!important}
 body #furnitureStore #buyPiece:disabled{opacity:.6}
 body #nest #room .furn.chosen{filter:drop-shadow(0 0 4px #fffcb8) drop-shadow(0 0 3px #fff2a3)}
+#purchaseCheck{position:fixed;inset:0;margin:auto;width:min(92vw,360px);max-height:92dvh;overflow:auto;padding:20px 16px 16px;color:#522514;border:6px ridge #b76129;border-radius:8px;background:linear-gradient(#fff3d3,#ffe0ad);box-shadow:0 6px #351622;text-align:center;font-size:14px;line-height:1.65}
+#purchaseCheck::backdrop{background:#240e18b8}
+#purchaseCheck small{color:#944820;font-weight:700}
+#purchaseCheck h3{font-size:20px;margin:4px 0 10px;border-bottom:1px dashed #ac6c43;padding:0 0 9px}
+#expenseBalance{display:block;font-size:24px;color:#246056;margin-bottom:10px}
+#expenseTip{margin:12px 0;padding:9px 12px;background:#e0e7bb;color:#215340;border-radius:6px;font-weight:bold}
+#purchaseCheck:not([data-risk="safe"]) #expenseTip{background:#ffcb99;color:#8c2716}
+#purchaseCheck footer{display:flex;gap:8px}
+body #purchaseCheck button{flex:1;min-height:44px;background:#863b1a!important;color:#fff3d3!important;border:1px solid #572514!important;box-shadow:0 3px #46201b!important;font-size:15px!important;border-radius:6px!important;font-weight:bold}
+body #purchaseCheck #expenseCancel{background:#216054!important}
+#mask #nextForecast{white-space:pre-line}
+body #maskFinal .journal-day .jd-rep{font-size:11px;font-weight:700;color:#216054}
+body #stall #simPanel{color:#522514!important;background:#fff0ce!important;top:8%;right:4%;width:min(92%,385px);max-width:none;max-height:83dvh;overflow:auto;border:5px ridge #ac5f2a;border-radius:6px;font-size:14px}
+#stall #simPanel .sim-head{background:#65311d;color:#ffeccc;margin-bottom:12px}
+#stall #simPanel button{background:#246054!important;color:#fff3d3!important;padding:7px 10px!important;border:1px solid #46231b!important;min-height:38px!important;border-radius:5px!important}
+#stall #simPanel select{padding:6px;font:inherit;background:#fffae6;color:#542719;border:1px solid #a37241;border-radius:5px}
+#ledgerCompare{white-space:pre-line;line-height:1.8;padding:8px 10px;background:#ffdfa6;border:1px dashed #9c612c;border-radius:6px}
+#stall #simPanel .sim-opts{flex-wrap:wrap}
+#stall #simPanel .sim-note{color:#70401a}
+#stall #simPanel .sim-body{padding:0 10px 12px}
+#room.arranging .furn.chosen{z-index:110!important}
+#room .place-preview{position:absolute;pointer-events:none;z-index:120;transform:translate(-50%,-100%);opacity:.86;border-radius:5px;outline:2px solid #92ffce;background-color:#25b8994d;box-shadow:0 0 0 4px #0d4a39aa}
+#room .place-preview.invalid{outline:2px dashed #ffebbb;background-color:#ed391782;box-shadow:0 0 0 4px #bf2717;filter:saturate(.5)}
+#room .place-preview:after{content:'✓';position:absolute;top:0;right:0;background:#175841;color:white;border:1px solid #fff8cb;border-radius:50%;text-align:center;line-height:20px;width:20px;font: bold 16px/20px sans-serif}
+#room .place-preview.invalid:after{content:'×';background:#b52318}
+body #stall #simPanel .sim-head button{width:auto!important;flex:none!important;margin-left:auto!important;box-shadow:0 2px #32170e!important}
+#stall #simPanel .sim-head{justify-content:flex-start;gap:5px}
+body #purchaseCheck footer{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important}
+#purchaseCheck footer button{width:100%!important;min-width:0!important;margin:0!important}
+#expenseBatch{white-space:pre-line}
+body #maskFinal .modal.paper-ticket>h2{width:94%;font-size:clamp(14px,4.4vw,18px)!important;white-space:nowrap}
+body #maskFinal #finalCalendar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body #maskFinal .journal-day{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:6px;gap:2px}
+body #maskFinal .journal-day .jd-profit{font-size:14px;text-align:right;margin:0}
+body #maskFinal .journal-day :is(.jd-line,.jd-rep){grid-column:1/-1;font-size:clamp(10px,2.9vw,12px);line-height:1.35}
+body #maskFinal .journal-day .jd-head{letter-spacing:0}
+#stall #simPanel .sim-table{font-size:12px}
+#stall #simPanel .sim-table :is(td,th){padding:4px 2px;border-color:#cba377;color:#60391e}
+#stall #simPanel .sim-table td b{color:#166254}
+#stall #simPanel .sim-table th{background:#f6d79e}
 </style><body><div class="diary-sky"></div>
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <dialog id="pickFood" aria-labelledby="pickTitle">
@@ -2780,8 +2820,10 @@ body #nest #room .furn.chosen{filter:drop-shadow(0 0 4px #fffcb8) drop-shadow(0 
   </div>
 
 <div class="sim" id="simPanel">
-  <div class="sim-head"><img class="ic ic-sm" src="./assets/ico-calendar.png" alt=""> 数值模拟器 <span class="hint">完美对局 · 100% 好评</span></div>
+  <div class="sim-head"><img class="ic ic-sm" src="./assets/ico-calendar.png" alt=""> 数值模拟器 <button id="closeSimulator">返回摊位</button></div>
   <div class="sim-body">
+    <label>对照数据 <select id="simSource"></select></label>
+    <div id="ledgerCompare"></div>
     <div class="sim-opts">
       <label>模拟次数
         <select id="simRuns"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option></select>
@@ -2789,7 +2831,7 @@ body #nest #room .furn.chosen{filter:drop-shadow(0 0 4px #fffcb8) drop-shadow(0 
       <label><input type="checkbox" id="simCap" checked> 计入烤架产能</label>
       <button id="simRun"><span class="button-caption">开始模拟</span></button>
     </div>
-    <div id="simResult" class="sim-note">点击「开始模拟」，估算各流派在完美操作、无流失无差评下的全天收入（开局无增益卡）。</div>
+    <div id="simResult" class="sim-note">点击「开始模拟」，用相同的订单序列对照不同流派，假设及时交付、全好评。</div>
   </div>
 </div>
 </div>
@@ -2949,6 +2991,16 @@ body #nest #room .furn.chosen{filter:drop-shadow(0 0 4px #fffcb8) drop-shadow(0 
   </div>
 </div>
 
+<dialog id="purchaseCheck" aria-labelledby="expenseName" aria-describedby="expenseTip">
+  <small>夜 市 · 购 物 小 票</small>
+  <h3 id="expenseName"></h3>
+  <div id="expenseCash"></div>
+  <strong id="expenseBalance"></strong>
+  <div id="expenseStock"></div>
+  <div id="expenseBatch"></div>
+  <p id="expenseTip" role="status"></p>
+  <footer><button id="expenseCancel">先不买</button><button id="expenseConfirm">确认购买</button></footer>
+</dialog>
 
 <div class="mask" id="maskFail">
   <div class="modal">
@@ -3606,14 +3658,14 @@ function midUnlockDay(){ return levelScale().midUnlockDay; }
 function eventDays(){ return levelScale().eventDays||[]; }
 
 /* 依据当前流派 + 已选增益卡 + 时间梯度派生本局实际数值 */
-function getStats(){
-  const b=BUILDS.find(x=>x.id===S.build)||{mods:{}};
-  const mods=[b.mods||{}, ...S.buffs.map(id=>(ITEMS.find(x=>x.id===id)||{}).mods||{}),
-    ...eventMods(),
-    ...activeSynergies().map(s=>s.mods)];   // 卡组联动只在 getStats 生效，不另写玩法状态
+function getStats(comparisonBuild,stage=flowStage()){
+  const b=BUILDS.find(x=>x.id===(comparisonBuild??S.build))
+  const mods=[b?.mods||{},...eventMods()]
+  if(comparisonBuild===undefined){
+    mods.push(...S.buffs.map(id=>ITEMS.find(x=>x.id===id)?.mods||{}),...activeSynergies().map(s=>s.mods))
+  }
   const sum=k=>mods.reduce((a,m)=>a+(m[k]||0),0);
   const mul=k=>mods.reduce((a,m)=>a*(m[k]===undefined?1:m[k]),1);
-  const stage=flowStage();
   const lv=levelScale();
   const gapBase=Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*stage);
   const dayIdx=Math.max(0, Math.min(CFG.cycleDays-1, S.day-1));
@@ -4452,41 +4504,27 @@ const FX = (()=>{
 
 
 /* ================= 逻辑 ================= */
-function addCustomer(){
-  const st=getStats();
-  const faces=FACE_KEYS.map(k=>k);
-  const r=Math.random();
-  const ketchupUnlocked = S.day>=2;   // 第 2 天起出现孜然客人
-  const comboUnlocked = S.day>=3;     // 第 3 天起出现辣+孜然双料客人
-  const midUnlocked = S.day>=midUnlockDay(); // 基础难度第 4 天、进阶难度第 3 天起出现双辣客人
-  let taste='none', kind='sausage';
-  if(isCakeMode()){
-    /* 年糕专营：口味沿用烤肠分布（原味/辣/孜然/双料/中辣），不出鱼丸与番茄酱 */
-    kind='ricecake';
-    const p1=CFG.plainRate, p2=p1+CFG.spicyRate, p3=p2+CFG.ketchupRate,
-          p4=p3+CFG.comboRate, p5=p4+CFG.midRate, p6=p5+CFG.midComboRate;
-    if(r<p1) taste='none';
-    else if(r<p2) taste='spicy';
-    else if(r<p3) taste = ketchupUnlocked ? 'ketchup' : 'none';
-    else if(r<p4) taste = comboUnlocked ? 'spicy+ketchup' : 'none';
-    else if(r<p5) taste = midUnlocked ? 'spicy+spicy' : 'none';
-    else if(r<p6) taste = midUnlocked ? 'spicy+spicy+ketchup' : 'none';
-    else taste='none';
-  }else if(isFishMode() && Math.random()<CFG.fishCustomerRate){
-    kind='fishball';
-    const fr=Math.random();
-    taste = fishTaste(fr<0.42 ? 'none' : (fr<0.72 ? 'spicy' : 'teriyaki'));
-  }else{
-    const p1=CFG.plainRate, p2=p1+CFG.spicyRate, p3=p2+CFG.ketchupRate,
-          p4=p3+CFG.comboRate, p5=p4+CFG.midRate, p6=p5+CFG.midComboRate;
-    if(r<p1) taste='none';
-    else if(r<p2) taste='spicy';
-    else if(r<p3) taste = ketchupUnlocked ? 'ketchup' : 'none';
-    else if(r<p4) taste = comboUnlocked ? 'spicy+ketchup' : 'none';
-    else if(r<p5) taste = midUnlocked ? 'spicy+spicy' : 'none';
-    else if(r<p6) taste = midUnlocked ? 'spicy+spicy+ketchup' : 'none';
-    else taste='none';
+function rollOrder(draw){
+  const r=draw()
+  if(isFishMode()&&draw()<CFG.fishCustomerRate){
+    const fr=draw()
+    return {kind:'fishball',taste:fr<.42?'none':fr<.72?'spicy':'teriyaki'}
   }
+  const p1=CFG.plainRate,p2=p1+CFG.spicyRate,p3=p2+CFG.ketchupRate,
+        p4=p3+CFG.comboRate,p5=p4+CFG.midRate,p6=p5+CFG.midComboRate
+  let taste='none'
+  if(r<p1)taste='none'
+  else if(r<p2)taste='spicy'
+  else if(r<p3)taste=S.day>=2?'ketchup':'none'
+  else if(r<p4)taste=S.day>=3?'spicy+ketchup':'none'
+  else if(r<p5)taste=S.day>=midUnlockDay()?'spicy+spicy':'none'
+  else if(r<p6)taste=S.day>=midUnlockDay()?'spicy+spicy+ketchup':'none'
+  return {kind:isCakeMode()?'ricecake':'sausage',taste}
+}
+function addCustomer(){
+  const st=getStats()
+  const faces=FACE_KEYS.map(k=>k)
+  const {kind,taste}=rollOrder(Math.random)
   const driver=!S.driverSeen&&[1,3,6].includes(S.day)&&kind==='sausage'&&taste==='spicy';
   if(driver)S.driverSeen=true;
   // Adjacent customers share the same stage. Keep their silhouettes distinct.
@@ -4761,20 +4799,18 @@ function receiptFor(grade,base,multiplier,roll){
   if(roll<(mid?25:60))return {due,paid:Math.round(due/2),type:'半价'};
   return {due,paid:due,type:'原价'};
 }
+function menuPrice(item,st){
+  const factor=1+st.seasonPriceRate*parseTaste(item.taste).length
+  if(item.kind==='fishball')return Math.ceil(st.fishPrice*factor*2)/2
+  return Math.ceil((item.kind==='ricecake'?st.cakePrice:st.price)*factor)
+}
 function deliver(c, sausage){
   if(c.served||c.leaving)return;
   lastServe=performance.now(); clearPlate();
   c.served=true;
   const st=getStats();
-  const a=parseTaste(sausage.taste).sort();
-  const match = orderMatch(sausage, c);
-  const pieces = a.reduce((k,x)=>k+(x==='spicy2'?2:1),0);   // 中辣（双椒）按 2 份调料计
-  // 鱼丸售价 = 烤肠初始售价 + 2.5 元；按 0.5 元取整，保证 +2.5 精确生效
-  const base = sausage.kind==='fishball'
-    ? Math.ceil(st.fishPrice*(1+st.seasonPriceRate*pieces)*2)/2
-    : sausage.kind==='ricecake'
-      ? Math.ceil(st.cakePrice*(1+st.seasonPriceRate*pieces))
-      : Math.ceil(st.price*(1+st.seasonPriceRate*pieces));
+  const match=orderMatch(sausage,c);
+  const base=menuPrice(sausage,st);
   const tasteTxt=dishLabel(sausage),wantTxt=dishLabel(c);
   const ratio=c.patience/c.max;
   const kindMatch=(sausage.kind||'sausage')===(c.kind||'sausage');
@@ -4846,11 +4882,9 @@ function leaveCustomer(c){
 let last=performance.now(), spawnTimer=0, _saveTick=0;
 function canTrade(st){
   if(S.ready.length || S.slots.some(s=>['raw','half','done'].includes(s.state))) return true;
-  const affordable=cost=>S.cash>=Math.round(cost*(st.buyCostMul||1));
-  if(isCakeMode()) return S.cakeInv>0 || affordable(CFG.cakeCost);
-  return S.inv>0 || affordable(CFG.buyCost) || (isFishMode() && (S.fishInv>0 || affordable(CFG.fishCost)));
+  return supplies(st.buyCostMul||1).some(item=>item.count>0||S.cash>=item.cost)
 }
-function drawerOpen(){return $('pickFood').open||$('stockPanel').classList.contains('open')||$('toolsDrawer').classList.contains('open')}
+function drawerOpen(){return $('simPanel').classList.contains('open')||$('pickFood').open||$('stockPanel').classList.contains('open')||$('toolsDrawer').classList.contains('open')}
 function tick(now){
   const dt=(now-last)/1000; last=now;
   syncStartBtn();
@@ -5159,72 +5193,92 @@ bindTap($('btnBuyKetchup'),()=>{
 });
 
 
-/* ================= 数值模拟器（按真实 CFG / 流派派生） ================= */
-function statsFor(buildId){
-  const lv=levelScale();
-  const b=BUILDS.find(x=>x.id===buildId)||{mods:{}};
-  const mods=[b.mods||{}, ...eventMods()];
-  const sum=k=>mods.reduce((a,m)=>a+(m[k]||0),0);
-  const mul=k=>mods.reduce((a,m)=>a*(m[k]===undefined?1:m[k]),1);
-  const unit = CFG.price+sum('priceBonus')+sum('spicyPriceBonus');
-  return {
-    price: unit, spicyPrice: unit, ketchupPrice: unit, spicy2Price: unit,
-    fishPrice: unit+CFG.fishPriceBonus,
-    grillTime: CFG.grillTime*mul('grillTimeMul'),
-    spawnGapMul: mul('spawnGapMul')/(levelFlow()*CFG.trafficMul),
-    critRate: Math.min(0.95, CFG.critRate+sum('critRateBonus')),
-    critMult: CFG.critMult+sum('critMultBonus'),
-    tipBonus: sum('tipBonus')*mul('tipMul'),
-    payMul: mul('payMul'),
-    buyCostMul: mul('buyCostMul'),
-    quickService: sum('quickService')>0,
-    quickTipBonus: sum('quickTipBonus'),
-    badStressMul: mul('badStressMul')*lv.stress,
-    leaveStressMul: mul('leaveStressMul')*lv.stress,
-  };
-}
-function simulateOnce(st, useCap){
-  let income=0, guests=0, crits=0;
-  const segSec=CFG.flowStageMin*60/CFG.timeScale;           // 每档现实秒
-  const totalStages=Math.ceil(CFG.dayLength/60/CFG.flowStageMin);
-  for(let s=0;s<totalStages;s++){
-    const gap=Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*s)*st.spawnGapMul;
-    const demand=1/gap;
-    const capacity=grillSlotCount()/st.grillTime;
-    const rate=useCap?Math.min(demand,capacity):demand;
-    const n=Math.round(rate*segSec);
-    for(let i=0;i<n;i++){
-      const r=Math.random();
-      const base = st.price;   // 所有口味统一价
-      let pay=base;
-      if(Math.random()<st.critRate){ pay=Math.ceil(base*st.critMult); crits++; }
-      income+=pay; guests++;
-    }
+// Compare the same seeded orders across builds without consuming live draws.
+function compareBuild(build,runs,useCap){
+  const seg=CFG.flowStageMin*60/CFG.timeScale,seconds=CFG.dayLength/CFG.timeScale
+  const stages=Array.from({length:Math.ceil(seconds/seg)},(_,i)=>getStats(build.id,i))
+  const multiplier=stages[0].buyCostMul
+  const unit=Object.fromEntries(supplies(multiplier).map(s=>[s.kind,s.cost/s.qty]))
+  for(const k of ['spicy','ketchup','teriyaki'])unit[k]=Math.round(CFG[k+'Cost']*multiplier)/CFG[k+'Qty']
+  let inc=0,cost=0,guests=0,crits=0
+  for(let run=0;run<runs;run++){
+    let seed=4591+run
+    const draw=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+    let demand=0
+    stages.forEach((st,i)=>{
+      const capacity=grillSlotCount()/(isCakeMode()?st.cakeTime:st.grillTime)
+      demand+=Math.min(seg,seconds-i*seg)*Math.min(1/st.spawnGap,useCap?capacity:Infinity)
+      while(demand>=1){
+        demand--;guests++
+        const order=rollOrder(draw)
+        const base=menuPrice(order,st)
+        const crit=draw()<st.critRate
+        if(crit)crits++
+        const pay=(crit?Math.ceil(base*st.critMult):base)+st.tipBonus+(st.quickService?st.quickTipBonus:0)
+        inc+=receiptFor('good',pay,st.payMul).paid
+        cost+=unit[order.kind]+parseTaste(order.taste).reduce((n,k)=>n+unit[k],0)
+      }
+    })
   }
-  return {income,guests,crits};
+  return {name:build.name,icon:build.icon,avgGu:guests/runs,avgCr:crits/runs,avgInc:inc/runs,profit:(inc-cost)/runs}
 }
 function runSimulator(){
-  const runs=parseInt($('simRuns').value,10)||20;
-  const useCap=$('simCap').checked;
-  const rows=BUILDS.map(b=>{
-    const st=statsFor(b.id);
-    let inc=0,gu=0,cr=0;
-    for(let k=0;k<runs;k++){ const r=simulateOnce(st,useCap); inc+=r.income; gu+=r.guests; cr+=r.crits; }
-    const n=runs;
-    const avgInc=inc/n, avgGu=gu/n, avgCr=cr/n;
-    const profit=avgInc-CFG.cost*avgGu;
-    return {name:b.name, icon:b.icon, avgGu, avgCr, avgInc, profit};
-  });
+  const runs=parseInt($('simRuns').value,10)||20
+  const rows=BUILDS.map(b=>compareBuild(b,runs,$('simCap').checked))
   rows.sort((a,b)=>b.profit-a.profit);
-  let html='<table class="sim-table"><tr><th>流派</th><th>接待</th><th>暴击</th><th>营收</th><th>净利</th></tr>';
+  let html='<table class="sim-table"><tr><th>流派</th><th>接待</th><th>暴击</th><th>营收</th><th>毛利</th></tr>';
   rows.forEach(r=>{
     html+=`<tr><td>${ic(r.icon,'ic-xs')} ${r.name}</td><td>${r.avgGu.toFixed(0)}</td><td>${r.avgCr.toFixed(1)}</td><td><b>${r.avgInc.toFixed(0)}</b></td><td><b>${r.profit.toFixed(0)}</b></td></tr>`;
   });
-  html+='</table><div class="sim-note" style="margin-top:8px;">净利=营收−每根成本 '+CFG.cost+' 元；已按开局无增益卡、100% 好评估算，结果随暴击/口味随机小幅浮动。</div>';
+  html+='</table><div class="sim-note" style="margin-top:8px;">按当前晚次、客流和事件估算，假设及时好评、无增益卡。毛利扣除用掉的主料与调料成本，未扣整批进货。</div>';
   $('simResult').innerHTML=html;
 }
 $('simRun').onclick=runSimulator;
 
+
+// Keep real receipts separate from the hypothetical full-service comparison.
+function replayNight(n){
+  const receipts=n.receipts||[]
+  const wrong=receipts.filter(r=>r.grade==='mid'||r.grade==='bad')
+  const discount=wrong.reduce((sum,r)=>sum+r.due-r.paid,0)
+  // Replay every possible percentage roll without drawing from the game RNG.
+  const expected=wrong.reduce((total,r)=>{
+    let sum=0
+    for(let i=0;i<100;i++)sum+=receiptFor(r.grade,r.due,1,i).paid
+    return total+sum/100-r.paid
+  },0)
+  const net=n.income-n.cost
+  return {mistakes:wrong.length,net,full:net+discount,expected:net+expected,discount}
+}
+function openSimulator(){
+  toggleTools(false)
+  const current=S.dayLog.some(n=>n.day===S.day)?[]:[S]
+  const nights=current.concat(S.dayLog.slice().reverse())
+  const source=$('simSource')
+  source.replaceChildren(...nights.map(n=>{
+    const option=document.createElement('option')
+    option.textContent=n===S?'本晚至今':'第 '+n.day+' 晚'
+    return option
+  }))
+  source.onchange=()=>{
+    const n=nights[source.selectedIndex]
+    const {net,full,expected,discount,mistakes}=replayNight(n)
+    const complete=Number.isFinite(n.sold)&&n.sold===(n.receipts||[]).length
+    $('ledgerCompare').textContent='实收 '+n.income+' − 进货 '+n.cost+' = 结余 '+net+' 元\n'+
+      '售出 '+(n.sold??'—')+' · 流失 '+(n.lost??'—')+
+      (complete?' · 错单 '+mistakes+' · 减免 '+discount+' 元\n错单不减免时结余 '+full+' 元\n按当前减免概率复算，平均结余 '+expected.toFixed(1)+' 元':'\n旧记录缺少逐单明细，无法复算。')
+  }
+  source.onchange()
+  $('simResult').textContent='用相同的订单序列对照不同流派，假设及时交付、全好评。'
+  $('simPanel').classList.add('open')
+}
+$('closeSimulator').onclick=()=>$('simPanel').classList.remove('open')
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#simPanel,#simHead'))$('simPanel').classList.remove('open')
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('simPanel').classList.remove('open')
+})
 
 /* ================= 视觉化新手指引 =================
    挖空高亮 + 手指动画 + 极短提示；点高亮目标或「→」推进，每步 6 秒自动前进，可跳过。
@@ -5438,7 +5492,11 @@ function buyRepack(){
   setMsg(`重新买了一包（-${price} 元），再撕开看看～`,'good');
   saveGame();
 }
-$('btnRepack').onclick=buyRepack;
+$('btnRepack').onclick=()=>{
+  if(packOpened)previewPurchase('重新购买卡包',repackPrice(),()=>{
+    if($('maskBuff').classList.contains('show'))buyRepack()
+  })
+}
 function tearPack(){
   if(packOpened) return;
   packOpened=true;
@@ -5661,6 +5719,69 @@ function rerollGacha(){
 $('btnGachaReroll').onclick=rerollGacha;
 
 
+// Only uncooked stock survives closing. A forecast must never draw tomorrow's event.
+function supplies(multiplier=1){
+  return menuKinds().map(kind=>{
+    const product=products[kind]
+    const [cost,qty]=kind==='fishball'?[CFG.fishCost,CFG.fishQty]:
+      kind==='ricecake'?[CFG.cakeCost,CFG.cakeQty]:[CFG.buyCost,CFG.buyQty]
+    return {kind,label:product.label,count:S[product.stock],cost:Math.round(cost*multiplier),qty}
+  })
+}
+function reservePlan(cash){
+  const tomorrow=S.day+1
+  const events=S.dayEvents||[]
+  const fixed=events.find(e=>e.day===tomorrow)
+  const surge=DAY_EVENTS.find(e=>e.id==='ev_stock')
+  const uncertain=!fixed&&eventDays().includes(tomorrow)&&surge&&!events.some(e=>e.id===surge.id)
+  const stock=supplies(fixed?.mods?.buyCostMul||1)
+  const cheapest=stock.reduce((a,b)=>a.cost<=b.cost?a:b)
+  const peak=uncertain?Math.min(...supplies(surge.mods.buyCostMul).map(s=>s.cost)):cheapest.cost
+  const count=stock.reduce((n,s)=>n+s.count,0)
+  const risk=cash<cheapest.cost?(count?'low':'empty'):cash<peak?'event':'safe'
+  return {stock,count,cheapest,peak,risk}
+}
+function supplyAdvice(){
+  const {stock,count,cheapest,peak}=reservePlan(S.cash)
+  const shortage=stock.find(s=>!s.count)
+  const need=shortage||cheapest
+  const gap=need.cost-S.cash
+  let line=shortage?need.label+'已空，'+(gap>0?'补货还差 '+gap+' 元':'补 '+need.qty+' 份需 '+need.cost+' 元'):
+    '主料剩 '+count+' 份，'+(count<=3&&gap<=0?'开摊先补货':'先用余料')
+  if(peak>cheapest.cost)line+=' · 涨价时至少 '+peak+' 元'
+  return line
+}
+function previewPurchase(label,price,commit){
+  const dialog=$('purchaseCheck')
+  if(dialog.open||S.cash<price)return
+  const balance=S.cash-price,day=S.day,cash=S.cash
+  const {stock,count,cheapest,peak,risk}=reservePlan(balance)
+  $('expenseName').textContent=label
+  $('expenseCash').textContent=cash+' 元  −  '+price+' 元'
+  $('expenseBalance').textContent='买后余 '+balance+' 元'
+  $('expenseStock').textContent='可带到下晚　'+stock.map(s=>s.label+' × '+s.count).join(' · ')
+  $('expenseBatch').textContent='最低进货　'+cheapest.label+' '+cheapest.qty+' 份 / '+cheapest.cost+' 元'+
+    (peak>cheapest.cost?'\n可能涨至 '+peak+' 元':'')
+  const gap=cheapest.cost-balance
+  $('expenseTip').textContent={
+    empty:'主料已空，还差 '+gap+' 元才能进货。继续购买可能导致下晚开摊即破产。',
+    low:'还有 '+count+' 份可卖。补一批还差 '+gap+' 元，先卖余料再进货。',
+    event:'若遇原料翻倍，买一批还差 '+(peak-balance)+' 元。'+(count?'可先卖余料。':'目前没有余料。'),
+    safe:'已留够至少一批主料的进货钱。'
+  }[risk]
+  dialog.dataset.risk=risk
+  const yes=$('expenseConfirm')
+  yes.textContent=risk==='safe'?'确认购买':'仍要购买'
+  yes.onclick=()=>{
+    if(!dialog.open)return
+    dialog.close()
+    if(day===S.day&&cash===S.cash)commit()
+  }
+  dialog.showModal()
+  $('expenseCancel').focus()
+}
+$('expenseCancel').onclick=()=>$('purchaseCheck').close()
+
 /* ================= 商店：现金购买跨天永久道具 ================= */
 /* 每条属性只暴露「已拥有最高级的下一级」：同批互斥、买低级才解锁高级；
    每日惰性生成一批并存档固定，刷新不换货。 */
@@ -5713,7 +5834,9 @@ function renderShop(){
       <div class="b-desc"><span class="shop-attr">${a.name}</span> · ${it.desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
       <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'本局唯一':`${it.price} 元`}</span></button>`;
     const btn=d.querySelector('.shop-buy');
-    if(afford) btn.onclick=()=>buyShop(it.id);
+    if(afford) btn.onclick=()=>previewPurchase(it.name,it.price,()=>{
+      if($('maskShop').classList.contains('show'))buyShop(it.id)
+    });
     box.appendChild(d);
   });
 }
@@ -5792,11 +5915,11 @@ function closeShop(){
   const profit=S.income-S.cost;
   if(!S.dayLog.some(x=>x.day===S.day)){
     FX.sound('settle');
-    S.dayLog.push({day:S.day,sold:S.sold,receipts:S.receipts,income:S.income,cost:S.cost,profit,combo:S.nightCombo||0,crit:S.critCount,rep:S.rep});
+    S.dayLog.push({day:S.day,lost:S.lost,repDelta:S.repDelta,sold:S.sold,receipts:S.receipts,income:S.income,cost:S.cost,profit,combo:S.nightCombo||0,crit:S.critCount,rep:S.rep});
     S.totalIncome+=S.income; S.totalProfit+=profit;
     S.homeFund+=Math.max(0,profit);
     if(S.dayElapsed>=CFG.dayLength/CFG.timeScale)S.life.nights++;
-    S.life.log.unshift({day:S.day,profit,receipts:S.receipts,income:S.income,cost:S.cost,combo:S.nightCombo,sold:S.sold,crit:S.critCount});
+    S.life.log.unshift({day:S.day,rep:S.rep,repDelta:S.repDelta,lost:S.lost,profit,receipts:S.receipts,income:S.income,cost:S.cost,combo:S.nightCombo,sold:S.sold,crit:S.critCount});
     S.life.log.length=Math.min(30,S.life.log.length);
     if(S.day===6 && S.life.ticket && S.life.visits>=2)S.life.display=true;
   }
@@ -5996,6 +6119,11 @@ function checkAchievements(quiet){
   }
   return got;
 }
+function reputationLine(rec){
+  if(!Number.isFinite(rec.rep))return '信誉未记录'
+  const change=rec.repDelta
+  return '信誉 '+rec.rep+(Number.isFinite(change)?' ('+(change>=0?'+':'')+change+')':'')
+}
 function renderFinalReport(){
   unlockShop();
   $('fSub').textContent=(S.level||1)===1
@@ -6016,7 +6144,8 @@ function renderFinalReport(){
     el.style.animationDelay=(d*0.08)+'s';
     el.innerHTML = rec
       ? `<div class="jd-head">DAY ${d}</div><div class="jd-profit">${rec.profit>=0?'+':''}${rec.profit} 元</div>
-         <div class="jd-line">营收 ${rec.income} · 成本 ${rec.cost}</div>
+         <div class="jd-rep">${reputationLine(rec)}</div>
+         <div class="jd-line">营收 ${rec.income} · 进货 ${rec.cost}</div>
          <div class="jd-line">连击 ×${rec.combo} · 暴击 ${rec.crit}</div>`
       : `<div class="jd-head">DAY ${d}</div><div class="jd-line">未营业</div>`;
     cal.appendChild(el);
@@ -6318,7 +6447,7 @@ function ledger(i){
   const items=[['回手账',journal]];
   if(i>0)items.unshift(['更新一页',()=>ledger(i-1)]);
   if(i+1<log.length)items.push(['往前翻',()=>ledger(i+1)]);
-  tell('第 '+n.day+' 晚 · 营收 '+(n.income??'—')+' · 成本 '+(n.cost??'—')+' · 最高连击 '+(n.combo??'—')+'\n'+
+  tell('第 '+n.day+' 晚 · '+reputationLine(n)+'\n营收 '+(n.income??'—')+' · 成本 '+(n.cost??'—')+' · 最高连击 '+(n.combo??'—')+'\n'+
     (n.receipts||[]).map(r=>'#'+r.id+' '+({good:'好评',mid:'错味',bad:'错品'}[r.grade])+' '+r.type+'  '+r.due+' → '+r.paid+' 元').join('\n'),items);
 }
 function stargaze(){
@@ -6464,6 +6593,7 @@ function widthFor(i){
   return visiting===2?w*1.45:w;
 }
 function showRoom(){
+  clearPosition()
   const [name,,,ratio]=houses[visiting];
   $('address').textContent=name+(visiting!==S.life.house?' · 看房':'');
   room.dataset.house=visiting;
@@ -6513,26 +6643,74 @@ function arrange(preferred){
 }
 function editMenu(){
   const inventory=ownedFurniture().map(({name,piece})=>
-    [(piece===selected?'✓ ':'')+name,()=>{selected=piece;showRoom();editMenu();}]);
+    [(piece===selected?'✓ ':'')+name,()=>{selected=piece;showRoom();editMenu();if(draft[piece])pan.scrollLeft=room.offsetWidth*draft[piece][0]/100-pan.clientWidth/2;}]);
   options('lifeNav',inventory);
   tell(shopPiece(selected).name+' · '+placementHint(selected)+'，保存后生效。',[
     ['收纳',()=>{undoRoom.push({...draft});delete draft[selected];showRoom();}],
     ['撤销',()=>{if(undoRoom.length)draft=undoRoom.pop();showRoom();}],
     ['取消',startLife],['保存布置',()=>{S.life.rooms[visiting]=draft;draft=null;rememberView();saveGame();startLife();}]]);
 }
-function placeAt(i,event){
-  const rect=room.getBoundingClientRect(),size=widthFor(i);
-  if(!draft||!ownedFurniture().some(item=>item.piece===i))return;
-  const x=Math.round((event.clientX-rect.left)*100/rect.width),y=Math.round((event.clientY-rect.top)*100/rect.height);
-  if(shopPiece(i).mount)return placeMounted(i,x,y);
-  const blocked=Object.entries(draft).some(([j,[a,b]])=>+j!==i && +j!==4 && i!==4 && Math.abs(a-x)<(size+widthFor(Number(j)))*.45&&Math.abs(b-y)<10);
-  if(blocked||x<size/2||x>100-size/2||y<[68,61,61,60][visiting]||y>98||
-    (visiting===1&&Math.abs(x-51)<size/2+1)||
-    (visiting===0&&Math.abs(x-73)<size/2+1)||
-    (visiting===2&&x+size/2>60&&y<60+(x+size/2-60)*.95)){
-    $('story').textContent='这里放不下，换一块空地吧。';return;
+// Preview and commit use the same anchor, surface and clearance checks.
+function placement(i,event){
+  const rect=room.getBoundingClientRect(),w=widthFor(i)
+  const x=Math.round((event.clientX-rect.left)*100/rect.width)
+  const pointerY=Math.round((event.clientY-rect.top)*100/rect.height)
+  const mount=shopPiece(i).mount
+  const y=mount==='ceiling'?w*houses[visiting][3]:pointerY
+  const edge=mount?[69,50,61,100][visiting]:100
+  let error=''
+  if(x<w/2||x>edge-w/2||pointerY<0||pointerY>100)error='超出摆放范围'
+  else if(mount){
+    if(pointerY>[63,56,56,54][visiting]||(mount==='wall'&&y<w*houses[visiting][3]))error='请选室内墙面或顶梁'
+  }else if(y<[68,61,61,60][visiting]||y>98||
+    (visiting===2&&x+w/2>60&&y<60+(x+w/2-60)*.95))error='请移到平坦的地面'
+  else if((visiting===1&&Math.abs(x-51)<w/2+1)||
+    (visiting===0&&Math.abs(x-73)<w/2+1))error='请留出门口的通道'
+  if(!error)for(const [key,[a,b]] of Object.entries(draft)){
+    const j=Number(key),other=shopPiece(j)
+    if(i===j||i===4||j===4||!other||!!mount!==!!other.mount)continue
+    if(Math.abs(a-x)<(w+widthFor(j))*.45&&Math.abs(b-y)<(mount?18:10)){
+      error='和「'+other.name+'」重叠了'
+      break
+    }
   }
-  undoRoom.push({...draft});draft[i]=[x,y];selected=i;showRoom();editMenu();
+  return {x,y,error}
+}
+function previewPosition(i,event){
+  const {x,y,error}=placement(i,event)
+  let ghost=room.querySelector('.place-preview')
+  if(!ghost||ghost.dataset.index!==String(i)){
+    ghost?.remove()
+    ghost=document.createElement('i')
+    ghost.className='place-preview'
+    ghost.setAttribute('aria-hidden','true')
+    ghost.dataset.index=i
+    ghost.style.width=widthFor(i)+'%'
+    paintPiece(ghost,i)
+    room.append(ghost)
+  }
+  ghost.style.left=x+'%'
+  ghost.style.top=y+'%'
+  ghost.classList.toggle('invalid',!!error)
+  const story=$('story')
+  if(!story.hasAttribute('data-before-preview'))story.dataset.beforePreview=story.textContent
+  const tip=shopPiece(i).name+' · '+(error?'× '+error:'✓ 可以摆放')
+  if(story.textContent!==tip)story.textContent=tip
+}
+function clearPosition(){
+  room.querySelector('.place-preview')?.remove()
+  const story=$('story')
+  if(story.hasAttribute('data-before-preview')){
+    story.textContent=story.dataset.beforePreview
+    delete story.dataset.beforePreview
+  }
+}
+function placeAt(i,event){
+  clearPosition()
+  if(!draft||!ownedFurniture().some(item=>item.piece===i))return
+  const {x,y,error}=placement(i,event)
+  if(error){$('story').textContent=error+'，换个位置试试。';return}
+  undoRoom.push({...draft});draft[i]=[x,y];selected=i;showRoom();editMenu()
 }
 let panDrag=null;
 pan.addEventListener('pointerdown',e=>{
@@ -6548,20 +6726,36 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])pan.addEventL
 let dragging=null;
 room.onpointerdown=e=>{
   const b=e.target.closest('.furn');
-  if(!draft||!b)return;
+  if(!draft)return;
+  if(!b){previewPosition(selected,e);return;}
+  clearPosition()
   const i=Number(b.dataset.piece);
   dragging={i,x:e.clientX,y:e.clientY,b,dx:b.offsetLeft+room.getBoundingClientRect().left-e.clientX,dy:b.offsetTop+room.getBoundingClientRect().top-e.clientY};b.setPointerCapture(e.pointerId);
 };
 room.onpointermove=e=>{
-  if(!dragging)return;
-  dragging.b.style.translate=(e.clientX-dragging.x)+'px '+(e.clientY-dragging.y)+'px';
-};
-room.onpointercancel=()=>{dragging=null;showRoom();};
+  if(!draft)return
+  if(!dragging){
+    if(e.target===room&&!e.buttons&&e.pointerType==='mouse')previewPosition(selected,e)
+    else clearPosition()
+    return
+  }
+  const {i,x,y,b,dx,dy}=dragging
+  if(Math.hypot(x-e.clientX,y-e.clientY)>6){
+    b.style.opacity='.28'
+    previewPosition(i,{clientX:e.clientX+dx,clientY:e.clientY+dy})
+  }else{b.style.opacity='';clearPosition()}
+}
+room.onpointerleave=()=>{if(!dragging)clearPosition()}
+room.onpointercancel=()=>{clearPosition();if(dragging){dragging=null;showRoom()}}
 room.onpointerup=e=>{
-  if(!dragging)return;
-  const {i,x,y,b,dx,dy}=dragging;dragging=null;b.style.translate='';
-  if(Math.hypot(x-e.clientX,y-e.clientY)>6){placeAt(i,{clientX:e.clientX+dx,clientY:e.clientY+dy});showRoom();}
-};
+  clearPosition()
+  if(!dragging)return
+  const {i,x,y,b,dx,dy}=dragging;dragging=null;b.style.opacity=''
+  if(Math.hypot(x-e.clientX,y-e.clientY)>6){
+    placeAt(i,{clientX:e.clientX+dx,clientY:e.clientY+dy})
+    showRoom()
+  }
+}
 room.onclick=e=>{if(draft&&e.target===room)placeAt(selected,e);};
 $('collection').ontoggle=()=>{if(!page&&$('collection').open)$('collection').scrollIntoView({block:'nearest'});};
 
@@ -6623,16 +6817,6 @@ function placementHint(i){
     case 'wall':return '点墙面挂起'
     default:return '点地面摆放，拖动调整'
   }
-}
-function placeMounted(i,x,y){
-  const kind=shopPiece(i).mount,w=widthFor(i),edge=[69,50,61,100][visiting]
-  const bottom=kind==='ceiling'?Math.round(w*houses[visiting][3]):y
-  const limit=[63,56,56,54][visiting]
-  const occupied=Object.entries(draft).some(([key,[a,b]])=>+key!==i&&shopPiece(+key)?.mount&&Math.abs(a-x)<(w+widthFor(+key))*.46&&Math.abs(b-bottom)<18)
-  if(x<w/2||x>edge-w/2||y>limit||bottom<w*houses[visiting][3]*.98||occupied){
-    $('story').textContent='这里挂不下，请在室内上方另选空位。';return
-  }
-  undoRoom.push({...draft});draft[i]=[x,bottom];selected=i;showRoom();editMenu()
 }
 function openFurnitureStore(){
   const dlg=$('furnitureStore'),goods=$('goods'),confirm=$('buyPiece')
@@ -7304,7 +7488,7 @@ $('lampOffer').onclick=()=>{
  const layout=S.life.rooms[house]??={}
  const ceiling=[50,27,39,50][house]
  const x=[ceiling,ceiling-14,ceiling+14,12].find(x=>!layout[22]||Math.abs(layout[22][0]-x)>10)
- layout[10]=[x,Math.round(8*(house===2?1.45:1)*houses[house][3])]
+ layout[10]=[x,8*(house===2?1.45:1)*houses[house][3]]
  saveGame()
  $('lampOffer').hidden=true
  $('fundChange').textContent='现有 '+S.homeFund
@@ -7318,7 +7502,7 @@ function nextForecast(){
    S.day=next;S.dayElapsed=0;S.traffic=trafficFor(S.rep)
    const start=getStats().spawnGap
    S.dayElapsed=(CFG.dayLength-1)/CFG.timeScale
-   return '下晚基础间隔 '+start.toFixed(1)+' → '+getStats().spawnGap.toFixed(1)+' 秒 · 未计新选择'
+   return '下晚基础间隔 '+start.toFixed(1)+' → '+getStats().spawnGap.toFixed(1)+' 秒\n'+supplyAdvice()
  }finally{Object.assign(S,prev)}
 }
 function listCosts(c){
@@ -7414,7 +7598,7 @@ renderHeader();
 
 
 /* 顶部工具：数值模拟器 / 清档重开 */
-$('simHead').onclick=()=>$('simPanel').classList.toggle('open');
+$('simHead').onclick=openSimulator;
 /* 微信内置浏览器：为右上角胶囊预留空间 */
 if(/MicroMessenger/i.test(navigator.userAgent)) document.body.classList.add('in-wechat');
 FX.setSound(S.fxOn);
@@ -7455,6 +7639,7 @@ function sample(name){
   if(name==='P11_打烊结算')closeShop()
   if(name==='P12_恶魔契约')openGacha()
   if(name==='P13_契约签订'){showContractReveal(CONTRACTS[0],DEBUFFS[0],null);crTimers.forEach(clearTimeout);$('contractReveal').classList.add('balance')}
+  if(name==='P24_消费确认'){S.cash=60;S.inv=0;openShop();previewPurchase('小费罐',50,()=>{});return}
   if(name==='P14_小摊商店')openShop()
   if(name==='P15_撕卡包'||name==='P16_增益选卡'){S.buffLeft=1;openBuffPanel();if(name==='P16_增益选卡'){tearPack();$('packStage').classList.add('empty');document.querySelectorAll('#buffCards .poker-card').forEach(c=>c.classList.add('flipped'))}}
   if(name==='P17_获得卡牌'){showCardReveal(BUFFS[0],null);clearTimeout(revealTimer)}
@@ -7462,10 +7647,10 @@ function sample(name){
   if(name==='P19_经营失败'){S.stress=CFG.stressMax;showFailModal('stress')}
   if(name==='P20_六日手账'){
     S.day=6
-    S.dayLog=Array.from({length:6},(_,i)=>({day:i+1,profit:48+i,income:88+i,cost:40,combo:5+i,crit:2}))
+    S.dayLog=Array.from({length:6},(_,i)=>({day:i+1,rep:(i+1)*12,repDelta:12,profit:48+i,income:88+i,cost:40,combo:5+i,crit:2}))
     S.totalIncome=543;S.totalProfit=303;S.totalCrit=12;S.bestCombo=10
     renderFinalReport();$('maskFinal').classList.add('show')}
-  if(name==='P21_数值模拟器')$('simPanel').classList.add('open')
+  if(name==='P21_数值模拟器')openSimulator()
 }
 const overrides=document.createElement('style')
 document.head.append(overrides)
@@ -7536,6 +7721,7 @@ new MutationObserver(applyLayout).observe($('levelCards'),{childList:true})
 let level=S.level,previousTime=null,previousPhase='',previousPage='',opened=packOpened
 if(!page)new MutationObserver(applyLayout).observe($('evtBubble'),{attributes:true,attributeFilter:['class']})
 function activePage(){
+  if($('purchaseCheck').open)return 24
   if($('furnitureStore').open)return 22
   if($('pickFood').open)return 23
   const shown=id=>$(id).classList.contains('show')
