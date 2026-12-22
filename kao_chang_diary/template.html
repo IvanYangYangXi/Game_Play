@@ -3229,7 +3229,15 @@ const ICO_SRC = {
   crown:'./assets/ico-crown.png',
   envelope:'./assets/ico-envelope.png',
   fire:'./assets/ico-fire.png',
-  flip:'./assets/ico-flip.png',
+  // Shared by the grill canvas and the editor's HTML slot preview.
+  flip:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22.5" fill="#ffcf62" stroke="#482017" stroke-width="3"/>
+    <circle cx="24" cy="24" r="19" fill="#a83b1b"/>
+    <path d="M7 24a17 17 0 0 1 34 0Q25 12 7 24" fill="#d95c23"/>
+    <path d="M10 25Q18 3 34 18L38 14L39 27L26 25L30 21Q20 12 14 26Z" fill="#fff4ce"/>
+    <rect x="12" y="29" width="24" height="8" rx="4" fill="#ffb43d" stroke="#682616" stroke-width="2"/>
+    <path d="M16 31h15" stroke="#fff2b4" stroke-width="2" stroke-linecap="round"/>
+  </svg>`),
   good:'./assets/ico-good.png',
   glove:'./assets/ico-glove.png',
   hat:'./assets/ico-hat.png',
@@ -7051,7 +7059,7 @@ const image=src=>{const a=new Image();a.src=src;return a}
 const bg=image('./assets/005-counter.png'),street=image('./assets/007-street.png')
 const cast=image('./assets/007-cast.png'),react=image('./assets/007-react.png')
 const served=image('./assets/served.png'),waiting=image('./assets/waiting.png')
-const icons={coin:image('./assets/ico-coin.png'),flip:image('./assets/ico-flip.png'),trash:image('./assets/ico-trash.png'),check:image('./assets/ico-check.png'),sauce:image('./assets/ico-tomato.png')}
+const icons={coin:image('./assets/ico-coin.png'),flip:image(ICO_SRC.flip),trash:image('./assets/ico-trash.png'),check:image('./assets/ico-check.png'),sauce:image('./assets/ico-tomato.png')}
 const {sin,cos,PI,floor,abs,min,max}=Math,cl=x=>min(1,max(x,0)),ease=x=>cl(x)**2*(3-2*cl(x)),mix=(a,b,k)=>a+(b-a)*k
 const dark='#351b21',ink='#441f1e',paper='#fff0c8',gold='#ffce5c',mint='#a1f1bf',red='#ae3921',teal='#24665d'
 function group(x,y,s,r,f){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);f();g.restore()}
@@ -7338,8 +7346,14 @@ function grill(st){
    }
    if(burnt&&!reduced())for(let j=0;j<6;j++)plume(x,369,j,true)
    const lift=soon&&urgent[0]?.[0]===i&&!reduced()?3*sin(T*10):0
-   tag(label,x,326+lift,42,17,ask?red:soon?gold:done?mint:dark,ready&&!ask?dark:paper)
-   if(soon&&!ask)ic('flip',x-21,325+lift,15)
+   if(soon&&!ask){
+     // Keep the entire sign inside one grill slot, even with six skewers.
+     const cy=324+lift
+     box(x-24,cy-9,49,20,'#8e411d',6,ink,1.5)
+     box(x-23,cy-9,47,17,gold,5,'#ffedaa',1)
+     ic('flip',x-15,cy,22)
+     txt(label,x+10,cy,11,ink,24)
+   }else tag(label,x,326,42,17,ask?red:done?mint:dark,ready&&!ask?dark:paper)
    if(cake&&s.state==='raw'){
      dot(x,y,16+11*cl(cakeApproachRatio(s)),29+10*cl(cakeApproachRatio(s)),null,soon?gold:paper,2)
    }
