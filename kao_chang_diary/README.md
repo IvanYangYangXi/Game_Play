@@ -1,6 +1,6 @@
 # 烤肠摊日记 · GitHub Pages
 
-Source: IvanYangYangXi/kao_chang_diary@4498dffe8cb5d11772dc3a9df4543a9a0f24681f
+Source: IvanYangYangXi/kao_chang_diary@63cfc0ba1db1ef576302e5a067c2a6f38159ca20
 
 This static release uses a lightweight browser host for the Shanque template protocol. It does not require a running editor or a CloudBase deployment.
 - template.html joins the styles, markup and scripts in view.json order. The entry point is index.html, which resolves the original asset paths from art.json before launching the sandbox.
