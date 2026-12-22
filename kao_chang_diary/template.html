@@ -2581,7 +2581,7 @@ body #tutorial #tutText{font-size:13px;color:#4d2916!important}
 body #tutorial #tutSkip,body #tutorial #tutNext{min-height:34px!important;min-width:34px!important;background:#276759!important;color:#ffefbf!important;text-shadow:none!important;border:0!important;box-shadow:none!important;border-radius:4px!important}
 body #tutorial #tutSkip{background:#793522!important}
 body #stall #evtBubble :is(h4,b,.evt-foot,.evt-empty,.evt-item){color:#653319!important}
-body #stall #evtBubble h4{background:#692712;color:#ffdfa8!important;padding:4px;border-radius:3px}
+body #stall #evtBubble.evt-bubble h4{background:#692712;color:#ffdfa8!important;padding:4px;border-radius:3px}
 body :is(#maskDose,#maskFinal,#maskBuff) :is(.dose-step,.journal-day,.j-badge,.syn-chip){background:#ffedc3!important;color:#542919!important;border:1px solid #b4723f!important;box-shadow:0 2px #985228!important;border-radius:5px!important}
 body #maskFinal .journal-stamp,body #maskFinal .journal-tape{display:none}
 body #maskFinal .journal-actions{display:grid;grid-template-columns:1fr 1fr 1fr}
@@ -2706,6 +2706,30 @@ body #maskFinal .journal-day .jd-head{letter-spacing:0}
 #stall #simPanel .sim-table :is(td,th){padding:4px 2px;border-color:#cba377;color:#60391e}
 #stall #simPanel .sim-table td b{color:#166254}
 #stall #simPanel .sim-table th{background:#f6d79e}
+/* Night-market paper, seals and brass fittings */
+body #maskGacha:before{background:radial-gradient(ellipse at 48% 32%,#e9a74030,transparent 68%)}
+body #maskGacha .ct-seal{
+ background:linear-gradient(28deg,transparent 49%,#d49955 49.5%,#d49955 50%,transparent 50.5%),linear-gradient(-28deg,transparent 49%,#d49955 49.5%,#d49955 50%,transparent 50.5%),#73311f!important;
+ box-shadow:inset 0 0 0 3px #5a2216,inset 0 0 0 4px #d7984c;animation:none}
+body #maskGacha .ct-wax{background:radial-gradient(circle at 40% 20%,#e65523,#922611 74%);color:#ffe99a;border:2px solid #ffc358;box-shadow:0 3px #431819,inset 0 0 0 3px #a93316,inset 0 0 0 4px #e9863e;text-shadow:0 2px #692015}
+body #maskGacha .ct-seal small{background:#572418;border-radius:4px;color:#ffebba;padding:2px 8px;text-shadow:none}
+body #maskGacha .c-bad.c-unknown{background:#f8dbac;border-color:#a86132!important;color:#7a321a!important;animation:none}
+body #maskGacha #gachaCards .contract-card.r-rare{border:2px solid #29756b!important}
+body #maskGacha #gachaCards .contract-card.r-epic{border:2px solid #bd7117!important;box-shadow:0 2px #74400d,inset 0 0 0 2px #ffde69!important}
+body #maskBuff .pk-back,body #maskBuff .pk-back:after,body #maskBuff .pk-back:before{border-color:#ffce74!important}
+body #simPanel :is(select,input){accent-color:#24665d;color:#542719;border-color:#b97a40}
+body #maskHome .paperBoat .ic{width:31px!important;height:31px!important}
+
+body #maskBuff .poker-card .pk-corner.top{font-size:10px;letter-spacing:0}
+body #maskBuff .poker-card .pk-desc small{display:block;color:#713c20;font-size:10px;margin-top:4px}
+body :is(#maskBuff,#cardReveal) .pk-tier{color:#944216}
+body :is(#maskBuff,#cardReveal) .poker-card{box-shadow:none!important}
+body :is(#maskBuff,#cardReveal) .poker-card.foil .pk-inner{border-color:#e19521!important;box-shadow:0 0 0 2px #ffe283,0 3px #843d22!important}
+body #maskGacha #gachaCards .r-tag{background:#ffe6ac!important;color:#70311c!important;border:1px solid #a47044!important}
+body #maskGacha #gachaCards .r-rare .r-tag{background:#24665d!important;color:#fff1ca!important}
+body #maskGacha #gachaCards .r-epic .r-tag{background:#9f3719!important;color:#ffdc77!important}
+body #maskGacha #gachaCards .b-icon{display:grid;place-items:center;aspect-ratio:1;padding:2px}
+body #maskGacha #gachaCards button.scopeDetails{border:1px solid #d48e47!important}
 
 /* Continuous room scene. Only the HUD and the current object's actions stay on screen. */
 body.at-home #stall,body.at-home .mask:not(#maskHome){visibility:hidden!important}
@@ -2738,7 +2762,7 @@ body #maskHome .home-modal,body #maskHome #nest{position:absolute!important;inse
 #maskHome #nest nav button,#maskHome #leaveActivity{flex:1 0 auto!important;min-height:42px!important;min-width:0!important;width:auto!important;height:auto!important;max-width:100%;font:700 14px/1.3 "Microsoft YaHei",sans-serif!important;letter-spacing:.5px;text-shadow:none!important;color:#fff2d5!important;background:#492336f2!important;border:1px solid #da9f64!important;border-radius:13px!important;box-shadow:0 3px #291526!important;padding:8px 10px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;margin:0!important}
 #maskHome #nest nav button:active,#maskHome #btnHomeClose:active{translate:0 2px}
 #maskHome #nest #lifeNav button.shop-entry,#maskHome #nest #choices button:last-child{background:#205851f5!important}
-#maskHome #lifeNav .ic{width:25px;height:25px;object-fit:contain}
+#maskHome #lifeNav .ic{filter:drop-shadow(0 0 1px #ffdb9a);width:25px;height:25px;object-fit:contain}
 #roomGuide{font-size:12px;font-weight:bold;letter-spacing:.4px;color:#fff3d1;text-shadow:0 1px 3px #2c0b08,0 1px 8px #2c0b08}
 #cameraTrack{width:60%;height:26px;position:relative;margin:0 auto;pointer-events:auto;cursor:pointer}
 #cameraTrack:before,#cameraThumb,.pin{position:absolute;top:11px;left:0;height:4px;background:#2b1013a8;border-radius:6px}
@@ -2786,6 +2810,21 @@ body #furnitureStore #goods button{grid-template-rows:54px auto auto auto}
 }
 @media(prefers-reduced-motion:reduce){#maskHome.show,#maskHome *{animation:none!important}}
 body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
+
+/* Furniture uses its transparent silhouette, never the general pill button mask. */
+body #maskHome #nest #room button.furn,body #room .place-preview,body #goods .piece-art{border-radius:0!important}
+#maskHome #room.arranging .chosen:after{height:5px;bottom:-3px;background:#ffcc6a;border:1px solid #713714;box-shadow:0 2px 6px #39110b88;pointer-events:none}
+body #maskHome #nest[data-mode="edit"] #lifeNav button{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:0}
+body #maskHome #nest[data-mode="edit"] #lifeNav button[aria-pressed=true]{background:#ffda8b!important;color:#582413!important;border:2px solid #8d4921!important}
+#lifeNav i.piece-art{width:30px;display:block;background-image:url(./assets/010-items.png);background-repeat:no-repeat}
+#lifeNav i.prop-art{background-image:url(./assets/objects.png)}
+#fineMove{display:none}
+body #maskHome #nest[data-mode="edit"] #fineMove{display:flex;pointer-events:auto;justify-content:center;gap:6px;margin-top:6px}
+body #maskHome #nest #fineMove button{flex:0 0 auto;min-width:39px;font-size:18px;padding:4px 8px;background:#452331f2!important}
+body #maskHome #nest #fineMove button:first-child{background:#276255!important;font-size:13px}
+#maskHome #nest[data-mode="edit"] #choices button:disabled{opacity:.58}
+body #maskHome #nest[data-mode="edit"] #choices button:last-child{background:#ffe19a!important;color:#4a1e16!important}
+@media(max-height:650px){body #maskHome #nest[data-mode="edit"] #fineMove{position:absolute;bottom:calc(100vh - 200px);width:100%}}
 </style><body><div class="diary-sky"></div>
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <dialog id="pickFood" aria-labelledby="pickTitle">
@@ -2797,9 +2836,9 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
   <button id="supplyBox" aria-label="从签盒上架"></button>
   <header>
     <div class="stats">
-      <div class="stat"><img class="ic ic-sm" src="./assets/ico-coin.png" alt=""> <b id="cash">0</b></div>
-      <div class="stat"><img class="ic ic-sm" src="./assets/ico-clock.png" alt=""> <b id="clock">30:00</b></div>
-      <div class="stat"><img class="ic ic-sm" src="./assets/ico-calendar.png" alt=""> <b id="day">1</b></div>
+      <div class="stat"><img class="ic ic-sm" data-icon="coin" alt=""> <b id="cash">0</b></div>
+      <div class="stat"><img class="ic ic-sm" data-icon="clock" alt=""> <b id="clock">30:00</b></div>
+      <div class="stat"><img class="ic ic-sm" data-icon="calendar" alt=""> <b id="day">1</b></div>
     </div>
     <span class="day-tag lv-tag" id="lvTag">难度 <b>1</b></span>
     <span class="day-tag" id="dayTag">未营业</span>
@@ -2812,8 +2851,8 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
     <button id="motionToggle">动态</button>
     <p>点焦食，再点桶标丢弃。长按餐盘可清理，点空白取消。</p>
     <div class="drawer-stats">
-      <div class="stat"><img class="ic ic-sm" src="./assets/ico-star.png" alt=""> <b id="rep">0</b></div>
-      <div class="stat"><img class="ic ic-sm" src="./assets/ico-fire.png" alt=""> <b class="combo-b" id="combo">0</b></div>
+      <div class="stat"><img class="ic ic-sm" data-icon="star" alt=""> <b id="rep">0</b></div>
+      <div class="stat"><img class="ic ic-sm" data-icon="fire" alt=""> <b class="combo-b" id="combo">0</b></div>
     </div>
     <div class="board-tools">
       <div class="hdr-tools board-tools-inner">
@@ -2832,25 +2871,25 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
     <div class="board">
       <div class="stress">
         <div class="evt-wrap" id="evtWrap">
-          <button class="evt-cloud" id="evtCloud" title="随机事件" aria-label="随机事件"><img class="ic ic-sm" src="./assets/ico-cloud.png" alt=""></button>
+          <button class="evt-cloud" id="evtCloud" title="随机事件" aria-label="随机事件"><img class="ic ic-sm" data-icon="cloud" alt=""></button>
           <span class="evt-dot" id="evtDot" style="display:none">0</span>
           <div class="evt-bubble" id="evtBubble"></div>
         </div>
-        <span class="stress-label"><img class="ic ic-sm" src="./assets/ico-angry.png" alt=""></span>
+        <span class="stress-label"><img class="ic ic-sm" data-icon="angry" alt=""></span>
         <div class="stress-track"><i id="stressBar"></i></div>
         <b id="stressTxt">0/20</b>
       </div>
 
-      <div class="msg" id="msg"><img class="ic ic-sm" src="./assets/ico-check.png" alt=""> 点「开始营业」</div>
+      <div class="msg" id="msg"><img class="ic ic-sm" data-icon="check" alt=""> 点「开始营业」</div>
 
       <section class="queue-wrap">
         <div class="queue" id="queue"></div>
       </section>
 
       <div class="product-bar" id="productBar">
-        <button class="product-btn" id="btnToolSausage" title="烤肠 · 点一次放 1 根" aria-label="上烤架：烤肠"><img class="ic ic-sm" src="./assets/ico-prod-sausage.png" alt=""></button>
-        <button class="product-btn" id="btnToolFish" title="鱼丸 · 点一次放 1 串" aria-label="上烤架：鱼丸" style="display:none"><img class="ic ic-sm" src="./assets/ico-prod-fish.png" alt=""></button>
-        <button class="product-btn" id="btnToolCake" title="年糕 · 点一次放 1 片" aria-label="上烤架：年糕" style="display:none"><img class="ic ic-sm" src="./assets/ico-prod-cake.png" alt=""></button>
+        <button class="product-btn" id="btnToolSausage" title="烤肠 · 点一次放 1 根" aria-label="上烤架：烤肠"><img class="ic ic-sm" data-icon="sausage" alt=""></button>
+        <button class="product-btn" id="btnToolFish" title="鱼丸 · 点一次放 1 串" aria-label="上烤架：鱼丸" style="display:none"><img class="ic ic-sm" data-icon="fish" alt=""></button>
+        <button class="product-btn" id="btnToolCake" title="年糕 · 点一次放 1 片" aria-label="上烤架：年糕" style="display:none"><img class="ic ic-sm" data-icon="cake" alt=""></button>
       </div>
 
       <div class="grill-row">
@@ -2860,10 +2899,10 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 
         <div class="side-block tool-block">
           <div class="side-btns">
-            <button class="condiment-btn" id="btnSpicy" title="单椒（辣）"><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""></button>
-            <button class="condiment-btn ketchup-btn" id="btnKetchup" title="孜然"><img class="ic ic-sm" src="./assets/ico-salt.png" alt=""></button>
-            <button class="condiment-btn" id="btnTeriyaki" title="番茄酱（仅鱼丸）" style="display:none"><img class="ic ic-sm" src="./assets/ico-tomato.png" alt=""></button>
-            <button class="condiment-btn trash-btn" id="btnTrash" title="垃圾桶"><img class="ic ic-sm" src="./assets/ico-trash.png" alt=""></button>
+            <button class="condiment-btn" id="btnSpicy" title="单椒（辣）"><img class="ic ic-sm" data-icon="chili" alt=""></button>
+            <button class="condiment-btn ketchup-btn" id="btnKetchup" title="孜然"><img class="ic ic-sm" data-icon="salt" alt=""></button>
+            <button class="condiment-btn" id="btnTeriyaki" title="番茄酱（仅鱼丸）" style="display:none"><img class="ic ic-sm" data-icon="teriyaki" alt=""></button>
+            <button class="condiment-btn trash-btn" id="btnTrash" title="垃圾桶"><img class="ic ic-sm" data-icon="trash" alt=""></button>
           </div>
           <div class="condiment-hint" id="condHint"></div>
         </div>
@@ -2874,24 +2913,24 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
       </section>
 
       <footer>
-        <div class="stock-warn" id="stockWarn" style="display:none"><img class="ic ic-sm" src="./assets/ico-angry.png" alt=""> 缺货了</div>
+        <div class="stock-warn" id="stockWarn" style="display:none"><img class="ic ic-sm" data-icon="angry" alt=""> 缺货了</div>
         <div class="row">
           <button class="start-btn" id="btnStart"><span class="button-caption">开始营业</span></button>
         </div>
       </footer>
       <div class="stock-panel" id="stockPanel" aria-label="补货面板">
         <button id="stockBack">返回摊位</button>
-        <button class="stock-item" id="btnBuyCake" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-prod-cake.png" alt=""></span><b class="s-stock" id="stockCake">0</b><span class="s-price">¥20</span></button>
-        <button class="stock-item" id="btnBuy"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-box.png" alt=""></span><b class="s-stock" id="stockBuy">0</b><span class="s-price">¥20</span></button>
-        <button class="stock-item" id="btnBuyFish" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/fb3-done.png" alt=""></span><b class="s-stock" id="stockFish">0</b><span class="s-price">¥25</span></button>
-        <button class="stock-item" id="btnBuySpicy"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""></span><b class="s-stock" id="stockSpicy">0</b><span class="s-price">¥12</span></button>
-        <button class="stock-item" id="btnBuyKetchup" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-salt.png" alt=""></span><b class="s-stock" id="stockKetchup">0</b><span class="s-price">¥12</span></button>
-        <button class="stock-item" id="btnBuyTeriyaki" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-tomato.png" alt=""></span><b class="s-stock" id="stockTeriyaki">0</b><span class="s-price">¥12</span></button>
+        <button class="stock-item" id="btnBuyCake" style="display:none"><span class="s-ico"><img class="ic ic-sm" data-icon="cake" alt=""></span><b class="s-stock" id="stockCake">0</b><span class="s-price">¥20</span></button>
+        <button class="stock-item" id="btnBuy"><span class="s-ico"><img class="ic ic-sm" data-icon="box" alt=""></span><b class="s-stock" id="stockBuy">0</b><span class="s-price">¥20</span></button>
+        <button class="stock-item" id="btnBuyFish" style="display:none"><span class="s-ico"><img class="ic ic-sm" data-icon="fish" alt=""></span><b class="s-stock" id="stockFish">0</b><span class="s-price">¥25</span></button>
+        <button class="stock-item" id="btnBuySpicy"><span class="s-ico"><img class="ic ic-sm" data-icon="chili" alt=""></span><b class="s-stock" id="stockSpicy">0</b><span class="s-price">¥12</span></button>
+        <button class="stock-item" id="btnBuyKetchup" style="display:none"><span class="s-ico"><img class="ic ic-sm" data-icon="salt" alt=""></span><b class="s-stock" id="stockKetchup">0</b><span class="s-price">¥12</span></button>
+        <button class="stock-item" id="btnBuyTeriyaki" style="display:none"><span class="s-ico"><img class="ic ic-sm" data-icon="teriyaki" alt=""></span><b class="s-stock" id="stockTeriyaki">0</b><span class="s-price">¥12</span></button>
       </div>
       <div class="item-bar">
         <span class="item-bar-label">道具</span>
         <button class="item-btn empty" id="btnUseRelax" title="减压道具：使用一次 −5 压力" aria-label="减压道具">
-          <img class="ic ic-sm" src="./assets/ico-tea.png" alt="">
+          <img class="ic ic-sm" data-icon="tea" alt="">
           <span class="item-count" id="relaxCount">0</span>
         </button>
       </div>
@@ -2899,7 +2938,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
   </div>
 
 <div class="sim" id="simPanel">
-  <div class="sim-head"><img class="ic ic-sm" src="./assets/ico-calendar.png" alt=""> 数值模拟器 <button id="closeSimulator">返回摊位</button></div>
+  <div class="sim-head"><img class="ic ic-sm" data-icon="calendar" alt=""> 数值模拟器 <button id="closeSimulator">返回摊位</button></div>
   <div class="sim-body">
     <label>对照数据 <select id="simSource"></select></label>
     <div id="ledgerCompare"></div>
@@ -2918,7 +2957,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 
 <div class="mask" id="mask">
   <div class="modal">
-    <h2 id="maskTitle">今日打烊结算</h2>
+    <h2 id="maskTitle">今晚收支</h2>
     <div id="soldLine"></div>
     <div class="day-report">
       <div class="report-label">今日营收</div>
@@ -2931,8 +2970,8 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
       <div><span>最高连击</span><b id="mCombo">0</b></div>
       <div><span>暴击次数</span><b id="mCrit">0</b></div>
       <div><span>当前压力</span><b id="mStress">0/20</b></div>
-      <div><span>原料成本</span><b id="mCost">0</b></div>
-      <div><span>口碑变动</span><b id="mRep">0</b></div>
+      <div><span>今晚进货</span><b id="mCost">0</b></div>
+      <div><span>信誉变化</span><b id="mRep">0</b></div>
     </div>
     <div id="cashSummary">营业现金 <b id="cashLine"></b></div>
     <div id="gradeLine"></div><span id="receiptSeal"></span>
@@ -2940,7 +2979,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
     <div class="fund-row">家园基金 <b id="fundChange"></b> <button id="afterHome">回家歇歇</button></div>
     <small id="nextForecast"></small>
     <button id="lampOffer"></button>
-    <button id="btnCloseModal">进入下一天</button>
+    <button id="btnCloseModal">挑选契约</button>
   </div>
 </div>
 
@@ -2949,21 +2988,21 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
   <div class="main-book-wrap">
   <div id="nightArt" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="modal main-book">
-    <div class="main-coin"><img class="ic ic-sm" src="./assets/ico-coin.png" alt=""></div>
+    <div class="main-coin"><img class="ic ic-sm" data-icon="coin" alt=""></div>
     <h2 class="main-title">夜市小摊日记</h2>
     <p class="main-sub">出摊前，先翻开今天这一页</p>
     <div class="main-meta">
-      <div class="main-chip"><img class="ic ic-sm" src="./assets/ico-coin.png" alt=""> 金币 <b id="mainCoin">0</b></div>
-      <div class="main-chip"><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> 小窝布置 <b id="mainDecorCount">0/21</b></div>
+      <div class="main-chip"><img class="ic ic-sm" data-icon="coin" alt=""> 家园基金 <b id="mainCoin">0</b></div>
+      <div class="main-chip"><img class="ic ic-sm" data-icon="house" alt=""> 小窝布置 <b id="mainDecorCount">0/21</b></div>
     </div>
     <div class="main-frame">
       <div class="main-frame-label">我的小窝</div>
       <div class="main-decor" id="mainDecor"></div>
     </div>
-    <p class="build-sub" id="levelSub">进阶难度开局 100 元 · 通关基础难度后解锁金币商店</p>
-    <div class="main-hint">点击难度卡片直接开玩 · 通关基础难度后可用金币购置布置与道具</div>
+    <p class="build-sub" id="levelSub">进阶难度开局 100 元 · 通关基础难度后解锁减压道具铺</p>
+    <div class="main-hint">选择摊位开始营业 · 每晚盈利可用于装饰小窝</div>
     <div class="build-grid" id="levelCards"></div>
-    <button class="ghost" id="btnMainHome"><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> <span class="button-caption">进入小窝 · 成就 / 布置 / 道具</span></button>
+    <button class="ghost" id="btnMainHome"><img class="ic ic-sm" data-icon="house" alt=""> <span class="button-caption">进入小窝</span></button>
   </div>
   </div>
 </div>
@@ -2980,7 +3019,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 <div class="mask" id="maskBuff">
   <div class="modal">
     <h2>撕卡包</h2>
-    <p class="build-sub" id="buffSub">金币 <b id="buffCoin">0</b> 元</p>
+    <p class="build-sub" id="buffSub">现金 <b id="buffCoin">0</b> 元</p>
     <div class="pack-stage" id="packStage">
       <div class="card-pack" id="cardPack" role="button" aria-label="撕开卡包">
         <div class="pack-tear" id="packTear"></div>
@@ -3011,61 +3050,61 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 
 <div class="mask" id="maskGacha">
   <div class="modal gacha-modal">
-    <h2><img class="ic ic-sm" src="./assets/ico-card.png" alt=""> 今晚的契约</h2>
+    <h2><img class="ic ic-sm" data-icon="card" alt=""> 今晚的契约</h2>
     <p class="build-sub">契约免费 ｜ 今日营收 <b id="gachaIncome">0</b> 元 ｜ 现金 <b id="gachaCash">0</b> 元</p>
     <div class="ct-omen" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="build-grid" id="gachaCards"></div>
     <div class="gacha-actions">
-      <button class="ghost" id="btnGachaReroll"><img class="ic ic-sm" src="./assets/ico-refresh.png" alt=""> 换一批 · 剩余 <b id="gachaRerollCost">2</b> 次</button>
+      <button class="ghost" id="btnGachaReroll"><img class="ic ic-sm" data-icon="refresh" alt=""> 换一批 · 剩余 <b id="gachaRerollCost">2</b> 次</button>
     </div>
     <p class="gacha-foot"><b id="gachaCostTable"></b> · 最多免费重抽 <b id="gachaRerollStep">2</b> 次 · 越强的契约代价越大 · 签约后揭晓</p>
   </div>
 </div>
 
-<dialog id="costDetails"><h3 id="riskHead"></h3><p>以下代价等概率抽取一项，持续至本周期结束。</p><section id="riskBody"></section>
-<button id="riskBack">返回</button><button id="riskAccept">确认签约</button></dialog>
+<dialog id="costDetails"><h3 id="riskHead"></h3><p>以下代价随机抽取一项，每项机会相同，持续到第六晚结束。</p><section id="riskBody"></section>
+<button id="riskBack">返回契约</button><button id="riskAccept">确认签约</button></dialog>
 <div class="contract-reveal" id="contractReveal" aria-hidden="true">
   <div class="signer"></div>
   <div class="cr-halo"></div>
   <div class="cr-card" id="crCard">
     <div class="cr-face cr-gain">
       <div class="cr-kicker">有 所 得</div>
-      <img class="ic" src="./assets/ico-star.png" alt="">
+      <img class="ic" data-icon="star" alt="">
       <div class="cr-name" id="crGainName"></div>
       <div class="cr-desc" id="crGainDesc"></div>
     </div>
     <div class="cr-face cr-loss">
       <div class="cr-kicker">有 所 失</div>
-      <img class="ic" src="./assets/ico-cloud.png" alt="">
+      <img class="ic" data-icon="cloud" alt="">
       <div class="cr-name" id="crLossName"></div>
       <div class="cr-desc" id="crLossDesc"></div>
       <div class="cr-stamp">已签</div>
     </div>
   </div>
-  <div class="cr-balance"><span class="cr-gain-tag">得 · 增益生效</span><span class="cr-loss-tag">失 · 本周期有效</span></div>
+  <div class="cr-balance"><span class="cr-gain-tag">收益 · 下一晚生效</span><span class="cr-loss-tag">代价 · 持续到第六晚</span></div>
   <p class="cr-tip">点击任意处继续</p>
 </div>
 
 
 <div class="mask" id="maskShop">
   <div class="modal">
-    <h2><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> 小摊商店</h2>
-    <p class="build-sub">每日随机 4 件 · 只能挑 1 件 · 逐级解锁 ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
+    <h2><img class="ic ic-sm" data-icon="house" alt=""> 小摊商店</h2>
+    <p class="build-sub">每晚限购 1 件，效果持续到第六晚 ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
     <div class="build-grid" id="shopCards"></div>
     <div id="shopNote" role="status"></div>
-    <button id="btnShopSkip"><span class="button-caption">跳过，进入下一天</span></button>
+    <button id="btnShopSkip"><span class="button-caption">跳过购买</span></button>
   </div>
 </div>
 
 <div class="mask" id="maskDose">
   <div class="modal dose-modal">
-    <h2><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""> 今天起有中辣客人</h2>
+    <h2><img class="ic ic-sm" data-icon="chili" alt=""><img class="ic ic-sm" data-icon="chili" alt=""> 今天起有中辣客人</h2>
     <div class="dose-steps">
-      <div class="dose-step"><span class="dose-tap"><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""></span><span class="dose-x">点 1 次</span><span class="dose-out">单椒</span></div>
+      <div class="dose-step"><span class="dose-tap"><img class="ic ic-sm" data-icon="chili" alt=""></span><span class="dose-x">点 1 次</span><span class="dose-out">单椒</span></div>
       <span class="dose-arrow">→</span>
-      <div class="dose-step hot"><span class="dose-tap"><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""></span><span class="dose-x">点 2 次 ×2</span><span class="dose-out">中辣 <img class="ic ic-sm" src="./assets/ico-chili.png" alt=""><img class="ic ic-sm" src="./assets/ico-chili.png" alt=""></span></div>
+      <div class="dose-step hot"><span class="dose-tap"><img class="ic ic-sm" data-icon="chili" alt=""></span><span class="dose-x">点 2 次 ×2</span><span class="dose-out">中辣 <img class="ic ic-sm" data-icon="chili" alt=""><img class="ic ic-sm" data-icon="chili" alt=""></span></div>
     </div>
-    <p class="build-sub">连点 <img class="ic ic-sm" src="./assets/ico-chili.png" alt=""> 切到 ×2，撒料一次撒 2 份；再点一次取消</p>
+    <p class="build-sub">连点 <img class="ic ic-sm" data-icon="chili" alt=""> 切到 ×2，撒料一次撒 2 份；再点一次取消</p>
     <button id="btnDoseOk"><span class="button-caption">知道了，开张 →</span></button>
   </div>
 </div>
@@ -3083,7 +3122,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 
 <div class="mask" id="maskFail">
   <div class="modal">
-    <h2 id="mFailTitle"><img class="ic ic-sm" src="./assets/ico-angry.png" alt=""> 经营失败</h2>
+    <h2 id="mFailTitle"><img class="ic ic-sm" data-icon="angry" alt=""> 经营失败</h2>
     <p class="build-sub" id="mFailReason">压力值叠满，这局摊子没扛住……</p>
     <div class="lines">
       <div><span>本局营收</span><b id="mFailIncome">0</b></div>
@@ -3111,7 +3150,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
     <div class="journal-rank" id="fRank"></div>
     <div class="journal-badges" id="fBadges"></div>
     <div class="journal-actions">
-      <button class="ghost" id="btnFinalHome"><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> <span class="button-caption">回小窝</span></button>
+      <button class="ghost" id="btnFinalHome"><img class="ic ic-sm" data-icon="house" alt=""> <span class="button-caption">回小窝</span></button>
       <button id="btnNextLevel">解锁难度 2 · 开启新 6 天</button>
       <button class="ghost" id="btnFinalRestart"><span class="button-caption">同档再玩</span></button>
     </div>
@@ -3140,24 +3179,25 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
       <section id="activity">
         <button id="leaveActivity" aria-label="收起互动">×</button>
         <output id="story" aria-live="polite"></output>
+        <nav id="fineMove" aria-label="摆放工具"></nav>
         <nav id="choices"></nav>
       </section>
     </section>
     <details id="collection"><summary>收起成就墙与道具铺 ×</summary>
-    <h2><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> 我的小窝 · 成就墙</h2>
-    <p class="build-sub" id="homeSub">金币来自每日盈利 ｜ 现有 <b id="homeFund">0</b> 金币</p>
+    <h2><img class="ic ic-sm" data-icon="house" alt=""> 我的小窝 · 成就墙</h2>
+    <p class="build-sub" id="homeSub">家园基金来自每晚盈利 ｜ 现有 <b id="homeFund">0</b> 家园基金</p>
     <div class="home-layout">
       <div class="home-wall">
-        <div class="den-title"><img class="ic ic-sm" src="./assets/ico-medal.png" alt=""> 成就勋章（<span id="badgeCount">0</span>/<span id="badgeTotal">0</span>）</div>
+        <div class="den-title"><img class="ic ic-sm" data-icon="medal" alt=""> 成就勋章（<span id="badgeCount">0</span>/<span id="badgeTotal">0</span>）</div>
         <div class="badge-grid" id="badgeGrid"></div>
       </div>
     </div>
 
-    <div class="den-title"><img class="ic ic-sm" src="./assets/ico-tea.png" alt=""> 金币道具铺</div>
+    <div class="den-title"><img class="ic ic-sm" data-icon="tea" alt=""> 减压道具铺</div>
     <div class="lock-note" id="itemLock"></div>
     <div class="item-shop" id="itemShop"></div>
     </details>
-    <button id="btnHomeClose"><span class="button-caption">回到摊位</span></button>
+    <button id="btnHomeClose"><span class="button-caption">返回摊位</span></button>
   </div>
 </div>
 
@@ -3166,7 +3206,7 @@ body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 
 <div class="tutorial" id="tutorial">
   <div class="tut-spot" id="tutSpot"></div>
-  <div class="tut-finger" id="tutFinger"><img class="ic ic-sm" src="./assets/ico-check.png" alt=""></div>
+  <div class="tut-finger" id="tutFinger"><img class="ic ic-sm" data-icon="check" alt=""></div>
   <div class="tut-tip" id="tutTip">
     <span class="tut-dots" id="tutDots"></span>
     <span id="tutText"></span>
@@ -3205,65 +3245,84 @@ addEventListener('message',function launch(event){
   }
 
 
-/* ============ 动物森友会风插画图标系统 ============
-   emoji 已全量退场：所有图标与顾客头像由 assets/ 插画承载。
-   ICO_SRC / FACE_SRC 的键是语义名，值是包内相对路径；微信/线上派生时统一内联为 data: URI。 */
-const ICO_SRC = {
-  angry:'./assets/ico-angry.png',
-  basket:'./assets/ico-basket.png',
-  bell:'./assets/ico-bell.png',
-  book:'./assets/ico-book.png',
-  boom:'./assets/ico-boom.png',
-  box:'./assets/ico-box.png',
-  calendar:'./assets/ico-calendar.png',
-  card:'./assets/ico-card.png',
-  chair:'./assets/ico-chair.png',
-  check:'./assets/ico-check.png',
-  chili:'./assets/ico-chili.png',
-  clock:'./assets/ico-clock.png',
-  cloud:'./assets/ico-cloud.png',
-  fish:'./assets/fb3-done.png',
-  cake:'./assets/ico-prod-cake.png',
-  teriyaki:'./assets/ico-tomato.png',
-  coin:'./assets/ico-coin.png',
-  crown:'./assets/ico-crown.png',
-  envelope:'./assets/ico-envelope.png',
-  fire:'./assets/ico-fire.png',
-  // Shared by the grill canvas and the editor's HTML slot preview.
-  flip:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
+// Night-market pictograms. All silhouettes use the same 32-unit grid and toasted outline.
+const ICO_SRC=(()=>{
+ const ink='#532319',gold='#ffc04b',cream='#fff0c5',red='#da4924',jade='#479782',wood='#bf6933',pale='#a9decb'
+ const path=(d,c='none',w=2)=>'<path d="'+d+'" fill="'+c+'" stroke-width="'+w+'"/>'
+ const disc=(x,y,r,c,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke-width="'+w+'"/>'
+ const rect=(x,y,w,h,c,r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+ const glint=d=>'<g stroke="#fff5ca">'+path(d)+'</g>'
+ const tilt=(a,s)=>'<g transform="rotate('+a+' 16 16)">'+s+'</g>'
+ const star=path('M16 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z',gold)+glint('M11 14l3-1 2-4')
+ const leaf=path('M6 26Q0 6 29 3Q30 30 6 26Z',jade)+path('M3 29L21 11M12 20l-1-6M16 16h6')
+ const stick=rect(14,15,4,16,gold)
+ const cap=rect(9,3,14,6,gold)
+ const label=rect(6,7,20,22,cream,3)
+ const pict={
+   star,leaf,
+   coin:disc(16,16,14,'#da7b19')+disc(16,15,11,gold,1.4)+rect(12,11,8,8,wood,1)+glint('M8 12Q9 8 14 7'),
+   check:disc(16,16,14,jade)+path('M6 16l5-4 4 5 9-10 4 5-13 13Z',cream,1.4),
+   good:path('M16 29C-11 12 8-4 16 9C25-4 43 12 16 29Z',red)+glint('M7 13Q7 9 11 9'),
+   angry:disc(16,16,14,'#f28646')+path('M6 11l6 3m8 0 6-3M10 23q6-7 12 0',ink,2.5),
+   boom:path('M3 13l7-1-1-9 7 6 7-7-1 9 8 1-6 6 5 8-9-2-4 7-4-7-10 2 6-8Z',red)+disc(16,17,5,gold,0),
+   fire:path('M14 2Q25 7 22 15L27 10Q35 28 17 30Q1 30 5 12L9 17Q16 12 14 2Z',red)+path('M16 14Q28 26 17 28Q6 27 16 14Z',gold,0),
+   cloud:path('M8 22A6 6 0 0 1 8 10A9 9 0 0 1 25 11A6 6 0 0 1 24 22Z',pale)+path('M16 13h7l-5 6h5L11 31l3-8H9Z',gold),
+   chili:path('M3 26Q16 23 16 10Q23 3 28 13Q24 33 3 26Z',red)+path('M14 10Q17 4 22 7L25 2Q31 7 28 15L22 11 19 14Z',jade)+glint('M19 16l-3 5'),
+   salt:rect(7,8,18,21,cream,4)+rect(6,4,20,7,gold)+path('M11 8h.2M16 8h.2M21 8h.2M8 20Q13 16 24 20V26H8Z',wood,1.5),
+   teriyaki:rect(11,3,10,7,gold)+path('M11 10H21Q21 15 25 16V28H7V16Q11 14 11 10Z',red)+rect(8,17,16,9,cream)+disc(16,22,3.6,red,0)+path('M13 19h6',jade,1),
+   sausage:tilt(27,stick+rect(9,2,14,23,red,6)+path('M11 7l6 3m-6 3 6 3m-6 3 5 2')+glint('M20 6v7')),
+   fish:stick+[6,15,24].map(y=>disc(16,y,5,gold)+glint('M14 '+(y-1)+'l2-1')).join(''),
+   cake:tilt(30,stick+rect(7,3,18,21,cream,4)+path('M9 8h11m-8 5h11M9 18h11',wood,2.5)),
+   plate:disc(16,16,14,cream)+disc(16,16,10,pale,1.5)+disc(16,16,7,cream,0)+glint('M6 9l4-3'),
+   clock:disc(16,16,14,wood)+disc(16,16,11,cream,1.5)+path('M16 7v9l6 3',ink,2.6),
+   calendar:label+rect(6,6,20,7,red)+path('M11 3v5m10-5v5M12 17h7l-4 8'),
+   card:tilt(-12,label)+tilt(10,rect(7,4,19,24,cream)+path('M16 9l6 7-6 7-5-7Z',red)),
+   book:rect(4,3,23,26,wood,3)+rect(8,4,19,22,red)+rect(12,9,11,7,cream,1)+path('M18 22v8l3-2 3 2v-8Z',gold),
+   envelope:rect(2,6,28,21,cream)+path('M3 8l13 11L29 8',gold)+disc(16,18,4,red),
+   house:rect(6,12,20,17,cream)+path('M2 15L16 2 30 15l-3 3-11-9-11 9Z',red)+rect(13,18,7,11,wood,1),
+   sign:stick+rect(2,5,28,17,wood)+rect(5,8,22,11,gold)+path('M9 13h13m-4-3 4 3-4 3'),
+   shield:path('M4 7L16 2l12 5Q29 24 16 30Q3 24 4 7Z',jade)+path('M10 15l5 5 8-10','none',3)+glint('M8 10l7-3'),
+   crown:path('M6 25L2 8l8 7 6-12 6 12 8-7-4 17Z',gold)+rect(6,23,20,5,wood)+disc(16,17,3,red,1.5),
+   target:disc(16,16,14,red)+disc(16,16,10,cream)+disc(16,16,5,red)+path('M16 16L29 3m-5 0v5h5'),
+   medal:path('M8 17L4 30l7-3 4 3 2-11 3 11 3-4 6 3-5-14Z',red)+disc(16,13,11,gold)+disc(16,13,7,cream,1.5)+path('M16 7l4 6-4 5-4-5Z',wood,0),
+   trash:rect(7,9,18,20,red,3)+rect(12,2,8,6,gold)+rect(4,6,24,6,gold)+glint('M13 16v9m6-9v9'),
+   refresh:path('M3 16C3 5 16 0 23 7L27 3 29 15 17 13 20 10Q12 6 8 16Z',gold)+path('M29 17C29 28 16 33 9 26L5 30 3 18 15 20 12 23Q20 27 24 17Z',jade),
+   basket:path('M8 13L14 3m10 10L18 3','none',3)+path('M3 12H29L25 28H7Z',gold)+rect(2,11,28,5,wood)+path('M11 19l1 5m4-5v5m5-5-1 5'),
+   box:path('M5 10l11-6 11 6v14l-11 6-11-6Z',wood)+path('M5 10l11 5 11-5 4 6-10 5-5-6-5 6-10-5Z',gold)+path('M16 16v13'),
+   jar:rect(6,8,20,21,gold,5)+cap+rect(6,14,20,10,cream)+disc(16,19,4,red,0),
+   bell:disc(16,26,4,gold)+disc(16,6,3,red)+path('M4 25Q8 20 7 14A9 9 0 0 1 25 14Q24 20 28 25Z',gold)+glint('M11 15q0-4 3-5'),
+   tea:path('M22 14Q34 10 28 20L21 23',gold)+path('M4 12H24Q24 28 14 28Q4 28 4 12Z',jade)+path('M5 13Q14 9 23 13Q14 17 5 13',wood)+path('M11 8q-3-2 0-5m6 5q-3-2 0-5'),
+   lamp:path('M16 3V9M16 16V28M9 29H23','none',3)+path('M10 5h12l6 14H4Z',gold)+path('M10 14h12',red,2),
+   plant:path('M16 19Q1 18 3 5Q17 4 16 19Q15 2 29 3Q29 16 16 19Z',jade)+path('M7 18H25L22 29H10Z',wood)+rect(5,16,22,5,gold),
+   chair:rect(7,3,18,15,wood,4)+path('M9 20L7 29M23 20L25 29','none',3)+rect(4,15,24,7,red),
+   sofa:rect(5,6,22,15,red,5)+rect(3,15,26,11,wood,3)+rect(8,16,16,7,gold)+path('M7 26v3m18-3v3'),
+   picture:rect(2,4,28,24,wood)+rect(5,7,22,18,cream)+disc(21,12,3,red,0)+path('M6 24L13 13 20 21 23 17 26 24Z',jade,1),
+   teddy:disc(16,23,7,wood)+disc(7,8,5,wood)+disc(25,8,5,wood)+disc(16,13,10,gold)+disc(16,17,4,cream,0)+path('M12 12h.3m7 0h.3M15 16h2')+disc(8,26,4,wood)+disc(24,26,4,wood),
+   glove:tilt(-16,path('M9 23L4 15Q2 8 10 13V7Q12 0 20 3Q27 4 25 14L23 24Z',gold)+rect(8,22,16,7,red)+glint('M14 9v6')),
+   hat:path('M6 20Q6 6 16 6Q26 6 26 20Z',gold)+rect(6,16,20,5,red)+rect(2,20,28,6,gold,3),
+   ice:path('M4 9L16 3 28 9V23L16 29 4 23Z',pale)+path('M4 9L16 15 28 9M16 15V29')+glint('M8 15v5l4 2'),
+   thermo:rect(12,2,9,22,cream,5)+disc(16.5,23,7,cream)+disc(16.5,23,4,red,0)+path('M16.5 10v12',red,3)+path('M24 8h4m-4 5h2'),
+   run:path('M4 21L11 6l8 4 2 7 8 4v5H3Z',red)+path('M3 22H29V27H3Z',cream)+glint('M15 14l4-1m-2 5 4-1'),
+   zen:path('M16 26Q3 11 16 3Q29 11 16 26Z',gold)+path('M16 27Q3 29 2 12Q14 12 16 27Q18 12 30 12Q29 29 16 27Z',jade),
+   boat:path('M2 22H30L24 29H9Z',wood)+path('M14 21V2L4 18H14M18 5L28 18H18Z',cream)
+ }
+ const out={}
+ for(const [name,body] of Object.entries(pict)){
+   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
+   out[name]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ }
+ return out
+})()
+ICO_SRC.flip='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
     <circle cx="24" cy="24" r="22.5" fill="#ffcf62" stroke="#482017" stroke-width="3"/>
     <circle cx="24" cy="24" r="19" fill="#a83b1b"/>
     <path d="M7 24a17 17 0 0 1 34 0Q25 12 7 24" fill="#d95c23"/>
     <path d="M10 25Q18 3 34 18L38 14L39 27L26 25L30 21Q20 12 14 26Z" fill="#fff4ce"/>
     <rect x="12" y="29" width="24" height="8" rx="4" fill="#ffb43d" stroke="#682616" stroke-width="2"/>
     <path d="M16 31h15" stroke="#fff2b4" stroke-width="2" stroke-linecap="round"/>
-  </svg>`),
-  good:'./assets/ico-good.png',
-  glove:'./assets/ico-glove.png',
-  hat:'./assets/ico-hat.png',
-  house:'./assets/ico-house.png',
-  ice:'./assets/ico-ice.png',
-  jar:'./assets/ico-jar.png',
-  lamp:'./assets/ico-lamp.png',
-  leaf:'./assets/ico-leaf.png',
-  medal:'./assets/ico-medal.png',
-  picture:'./assets/ico-picture.png',
-  plant:'./assets/ico-plant.png',
-  plate:'./assets/ico-plate.png',
-  refresh:'./assets/ico-refresh.png',
-  run:'./assets/ico-run.png',
-  salt:'./assets/ico-salt.png',
-  shield:'./assets/ico-shield.png',
-  sign:'./assets/ico-sign.png',
-  sofa:'./assets/ico-sofa.png',
-  star:'./assets/ico-star.png',
-  target:'./assets/ico-target.png',
-  tea:'./assets/ico-tea.png',
-  teddy:'./assets/ico-teddy.png',
-  thermo:'./assets/ico-thermo.png',
-  trash:'./assets/ico-trash.png',
-  zen:'./assets/ico-zen.png'
-};
+  </svg>`)
+// Static markup, dynamic cards and canvas share the same drawings.
+for(const img of document.querySelectorAll('img[data-icon]'))img.src=ICO_SRC[img.dataset.icon]
 const FACE_SRC = {
   cat:'./assets/face-cat.png',
   dog:'./assets/face-dog.png',
@@ -3426,60 +3485,60 @@ function tasteIcons(t,cls){ return parseTaste(t).map(x=>ic(TASTE[x].icon,cls||'i
 
 /* Roguelike 流派：本局选择一个，修正各项数值 */
 const BUILDS = [
-  { id:'plain',  icon:'coin', name:'稳扎原味', desc:'原味肠售价 +2，客人耐心 +20%',
+  { id:'plain',  icon:'coin', name:'稳扎原味', desc:'每份多卖 2 元，顾客多等 20%',
     mods:{ priceBonus:2, patienceMul:1.2 } },
-  { id:'spicy',  icon:'chili', name:'辣味招牌', desc:'+2 元',
+  { id:'spicy',  icon:'chili', name:'辣味招牌', desc:'每份多卖 2 元',
     mods:{ spicyPriceBonus:2 } },
-  { id:'fast',   icon:'fire', name:'快火猛烤', desc:'烤制速度 +30%，变焦余量不变',
+  { id:'fast',   icon:'fire', name:'快火猛烤', desc:'烤熟用时缩短 30%，翻面时间不变',
     mods:{ grillTimeMul:0.7 } },
   { id:'crit',   icon:'target', name:'暴击猎手', desc:'暴击率 +15%，暴击倍率 +0.5',
     mods:{ critRateBonus:0.15, critMultBonus:0.5 } },
-  { id:'bulk',   icon:'box', name:'薄利多销', desc:'基础售价 -1，客流更快、排队 +2',
+  { id:'bulk',   icon:'box', name:'薄利多销', desc:'每份少卖 1 元，来客间隔缩短 20%，队伍多容纳 2 人',
     mods:{ priceBonus:-1, spawnGapMul:0.8, maxCustBonus:2 } },
-  { id:'quick',  icon:'boom', name:'快速出餐', desc:'极速上菜受客人喜爱，快速好评额外 +3 元小费',
+  { id:'quick',  icon:'boom', name:'快速出餐', desc:'好评且剩余耐心至少 60%，多收 3 元',
     mods:{ quickService:1, quickTipBonus:3 } },
 ];
 
 /* 结算增益卡池：按信誉档位抽取，跨天叠加；tag 标记路线 */
 const BUFFS = [
   // 暴击线：纯率 / 纯倍率 / 率+倍率重合；抽到基础暴击卡才解锁更好的
-  { id:'crit',   icon:'target', tag:'暴击', tier:1, name:'暴击强化', desc:'+10%', mods:{ critRateBonus:0.10 } },
+  { id:'crit',   icon:'target', tag:'暴击', tier:1, name:'暴击强化', desc:'暴击率提高 10 个百分点', mods:{ critRateBonus:0.10 } },
   { id:'crit2',  icon:'boom', tag:'暴击', tier:1, name:'重击火候', desc:'暴击倍率 +0.3', mods:{ critMultBonus:0.3 } },
-  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', desc:'+15%', reqAny:['crit','crit4'], mods:{ critRateBonus:0.15 } },
+  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', desc:'暴击率提高 15 个百分点', reqAny:['crit','crit4'], mods:{ critRateBonus:0.15 } },
   { id:'crit4',  icon:'boom', tag:'暴击', tier:2, name:'一击入魂', desc:'暴击率 +5%、倍率 +0.25', reqAny:['crit','crit2'], mods:{ critRateBonus:0.05, critMultBonus:0.25 } },
   { id:'crit5',  icon:'target', tag:'暴击', tier:2, name:'暴击连锁', desc:'暴击率 +10%、倍率 +0.5', reqAny:['crit3','crit4'], mods:{ critRateBonus:0.10, critMultBonus:0.5 } },
   { id:'crit6',  icon:'star', tag:'暴击', tier:3, name:'一击暴富', desc:'暴击倍率 +1.0', reqAny:['crit4','crit5'], foil:true, mods:{ critMultBonus:1.0 } },
   { id:'crit7',  icon:'crown', tag:'暴击', tier:3, name:'双暴共鸣', desc:'暴击率 +20%、倍率 +0.4', req:['crit5'], foil:true, mods:{ critRateBonus:0.20, critMultBonus:0.4 } },
-  // 小费 / 消费线：好评小费 +15% 是「消费 ×20%」的前置，两者不会同时进池
-  { id:'tip',    icon:'coin', tag:'小费', tier:1, name:'慷慨客人', desc:'每单 +1 元', mods:{ priceBonus:1 } },
-  { id:'tip2',   icon:'coin', tag:'小费', tier:1, name:'好评小费', desc:'每笔好评额外 +2 元', mods:{ tipBonus:2 } },
-  { id:'tip3',   icon:'envelope', tag:'小费', tier:2, name:'熟客打赏', desc:'每笔好评额外 +3 元', reqAny:['tip2','tipRate'], mods:{ tipBonus:3 } },
-  { id:'tip4',   icon:'run', tag:'小费', tier:2, name:'快手加赏', desc:'快速上餐额外 +3 元', req:['tip2'], mods:{ quickService:1, quickTipBonus:3 } },
+  // 小费 / 消费线：已有好评小费提高 15% 是「客单加价」的前置，两者不会同时进池
+  { id:'tip',    icon:'coin', tag:'小费', tier:1, name:'慷慨客人', desc:'每份售价加 1 元', mods:{ priceBonus:1 } },
+  { id:'tip2',   icon:'coin', tag:'小费', tier:1, name:'好评小费', desc:'每次好评多收 2 元小费', mods:{ tipBonus:2 } },
+  { id:'tip3',   icon:'envelope', tag:'小费', tier:2, name:'熟客打赏', desc:'每次好评多收 3 元小费', reqAny:['tip2','tipRate'], mods:{ tipBonus:3 } },
+  { id:'tip4',   icon:'run', tag:'小费', tier:2, name:'快手加赏', desc:'好评且耐心剩 60% 以上，多收 3 元', req:['tip2'], mods:{ quickService:1, quickTipBonus:3 } },
   { id:'season', icon:'salt', tag:'小费', tier:1, name:'调料溢价', desc:'每多 1 份调料，售价 +25%', mods:{ seasonPriceRate:CFG.seasonPriceRate } },
-  { id:'tipRate',icon:'coin', tag:'小费', tier:2, name:'好评加赏', desc:'好评小费 +15%', reqAny:['tip','tip2','tip3'], mods:{ tipMul:1.15 } },
-  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'消费 ×20%', desc:'每单成交金额 ×1.2', req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
+  { id:'tipRate',icon:'coin', tag:'小费', tier:2, name:'好评加赏', desc:'已有好评小费提高 15%', reqAny:['tip','tip2','tip3'], mods:{ tipMul:1.15 } },
+  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'客单加价', desc:'每笔实收提高 20%', req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
   { id:'tipKing',icon:'crown', tag:'消费', tier:3, name:'打赏翻倍', desc:'好评小费翻倍', req:['pay20'], foil:true, mods:{ tipMul:2 } },
-  { id:'vipTip', icon:'envelope', tag:'小费', tier:2, name:'贵客打赏', desc:'每笔好评额外 +6 元', reqAny:['tipRate','tip3'], mods:{ tipBonus:6 } },
-  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', desc:'每份调料售价 +40%', req:['season'], foil:true, mods:{ seasonPriceRate:0.40 } },
+  { id:'vipTip', icon:'envelope', tag:'小费', tier:2, name:'贵客打赏', desc:'每次好评多收 6 元小费', reqAny:['tipRate','tip3'], mods:{ tipBonus:6 } },
+  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', desc:'每份调料加价比例再加 40 个百分点', req:['season'], foil:true, mods:{ seasonPriceRate:0.40 } },
   // 提速线
-  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤速 +15%，变焦余量不变', mods:{ grillTimeMul:0.85 } },
-  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'+2 位', mods:{ maxCustBonus:2 } },
-  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'客人生成更快', mods:{ spawnGapMul:0.85 } },
-  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤速 +10%、备餐位 +1', reqAny:['speed'], mods:{ grillTimeMul:0.9, maxReadyBonus:1 } },
-  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤速 +25%、备餐位 +1', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75, maxReadyBonus:1 } },
-  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'排队 +3、来客更快', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
-  { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', desc:'来客间隔 ×0.7、排队 +2', reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
+  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤熟用时缩短 15%，翻面时间不变', mods:{ grillTimeMul:0.85 } },
+  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'队伍多容纳 2 位顾客', mods:{ maxCustBonus:2 } },
+  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'来客间隔缩短 15%', mods:{ spawnGapMul:0.85 } },
+  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤熟用时少 10%，多放 1 盘', reqAny:['speed'], mods:{ grillTimeMul:0.9, maxReadyBonus:1 } },
+  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤熟用时少 25%，多放 1 盘', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75, maxReadyBonus:1 } },
+  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'多排 3 人，来客间隔缩短 10%', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
+  { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', desc:'来客间隔缩短 30%，多排 2 人', reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
   // 容错线
-  { id:'ready',  icon:'basket', tag:'容错', tier:1, name:'多一个备餐位', desc:'备货区 +1 格', mods:{ maxReadyBonus:1 } },
-  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'+15%', mods:{ patienceMul:1.15 } },
-  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'备餐流水线', desc:'备餐位 +1、耐心 +8%', req:['ready'], mods:{ maxReadyBonus:1, patienceMul:1.08 } },
+  { id:'ready',  icon:'basket', tag:'容错', tier:1, name:'加个餐盘', desc:'出餐台可多放 1 份熟食', mods:{ maxReadyBonus:1 } },
+  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'顾客愿意多等 15%', mods:{ patienceMul:1.15 } },
+  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'备餐流水线', desc:'多放 1 盘，顾客多等 8%', req:['ready'], mods:{ maxReadyBonus:1, patienceMul:1.08 } },
   { id:'patience2', icon:'tea', tag:'容错', tier:2, name:'慢工细活', desc:'客人耐心 +20%', reqAny:['patience','ready2'], mods:{ patienceMul:1.20 } },
   // 对冲线
-  { id:'calm',   icon:'zen', tag:'对冲', tier:1, name:'稳住心态', desc:'差评压力减半', mods:{ badStressMul:0.5 } },
-  { id:'steady', icon:'shield', tag:'对冲', tier:1, name:'处变不惊', desc:'客人流失不再增加压力', mods:{ leaveStressMul:0 } },
-  { id:'relief', icon:'tea', tag:'对冲', tier:1, name:'舒缓压力', desc:'立刻降低 6 点压力', mods:{ stressReduce:6 } },
-  { id:'calm2',  icon:'leaf', tag:'对冲', tier:2, name:'心平气和', desc:'差评/流失压力 ×0.8 / ×0.5', reqAny:['calm','steady'], mods:{ badStressMul:0.8, leaveStressMul:0.5 } },
-  { id:'midGuard', icon:'shield', tag:'对冲', tier:2, name:'差评不痛', desc:'差评压力 ×0.3', reqAny:['calm','calm2'], mods:{ badStressMul:0.3 } },
+  { id:'calm',   icon:'zen', tag:'减压', tier:1, name:'稳住心态', desc:'差评压力减半', mods:{ badStressMul:0.5 } },
+  { id:'steady', icon:'shield', tag:'减压', tier:1, name:'处变不惊', desc:'客人流失不再增加压力', mods:{ leaveStressMul:0 } },
+  { id:'relief', icon:'tea', tag:'减压', tier:1, name:'舒缓压力', desc:'立刻降低 6 点压力', mods:{ stressReduce:6 } },
+  { id:'calm2',  icon:'leaf', tag:'减压', tier:2, name:'心平气和', desc:'差评压力少 20%，顾客离开压力减半', reqAny:['calm','steady'], mods:{ badStressMul:0.8, leaveStressMul:0.5 } },
+  { id:'midGuard', icon:'shield', tag:'减压', tier:2, name:'差评不痛', desc:'差评压力减少 70%', reqAny:['calm','calm2'], mods:{ badStressMul:0.3 } },
 ];
 /* 卡牌定价与抽取权重：tier 越高越贵也越难抽，金边镭射卡为 tier3 */
 const CARD_PRICE={1:25,2:40,3:60};
@@ -3509,9 +3568,9 @@ function drawBuffPool(){
 const SYNERGIES = [
   { tag:'暴击', need:3, icon:'target', name:'暴击三件套', desc:'暴击倍率 +0.5', mods:{ critMultBonus:0.5 } },
   { tag:'小费', need:3, icon:'coin', name:'小费联盟',   desc:'每单售价 +2 元', mods:{ priceBonus:2 } },
-  { tag:'提速', need:3, icon:'fire', name:'流水线摊王', desc:'烤速 ×0.9、来客间隔 ×0.9', mods:{ grillTimeMul:0.9, spawnGapMul:0.9 } },
-  { tag:'容错', need:3, icon:'basket', name:'从容出餐',   desc:'耐心 +15%、备餐位 +1', mods:{ patienceMul:1.15, maxReadyBonus:1 } },
-  { tag:'对冲', need:3, icon:'shield', name:'稳如老狗',   desc:'差评/流失压力 ×0.6', mods:{ badStressMul:0.6, leaveStressMul:0.6 } },
+  { tag:'提速', need:3, icon:'fire', name:'流水线摊王', desc:'烤熟用时和来客间隔都缩短 10%', mods:{ grillTimeMul:0.9, spawnGapMul:0.9 } },
+  { tag:'容错', need:3, icon:'basket', name:'从容出餐',   desc:'顾客多等 15%，多放 1 盘', mods:{ patienceMul:1.15, maxReadyBonus:1 } },
+  { tag:'减压', need:3, icon:'shield', name:'稳住阵脚',   desc:'差评和顾客离开时的压力减少 40%', mods:{ badStressMul:0.6, leaveStressMul:0.6 } },
 ];
 function synergyProgress(){
   return SYNERGIES.map(s=>({...s, have:S.buffs.filter(id=>{
@@ -3545,28 +3604,28 @@ function rerollCost(){ return 0; }
 const CONTRACTS = [
   /* 普通：4 张永久成长 + 4 张今日爆发 */
   { id:'ct_crit', icon:'boom', rarity:'common', scope:'forever', name:'暴击火候',
-    good:'暴击率 +10%（本周期）', mods:{critRateBonus:0.10} },
+    good:'暴击率 +10%（本轮）', mods:{critRateBonus:0.10} },
   { id:'ct_tipjar', icon:'jar', rarity:'common', scope:'forever', name:'小费罐契约',
-    good:'每笔好评小费 +2 元（本周期）', mods:{tipBonus:2} },
+    good:'每笔好评小费 +2 元（本轮）', mods:{tipBonus:2} },
   { id:'ct_horn', icon:'bell', rarity:'common', scope:'forever', name:'引流喇叭',
-    good:'来客间隔 ×0.92（本周期）', mods:{spawnGapMul:0.92} },
+    good:'来客间隔 ×0.92（本轮）', mods:{spawnGapMul:0.92} },
   { id:'ct_queue', icon:'chair', rarity:'common', scope:'forever', name:'加凳契约',
-    good:'排队上限 +1（本周期）', mods:{maxCustBonus:1} },
+    good:'队伍多容纳 1 位顾客（本轮）', mods:{maxCustBonus:1} },
   { id:'ct_fire', icon:'fire', rarity:'common', scope:'today', name:'猛火契约',
-    good:'今日烤制速度 +30%', mods:{grillTimeMul:0.70} },
+    good:'今日烤熟用时缩短 30%', mods:{grillTimeMul:0.70} },
   { id:'ct_gold', icon:'star', rarity:'common', scope:'today', name:'黄金招牌',
     good:'今日每单售价 +3 元', mods:{priceBonus:3} },
   { id:'ct_sauce', icon:'chili', rarity:'common', scope:'today', name:'秘制双料',
-    good:'今日撒料加价 +35%', mods:{seasonPriceRate:0.35} },
+    good:'今日每份调料多加价 35%', mods:{seasonPriceRate:0.35} },
   { id:'ct_vip', icon:'crown', rarity:'common', scope:'today', name:'熟客 VIP',
-    good:'今日小费收益 ×1.8', mods:{tipMul:1.8} },
+    good:'今日已有好评小费提高 80%', mods:{tipMul:1.8} },
   /* 稀有：3 张永久 + 4 张今日 */
   { id:'ct_fish', icon:'fish', rarity:'rare', scope:'forever', name:'双招牌',
-    good:'烤肠 / 鱼丸售价 +2 元（本周期）', mods:{spicyPriceBonus:2} },
+    good:'每份售价加 2 元（本轮）', mods:{spicyPriceBonus:2} },
   { id:'ct_calm', icon:'zen', rarity:'rare', scope:'forever', name:'心平气和',
-    good:'差评压力 ×0.75（本周期）', mods:{badStressMul:0.75} },
+    good:'差评压力 ×0.75（本轮）', mods:{badStressMul:0.75} },
   { id:'ct_grill', icon:'refresh', rarity:'rare', scope:'forever', name:'双炉齐开',
-    good:'烤制速度 +12%、出餐台 +1（本周期）', mods:{grillTimeMul:0.88,maxReadyBonus:1} },
+    good:'烤熟用时少 12%，出餐台多放 1 盘（本轮）', mods:{grillTimeMul:0.88,maxReadyBonus:1} },
   { id:'ct_gamble', icon:'card', rarity:'rare', scope:'today', name:'恶魔豪赌',
     good:'今日暴击倍率 +1.2', mods:{critMultBonus:1.2} },
   { id:'ct_storm', icon:'sign', rarity:'rare', scope:'today', name:'客流风暴',
@@ -3577,7 +3636,7 @@ const CONTRACTS = [
     good:'今日快速出餐小费 +4 元', mods:{quickService:1,quickTipBonus:4} },
   /* 传说：1 张永久 + 2 张今日 */
   { id:'ct_epicpay', icon:'star', rarity:'epic', scope:'forever', name:'黄金盛宴',
-    good:'每单售价 +2 元、成交金额 ×1.12（本周期）', mods:{priceBonus:2,payMul:1.12} },
+    good:'每单售价 +2 元、成交金额 ×1.12（本轮）', mods:{priceBonus:2,payMul:1.12} },
   { id:'ct_epiccrit', icon:'boom', rarity:'epic', scope:'today', name:'暴走火候',
     good:'今日暴击率 +35%、暴击倍率 +0.8', mods:{critRateBonus:0.35,critMultBonus:0.8} },
   { id:'ct_epicflow', icon:'cloud', rarity:'epic', scope:'today', name:'人潮契约',
@@ -3588,7 +3647,7 @@ const CONTRACTS = [
 const DEBUFFS = [
   { id:'db_pat1',   tier:1, name:'手脚变慢', desc:'客人耐心 −10%',        mods:{patienceMul:0.90} },
   { id:'db_stress1',tier:1, name:'心绪不宁', desc:'差评压力 ×1.5',        mods:{badStressMul:1.5} },
-  { id:'db_queue1', tier:1, name:'凳子少了', desc:'排队上限 −1',           mods:{maxCustBonus:-1} },
+  { id:'db_queue1', tier:1, name:'凳子少了', desc:'队伍少容纳 1 人',           mods:{maxCustBonus:-1} },
   { id:'db_gap1',   tier:1, name:'招牌蒙尘', desc:'来客间隔 ×1.15',        mods:{spawnGapMul:1.15} },
   { id:'db_pat2',   tier:2, name:'客人急躁', desc:'客人耐心 −20%',         mods:{patienceMul:0.80} },
   { id:'db_crit2',  tier:2, name:'火候不稳', desc:'暴击率 −15%',           mods:{critRateBonus:-0.15} },
@@ -3596,7 +3655,7 @@ const DEBUFFS = [
   { id:'db_stress2',tier:2, name:'压力上头', desc:'差评压力 ×2，立刻 +2 压力', mods:{badStressMul:2}, onPick:{stress:2} },
   { id:'db_pat3',   tier:3, name:'人潮不耐', desc:'客人耐心 −30%',         mods:{patienceMul:0.70} },
   { id:'db_price3', tier:3, name:'原料涨价', desc:'每单售价 −2 元',        mods:{priceBonus:-2} },
-  { id:'db_burn3',  tier:3, name:'炉火失控', desc:'烤速 −20%、差评压力 ×2', mods:{grillTimeMul:1.2, badStressMul:2} },
+  { id:'db_burn3',  tier:3, name:'炉火失控', desc:'烤熟用时增加 20%，差评压力翻倍', mods:{grillTimeMul:1.2, badStressMul:2} },
   { id:'db_vip3',   tier:3, name:'熟客流失', desc:'流失压力 ×3，立刻 +4 压力', mods:{leaveStressMul:3}, onPick:{stress:4} },
 ];
 
@@ -3606,12 +3665,12 @@ const DEBUFFS = [
 const DAY_EVENTS = [
   ...DEBUFFS.map(d=>({id:'ev_'+d.id, name:d.name, desc:d.desc, mods:d.mods})),
   {id:'ev_notip',  name:'钱包捂紧', desc:'今天没有小费（小费收益归零）',      mods:{tipMul:0}},
-  {id:'ev_burn',   name:'炉火偏旺', desc:'烤肠糊得更快（变焦时间 ×0.75）',   mods:{burntTimeMul:0.75}},
+  {id:'ev_burn',   name:'炉火偏旺', desc:'翻面截止和烤糊时间提前 25%',   mods:{burntTimeMul:0.75}},
   {id:'ev_sale',   name:'今日打折', desc:'每单售价 −2 元',                    mods:{priceBonus:-2}},
-  {id:'ev_stock',  name:'原料翻倍', desc:'进货价格 ×2',                       mods:{buyCostMul:2}},
+  {id:'ev_stock',  name:'进货涨价', desc:'进货价格 ×2',                       mods:{buyCostMul:2}},
   {id:'ev_slow',   name:'门前冷清', desc:'客流减少（来客间隔 ×1.3）',         mods:{spawnGapMul:1.3}},
   {id:'ev_stressup',name:'心浮气躁',desc:'差评 / 流失压力 ×1.6',              mods:{badStressMul:1.6,leaveStressMul:1.6}},
-  {id:'ev_grill',  name:'炭火不足', desc:'烤制速度 ×1.25',                    mods:{grillTimeMul:1.25}},
+  {id:'ev_grill',  name:'炭火不足', desc:'烤熟用时增加 25%',                    mods:{grillTimeMul:1.25}},
 ];
 function permanentContracts(){
   return S.buffs.map(id=>CONTRACTS.find(c=>c.id===id)).filter(c=>c&&c.scope==='forever');
@@ -3666,7 +3725,7 @@ const DECOS = [
    v33 定价：Lv.1 = 50 元 / Lv.2 = 120 元 / Lv.3 = 260 元（1 : 2.4 : 5.2），
    同一级内不再按属性强弱分价；与卡包重买 50-100-150-300-600 同量级竞争现金。 */
 const SHOP_ATTRS = [
-  { id:'grill',    name:'烤制速度', icon:'refresh' },
+  { id:'grill',    name:'烤熟用时', icon:'refresh' },
   { id:'price',    name:'售价',     icon:'coin' },
   { id:'tip',      name:'小费',     icon:'jar' },
   { id:'flow',     name:'客流',     icon:'sign' },
@@ -3678,41 +3737,41 @@ const SHOP_ATTRS = [
 ];
 const SHOP = [
   /* 烤制速度 —— 原「小风扇 +10%」与「隔热手套 +15%」不再同批出现 */
-  { id:'shop_fan',    attr:'grill', tier:1, icon:'refresh', name:'小风扇',     desc:'+10%', price:50, mods:{ grillTimeMul:0.90 } },
-  { id:'shop_glove',  attr:'grill', tier:2, icon:'refresh', name:'隔热手套',   desc:'+15%', price:120, mods:{ grillTimeMul:0.85 } },
-  { id:'shop_turbo',  attr:'grill', tier:3, icon:'refresh', name:'疾风烤炉',   desc:'+20%', price:260, mods:{ grillTimeMul:0.80 } },
+  { id:'shop_fan',    attr:'grill', tier:1, icon:'refresh', name:'小风扇',     desc:'烤熟用时少 10%', price:50, mods:{ grillTimeMul:0.90 } },
+  { id:'shop_glove',  attr:'grill', tier:2, icon:'refresh', name:'隔热手套',   desc:'烤熟用时少 15%', price:120, mods:{ grillTimeMul:0.85 } },
+  { id:'shop_turbo',  attr:'grill', tier:3, icon:'refresh', name:'疾风烤炉',   desc:'烤熟用时少 20%', price:260, mods:{ grillTimeMul:0.80 } },
   /* 售价 */
-  { id:'shop_tray',   attr:'price', tier:1, icon:'coin',    name:'小费托盘',   desc:'+1 元',   price:50, mods:{ priceBonus:1 } },
-  { id:'shop_sauce',  attr:'price', tier:2, icon:'coin',    name:'秘制调料',   desc:'+2 元',   price:120, mods:{ priceBonus:2 } },
-  { id:'shop_brush',  attr:'price', tier:3, icon:'coin',    name:'黄金酱刷',   desc:'+3 元',   price:260,mods:{ priceBonus:3 } },
+  { id:'shop_tray',   attr:'price', tier:1, icon:'coin',    name:'招牌托盘',   desc:'每份多卖 1 元',   price:50, mods:{ priceBonus:1 } },
+  { id:'shop_sauce',  attr:'price', tier:2, icon:'coin',    name:'秘制调料',   desc:'每份多卖 2 元',   price:120, mods:{ priceBonus:2 } },
+  { id:'shop_brush',  attr:'price', tier:3, icon:'coin',    name:'黄金酱刷',   desc:'每份多卖 3 元',   price:260,mods:{ priceBonus:3 } },
   /* 小费 */
-  { id:'shop_jar',    attr:'tip', tier:1, icon:'jar', name:'小费罐',   desc:'+1 元', price:50,  mods:{ tipBonus:1 } },
-  { id:'shop_jar2',   attr:'tip', tier:2, icon:'jar', name:'小费罐 2', desc:'+2 元', price:120,  mods:{ tipBonus:2 } },
-  { id:'shop_jar3',   attr:'tip', tier:3, icon:'jar', name:'小费罐 3', desc:'+3 元', price:260, mods:{ tipBonus:3 } },
+  { id:'shop_jar',    attr:'tip', tier:1, icon:'jar', name:'小费罐',   desc:'好评多收 1 元小费', price:50,  mods:{ tipBonus:1 } },
+  { id:'shop_jar2',   attr:'tip', tier:2, icon:'jar', name:'小费罐 2', desc:'好评多收 2 元小费', price:120,  mods:{ tipBonus:2 } },
+  { id:'shop_jar3',   attr:'tip', tier:3, icon:'jar', name:'小费罐 3', desc:'好评多收 3 元小费', price:260, mods:{ tipBonus:3 } },
   /* 客流 */
-  { id:'shop_bell',   attr:'flow', tier:1, icon:'sign', name:'招客铃',     desc:'间隔 -12%', price:50, mods:{ spawnGapMul:0.88 } },
-  { id:'shop_sign',   attr:'flow', tier:2, icon:'sign', name:'亮眼招牌',   desc:'间隔 -15%', price:120, mods:{ spawnGapMul:0.85 } },
-  { id:'shop_board',  attr:'flow', tier:3, icon:'sign', name:'霓虹广告牌', desc:'间隔 -18%', price:260, mods:{ spawnGapMul:0.82 } },
+  { id:'shop_bell',   attr:'flow', tier:1, icon:'sign', name:'招客铃',     desc:'来客间隔缩短 12%', price:50, mods:{ spawnGapMul:0.88 } },
+  { id:'shop_sign',   attr:'flow', tier:2, icon:'sign', name:'亮眼招牌',   desc:'来客间隔缩短 15%', price:120, mods:{ spawnGapMul:0.85 } },
+  { id:'shop_board',  attr:'flow', tier:3, icon:'sign', name:'霓虹广告牌', desc:'来客间隔缩短 18%', price:260, mods:{ spawnGapMul:0.82 } },
   /* 排队上限 */
-  { id:'shop_lantern',attr:'queue', tier:1, icon:'lamp', name:'霓虹彩灯',   desc:'+1 位', price:50, mods:{ maxCustBonus:1 } },
-  { id:'shop_strip',  attr:'queue', tier:2, icon:'lamp', name:'长排灯带',   desc:'+2 位', price:120, mods:{ maxCustBonus:2 } },
-  { id:'shop_fence',  attr:'queue', tier:3, icon:'lamp', name:'排队围栏',   desc:'+3 位', price:260, mods:{ maxCustBonus:3 } },
+  { id:'shop_lantern',attr:'queue', tier:1, icon:'lamp', name:'霓虹彩灯',   desc:'队伍多容纳 1 人', price:50, mods:{ maxCustBonus:1 } },
+  { id:'shop_strip',  attr:'queue', tier:2, icon:'lamp', name:'长排灯带',   desc:'队伍多容纳 2 人', price:120, mods:{ maxCustBonus:2 } },
+  { id:'shop_fence',  attr:'queue', tier:3, icon:'lamp', name:'排队围栏',   desc:'队伍多容纳 3 人', price:260, mods:{ maxCustBonus:3 } },
   /* 客人耐心 */
-  { id:'shop_stool',  attr:'patience', tier:1, icon:'chair', name:'等候小凳', desc:'+10%', price:50, mods:{ patienceMul:1.10 } },
-  { id:'shop_awning', attr:'patience', tier:2, icon:'chair', name:'遮阳棚',   desc:'+15%', price:120, mods:{ patienceMul:1.15 } },
-  { id:'shop_bench',  attr:'patience', tier:3, icon:'chair', name:'等候长椅', desc:'+22%', price:260, mods:{ patienceMul:1.22 } },
+  { id:'shop_stool',  attr:'patience', tier:1, icon:'chair', name:'等候小凳', desc:'顾客多等 10%', price:50, mods:{ patienceMul:1.10 } },
+  { id:'shop_awning', attr:'patience', tier:2, icon:'chair', name:'遮阳棚',   desc:'顾客多等 15%', price:120, mods:{ patienceMul:1.15 } },
+  { id:'shop_bench',  attr:'patience', tier:3, icon:'chair', name:'等候长椅', desc:'顾客多等 22%', price:260, mods:{ patienceMul:1.22 } },
   /* 出餐台（克制格数，避免备餐区挤爆） */
-  { id:'shop_plate',  attr:'ready', tier:1, icon:'plate', name:'备餐盘',     desc:'+1 格', price:50,  mods:{ maxReadyBonus:1 } },
-  { id:'shop_plate2', attr:'ready', tier:2, icon:'plate', name:'双层备餐盘', desc:'+1 格', price:120,  mods:{ maxReadyBonus:1 } },
-  { id:'shop_belt',   attr:'ready', tier:3, icon:'plate', name:'出餐传送带', desc:'+1 格', price:260, mods:{ maxReadyBonus:1 } },
+  { id:'shop_plate',  attr:'ready', tier:1, icon:'plate', name:'备餐盘',     desc:'出餐台多放 1 份熟食', price:50,  mods:{ maxReadyBonus:1 } },
+  { id:'shop_plate2', attr:'ready', tier:2, icon:'plate', name:'双层备餐盘', desc:'出餐台多放 1 份熟食', price:120,  mods:{ maxReadyBonus:1 } },
+  { id:'shop_belt',   attr:'ready', tier:3, icon:'plate', name:'出餐传送带', desc:'出餐台多放 1 份熟食', price:260, mods:{ maxReadyBonus:1 } },
   /* 暴击率 */
-  { id:'shop_hat',    attr:'crit', tier:1, icon:'hat', name:'幸运帽',   desc:'+6%',  price:50,  mods:{ critRateBonus:0.06 } },
-  { id:'shop_hat2',   attr:'crit', tier:2, icon:'hat', name:'幸运帽 2', desc:'+10%', price:120,  mods:{ critRateBonus:0.10 } },
-  { id:'shop_hat3',   attr:'crit', tier:3, icon:'hat', name:'幸运帽 3', desc:'+15%', price:260, mods:{ critRateBonus:0.15 } },
+  { id:'shop_hat',    attr:'crit', tier:1, icon:'hat', name:'幸运帽',   desc:'暴击率加 6 个百分点',  price:50,  mods:{ critRateBonus:0.06 } },
+  { id:'shop_hat2',   attr:'crit', tier:2, icon:'hat', name:'幸运帽 2', desc:'暴击率加 10 个百分点', price:120,  mods:{ critRateBonus:0.10 } },
+  { id:'shop_hat3',   attr:'crit', tier:3, icon:'hat', name:'幸运帽 3', desc:'暴击率加 15 个百分点', price:260, mods:{ critRateBonus:0.15 } },
   /* 差评压力 */
-  { id:'shop_thermo', attr:'stress', tier:1, icon:'thermo', name:'控温计',   desc:'-15%', price:50, mods:{ badStressMul:0.85 } },
-  { id:'shop_thermo2',attr:'stress', tier:2, icon:'thermo', name:'控温计 2', desc:'-30%', price:120, mods:{ badStressMul:0.70 } },
-  { id:'shop_thermo3',attr:'stress', tier:3, icon:'thermo', name:'控温计 3', desc:'-45%', price:260, mods:{ badStressMul:0.55 } },
+  { id:'shop_thermo', attr:'stress', tier:1, icon:'thermo', name:'控温计',   desc:'差评压力少 15%', price:50, mods:{ badStressMul:0.85 } },
+  { id:'shop_thermo2',attr:'stress', tier:2, icon:'thermo', name:'控温计 2', desc:'差评压力少 30%', price:120, mods:{ badStressMul:0.70 } },
+  { id:'shop_thermo3',attr:'stress', tier:3, icon:'thermo', name:'控温计 3', desc:'差评压力少 45%', price:260, mods:{ badStressMul:0.55 } },
 ];
 /* 增益卡 + 商店道具 + 恶魔契约统一查找表（按 id 取 mods）
    getStats 只认 ITEMS，因此契约的增益与代价自动并入数值派生，无需在结算处特判 */
@@ -3799,7 +3858,7 @@ function getStats(comparisonBuild,stage=flowStage()){
 const S = {
   cash: 50, rep: 0, day: 1,
   level: 1, maxLevel: 1,   // 当前难度 / 已解锁最高难度（两个难度均可直接选择）
-  shopUnlocked: false,     // 基础难度通关后解锁：用金币购置小窝布置与道具（跨周期保留）
+  shopUnlocked: false,     // 基础难度通关后解锁：用家园基金购置小窝布置与道具（跨周期保留）
   items: {relax:0},        // 已购道具：减压道具，使用一次 −5 压力（跨周期保留）
   inv: 3, sold: 0,
   income: 0, cost: 6, repDelta: 0,
@@ -4170,7 +4229,7 @@ function activeContract(){
   return (c && (c.day===undefined || c.day===S.day)) ? c : null;
 }
 function contractCurses(){
-  return S.contractCurses||[];   // 代价本周期叠加，不随天数过期
+  return S.contractCurses||[];   // 代价本轮累计，不随天数过期
 }
 function eventMods(){
   const c=activeContract();
@@ -4191,7 +4250,7 @@ function ensureDayEvent(){
 }
 function eventBubbleHTML(){
   const evs=activeEvents(), curses=contractCurses(), dc=activeContract();
-  let h='<h4>☁ 随机事件</h4>';
+  let h='<h4>'+ic('cloud','ic-sm')+' 随机事件</h4>';
   h+=evs.length ? evs.map(e=>`<div class="evt-item">${ic('cloud','ic-xs')}<span><b>${e.name}</b> · ${e.desc}</span></div>`).join('')
                 : '<div class="evt-empty">今日无特殊事件，安心出摊。</div>';
   if(dc){
@@ -4200,15 +4259,15 @@ function eventBubbleHTML(){
   }
   const perm=permanentContracts();
   if(perm.length){
-    h+='<h4 style="margin-top:9px">已签契约（本周期叠加）</h4>';
+    h+='<h4 style="margin-top:9px">已签契约（本轮累计）</h4>';
     h+=perm.map(c=>`<div class="evt-item">${ic('card','ic-xs')}<span><b>${c.name}</b> · ${c.good}</span></div>`).join('');
   }
   if(curses.length){
-    h+='<h4 style="margin-top:9px">契约代价（本周期叠加）</h4>';
+    h+='<h4 style="margin-top:9px">契约代价（本轮累计）</h4>';
     h+=curses.map(c=>`<div class="evt-item">${ic('angry','ic-xs')}<span><b>${c.name}</b> · ${c.desc}</span></div>`).join('');
   }
   const up=eventDays().filter(d=>d>S.day);
-  if((S.level||1)>=2) h+=`<div class="evt-foot">${up.length?`下一次随机事件：第 ${up[0]} 天`:'本周期随机事件已全部出现'}</div>`;
+  if((S.level||1)>=2) h+=`<div class="evt-foot">${up.length?`下一次随机事件：第 ${up[0]} 天`:'本轮不会再出现新事件'}</div>`;
   return h;
 }
 let _evtTimer=0;
@@ -5094,16 +5153,16 @@ function syncPause(){
   b.classList.toggle('paused',!!S.paused);
   b.setAttribute('aria-label',S.paused?'继续':'暂停');
   document.querySelector('.board').classList.toggle('is-paused',!!S.paused);
-  if(S.open) $('dayTag').textContent = S.paused ? '⏸ 暂停中' : '营业中';
+  if(S.open) $('dayTag').textContent = S.paused ? '暂停中' : '营业中';
 }
 function frozen(){
-  if(S.paused){ setMsg('⏸ 已暂停，点 ▶ 继续',''); return true; }
+  if(S.paused){ setMsg('已暂停，点继续营业',''); return true; }
   return false;
 }
 bindTap($('btnPause'),()=>{
   if(!S.open){ setMsg('开张后才能暂停',''); return; }
   S.paused=!S.paused;
-  setMsg(S.paused?'⏸ 已暂停':'▶ 继续营业', S.paused?'':'good');
+  setMsg(S.paused?'已暂停':'继续营业', S.paused?'':'good');
   syncPause(); saveGame();
 });
 
@@ -5513,12 +5572,10 @@ function renderSynergy(){
 }
 /* v19 抽卡视觉层：只负责卡面、撕包与动效，不写玩法状态 */
 let packOpened=false, revealTimer=null, flipTimers=[];
-const PK_SUIT=['','♣','♦','♠'];
 function pokerCardHTML(b,mode){
-  const rank=(PK_SUIT[b.tier||1]||'♣')+(b.tier||1), reveal=(mode==='reveal');
+  const reveal=(mode==='reveal');
   return `<div class="pk-inner">
-    <span class="pk-corner top">${rank}<i>${b.tag}</i></span>
-    <span class="pk-corner bot">${rank}</span>
+    <span class="pk-corner top">${b.tag}</span>
     <div class="pk-art">${ic(b.icon,'ic-lg')}</div>
     <div class="pk-name">${b.name}</div>
     <div class="pk-desc">${reveal?b.desc:explainCard(b)}</div>
@@ -5551,17 +5608,17 @@ function updateRepackBtn(){
   const price=repackPrice();
   b.style.visibility='';
   b.disabled=S.cash<price;
-  b.textContent=S.cash<price?`金币不足 · ¥${price}`:`重新买一包 · ¥${price}`;
+  b.textContent=S.cash<price?`现金不足 · ¥${price}`:`重新买一包 · ¥${price}`;
 }
 function buyRepack(){
   if(!packOpened) return;                    // 撕开后才知道要不要重买
   const price=repackPrice();
-  if(S.cash<price){ setMsg(`金币不够（需 ${price} 元）`,'bad'); return; }
+  if(S.cash<price){ setMsg(`现金不够（需 ${price} 元）`,'bad'); return; }
   S.cash-=price;
   S.repackCount=(S.repackCount||0)+1;
-  FX.spend(price,$('buffCoin'));            // -¥N 飘字 + 顶部金币跳变
+  FX.spend(price,$('buffCoin'));            // -¥N 飘字 + 顶部现金跳变
   S.buffPool=drawBuffPool();
-  renderHeader(); renderBuffs();            // 刷新金币数、换新一批牌、卡包复原
+  renderHeader(); renderBuffs();            // 刷新现金数、换新一批牌、卡包复原
   const coin=$('buffCoin');
   if(coin){ coin.classList.remove('hit'); void coin.offsetWidth; coin.classList.add('hit'); }
   setMsg(`重新买了一包（-${price} 元），再撕开看看～`,'good');
@@ -5619,7 +5676,7 @@ function showCardReveal(b,done){
 }
 bindTap($('cardPack'),tearPack);
 function renderBuffs(){
-  $('buffSub').innerHTML = `现金 <b id="buffCoin">${S.cash}</b> 元 · 点卡片预览效果`;
+  $('buffSub').innerHTML = `现金 <b id="buffCoin">${S.cash}</b> 元 · 点卡看效果，免费选一张`;
   if(!S.buffPool || !S.buffPool.length) S.buffPool=drawBuffPool();
   const pool=S.buffPool.map(id=>BUFFS.find(b=>b.id===id)).filter(Boolean);
   const box=$('buffCards'); box.innerHTML='';
@@ -5679,9 +5736,9 @@ function revealContractCards(){
 }
 function contractRisk(c){
   const worst=Math.max(0,...DEBUFFS.filter(d=>d.tier===RARITY[c.rarity].power).map(d=>d.onPick?.stress||0));
-  if(!worst)return '代价签后揭晓 · 持续至周期末';
+  if(!worst)return '签约时随机抽取一项代价';
   const {danger,pool}=listCosts(c);
-  return (danger?'⚠ '+danger+'/'+pool.length+' 经营失败 · ':'')+'压力最多 +'+worst+'（现 '+S.stress+'）';
+  return (danger?'风险 '+danger+'/'+pool.length+' 经营失败 · ':'')+'压力最多 +'+worst+'（现 '+S.stress+'）';
 }
 function renderGacha(){
   $('gachaCash').textContent=S.cash;
@@ -5700,12 +5757,12 @@ function renderGacha(){
     d.style.setProperty('--i',i);
     d.innerHTML=`<div class="b-icon">${ic(c.icon,'ic-b')}</div>
       <div class="c-body"><div class="b-name">${c.name} <span class="r-tag">${rr.name}</span></div>
-        <div class="c-good">${ic('star','ic-xs')} ${c.good.replaceAll('今日','下一晚')}</div>
-        <div class="c-price">${S.day===CFG.cycleDays-1?'第六晚结束时失效':c.scope==='today'?'仅下一晚有效':'持续至本周期结束'}</div>
+        <div class="c-good">${ic('star','ic-xs')} ${c.good.replaceAll('今日','').replace('（本轮）','')}</div>
+        <div class="c-price">${S.day===CFG.cycleDays-1?'第六晚结束时失效':c.scope==='today'?'仅下一晚生效':'下一晚起，持续到第六晚'}</div>
         <div class="c-bad c-unknown">${ic('angry','ic-xs')} ${contractRisk(c)}</div></div>
       <div class="ct-seal"><div class="ct-wax">?</div><small>契 约 未 启</small></div>`;
     const info=document.createElement('button');
-    info.className='scopeDetails';info.textContent='代价范围';
+    info.className='scopeDetails';info.textContent='查看代价';
     info.onclick=e=>{e.stopPropagation();riskDetails(c)};
     d.querySelector('.c-price').append(info);
     if(canSign) bindTap(d,()=>{
@@ -5834,14 +5891,14 @@ function previewPurchase(label,price,commit){
   $('expenseName').textContent=label
   $('expenseCash').textContent=cash+' 元  −  '+price+' 元'
   $('expenseBalance').textContent='买后余 '+balance+' 元'
-  $('expenseStock').textContent='可带到下晚　'+stock.map(s=>s.label+' × '+s.count).join(' · ')
+  $('expenseStock').textContent='下一晚可用　'+stock.map(s=>s.label+' × '+s.count).join(' · ')
   $('expenseBatch').textContent='最低进货　'+cheapest.label+' '+cheapest.qty+' 份 / '+cheapest.cost+' 元'+
     (peak>cheapest.cost?'\n可能涨至 '+peak+' 元':'')
   const gap=cheapest.cost-balance
   $('expenseTip').textContent={
-    empty:'主料已空，还差 '+gap+' 元才能进货。继续购买可能导致下晚开摊即破产。',
+    empty:'主料已用完。买下后还差 '+gap+' 元才能进货，下一晚可能无法开摊。',
     low:'还有 '+count+' 份可卖。补一批还差 '+gap+' 元，先卖余料再进货。',
-    event:'若遇原料翻倍，买一批还差 '+(peak-balance)+' 元。'+(count?'可先卖余料。':'目前没有余料。'),
+    event:'若进货价翻倍，买一批还差 '+(peak-balance)+' 元。'+(count?'可先卖余料。':'目前没有余料。'),
     safe:'已留够至少一批主料的进货钱。'
   }[risk]
   dialog.dataset.risk=risk
@@ -5895,7 +5952,7 @@ function renderShop(){
   const soldOut=S.shopBought>=CFG.shopLimit;
   const bought=S.shopPool.map(id=>SHOP.find(it=>it.id===id)).find(it=>it&&S.shopOwned.includes(it.id))
   const curse=S.contractCurses.at(-1)
-  $('shopNote').textContent=bought?'下晚起 · '+bought.name+' '+bought.desc:curse?'契约代价 · '+curse.name+' · '+curse.desc:'每晚限购一件'
+  $('shopNote').textContent=bought?'下一晚起 · '+bought.name+' '+bought.desc:curse?'契约代价 · '+curse.name+' · '+curse.desc:'每晚限购一件'
   const caption=$('btnShopSkip').querySelector('.button-caption')
   caption.dataset.dynamic='1'
   caption.textContent=(soldOut?'继续':'跳过')+' · '+(repCardCount(S.rep)>0?'拆卡包':'进入下一晚')
@@ -5906,8 +5963,8 @@ function renderShop(){
     d.className='build-card shop-card'+(owned?' owned':'');
     const a=SHOP_ATTRS.find(x=>x.id===it.attr)||{name:'',icon:it.icon};
     d.innerHTML=`<div class="b-main"><div class="b-icon">${ic(a.icon,'ic-b')} <span class="b-name">${it.name}</span><span class="shop-tier t${it.tier}">Lv.${it.tier}</span></div>
-      <div class="b-desc"><span class="shop-attr">${a.name}</span> · ${it.desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
-      <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'本局唯一':`${it.price} 元`}</span></button>`;
+      <div class="b-desc">${it.attr==='ready'&&getStats().maxReady>=CFG.maxReadyCap?'已满 7 盘，购买无额外效果':it.attr==='grill'&&isCakeMode()?'年糕节拍固定，购买不提速':it.desc}</div>${owned?'<div class="owned-tag">已购入，本轮限购一次</div>':''}</div>
+      <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'已生效':`${it.price} 元`}</span></button>`;
     const btn=d.querySelector('.shop-buy');
     if(afford) btn.onclick=()=>previewPurchase(it.name,it.price,()=>{
       if($('maskShop').classList.contains('show'))buyShop(it.id)
@@ -5964,7 +6021,7 @@ $('btnStart').addEventListener('click',()=>{
 function trafficFor(rep){return rep>=60?1.10:rep>=30?1.05:1;}
 function fillSettlement(){
   const discounted=S.receipts.filter(r=>r.type!=='原价');
-  $('discount').textContent='半价 '+discounted.filter(r=>r.type==='半价').length+' · 免单 '+discounted.filter(r=>r.type==='免单').length+' · 减免 '+discounted.reduce((sum,r)=>sum+r.due-r.paid,0)+' 元'+(S.day<CFG.cycleDays?' · 下晚客流 ×'+trafficFor(S.rep):'');
+  $('discount').textContent='半价 '+discounted.filter(r=>r.type==='半价').length+' · 免单 '+discounted.filter(r=>r.type==='免单').length+' · 减免 '+discounted.reduce((sum,r)=>sum+r.due-r.paid,0)+' 元'+(S.day<CFG.cycleDays?' · 下一晚客流 ×'+trafficFor(S.rep):'');
   const profit=S.income-S.cost;
   $('mIncome').textContent=S.income;
   $('mCost').textContent=S.cost;
@@ -5981,7 +6038,7 @@ function fillSettlement(){
   else if(profit>=0) comment='平稳收摊，明天再加把劲～';
   else comment='略有亏损，调整下节奏再来';
   $('mComment').textContent=comment;
-  $('btnCloseModal').textContent = S.day>=CFG.cycleDays ? '查看 6 日最终结算' : '挑选契约';
+  $('btnCloseModal').textContent = S.day>=CFG.cycleDays ? '查看六日手账' : '挑选契约';
   $('maskTitle').textContent='收 摊 啦 · 第 '+S.day+' 晚';
   tally(profit);
 }
@@ -6065,8 +6122,8 @@ function renderLevels(){
     box.appendChild(d);
   });
   $('levelSub').textContent=(S.shopUnlocked
-    ? '基础难度已通关 · 金币商店已解锁 · 进阶难度开局 100 元'
-    : '进阶难度开局 100 元 · 通关基础难度后解锁金币商店')
+    ? '基础难度已通关 · 减压道具铺已解锁 · 进阶难度开局 100 元'
+    : '进阶难度开局 100 元 · 通关基础难度后解锁减压道具铺')
     + ' · 年糕夜市：卡点翻 2 次，两拍全中才成';
 }
 function chooseLevel(id){
@@ -6085,7 +6142,7 @@ function chooseLevel(id){
   saveGame();
   applyDefaultBuild();
 }
-/* 通关条件：基础难度跑完 6 天 → 解锁金币商店（布置 + 道具），跨周期保留 */
+/* 通关条件：基础难度跑完 6 天 → 解锁减压道具铺（布置 + 道具），跨周期保留 */
 function unlockShop(){
   if((S.level||1)!==1 || S.shopUnlocked) return false;
   S.shopUnlocked=true;
@@ -6093,7 +6150,7 @@ function unlockShop(){
   return true;
 }
 function startNextLevel(){
-  openLevelPanel();   // 回到主界面：可花金币、也可直接选进阶难度
+  openLevelPanel();   // 回到主界面：可花家园基金、也可直接选进阶难度
 }
 
 function advanceDay(){
@@ -6142,7 +6199,7 @@ function resetDay(){
   $('dayTag').textContent=S.build?'待营业':'未营业';
   setMsg('新的一天！准备出摊～');
   if(_newEvent){
-    setMsg(`☁ 今日事件「${_newEvent.name}」：${_newEvent.desc}`,'bad');
+    setMsg(`今日事件「${_newEvent.name}」：${_newEvent.desc}`,'bad');
     $('evtCloud').classList.add('pulse');
     setTimeout(()=>$('evtCloud').classList.remove('pulse'),3200);
   }
@@ -6218,11 +6275,11 @@ function renderFinalReport(){
     el.className='journal-day'+(rec?'':' blank');
     el.style.animationDelay=(d*0.08)+'s';
     el.innerHTML = rec
-      ? `<div class="jd-head">DAY ${d}</div><div class="jd-profit">${rec.profit>=0?'+':''}${rec.profit} 元</div>
+      ? `<div class="jd-head">第 ${d} 晚</div><div class="jd-profit">${rec.profit>=0?'+':''}${rec.profit} 元</div>
          <div class="jd-rep">${reputationLine(rec)}</div>
          <div class="jd-line">营收 ${rec.income} · 进货 ${rec.cost}</div>
          <div class="jd-line">连击 ×${rec.combo} · 暴击 ${rec.crit}</div>`
-      : `<div class="jd-head">DAY ${d}</div><div class="jd-line">未营业</div>`;
+      : `<div class="jd-head">第 ${d} 晚</div><div class="jd-line">未营业</div>`;
     cal.appendChild(el);
   }
   let rank;
@@ -6242,17 +6299,17 @@ function openHome(){
   const caption=$('btnHomeClose').querySelector('.button-caption');
   caption.dataset.dynamic='true';
   caption.textContent=$('maskLevel').classList.contains('show')?'返回首页':
-    $('maskFinal').classList.contains('show')?'返回六日手账':$('mask').classList.contains('show')?'返回打烊结算':'回到摊位';
+    $('maskFinal').classList.contains('show')?'返回六日手账':'返回摊位';
   renderHome(); $('maskHome').classList.add('show'); enterHomeScene(); startLife(); saveGame(); }
-/* ================= 金币道具：减压道具 500 金币 / 使用一次 −5 压力 ================= */
+/* ================= 家园基金道具：减压道具 500 家园基金 / 使用一次 −5 压力 ================= */
 const RELAX_PRICE=500, RELAX_STRESS=5;
 function buyRelaxItem(){
-  if(!S.shopUnlocked){ setMsg('通关基础难度后解锁金币商店','bad'); return; }
-  if(S.homeFund<RELAX_PRICE){ setMsg(`金币不够（需 ${RELAX_PRICE}）`,'bad'); return; }
+  if(!S.shopUnlocked){ setMsg('通关基础难度后解锁减压道具铺','bad'); return; }
+  if(S.homeFund<RELAX_PRICE){ setMsg(`家园基金不够（需 ${RELAX_PRICE}）`,'bad'); return; }
   S.homeFund-=RELAX_PRICE;
   S.items.relax=(S.items.relax||0)+1;
   FX.spend(RELAX_PRICE); FX.sound('coin');
-  setMsg(`购入减压道具 ×1（${RELAX_PRICE} 金币）`,'good');
+  setMsg(`购入减压道具 ×1（${RELAX_PRICE} 基金）`,'good');
   renderHome(); renderMainMeta(); renderItemBar(); saveGame();
 }
 function renderItemBar(){
@@ -6263,7 +6320,7 @@ function renderItemBar(){
   b.parentElement.style.display=n||page?'':'none';
 }
 function useRelaxItem(){
-  if(!S.items || S.items.relax<=0){ setMsg('没有减压道具，通关基础难度后用金币购买','bad'); return; }
+  if(!S.items || S.items.relax<=0){ setMsg('没有减压道具，通关基础难度后用家园基金购买','bad'); return; }
   if(S.stress<=0){ setMsg('当前没有压力，先留着道具','bad'); return; }
   S.items.relax--;
   const before=S.stress;
@@ -6295,7 +6352,7 @@ function renderHome(){
   const canBuy=S.shopUnlocked && S.homeFund>=RELAX_PRICE;
   const it=document.createElement('div');
   it.className='decor-card'+(canBuy?'':' cant');
-  it.innerHTML=`<span class="dc-icon">${ic('tea','ic-lg')}</span>减压道具<br><b>${RELAX_PRICE} 金币 · 已有 ${S.items.relax||0}</b>`;
+  it.innerHTML=`<span class="dc-icon">${ic('tea','ic-lg')}</span>减压道具<br><b>${RELAX_PRICE} 基金 · 已有 ${S.items.relax||0}</b>`;
   it.title=`使用一次 −${RELAX_STRESS} 压力`;
   if(canBuy) it.onclick=()=>buyRelaxItem();
   is.appendChild(it);
@@ -6306,7 +6363,7 @@ function buyDecor(id){
   S.homeFund-=d.price;
   S.decor.push(id);
   FX.sound('spend');
-  setMsg(`小窝添了「${d.name}」（${d.price} 金币）`,'good');
+  setMsg(`小窝添了「${d.name}」（${d.price} 基金）`,'good');
   checkAchievements(); renderHome(); renderMainMeta(); saveGame();
 }
 $('btnHome').onclick=()=>{
@@ -6579,7 +6636,7 @@ function outdoor(){
   }
   if(visiting===2){
     const boat=document.createElement('span');
-    boat.className='paperBoat';boat.textContent='⛵';room.append(boat);
+    boat.className='paperBoat';boat.innerHTML=ic('boat','ic-sm');room.append(boat);
     boat.onanimationend=()=>boat.remove();tell('小船带着今天的心愿漂向对岸。');return;
   }
   pan.scrollLeft=pan.scrollWidth;S.life.rain=!S.life.rain;room.classList.toggle('rain',S.life.rain);rainSound();
@@ -6662,23 +6719,87 @@ function arrange(preferred){
 }
 function editMenu(){
   setHomeMode('edit')
-  const inventory=ownedFurniture().map(({name,piece})=>
-    [(piece===selected?'✓ ':'')+name,()=>{selected=piece;showRoom();editMenu();if(draft[piece])pan.scrollLeft=room.offsetWidth*draft[piece][0]/100-pan.clientWidth/2;}]);
-  options('lifeNav',inventory);
-  ownedFurniture().forEach(({name,piece},index)=>{
+  const items=ownedFurniture()
+  options('lifeNav',items.map(({name,piece})=>[name,()=>{
+    selected=piece
+    showRoom();editMenu()
+    if(draft[piece])focusPiece()
+  }]))
+  items.forEach(({name,piece},index)=>{
     const button=$('lifeNav').children[index]
+    const thumb=document.createElement('i')
+    paintPiece(thumb,piece)
+    button.prepend(thumb)
     button.setAttribute('aria-label',name)
     button.setAttribute('aria-pressed',String(piece===selected))
+    button.title=draft[piece]?'已摆放，点击定位':'已收纳，点击选择'
+    if(draft[piece])button.append(' ✓')
     if(piece===selected)button.scrollIntoView({block:'nearest',inline:'nearest'})
   })
-  tell(shopPiece(selected).name+' · '+placementHint(selected)+'，保存后生效。',[
-    ['收纳',()=>{undoRoom.push({...draft});delete draft[selected];showRoom();}],
-    ['撤销',()=>{if(undoRoom.length)draft=undoRoom.pop();showRoom();}],
-    ['取消',startLife],['保存布置',()=>{S.life.rooms[visiting]=draft;draft=null;rememberView();saveGame();startLife();}]]);
+  const placed=!!draft[selected],item=shopPiece(selected)
+  const hint=placed?'拖动家具或点空处移动':placementHint(selected)
+  tell(item.name+' · '+hint,[
+    ['收纳',()=>{undoRoom.push({...draft});delete draft[selected];showRoom();editMenu()}],
+    ['撤销',()=>{if(undoRoom.length)draft=undoRoom.pop();showRoom();editMenu();focusPiece()}],
+    ['取消',startLife],['保存布置',()=>{S.life.rooms[visiting]=draft;draft=null;rememberView();saveGame();startLife()}]])
+  $('choices').children[0].disabled=!placed
+  $('choices').children[1].disabled=!undoRoom.length
+  const moves=[['自动摆放',autoPlace]]
+  if(placed){
+    for(const [label,dx,dy] of [['←',-1,0],['→',1,0],['↑',0,-1],['↓',0,1]]){
+      if(dy&&item.mount==='ceiling')continue
+      moves.push([label,()=>{
+        const [x,y]=draft[selected]
+        placeAt(selected,roomPoint(x+dx,y+dy))
+        focusPiece(false)
+      }])
+    }
+  }
+  options('fineMove',moves)
+  for(const b of $('fineMove').children){
+    const dir={'←':'左','→':'右','↑':'上','↓':'下'}[b.textContent]
+    if(dir)b.setAttribute('aria-label','向'+dir+'微调')
+  }
+}
+function focusPiece(center=true){
+  if(!draft?.[selected])return
+  const x=room.offsetWidth*draft[selected][0]/100
+  if(center||x-pan.scrollLeft<30||x-pan.scrollLeft>pan.clientWidth-30)pan.scrollLeft=x-pan.clientWidth/2
+}
+function roomPoint(x,y,rect=room.getBoundingClientRect()){
+  return {clientX:rect.left+x*rect.width/100,clientY:rect.top+y*rect.height/100}
+}
+// Prefer a visible spot near the middle of the view. Never replace a neighbour.
+function autoPlace(){
+  const rect=room.getBoundingClientRect(),item=shopPiece(selected)
+  const center=100*(pan.scrollLeft+pan.clientWidth/2)/rect.width
+  const target=item.mount?32:81
+  // A tall cabinet can hide the whole table behind it even when the feet clear.
+  // Keep the full silhouettes apart for automatic placement. Rugs can go underneath.
+  const occupied=Object.entries(draft).filter(([key])=>{
+    const j=Number(key)
+    return j!==selected&&j!==4&&selected!==4&&
+      (shopPiece(j)?.mount||'floor')===(item.mount||'floor')
+  })
+  let best=null,score=Infinity
+  for(let x=1;x<100;x++){
+    if(occupied.some(([key,[other]])=>Math.abs(other-x)<(widthFor(Number(key))+widthFor(selected))/2+1))continue
+    for(let y=item.mount?12:60;y<=(item.mount?62:93);y+=item.mount==='ceiling'?100:1){
+      const distance=((x-center)*rect.width)**2+((y-target)*rect.height)**2
+      if(distance>=score)continue
+      const event=roomPoint(x,y,rect)
+      if(placement(selected,event,rect).error)continue
+      best=event;score=distance
+    }
+  }
+  if(!best){$('story').textContent='没找到无遮挡的空位，可以手动摆放或先收纳一件。';return}
+  placeAt(selected,best)
+  focusPiece()
+  $('story').textContent=item.name+'已放好，可用箭头微调，满意后点「保存布置」。'
 }
 // Preview and commit use the same anchor, surface and clearance checks.
-function placement(i,event){
-  const rect=room.getBoundingClientRect(),w=widthFor(i)
+function placement(i,event,rect=room.getBoundingClientRect()){
+  const w=widthFor(i)
   const x=Math.round((event.clientX-rect.left)*100/rect.width)
   const pointerY=Math.round((event.clientY-rect.top)*100/rect.height)
   const mount=shopPiece(i).mount
@@ -6736,7 +6857,8 @@ function placeAt(i,event){
   if(!draft||!ownedFurniture().some(item=>item.piece===i))return
   const {x,y,error}=placement(i,event)
   if(error){$('story').textContent=error+'，换个位置试试。';return}
-  undoRoom.push({...draft});draft[i]=[x,y];selected=i;showRoom();editMenu()
+  if(draft[i]?.[0]!==x||draft[i]?.[1]!==y)undoRoom.push({...draft})
+  draft[i]=[x,y];selected=i;showRoom();editMenu()
 }
 let panDrag=null;
 pan.addEventListener('pointerdown',e=>{
@@ -6767,6 +6889,9 @@ room.onpointermove=e=>{
   }
   const {i,x,y,b,dx,dy}=dragging
   if(Math.hypot(x-e.clientX,y-e.clientY)>6){
+    const edge=pan.getBoundingClientRect()
+    if(e.clientX<edge.left+24)pan.scrollLeft-=10
+    if(e.clientX>edge.right-24)pan.scrollLeft+=10
     b.style.opacity='.28'
     previewPosition(i,{clientX:e.clientX+dx,clientY:e.clientY+dy})
   }else{b.style.opacity='';clearPosition()}
@@ -6855,7 +6980,7 @@ function placementHint(i){
   switch(shopPiece(i).mount){
     case 'ceiling':return '点室内上方悬挂'
     case 'wall':return '点墙面挂起'
-    default:return '点地面摆放，拖动调整'
+    default:return '点地面摆放，或点「自动摆放」'
   }
 }
 function openFurnitureStore(){
@@ -6884,7 +7009,7 @@ function openFurnitureStore(){
         if(!owned)buyDecor(id)
         if(!S.decor.includes(id))return
         dlg.close();arrange(piece)
-        if(!draft[piece])$('story').textContent=name+'已收纳。'+placementHint(piece)+'，点「保存布置」完成。'
+        if(!draft[piece])$('story').textContent=name+' · '+placementHint(piece)
         else pan.scrollLeft=room.offsetWidth*draft[piece][0]/100-pan.clientWidth/2
       }
     }
@@ -7059,7 +7184,7 @@ const image=src=>{const a=new Image();a.src=src;return a}
 const bg=image('./assets/005-counter.png'),street=image('./assets/007-street.png')
 const cast=image('./assets/007-cast.png'),react=image('./assets/007-react.png')
 const served=image('./assets/served.png'),waiting=image('./assets/waiting.png')
-const icons={coin:image('./assets/ico-coin.png'),flip:image(ICO_SRC.flip),trash:image('./assets/ico-trash.png'),check:image('./assets/ico-check.png'),sauce:image('./assets/ico-tomato.png')}
+const icons={coin:image(ICO_SRC.coin),flip:image(ICO_SRC.flip),trash:image(ICO_SRC.trash),check:image(ICO_SRC.check),sauce:image(ICO_SRC.teriyaki)}
 const {sin,cos,PI,floor,abs,min,max}=Math,cl=x=>min(1,max(x,0)),ease=x=>cl(x)**2*(3-2*cl(x)),mix=(a,b,k)=>a+(b-a)*k
 const dark='#351b21',ink='#441f1e',paper='#fff0c8',gold='#ffce5c',mint='#a1f1bf',red='#ae3921',teal='#24665d'
 function group(x,y,s,r,f){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);f();g.restore()}
@@ -7325,8 +7450,16 @@ function grill(st){
  const urgent=S.slots.map((s,i)=>[i,s.kind==='ricecake'?cakeBeatWindow(s)[1]-s.progress:st.flipDeadline-s.progress])
    .filter(([i])=>S.slots[i].el.root.classList.contains('ready-flip')).sort((a,b)=>a[1]-b[1])
  S.slots.forEach((s,i)=>{
-   if(s.state==='empty')return
    layer('grill'+i,stoveX(i),359,()=>{
+   if(s.state==='empty'){
+     if(!S.open)return
+     const x=stoveX(i),y=359
+     dot(x,y+1,14,14,'#280e09dc')
+     dot(x,y,12,12,'#482016e6','#e9a551',1.5)
+     box(x-7,y-1.5,14,3,gold,1.5)
+     box(x-1.5,y-7,3,14,gold,1.5)
+     return
+   }
    const burnt=s.state==='burnt',done=s.state==='done',cake=s.kind==='ricecake',ask=s.confirmBurn||s.confirmDiscard
    const soon=s.el.root.classList.contains('ready-flip')
    const x=stoveX(i),y=364,age=T-(s.flippedAt??-20)
@@ -7676,7 +7809,7 @@ function nextForecast(){
    S.day=next;S.dayElapsed=0;S.traffic=trafficFor(S.rep)
    const start=getStats().spawnGap
    S.dayElapsed=(CFG.dayLength-1)/CFG.timeScale
-   return '下晚基础间隔 '+start.toFixed(1)+' → '+getStats().spawnGap.toFixed(1)+' 秒\n'+supplyAdvice()
+   return '下一晚来客间隔 '+start.toFixed(1)+' → '+getStats().spawnGap.toFixed(1)+' 秒\n'+supplyAdvice()
  }finally{Object.assign(S,prev)}
 }
 function listCosts(c){
@@ -7703,19 +7836,21 @@ $('riskBack').onclick=()=>$('costDetails').close()
 function explainCard(b){
  const s=synergyProgress().find(s=>s.tag===b.tag)
  const mods=b.mods,st=getStats()
- const pct=n=>Math.round(n*100)+'%'
  let value=b.desc
- if(mods.critRateBonus)value=pct(st.critRate)+' → '+pct(Math.min(.95,st.critRate+mods.critRateBonus))
- if(mods.critMultBonus)value='×'+st.critMult.toFixed(1)+' → ×'+(st.critMult+mods.critMultBonus).toFixed(1)
+ if(mods.maxReadyBonus){
+   if(st.maxReady>=CFG.maxReadyCap)value=value.replace(/出餐台可多放 1 份熟食|多放 1 盘/,'已满 7 盘')
+   else if(b.id==='ready')value='出餐台 '+st.maxReady+' 盘 → '+(st.maxReady+1)+' 盘'
+ }
+ if(mods.grillTimeMul&&isCakeMode())value=value.replace(/烤熟用时[^，]+(，翻面时间不变)?/,'年糕节拍不变')
  if(mods.stressReduce)value='压力 '+S.stress+' → '+Math.max(0,S.stress-mods.stressReduce)
- if(mods.priceBonus)value='单价 '+st.price+' → '+(st.price+mods.priceBonus)
- const suite=!s?'':s.have>=s.need?' · 已成套':s.have+1===s.need?' · 激活 '+s.name:' · '+s.tag+' '+s.have+'→'+(s.have+1)+'/'+s.need
+ if(mods.tipMul&&!st.tipBonus)value+='（需先获得小费）'
+ const suite=!s?'':s.have>=s.need?' · 已成套':s.have+1===s.need?' · 激活 '+s.name:'<small>套装 '+(s.have+1)+'/'+s.need+'</small>'
  return value+suite
 }
 function nextTip(reason){
  const rows=S.receipts
  const miss=rows.filter(r=>r.grade!=='good').length
- const tip=reason==='bankrupt'?'原料见底时先留下一批进货钱。':S.lost>=miss&&S.lost?'队伍开始变长时，提前烤两份原味。':miss?'先看队首纸签，再核对品类和辣度。':'下次签约前，先看即时压力上限。'
+ const tip=reason==='bankrupt'?'原料见底时先留下一批进货钱。':S.lost>=miss&&S.lost?'队伍开始变长时，提前烤两份原味。':miss?'先看队首纸签，再核对品类和辣度。':'下次签约前，先看代价会增加多少压力。'
  return '第 '+S.day+' 晚 · 错单 '+miss+' · 流失 '+S.lost+' · 压力 '+S.stress+'/'+CFG.stressMax+'。'+tip
 }
 // Derive the next opening with and without this card. Restore the live run synchronously.
@@ -7732,17 +7867,19 @@ function previewBuff(b){
    after=getStats()
  }finally{Object.assign(S,old)}
  $('previewName').textContent=b.name+' · '+b.tag
- $('previewEffect').textContent=b.desc+'（下晚开张，未计新随机事件）'
+ $('previewEffect').textContent=b.desc+'（下一晚开摊时，未计随机事件）'
  const lines=[]
  const round=v=>Number(v.toFixed(2))
  const changes=[
    ['单价',s=>isCakeMode()?s.cakePrice:s.price],
    ['单辣价',s=>Math.ceil((isCakeMode()?s.cakePrice:s.price)*(1+s.seasonPriceRate))],
-   ['备餐位',s=>s.maxReady],['耐心（秒）',s=>s.patience],['排队上限',s=>s.maxCust],
+   ['出餐台容量（盘）',s=>s.maxReady],['耐心（秒）',s=>s.patience],['排队上限',s=>s.maxCust],
    ['客流间隔（秒）',s=>s.spawnGap],['暴击率',s=>round(s.critRate*100)+'%'],
-   ['暴击倍率',s=>s.critMult],['好评小费',s=>s.tipBonus],['快速出餐小费',s=>s.quickTipBonus],
+   ['每单收入倍率',s=>s.payMul],['暴击倍率',s=>s.critMult],['好评小费',s=>s.tipBonus],['快速出餐小费',s=>s.quickTipBonus],
    ['差评压力',s=>Math.round(2*s.badStressMul)],['流失压力',s=>Math.round(s.leaveStressMul)]
  ]
+ if(isFishMode())changes.push(['鱼丸单价',s=>s.fishPrice])
+ if(b.mods.tipMul&&!after.tipBonus)lines.push('还没有基础小费，先获得小费罐等道具才会加钱')
  if(!isCakeMode())changes.push(['烤熟（秒）',s=>Math.max(s.flipStart,s.grillTime)])
  for(const [name,read] of changes){
    const show=value=>typeof value==='number'?round(value):value
@@ -7756,7 +7893,7 @@ function previewBuff(b){
  if(b.mods.critRateBonus&&after.critRate>=.95)lines.push('暴击率上限为 95%')
  $('previewDelta').textContent=lines.join('\n')||'当前数值没有变化'
  const req=(b.req||b.reqAny||[]).map(id=>BUFFS.find(v=>v.id===id)?.name).join('、')
- $('previewSuite').textContent=(!pair?'无套装':activates?'同时激活「'+pair.name+'」'+pair.desc:pair.have>=pair.need?'已成套 · '+pair.name:pair.name+'　'+pair.have+'/'+pair.need+' → '+(pair.have+1)+'/'+pair.need)+(req?' · 前置'+(b.reqAny?'任选其一':'')+'已满足 '+req:'')
+ $('previewSuite').textContent=(!pair?'无套装':activates?'同时激活「'+pair.name+'」'+pair.desc:pair.have>=pair.need?'已成套 · '+pair.name:pair.name+'　'+pair.have+'/'+pair.need+' → '+(pair.have+1)+'/'+pair.need)+(req?' · 已满足条件'+(b.reqAny?'之一':'')+' '+req:'')
  $('previewPick').onclick=()=>{dlg.close();chooseBuff(b.id)}
  dlg.showModal()
 }
