@@ -2641,7 +2641,6 @@ body #pickList button,body #pickCancel,body #stall #toolsDrawer #btnStockEntry,b
 body #pickList button{display:grid;justify-items:center;gap:6px;padding:12px 2px!important}
 body #pickList img{width:48px;height:48px;object-fit:contain}
 body #pickCancel,body #stockPanel #stockBack{margin-top:10px;width:100%;background:#285c50!important}
-body #stall #stockPanel .stock-item.unrelated{display:none!important}
 body #stall #stockPanel #stockBack{order:10;flex-basis:100%}
 body #stall #toolsDrawer #btnStockEntry{display:block!important;grid-column:1/-1;width:100%!important}
 body #btnStockEntry #stockBadge{display:none!important}
@@ -2707,6 +2706,86 @@ body #maskFinal .journal-day .jd-head{letter-spacing:0}
 #stall #simPanel .sim-table :is(td,th){padding:4px 2px;border-color:#cba377;color:#60391e}
 #stall #simPanel .sim-table td b{color:#166254}
 #stall #simPanel .sim-table th{background:#f6d79e}
+
+/* Continuous room scene. Only the HUD and the current object's actions stay on screen. */
+body.at-home #stall,body.at-home .mask:not(#maskHome){visibility:hidden!important}
+body #maskHome.show{position:fixed!important;inset:0!important;display:block!important;width:100%;height:100%;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;overflow:hidden;background:#271327!important;backdrop-filter:none;animation:enterRoom .42s ease-out}
+body #maskHome .home-modal,body #maskHome #nest{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#fff0cc;text-align:left}
+#maskHome .home-modal:before,#maskHome .home-modal:after{display:none!important}
+#maskHome #pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;border:0;border-radius:0;background:#422635}
+#pan::-webkit-scrollbar,#lifeNav::-webkit-scrollbar{display:none}
+#maskHome #room{width:max(100%,calc(100vh * var(--aspect) * .84));height:100%;background-repeat:no-repeat;transition:filter .45s ease}
+#maskHome #room.dim{filter:brightness(.68) saturate(.85) hue-rotate(-9deg)}
+#maskHome .lightDust{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(#200c1e7d,transparent 17%,transparent 72%,#2b100bb5),radial-gradient(ellipse at center,transparent 53%,#300c193d)}
+.lightDust i{position:absolute;top:51%;left:20%;border-radius:50%;width:3px;height:3px;background:#ffe7af;box-shadow:0 0 8px 2px #ffc36c;animation:homeDust 10s ease-in-out infinite;opacity:0}
+.lightDust i:nth-child(2){left:37%;top:68%;animation-delay:-7s}
+.lightDust i:nth-child(3){left:82%;top:33%;animation-delay:-2s}
+.lightDust i:nth-child(4){left:55%;top:50%;animation-delay:-5s}
+.lightDust i:nth-child(5){left:72%;top:80%;animation-delay:-8s}
+@keyframes homeDust{0%{transform:translate(0,0)}45%{opacity:.75}100%{transform:translate(30px,-110px);opacity:0}}
+@keyframes enterRoom{from{opacity:.3}to{opacity:1}}
+#maskHome .life-title,#maskHome #btnHomeClose{position:absolute!important;top:max(14px,env(safe-area-inset-top))!important;z-index:6;display:flex;align-items:center;gap:9px;width:auto!important;height:auto!important;border:1px solid #ffe8ac70!important;background:#301929df!important;box-shadow:0 3px 10px #30122045!important;font:700 14px/1.4 "Microsoft YaHei",sans-serif!important;color:#fff1ce!important;text-shadow:none!important;border-radius:16px!important;margin:0!important}
+#maskHome .life-title{left:14px;padding:7px 15px 7px 10px;pointer-events:none}
+#maskHome #btnHomeClose{right:14px;padding:10px 13px!important;min-height:42px!important;min-width:0!important}
+#maskHome #btnHomeClose:before{content:'‹';font:bold 22px/1 sans-serif}
+#maskHome #wallet{display:block;font-size:12px;color:#ffcf76;letter-spacing:.5px}
+#maskHome #address{color:#fff0ca;font-size:15px;letter-spacing:1px}
+.homeMoon{position:relative;display:block;width:27px;height:27px;border-radius:50%;box-shadow:inset 8px -5px 0 #ffda84;transform:rotate(-16deg)}
+.homeMoon:after{content:'✦';position:absolute;top:0;right:0;color:#ffdc8c;font-size:14px}
+#roomHud,#activity{position:absolute;z-index:5;left:50%;width:min(94%,476px);transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));text-align:center}
+#roomHud{pointer-events:none}
+#maskHome #lifeNav{pointer-events:auto;display:flex;gap:7px;justify-content:center;align-items:center;margin:0 auto}
+#maskHome #nest nav button,#maskHome #leaveActivity{flex:1 0 auto!important;min-height:42px!important;min-width:0!important;width:auto!important;height:auto!important;max-width:100%;font:700 14px/1.3 "Microsoft YaHei",sans-serif!important;letter-spacing:.5px;text-shadow:none!important;color:#fff2d5!important;background:#492336f2!important;border:1px solid #da9f64!important;border-radius:13px!important;box-shadow:0 3px #291526!important;padding:8px 10px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;margin:0!important}
+#maskHome #nest nav button:active,#maskHome #btnHomeClose:active{translate:0 2px}
+#maskHome #nest #lifeNav button.shop-entry,#maskHome #nest #choices button:last-child{background:#205851f5!important}
+#maskHome #lifeNav .ic{width:25px;height:25px;object-fit:contain}
+#roomGuide{font-size:12px;font-weight:bold;letter-spacing:.4px;color:#fff3d1;text-shadow:0 1px 3px #2c0b08,0 1px 8px #2c0b08}
+#cameraTrack{width:60%;height:26px;position:relative;margin:0 auto;pointer-events:auto;cursor:pointer}
+#cameraTrack:before,#cameraThumb,.pin{position:absolute;top:11px;left:0;height:4px;background:#2b1013a8;border-radius:6px}
+#cameraTrack:before{content:'';width:100%}
+#cameraThumb{background:#ffe1a6;box-shadow:0 0 6px #ffac42}
+#cameraTrack .pin{width:7px;height:7px;top:9px;transform:translateX(-50%);background:#ffe370;border:1px solid #61271e}
+#nest[data-mode="action"] #roomHud,#nest[data-mode="collection"] #roomHud,body #maskHome #leaveActivity[hidden],#maskHome [hidden],#collection:not([open]){display:none!important}
+#maskHome #activity,#maskHome #collection[open]{color:#53291f;background:linear-gradient(160deg,#fff3d4,#ffdfa7);border:2px solid #ab6635;border-radius:18px;box-shadow:0 4px #532023,0 10px 30px #270e2440;padding:13px;max-height:53%;overflow:auto;overscroll-behavior:contain}
+#maskHome #activity:before{content:attr(data-title);display:block;color:#8c4623;text-align:left;font-size:14px;font-weight:bold;margin:0 40px 8px 4px}
+#maskHome #leaveActivity{position:absolute;right:6px;top:5px;min-height:32px!important;width:32px!important;font-size:20px!important;background:#703e2c!important}
+#maskHome #story{color:#4d241b;font-size:14px;text-align:left;padding:7px;background:#fff8de99;white-space:pre-line}
+#maskHome #choices{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 1px}
+#maskHome #choices:empty,#maskHome #roomGuide:empty{display:none}
+#maskHome #collection[open]{position:absolute;z-index:8;top:12%;left:50%;width:min(94%,510px);transform:translateX(-50%);max-height:82%;box-shadow:0 0 0 100vmax #260a1c9c}
+#maskHome #collection summary{position:sticky;top:-13px;background:#ffedc6;z-index:4;text-align:right}
+#maskHome #collection h2{font-size:17px;text-align:center}
+#maskHome #room .furn{overflow:visible!important;animation:none!important;outline-offset:4px}
+#maskHome #room .furn.lit-stove{filter:drop-shadow(0 0 23px #ff9b23)}
+#maskHome #room .active-piece{z-index:111!important;filter:drop-shadow(0 0 10px #ffdc7d)}
+#maskHome #room .piece-mark{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);padding:5px 9px;background:#fff0c8;border:2px solid #774024;border-radius:18px;box-shadow:0 2px #471c1980,0 0 12px #ffcd7960;font:bold 13px/1.3 "Microsoft YaHei",sans-serif!important;letter-spacing:.3px;color:#562214!important;white-space:nowrap;text-shadow:none!important;animation:homeHint 3s ease-in-out infinite}
+.piece-mark:before{content:'✦';color:#ae491b;margin-right:4px}
+.piece-mark:after{content:'';width:8px;height:8px;position:absolute;bottom:-6px;left:calc(50% - 5px);background:#fff0c8;border:solid #774024;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#maskHome #room .piece-mark.under{bottom:auto;top:calc(100% + 9px)}
+#maskHome #room .under:after{bottom:auto;top:-6px;transform:rotate(225deg)}
+@keyframes homeHint{50%{translate:0 -3px}}
+#nest[data-mode="action"] .piece-mark{visibility:hidden}
+#maskHome #nest[data-mode="edit"] #roomHud,#maskHome #nest[data-mode="tour"] #roomHud{bottom:auto;top:max(78px,calc(env(safe-area-inset-top) + 60px))}
+#maskHome #nest:not([data-mode="idle"]) #lifeNav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
+#maskHome #nest:not([data-mode="idle"]) #lifeNav button{font-size:13px!important;padding:7px!important}
+#maskHome #nest[data-mode="edit"] #activity{bottom:10px;pointer-events:none;background:none;border:0;box-shadow:none;padding:0;overflow:visible}
+#maskHome #nest[data-mode="edit"] #activity:before,#maskHome #nest[data-mode="tour"] #activity:before{display:none}
+#maskHome #nest[data-mode="edit"] #story{font-size:12px;text-align:center;padding:5px;border-radius:9px;background:#30192be0;color:#ffe5af}
+#maskHome #nest[data-mode="edit"] #choices{pointer-events:auto;flex-wrap:nowrap}
+body #maskHome #nest[data-mode="edit"] #choices button{font-size:13px!important;padding:6px!important}
+#maskHome #nest[data-mode="tour"] #activity{max-height:34%}
+#furnitureStore .feature{font-weight:normal;font-size:12px;color:#975029}
+body #furnitureStore #goods button{grid-template-rows:54px auto auto auto}
+@media(max-height:500px){
+ #maskHome .life-title{padding:4px 10px}
+ #maskHome #nest:not([data-mode="idle"]) #roomHud{top:57px}
+ #maskHome #nest[data-mode="edit"] #activity{bottom:4px}
+ #maskHome #nest[data-mode="edit"] #choices{margin-top:2px}
+ #maskHome #room .piece-mark{font-size:11px!important;padding:3px 6px}
+ #maskHome #activity{max-height:65%}
+}
+@media(prefers-reduced-motion:reduce){#maskHome.show,#maskHome *{animation:none!important}}
+body.calm #maskHome.show,body.calm #maskHome *{animation:none!important}
 </style><body><div class="diary-sky"></div>
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <dialog id="pickFood" aria-labelledby="pickTitle">
@@ -3048,15 +3127,23 @@ body #maskFinal .journal-day .jd-head{letter-spacing:0}
   <div id="furnitureActions"><button id="leaveStore">回小窝</button><button id="buyPiece">购买</button></div>
 </dialog>
 <div class="mask" id="maskHome">
-  <div class="modal home-modal">
+  <div class="home-modal">
     <section id="nest">
-      <div class="life-title"><b id="address"></b><span id="wallet"></span></div>
+      <div class="life-title"><i class="homeMoon"></i><div><b id="address"></b><span id="wallet"></span></div></div>
       <div id="pan"><div id="room"></div></div>
-      <nav id="lifeNav"></nav>
-      <output id="story" aria-live="polite"></output>
-      <nav id="choices"></nav>
+      <div class="lightDust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="roomHud">
+        <div id="roomGuide"></div>
+        <div id="cameraTrack" aria-hidden="true"><i id="cameraThumb"></i></div>
+        <nav id="lifeNav"></nav>
+      </div>
+      <section id="activity">
+        <button id="leaveActivity" aria-label="收起互动">×</button>
+        <output id="story" aria-live="polite"></output>
+        <nav id="choices"></nav>
+      </section>
     </section>
-    <details id="collection"><summary>成就墙 · 道具铺</summary>
+    <details id="collection"><summary>收起成就墙与道具铺 ×</summary>
     <h2><img class="ic ic-sm" src="./assets/ico-house.png" alt=""> 我的小窝 · 成就墙</h2>
     <p class="build-sub" id="homeSub">金币来自每日盈利 ｜ 现有 <b id="homeFund">0</b> 金币</p>
     <div class="home-layout">
@@ -4133,27 +4220,45 @@ function renderEventBadge(){
   dot.textContent=n;
   if(!show) hideEventBubble();
 }
-function syncBuyPrices(){
-  const m=getStats().buyCostMul||1;
-  [['btnBuy',CFG.buyCost,'补肠'],['btnBuySpicy',CFG.spicyCost,'补辣椒'],['btnBuyKetchup',CFG.ketchupCost,'补孜然'],
-   ['btnBuyFish',CFG.fishCost,'补鱼丸'],['btnBuyTeriyaki',CFG.teriyakiCost,'补番茄酱'],
-   ['btnBuyCake',CFG.cakeCost,'补年糕']]
-    .forEach(([id,base,label])=>{
-      const c=Math.round(base*m), b=$(id), p=b.querySelector('.s-price');
-      if(p) p.textContent='¥'+c+' · '+(S.cash<c?'差'+(c-S.cash):'余'+(S.cash-c));
-      b.disabled=S.cash<c;
-      b.dataset.buyLabel=label;
-    });
-}
-/* ===== 补货系统：按钮直接显示余量，按余量分级配色；补货时飘小字 ===== */
+// Both the shelf and the advance order drawer use today's identical batch and price.
 const STOCK_DEFS=[
-  {btn:'btnBuyCake',    stock:'stockCake',      label:'补年糕', inv:()=>S.cakeInv,     qty:()=>CFG.cakeQty},
-  {btn:'btnBuy',        stock:'stockBuy',       label:'补肠',   inv:()=>S.inv,         qty:()=>CFG.buyQty},
-  {btn:'btnBuyFish',    stock:'stockFish',      label:'补鱼丸', inv:()=>S.fishInv,     qty:()=>CFG.fishQty},
-  {btn:'btnBuySpicy',   stock:'stockSpicy',     label:'补辣椒', inv:()=>S.spicyInv,    qty:()=>CFG.spicyQty},
-  {btn:'btnBuyKetchup', stock:'stockKetchup',   label:'补孜然', inv:()=>S.ketchupInv,  qty:()=>CFG.ketchupQty},
-  {btn:'btnBuyTeriyaki',stock:'stockTeriyaki',  label:'补番茄酱', inv:()=>S.teriyakiInv, qty:()=>CFG.teriyakiQty},
-];
+  ['btnBuyCake','stockCake','年糕','cake',()=>isCakeMode()],
+  ['btnBuy','stockBuy','烤肠','buy',()=>!isCakeMode()],
+  ['btnBuyFish','stockFish','鱼丸','fish',()=>isFishMode()],
+  ['btnBuySpicy','stockSpicy','辣椒','spicy',()=>true],
+  ['btnBuyKetchup','stockKetchup','孜然','ketchup',()=>S.day>=2],
+  ['btnBuyTeriyaki','stockTeriyaki','番茄酱','teriyaki',()=>isFishMode()]
+].map(([btn,stock,name,key,available])=>{
+  const prop=key==='buy'?'inv':key+'Inv'
+  return {btn,stock,name,label:'补'+name,available,prop,inv:()=>S[prop],
+    qty:()=>CFG[key+'Qty'],price:mul=>Math.round(CFG[key+'Cost']*mul)}
+})
+function syncBuyPrices(){
+  const mul=getStats().buyCostMul||1
+  for(const item of STOCK_DEFS){
+    const c=item.price(mul),b=$(item.btn)
+    b.querySelector('.s-price').textContent='¥'+c+' · '+(S.cash<c?'差'+(c-S.cash):'余'+(S.cash-c))
+    b.disabled=S.cash<c
+    b.dataset.cost=String(c)
+    b.dataset.buyLabel=item.label
+  }
+}
+function restock(id,anchor){
+  const item=STOCK_DEFS.find(d=>d.btn===id)
+  if(frozen()||!item?.available()||(anchor&&item.inv()>0))return
+  const cost=item.price(getStats().buyCostMul||1),qty=item.qty()
+  if(S.cash<cost){
+    const msg='补'+item.name+'还差 '+(cost-S.cash)+' 元'
+    setMsg(msg,'bad')
+    FX.floatText({x:innerWidth/2,y:innerHeight*.68},msg,'spend')
+    return
+  }
+  S.cash-=cost;S.cost+=cost;S[item.prop]+=qty
+  FX.spend(cost)
+  stockFloat(anchor||$(id),qty)
+  setMsg(item.name+' +'+qty+' · 进货 −'+cost+' 元')
+  renderHeader();saveGame()
+}
 function renderStock(){
   STOCK_DEFS.forEach(d=>{
     const b=$(d.btn), n=d.inv();
@@ -4938,13 +5043,11 @@ function tick(now){
   
 }
 
-// A sold-out button opens only its own batch. A manual order from the menu lists all.
-function toggleStockPanel(force,focus=''){
+// Advance orders remain available through the menu.
+function toggleStockPanel(force){
   const panel=$('stockPanel')
   const open=force??!panel.classList.contains('open')
   panel.classList.toggle('open',open)
-  panel.dataset.focus=open?focus:''
-  for(const el of panel.querySelectorAll('.stock-item'))el.classList.toggle('unrelated',!!(open&&focus&&focus!==el.id))
   if(open){
     toggleTools(false)
     renderStock()
@@ -4953,9 +5056,6 @@ function toggleStockPanel(force,focus=''){
 }
 bindTap($('btnStockEntry'),()=>toggleStockPanel(true))
 $('stockBack').onclick=()=>toggleStockPanel(false)
-$('stockPanel').addEventListener('click',e=>{
-  if($('stockPanel').dataset.focus&&e.target.closest('.stock-item')&&!S.paused)toggleStockPanel(false)
-})
 document.addEventListener('click',e=>{
   if(!$('stockPanel').classList.contains('open'))return
   if(e.target.closest('#stockPanel,#btnStockEntry,#productBar,.condiment-btn,#supplyBox,.slot,#pickFood'))return
@@ -5041,7 +5141,7 @@ function chooseForSlot(i){
   for(const key of kinds){
     const p=products[key],n=S[p.stock],button=document.createElement('button')
     button.dataset.kind=key
-    button.append($(p.button).querySelector('img').cloneNode(),p.label+' · '+(n>0?'剩 '+n:'补货'))
+    button.append($(p.button).querySelector('img').cloneNode(),p.label+' · '+(n>0?'剩 '+n:'补货 ¥'+$(p.buy).dataset.cost))
     button.onclick=e=>{
       e.stopPropagation()
       picker.close()
@@ -5058,7 +5158,7 @@ function placeProduct(k,target){
   if(!S.open){ setMsg('先点下方「开始营业」再上烤架～','bad'); return; }
   if(!menuKinds().includes(k))return;
   if(S[products[k].stock]<=0){
-    toggleStockPanel(true,products[k].buy);setMsg('库存用完了，点补货单确认采购','bad');return;
+    return restock(products[k].buy,$(products[k].button))
   }
   S.tool=k;
   const i=target??S.slots.findIndex(x=>x.state==='empty');
@@ -5086,7 +5186,7 @@ function renderProductBar(){
 }
 bindTap($('btnTeriyaki'),()=>{
   if(frozen()||!isFishMode())return;
-  if(S.teriyakiInv<=0)return toggleStockPanel(true,'btnBuyTeriyaki');
+  if(S.teriyakiInv<=0)return restock('btnBuyTeriyaki',$('btnTeriyaki'));
   S.condiment = S.condiment==='teriyaki' ? 'none' : 'teriyaki';
   S.condDose=1;
   if(S.condiment!=='none') S.trashing=false;
@@ -5128,7 +5228,7 @@ function renderCondiment(){
 }
 bindTap($('btnSpicy'),()=>{
   if(frozen())return;
-  if(S.spicyInv<=0)return toggleStockPanel(true,'btnBuySpicy');
+  if(S.spicyInv<=0)return restock('btnBuySpicy',$('btnSpicy'));
   if(S.condiment!=='spicy'){ S.condiment='spicy'; S.condDose=1; }
   else if((S.condDose||1)<CFG.maxSpicyDose) S.condDose++;
   else { S.condiment='none'; S.condDose=1; }
@@ -5141,7 +5241,7 @@ bindTap($('btnSpicy'),()=>{
 
 bindTap($('btnKetchup'),()=>{
   if(frozen()||S.day<2)return;
-  if(S.ketchupInv<=0)return toggleStockPanel(true,'btnBuyKetchup');
+  if(S.ketchupInv<=0)return restock('btnBuyKetchup',$('btnKetchup'));
   S.condiment = S.condiment==='ketchup' ? 'none' : 'ketchup';
   S.condDose=1;
   if(S.condiment!=='none'){ S.trashing=false; }
@@ -5158,40 +5258,7 @@ bindTap($('btnTrash'),()=>{
   setMsg(S.trashing?'请选择一份要丢弃的食物':'已退出丢弃模式');
 });
 
-bindTap($('btnBuy'),()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.buyCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补货','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.inv+=CFG.buyQty;
-  FX.spend(c, $('btnBuy'));
-  stockFloat($('btnBuy'),CFG.buyQty);
-  setMsg(`补肠 +${CFG.buyQty} 根，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-bindTap($('btnBuySpicy'),()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.spicyCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补辣椒','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.spicyInv+=CFG.spicyQty;
-  FX.spend(c, $('btnBuySpicy'));
-  stockFloat($('btnBuySpicy'),CFG.spicyQty);
-  setMsg(`补辣椒 +${CFG.spicyQty} 份，成本 ${c} 元`);
-  renderHeader(); renderCondiment(); saveGame();
-});
-bindTap($('btnBuyKetchup'),()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.ketchupCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补孜然','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.ketchupInv+=CFG.ketchupQty;
-  FX.spend(c, $('btnBuyKetchup'));
-  stockFloat($('btnBuyKetchup'),CFG.ketchupQty);
-  setMsg(`补孜然 +${CFG.ketchupQty} 份，成本 ${c} 元`);
-  renderHeader(); renderCondiment(); saveGame();
-});
-
+for(const item of STOCK_DEFS)bindTap($(item.btn),()=>restock(item.btn))
 
 // Compare the same seeded orders across builds without consuming live draws.
 function compareBuild(build,runs,useCap){
@@ -5290,7 +5357,7 @@ const TUT_STEPS=[
   {t:'slots',text:'亮金标翻面，亮绿标收盘'},
   {t:'btnSpicy',   text:'选调料后点餐盘，口味匹配会自动交付'},
   {t:'readySlots', text:'点餐盘交队首，点焦食两次可丢弃'},
-  {t:'productBar', text:'餐品和调料用完后，原位点补货'},
+  {t:'productBar', text:'餐品和调料用完后，点一下直接补货'},
 ];
 const CAKE_TUT_TEXT={btnStart:'点这里开张',supplyBox:'点空烤位上年糕',slots:'合圈时点年糕，两拍都要点',btnSpicy:'撒料加味',
   readySlots:'点年糕交付',productBar:'年糕用完后，原位点补货'};
@@ -5384,7 +5451,7 @@ function startShop(){
     return;
   }
   S.open=true;
-  if(S.life.bell&&S.fxOn){chime(S.life.bell[0]);setTimeout(()=>{if(S.open&&S.life.bell)chime(S.life.bell[1]);},220);}
+  if(S.life.bell&&S.fxOn&&S.life.rooms[S.life.house]?.[3]){chime(S.life.bell[0]);setTimeout(()=>{if(S.open&&S.life.bell)chime(S.life.bell[1]);},220);}
   S.paused=false; syncPause();
   S.dayElapsed=0;
   spawnTimer=Math.max(0,getStats().spawnGap*0.75);  // 首客约 1.7s 到，开局立刻有反馈
@@ -6168,40 +6235,7 @@ function openHome(){
   caption.dataset.dynamic='true';
   caption.textContent=$('maskLevel').classList.contains('show')?'返回首页':
     $('maskFinal').classList.contains('show')?'返回六日手账':$('mask').classList.contains('show')?'返回打烊结算':'回到摊位';
-  renderHome(); startLife(); $('maskHome').classList.add('show'); saveGame(); }
-bindTap($('btnBuyFish'),()=>{
-  if(frozen()) return;
-  if(!isFishMode()) return;
-  const c=Math.round(CFG.fishCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补鱼丸','bad'); return; }
-  S.cash-=c; S.cost+=c; S.fishInv+=CFG.fishQty;
-  FX.spend(c, $('btnBuyFish'));
-  stockFloat($('btnBuyFish'),CFG.fishQty);
-  setMsg(`补鱼丸 +${CFG.fishQty} 颗，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-bindTap($('btnBuyCake'),()=>{
-  if(frozen() || !isCakeMode()) return;
-  const c=Math.round(CFG.cakeCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补年糕','bad'); return; }
-  S.cash-=c; S.cost+=c; S.cakeInv+=CFG.cakeQty;
-  FX.spend(c, $('btnBuyCake'));
-  stockFloat($('btnBuyCake'),CFG.cakeQty);
-  setMsg(`补年糕 +${CFG.cakeQty} 片，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-bindTap($('btnBuyTeriyaki'),()=>{
-  if(frozen()) return;
-  if(!isFishMode()) return;
-  const c=Math.round(CFG.teriyakiCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补番茄酱','bad'); return; }
-  S.cash-=c; S.cost+=c; S.teriyakiInv+=CFG.teriyakiQty;
-  FX.spend(c, $('btnBuyTeriyaki'));
-  stockFloat($('btnBuyTeriyaki'),CFG.teriyakiQty);
-  setMsg(`补番茄酱 +${CFG.teriyakiQty} 份，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-
+  renderHome(); $('maskHome').classList.add('show'); enterHomeScene(); startLife(); saveGame(); }
 /* ================= 金币道具：减压道具 500 金币 / 使用一次 −5 压力 ================= */
 const RELAX_PRICE=500, RELAX_STRESS=5;
 function buyRelaxItem(){
@@ -6263,7 +6297,7 @@ function buyDecor(id){
   if(!d || S.decor.includes(id) || S.homeFund<d.price) return;
   S.homeFund-=d.price;
   S.decor.push(id);
-  FX.spend(d.price); FX.pickFlash(d);
+  FX.sound('spend');
   setMsg(`小窝添了「${d.name}」（${d.price} 金币）`,'good');
   checkAchievements(); renderHome(); renderMainMeta(); saveGame();
 }
@@ -6369,7 +6403,7 @@ let visiting=0,draft=null,selected=0,undoRoom=[],audioRoom,radio,stars=[];
 const room=$('room'),pan=$('pan');
 function rainSound(){
   if(rainSource){rainSource.stop();rainSource=null;}
-  if(page||document.hidden||!S.life.rain||visiting!==0||!S.fxOn||!window.AudioContext)return;
+  if(page||document.hidden||!S.life.rain||!positions()[6]||visiting!==0||!S.fxOn||!window.AudioContext)return;
   audioRoom ||= new AudioContext();
   audioRoom.resume();
   const data=audioRoom.createBuffer(1,audioRoom.sampleRate*3,audioRoom.sampleRate),a=data.getChannelData(0);
@@ -6405,6 +6439,7 @@ function options(id,items){
   }
 }
 function tell(line,items=[]){
+  $('activity').hidden=false;
   $('story').textContent=line;
   options('choices',items);
 }
@@ -6432,7 +6467,7 @@ function journal(){
   tell((h.lastFailure?'上回收摊 · '+h.lastFailure+'\n':'')+(h.note?h.note+'\n':'')+(h.stamps.length?'封面 · '+stamps[h.cover]+'　':'')+(h.display?'末班车票已装裱。':h.ticket?'手账里夹着一张司机留下的车票。':'')+
     (h.log.slice(0,6).map(n=>'\n第'+n.day+'晚　卖出 '+n.sold+' 份　暴击 '+n.crit+'　结余 '+n.profit).join('')||'第一晚打烊后，记下摊位的故事。'),
     [['写一句话',()=>writeLine('今天想记下什么？',h.note,60,value=>{h.note=value;journal();})],
-    ['星图',stargaze],['磁带',musicRoom],['营业单据',()=>ledger(0)],
+    ['营业单据',()=>ledger(0)],
     ...(h.ticket?[['票根',()=>tell('末班车司机 · '+(h.stamped?'已盖章 · ':'')+h.ticketLine+'\n第一次接到车票的那晚，路灯刚好亮起来。')]]:[]),
     ['每日小事',daily],['贴纸册',()=>tell('选一张贴纸做封面。',stamps.slice(0,h.stamps.length).map((s,i)=>[s,()=>{h.cover=i;saveGame();journal();}]))]]);
 }
@@ -6496,11 +6531,11 @@ function tea(){
     h.tea=drink;
     reward(drink+'泡好了。捧着杯子暖暖手。');
     options('choices',[['带去窗边',()=>{pan.scrollLeft=pan.scrollWidth;tell('端着'+drink+'，看一会儿夜色。');}],
-      [positions()[0]?'坐回沙发':'坐下来喝',()=>{
+      ...(positions()[0]?[['坐回沙发',()=>{
         const seat=positions()[0]
         if(seat)pan.scrollLeft=room.offsetWidth*seat[0]/100-pan.clientWidth/2
         tell('坐下来慢慢喝。')
-      }],
+      }]]:[]),
       ['记下配方',()=>{h.recipe=drink;saveGame();tell('配方卡收好了，下次可以直接冲泡。');}]]);
   }
   const menu=['桂花茶','热麦茶','薄荷茶'].map(t=>[t,()=>pour(t)]);
@@ -6512,14 +6547,8 @@ function tea(){
 function pet(){
   const h=S.life;
   const name=h.catName||'小猫';
-  let mat=room.querySelector('[data-piece="5"],.guest-cat');
-  if(!mat){
-    mat=document.createElement('button')
-    mat.className='furn guest-cat';mat.setAttribute('aria-label',name)
-    mat.style.cssText='left:50%;top:86%;width:8%;z-index:87'
-    paintPiece(mat,5);mat.onclick=pet;room.append(mat)
-  }
-  pan.scrollLeft=mat?mat.offsetLeft-pan.clientWidth/2:room.clientWidth*(visiting===2 ? .26 : .84)-pan.clientWidth/2;
+  const mat=room.querySelector('.active-piece')
+  if(!mat)return
   const greet=line=>{
     h.pets++;reward(name+line);
     if(!h.calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches)mat?.animate([{translate:'0 0'},{translate:'0 -12px'},{translate:'0 0'}],{duration:470});
@@ -6534,10 +6563,10 @@ function pet(){
   tell(name+(h.adopted?'睡醒了，正伸着懒腰。':h.pets?'靠过来了。':'竖起了耳朵。'),actions);
 }
 function outdoor(){
-  if(visiting===3){pan.scrollLeft=pan.scrollWidth;room.classList.toggle('zoomed');tell('望远镜对准了远处的灯火。',[['望向星空',stargaze],['放下镜筒',()=>{room.classList.remove('zoomed');lifeMenu();}]]);return;}
+  if(visiting===3){pan.scrollLeft=pan.scrollWidth;room.classList.toggle('zoomed');tell('夜色落在窗外，整座城市都亮起来了。',[['回到窗边',lifeMenu]]);return;}
   if(visiting===1){
     pan.scrollLeft=pan.scrollWidth;
-    tell('庭院的薄荷长出了新叶。',[['摘叶泡茶',()=>{S.life.tea='鲜薄荷茶';reward('薄荷的香气留在了指尖。');}],['看萤火虫',()=>{room.classList.toggle('fireflies');tell('草叶间闪着一盏盏小灯。');}]]);
+    room.classList.toggle('fireflies');tell('草叶间闪着一盏盏小灯。');return;
     return;
   }
   if(visiting===2){
@@ -6550,27 +6579,20 @@ function outdoor(){
 }
 function startLife(){
   visiting=S.life.house;draft=null;
-  $('collection').open=!!page;
-  showRoom();lifeMenu();rainSound();
-  requestAnimationFrame(()=>{
-    const focus=S.life.camera[visiting]??[.5,.29,.4,.38][visiting];
-    pan.scrollLeft=room.offsetWidth*focus-pan.clientWidth/2;
-  });
+  $('collection').open=false;
+  setHomeMode('idle');showRoom();lifeMenu();rainSound();
+  requestAnimationFrame(centerRoom);
 }
 function rememberView(){
   if(visiting===S.life.house&&room.offsetWidth&&!draft)
     S.life.camera[visiting]=(pan.scrollLeft+pan.clientWidth/2)/room.offsetWidth;
 }
-function endLife(){rememberView();quietRoom();draft=null;saveGame();}
-function lifeMenu(){
-  options('lifeNav',[['泡茶',tea],['陪猫',pet],['连星',stargaze],['电台',musicRoom],['手账',journal],
-    [houses[visiting][2],outdoor],['灯光',toggleLight],
-    ['家具店',openFurnitureStore,'shop-entry'],['布置',()=>arrange()],['搬家',()=>{rememberView();tour();}],['每日小事',daily]]);
-  tell(!S.decor.length?'新家还空着。出摊赚取家园基金，去家具店挑一件吧。':'左右拖动看看窗外。'+(S.life.tea?(positions()[1]?'桌上有一杯':'刚泡了一杯')+S.life.tea+'。':'今晚想做点什么？'));
-}
+function endLife(){rememberView();quietRoom();draft=null;restoreStage();saveGame();}
 function tour(){
+  setHomeMode('tour');
   quietRoom();
-  options('lifeNav',houses.map(([title],i)=>[title,()=>{visiting=i;showRoom();tour();}]));
+  showRoom();
+  options('lifeNav',houses.map(([title],i)=>[title,()=>{visiting=i;showRoom();centerRoom();tour();}]));
   const [name,cost]=houses[visiting],owned=S.life.owned.includes(visiting);
   const can=S.life.nights>=6&&S.homeFund>=cost;
   const confirmMove=()=>{
@@ -6597,54 +6619,50 @@ function showRoom(){
   const [name,,,ratio]=houses[visiting];
   $('address').textContent=name+(visiting!==S.life.house?' · 看房':'');
   room.dataset.house=visiting;
-  room.style.aspectRatio=ratio;
-  room.style.width='max(100%, min(39vh,360px) * '+ratio+')';
-  room.className=(S.life.lights[visiting]?'dim ':'')+(S.life.rain&&visiting===0?'rain ':'')+(draft?'arranging':'');
+  room.style.setProperty('--aspect',ratio);
+  room.className=(S.life.lights[visiting]&&(positions()[10]||positions()[22])?'dim ':'')+(S.life.rain&&visiting===0&&positions()[6]?'rain ':'')+(draft?'arranging':'');
   room.replaceChildren();
-  room.classList.toggle('warmLamp',!!positions()[10]);
-  if(positions()[10]){
+  room.classList.toggle('warmLamp',!!(positions()[10]||positions()[22]));
+  if(positions()[10]||positions()[22]){
     const glow=document.createElement('i')
     glow.className='lampGlow'
-    glow.style.setProperty('--lamp-x',positions()[10][0]+'%')
+    glow.style.setProperty('--lamp-x',(positions()[10]||positions()[22])[0]+'%')
     room.append(glow)
-  }
-  if(!draft&&visiting===S.life.house){
-    if(S.life.display){
-      const ticket=document.createElement('button');
-      ticket.className='bus-pass';ticket.textContent='末班车 · 06';ticket.onclick=journal;room.append(ticket);
-    }
-    for(const [x,y,act] of [[[50,28,stargaze]],[[30,43,stargaze]],[[41,28,stargaze]],[[48,26,stargaze]]][visiting]){
-      const hot=document.createElement('button');hot.className='spot';
-      hot.style.left=x+'%';hot.style.top=y+'%';hot.onclick=act;
-      hot.setAttribute('aria-label',new Map([[pet,'去找小猫'],[tea,'厨房冲饮'],[journal,'翻开日记'],[stargaze,'窗边观星'],[musicRoom,'打开电台']]).get(act));
-      room.append(hot);
-    }
   }
   for(const [k,[x,y]] of Object.entries(positions())){
     const i=Number(k),b=document.createElement('button');
-    const item=shopPiece(i);if(!item)continue;
+    const item=shopPiece(i);if(!item||!S.decor.includes(item.id))continue;
     const label=item.name;
     b.className='furn'+(draft&&selected===i?' chosen':'');
     b.dataset.piece=i;b.title=label;b.setAttribute('aria-label',label);
-    b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+widthFor(i)+'%;z-index:'+(i===4?1:y);
+    b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+widthFor(i)+'%;z-index:'+(i===4?1:Math.round(y));
     paintPiece(b,i)
+    if(!draft&&visiting===S.life.house&&$('nest').dataset.mode!=='tour')addActionMark(b,item)
     b.onclick=()=>{
       if(draft){selected=i;editMenu();showRoom();}
-      else if(visiting===S.life.house)(item.action||journal)();
+      else usePiece(b,item);
     };
     room.append(b);
   }
+  refreshTrack()
 }
 function arrange(preferred){
   if(!S.decor.length)return openFurnitureStore()
-  rememberView();
+  quietRoom();rememberView();
   draft=JSON.parse(JSON.stringify(positions()));selected=preferred??ownedFurniture()[0].piece;undoRoom=[];
   showRoom();editMenu();
 }
 function editMenu(){
+  setHomeMode('edit')
   const inventory=ownedFurniture().map(({name,piece})=>
     [(piece===selected?'✓ ':'')+name,()=>{selected=piece;showRoom();editMenu();if(draft[piece])pan.scrollLeft=room.offsetWidth*draft[piece][0]/100-pan.clientWidth/2;}]);
   options('lifeNav',inventory);
+  ownedFurniture().forEach(({name,piece},index)=>{
+    const button=$('lifeNav').children[index]
+    button.setAttribute('aria-label',name)
+    button.setAttribute('aria-pressed',String(piece===selected))
+    if(piece===selected)button.scrollIntoView({block:'nearest',inline:'nearest'})
+  })
   tell(shopPiece(selected).name+' · '+placementHint(selected)+'，保存后生效。',[
     ['收纳',()=>{undoRoom.push({...draft});delete draft[selected];showRoom();}],
     ['撤销',()=>{if(undoRoom.length)draft=undoRoom.pop();showRoom();}],
@@ -6757,20 +6775,33 @@ room.onpointerup=e=>{
   }
 }
 room.onclick=e=>{if(draft&&e.target===room)placeAt(selected,e);};
-$('collection').ontoggle=()=>{if(!page&&$('collection').open)$('collection').scrollIntoView({block:'nearest'});};
+$('collection').ontoggle=()=>{if(!$('collection').open&&$('nest').dataset.mode==='collection')lifeMenu()};
 
 // Stable placement keys preserve layouts from the original nine-piece atlas.
 // The same catalog drives the shop, placement inventory and room hit targets.
 const catalog=[
-  ['dc_sofa',0,()=>tell('靠在沙发上，今天辛苦啦。')],
-  ['table',1,journal],['dc_plant',2,tea],['radio',3,musicRoom],
-  ['rug',4,pet],['mat',5,pet],['bench',6,stargaze],['mint',7,tea],['basket',8,tea],
-  ['dc_lamp',10,toggleLight,0,8,'ceiling'],['dc_paint',12,journal,1,11,'wall'],
-  ['dc_bear',13,pet,2,7],['dc_shelf',14,journal,3,12],['dc_stove',15,tea,4,11],
-  ['dc_trophy',16,journal,5,11],['sink',17,tea,6,17],['kettle',18,tea,7,6],
-  ['scope',19,stargaze,8,11],['tree',20,pet,9,11],
-  ['spices',21,tea,10,13,'wall'],['lantern',22,toggleLight,11,8,'ceiling']
-].map(([id,piece,action,tile,width,mount])=>({...DECOS.find(d=>d.id===id),piece,action,tile,width,mount}))
+  ['dc_sofa',0,'歇一会',()=>tell('陷进软软的靠垫里，今天辛苦啦。')],
+  ['table',1,'手账',journal],
+  ['dc_plant',2,'浇水',()=>waterPlant('绿植')],
+  ['radio',3,'电台',musicRoom],
+  ['rug',4,'放松',()=>tell('坐在地毯上伸个懒腰，慢慢呼一口气。')],
+  ['mat',5,'陪猫',pet],
+  ['bench',6,'看风景',outdoor],
+  ['mint',7,'摘薄荷',pickMint],
+  ['basket',8,'野餐',()=>tell('把格子布铺好，留一块点心慢慢吃。')],
+  ['dc_lamp',10,'灯光',toggleLight,0,8,'ceiling'],
+  ['dc_paint',12,'赏画',()=>tell('画里的小摊也刚刚点灯。'),1,11,'wall'],
+  ['dc_bear',13,'抱一抱',()=>tell('把毛绒玩偶搂进怀里，暖烘烘的。'),2,7],
+  ['dc_shelf',14,'看配方',()=>tell(S.life.recipe?'配方卡 · '+S.life.recipe:'架上有张空卡，泡茶后可以记下配方。'),3,12],
+  ['dc_stove',15,'烤火',warmFire,4,11],
+  ['dc_trophy',16,'成就墙',openCollection,5,11],
+  ['sink',17,'洗杯子',()=>tell('水声哗啦，杯子洗干净了。'),6,17],
+  ['kettle',18,'泡茶',tea,7,6],
+  ['scope',19,'连星',stargaze,8,11],
+  ['tree',20,'陪猫',pet,9,11],
+  ['spices',21,'理调料',()=>tell('辣椒、孜然、番茄酱，瓶瓶罐罐摆齐了。'),10,13,'wall'],
+  ['lantern',22,'灯光',toggleLight,11,8,'ceiling']
+].map(([id,piece,verb,action,tile,width,mount])=>({...DECOS.find(d=>d.id===id),piece,verb,action,tile,width,mount}))
 function shopPiece(i){return catalog.find(d=>d.piece===i)}
 function ownedFurniture(){return catalog.filter(d=>S.decor.includes(d.id))}
 function migrateRoomInventory(data){
@@ -6794,6 +6825,7 @@ function toggleLight(){
   const dim=!S.life.lights[visiting]
   S.life.lights[visiting]=dim
   room.classList.toggle('dim',dim)
+  tell(dim?'灯光调暗了，晚安。':'屋子又亮起来了。')
   saveGame()
 }
 function paintPiece(node,i){
@@ -6829,12 +6861,15 @@ function openFurnitureStore(){
     const btn=document.createElement('button'),art=document.createElement('i'),amount=document.createElement('small')
     btn.dataset.id=id
     paintPiece(art,piece)
+    const feature=document.createElement('span')
+    feature.className='feature'
+    feature.textContent=verbFor(item)
     amount.textContent=owned?(positions()[piece]?'已摆放':'已收纳'):price+' 基金'
-    btn.append(art,name,amount)
+    btn.append(art,name,feature,amount)
     btn.onclick=()=>{
       for(const b of goods.children)b.setAttribute('aria-pressed',String(b===btn))
       const short=price-S.homeFund
-      $('purchaseLine').textContent=name+' · '+placementHint(piece)+(owned?'':short>0?' · 还差 '+short+' 基金':' · 购买后剩 '+(-short)+' 基金')
+      $('purchaseLine').textContent=name+' · '+verbFor(item)+' · '+placementHint(piece)+(owned?'':short>0?' · 还差 '+short+' 基金':' · 购买后剩 '+(-short)+' 基金')
       confirm.disabled=!owned&&short>0
       confirm.textContent=owned?'调整摆放':'购买并布置 · '+price
       confirm.onclick=()=>{
@@ -6851,6 +6886,130 @@ function openFurnitureStore(){
   goods.scrollTop=0
 }
 $('leaveStore').onclick=()=>$('furnitureStore').close()
+
+// The room replaces the stage while retaining the caller's settlement or menu.
+const nest=$('nest')
+const covered=[]
+function enterHomeScene(){
+  for(const node of document.body.children){
+    if(node.contains($('maskHome'))||node.contains($('furnitureStore'))||node.inert||node.tagName==='SCRIPT')continue
+    node.inert=true
+    covered.push(node)
+  }
+  document.body.classList.add('at-home')
+}
+function restoreStage(){
+  document.body.classList.remove('at-home')
+  for(const node of covered.splice(0))node.inert=false
+}
+function setHomeMode(mode){
+  nest.dataset.mode=mode
+  $('roomGuide').textContent=''
+  if(mode!=='action')delete $('activity').dataset.title
+  $('activity').hidden=mode==='idle'||mode==='collection'
+  $('leaveActivity').hidden=mode!=='action'
+}
+function verbFor(item){
+  if(item.piece===6)return ['阳台听雨','看萤火虫','放纸船','赏夜景'][visiting]
+  if(item.piece===16)return '成就与道具'
+  return item.verb
+}
+function centerRoom(){
+  if(!$('maskHome').classList.contains('show'))return
+  const x=S.life.camera[visiting]??[.5,.29,.4,.38][visiting]
+  pan.scrollLeft=room.offsetWidth*x-pan.clientWidth/2
+  refreshTrack()
+}
+function refreshTrack(){
+  if(!room.offsetWidth)return
+  const rail=$('cameraTrack')
+  rail.hidden=pan.scrollWidth<=pan.clientWidth+1
+  const thumb=$('cameraThumb')
+  thumb.style.width=100*pan.clientWidth/room.offsetWidth+'%'
+  thumb.style.left=100*pan.scrollLeft/room.offsetWidth+'%'
+  for(const dot of rail.querySelectorAll('i.pin'))dot.remove()
+  for(const [x] of Object.values(positions())){
+    const pin=document.createElement('i')
+    pin.className='pin';pin.style.left=x+'%'
+    rail.append(pin)
+  }
+}
+pan.addEventListener('scroll',()=>{
+  if(room.offsetWidth)$('cameraThumb').style.left=100*pan.scrollLeft/room.offsetWidth+'%'
+},{passive:true})
+new ResizeObserver(refreshTrack).observe(pan)
+$('cameraTrack').onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect()
+  pan.scrollLeft=room.offsetWidth*(e.clientX-r.left)/r.width-pan.clientWidth/2
+}
+function lifeMenu(){
+  setHomeMode('idle')
+  room.querySelector('.active-piece')?.classList.remove('active-piece')
+  room.classList.remove('zoomed','twinkle')
+  options('lifeNav',[['家具店',openFurnitureStore,'shop-entry'],['布置',()=>arrange()],['搬家',()=>{rememberView();tour();centerRoom()}]])
+  const icons=['basket','chair','house']
+  for(const [i,b] of Array.from($('lifeNav').children).entries()){
+    b.insertAdjacentHTML('afterbegin',ic(icons[i],'ic-sm'))
+  }
+  $('roomGuide').textContent=Object.keys(positions()).length?'左右拖动 · 点家具上的标记':S.decor.length?'点「布置」，把收藏的家具摆出来':'从家具店挑一件，开启家的第一件小事'
+  $('story').replaceChildren()
+  $('choices').replaceChildren()
+}
+function addActionMark(button,item){
+  const mark=document.createElement('span')
+  mark.className='piece-mark'+(item.mount==='ceiling'?' under':'')
+  mark.textContent=verbFor(item)
+  button.setAttribute('aria-label',item.name+' · '+mark.textContent)
+  button.append(mark)
+}
+function usePiece(button,item){
+  if(draft||visiting!==S.life.house||!positions()[item.piece]||!S.decor.includes(item.id)||
+    !['idle','action'].includes(nest.dataset.mode))return
+  room.querySelector('.active-piece')?.classList.remove('active-piece')
+  room.classList.remove('zoomed','twinkle')
+  button.classList.add('active-piece')
+  setHomeMode('action')
+  $('activity').dataset.title=item.name+' · '+verbFor(item)
+  item.action()
+}
+function waterPlant(name){
+  const pot=room.querySelector('.active-piece')
+  if(!S.life.calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    pot?.animate([{rotate:'0deg'},{rotate:'-4deg'},{rotate:'3deg'},{rotate:'0deg'}],{duration:570})
+  }
+  chime(2)
+  tell('给'+name+'浇了水，叶子舒展开来。')
+}
+function pickMint(){
+  tell('摘了两片薄荷，指尖还留着清香。',positions()[18]?[
+    ['用水壶泡茶',()=>{S.life.tea='鲜薄荷茶';reward('薄荷的香气留在了指尖。')}]
+  ]:[])
+}
+function warmFire(){
+  const on=room.querySelector('.active-piece').classList.toggle('lit-stove')
+  tell(on?'炉火亮了，靠近一点暖暖手。':'炉火慢慢熄灭了。')
+}
+function openCollection(){
+  setHomeMode('collection')
+  $('collection').open=true
+  $('collection').scrollTop=0
+}
+function leaveAction(){
+  if(nest.dataset.mode==='action'){
+    quietRoom()
+    lifeMenu()
+    rainSound()
+  }
+}
+$('leaveActivity').onclick=leaveAction
+pan.addEventListener('click',e=>{if(e.target===room)leaveAction()})
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
+  if($('collection').open)$('collection').open=false
+  else if(nest.dataset.mode==='action')leaveAction()
+  else if(draft||nest.dataset.mode==='tour')startLife()
+  else $('btnHomeClose').click()
+})
 
 // Dialogue has its own random stream so cosmetic choices never reroll food or rewards.
 const streetVoices=(()=>{
@@ -7218,7 +7377,8 @@ function shelf(){
    const lock=key==='ketchup'&&S.day<2
    const out=!lock&&S[key+'Inv']<=0
    tag(name+(lock?' · 明晚':out?' 补货':' '+S[key+'Inv']),x,470-(sel?5:0),fm?73:84,21,out?teal:sel?gold:paper,out?paper:lock?'#91674d':ink,12)
-   if(sel)ic('check',x,432,29)
+   if(out)tag('¥'+$(['btnBuySpicy','btnBuyKetchup','btnBuyTeriyaki'][i]).dataset.cost,x,421,39,17,ink,paper,11)
+   else if(sel)ic('check',x,432,29)
    })
  }
 }
@@ -7330,7 +7490,7 @@ function bottom(active){
      tag('',129,621,244,32,n?'#743420':teal)
      food(39,619,.43,.24,2,'',isCakeMode()?'cake':'')
      txt(isCakeMode()?'年糕':'烤肠',82,621,15,paper)
-     txt(n?'剩 '+n:'已售罄',148,621,13,gold)
+     txt(n?'剩 '+n:'¥'+$(isCakeMode()?'btnBuyCake':'btnBuy').dataset.cost,148,621,13,gold)
      tag(n?'＋':'补货',217,621,52,24,n?red:paper,n?paper:teal,14)
    })
    layer('btnTools',307,620,()=>{tag('菜单',307,622,83,29,'#673a2a')})
@@ -7341,7 +7501,7 @@ function bottom(active){
      wood(x-85,586,170,47)
      box(x-80,590,160,39,!stock?'#594741':want?'#fff0bb':'#572619',4,want?gold:ink,2)
      food(x-56,607,.52,.25,2,'',i?'fish':'')
-     txt((i?'鱼丸':'烤肠')+(stock?'  '+stock:''),x-9,609,16,want&&stock?ink:paper)
+     txt((i?'鱼丸':'烤肠')+(stock?'  '+stock:' ¥'+$(i?'btnBuyFish':'btnBuy').dataset.cost),x-9,609,stock?16:14,want&&stock?ink:paper)
      tag(stock?'＋':'补货',x+53,609,40,26,stock?red:teal,paper,14)
      })
    }
@@ -7493,7 +7653,7 @@ $('lampOffer').onclick=()=>{
  $('lampOffer').hidden=true
  $('fundChange').textContent='现有 '+S.homeFund
  openHome()
- tell('暖光吊灯亮了。家园基金 −30，营业现金不变。')
+ $('roomGuide').textContent='暖光吊灯亮了 · 家园基金 −30'
 }
 function nextForecast(){
  // Snapshot before tomorrow's random event, shop and contract.
@@ -7617,7 +7777,7 @@ function sample(name){
   FX.setSound(false)
   if(name==='P01_首页与难度')return
   if(name==='P22_家具店'){S.homeFund=80;openHome();openFurnitureStore();return}
-  if(name==='P03_小窝与成就'){S.life.house=2;openHome();return}
+  if(name==='P03_小窝与成就'){S.life.house=0;S.decor=['table','radio','dc_lamp','mat'];S.life.rooms[0]={1:[50,86],3:[40,76],5:[59,92],10:[50,21]};openHome();return}
   if(name!=='P04_新手引导')memory[TUT_KEY]='1'
   chooseLevel(name==='P23_烤位选餐'||name==='P10_随机事件'||name==='P05_营业_鱼丸'||name==='P07_补货_烤肠与鱼丸'?2:name==='P06_营业_年糕'||name==='P08_补货_年糕'?3:1)
   if(name==='P04_新手引导')return
