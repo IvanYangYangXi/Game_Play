@@ -2525,7 +2525,6 @@ body #maskLevel #btnMainHome,body #maskLevel .main-title,body #maskGacha #gachaC
 body #maskGacha #gachaCards button.scopeDetails{min-height:26px!important;height:26px!important;line-height:16px!important;max-width:65px!important;border-radius:4px!important;font-weight:500!important;box-shadow:none!important}
 body #maskGacha #gachaCards .c-price{background:none!important;border:0!important;padding:0!important}
 body #maskGacha #gachaCards .c-unknown{background:#f2c890!important;border:0!important;box-shadow:none!important;color:#853a1e!important}
-body #mask .fund-row #afterHome{width:auto!important;padding:5px!important}
 body #mask #btnCloseModal{display:block;width:100%!important}
 body #mask .paper-ticket #lampOffer{width:100%!important}
 body #mask #lampOffer:disabled{color:#fff0cf!important;opacity:1;background:#7a5537!important}
@@ -2840,6 +2839,95 @@ body #maskHome #nest:not([data-mode="edit"]) #fineMove,body #maskHome #nest #fin
 #maskHome #nest[data-mode="action"] #activity{bottom:auto;top:max(78px,calc(env(safe-area-inset-top) + 62px));max-height:36%}
 #maskHome #nest[data-mode="action"] #activity:has(.stars){max-height:70%}
 @media(max-height:520px){#maskHome #nest[data-mode="action"] #activity{top:56px;max-height:54%}}
+
+/* The next night is an explicit choice. Resting stays available below it. */
+body #mask .paper-ticket .fund-row{display:flex;align-items:center;justify-content:center;gap:7px;margin:5px auto 2px;padding:4px;background:#f1cb8e;border-radius:4px}
+body #mask .paper-ticket #btnCloseModal,body #mask .paper-ticket #afterHome{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;width:100%!important;
+  min-height:46px;padding:6px!important;font:800 16px/1.3 "Microsoft YaHei",sans-serif!important}
+#mask #btnCloseModal small{font:normal 12px/1.3 "Microsoft YaHei",sans-serif;color:#fff1c5}
+body #mask .paper-ticket #afterHome{background:linear-gradient(115deg,#412135,#623341)!important;color:#ffebbe!important;position:relative;margin-top:8px;flex-direction:row;gap:10px}
+#afterHome:before{content:'';width:15px;height:15px;box-shadow:-5px 4px 0 0 #ffd16d;border-radius:50%;margin:-6px 0 0 4px;transform:rotate(-18deg)}
+#afterHome:after{content:'✦';color:#ffd16d;font-size:12px}
+body #mask .paper-ticket #lampOffer{font-size:12px!important;margin:2px auto!important;min-height:26px;padding:3px!important}
+@media(max-height:740px){
+ body #mask .paper-ticket :is(#soldLine,#gradeLine,#cashSummary,#nextForecast,#discount){margin:2px auto!important}
+ body #mask .paper-ticket .lines>div{padding:1px 0}
+ body #mask .paper-ticket .canvas-awning{height:22px}
+ body #mask .paper-ticket #afterHome{min-height:38px}
+}
+
+#journey{position:fixed;inset:0;margin:auto;box-sizing:border-box;border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden;background:#301c30;color:#fff1ca;cursor:pointer;touch-action:manipulation;animation:crossStreet 2.2s linear both;--dir:1}
+#journey.marketward{--dir:-1}
+#journey::backdrop{background:transparent}
+#journey .walkStreet,#journey .dusk,#journey .nearLights{position:absolute;inset:0;pointer-events:none}
+#journey .walkStreet{inset:0 -23%;background:url(./assets/007-street.png) center/100% 100%;animation:passing 2.2s linear both;image-rendering:pixelated}
+@media(max-aspect-ratio:1/2){#journey .walkStreet{inset:0 -34%}}
+#journey.homeward .walkStreet{filter:brightness(.91) hue-rotate(-6deg)}
+#journey .dusk{background:linear-gradient(#1c1127bd,#46223933 40%,transparent 62%,#251528e6),radial-gradient(ellipse at 65% 60%,#ffc36844,transparent 45%)}
+#journey .routeCaption{position:absolute;top:25%;width:100%;text-align:center;text-shadow:0 2px 2px #240c1b,0 0 15px #361127;animation:tripTitle 2.2s both}
+#journey small,#journey strong{display:block}
+#journey small{color:#ffe2a3;font-size:14px;letter-spacing:2px}
+#journey strong{font-size:clamp(22px,6vw,32px);letter-spacing:2px;margin-top:5px}
+#journey .walker{position:absolute;top:83%;height:29%;aspect-ratio:88/114;left:50%;translate:-50% -100%;animation:walkAcross 2.2s ease-in-out both;transform-origin:50% 100%}
+#journey canvas{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 5px 3px #3e181664)}
+#journey .nearLights{animation:passing 2.2s linear both;inset:0 -75%}
+#journey .nearLights i{position:absolute;left:26%;top:-3%;width:47px;height:70px;border-radius:45%;background:repeating-linear-gradient(#70251133 0 2px,transparent 2px 8px),radial-gradient(#fffba5,#ff981b 50%,#aa311a);border-block:6px solid #521e16;box-shadow:0 0 42px #ff9d26;filter:blur(1px)}
+#journey .nearLights i:nth-child(2){left:50%;top:-4%}
+#journey .nearLights i:nth-child(3){left:76%;top:-1%}
+#journey button{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:13px;color:#ffeaca!important;background:#2713228c!important;box-shadow:none!important;border:1px solid #ffc97c70!important;padding:7px 18px;min-width:100px}
+@keyframes crossStreet{0%,100%{opacity:0}10%,84%{opacity:1}}
+@keyframes passing{from{transform:translateX(calc(var(--dir)*11%))}to{transform:translateX(calc(var(--dir)*-11%))}}
+@keyframes walkAcross{from{transform:translateX(calc(var(--dir)*-25vw)) scale(.77)}85%,100%{transform:translateX(calc(var(--dir)*17vw)) scale(1.03)}}
+@keyframes tripTitle{0%{opacity:0;transform:translateY(10px)}20%,84%{opacity:1;transform:none}100%{opacity:0}}
+
+@media(max-height:610px){
+ body #mask .paper-ticket .lines>div{padding:0;font-size:12px}
+ body #mask .paper-ticket #mProfit{font-size:22px}
+ body #mask .paper-ticket #maskTitle{margin-bottom:2px!important}
+ body #mask .paper-ticket .fund-row{padding:1px;margin:1px auto}
+ body #mask .paper-ticket #btnCloseModal{padding:3px!important}
+ body #mask .paper-ticket #nightBill{font-size:11px}
+ body #mask .paper-ticket #receiptSeal{font-size:11px;padding:0 5px}
+ body #mask .paper-ticket #btnCloseModal small{font-size:11px}
+ body #mask .paper-ticket #afterHome{margin-top:4px;padding:4px!important;min-height:34px}
+}
+
+body #maskHome #nest[data-mode="idle"] #lifeNav button{display:flex;align-items:center;flex-direction:column;gap:3px;min-width:0;flex:1;padding:6px 2px!important;font-size:14px!important}
+#nightBill{font-size:12px;line-height:1.45;text-align:center;color:#88351b}
+#lane{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(#24112294,#29122c18 43%,#281323ed 87%),url(./assets/007-street.png) center/cover;color:#fff1c6;text-align:center;font:600 14px/1.5 "Microsoft YaHei",sans-serif;overflow:auto}
+#lane main{box-sizing:border-box;margin:auto;width:min(96%,470px);min-height:100%;padding:max(12px,env(safe-area-inset-top)) 6px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-evenly;gap:8px}
+#lane header,#lane footer,#lane section{position:static;display:block;background:none;border:0;padding:0;margin:0;height:auto;width:auto;box-shadow:none}
+#lane .laneHead{display:flex;justify-content:space-between;align-items:center;color:#ffd892;text-shadow:0 1px 3px #210816}
+#lane .laneHead b{font-size:23px;letter-spacing:3px}
+body #lane #laneBack{flex:none;width:auto!important;font-size:14px!important;padding:6px 15px!important;background:#381d29ed!important;border:1px solid #efc08a!important;box-shadow:0 3px #261122!important;color:#ffe8bb!important;border-radius:15px}
+body #lane #laneNote.news{background:#ffedc7;color:#512116;border:3px double #713c21;box-shadow:0 4px 8px #26112288;font:700 14px/1.5 serif}
+@media(prefers-reduced-motion:no-preference){#laneNote.pop{animation:readNote .26s ease-out}}
+@keyframes readNote{from{transform:translateY(10px) scale(.94);opacity:.5}to{transform:none;opacity:1}}
+#laneStops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body #lane #laneStops button{display:flex;align-items:center;flex-direction:column;justify-content:end;min-height:0;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;white-space:normal;opacity:1!important;filter:none!important}
+#laneStops i{display:block;width:clamp(76px,14vh,134px);aspect-ratio:1;background:url(./assets/007-cast.png) 0 0/300% 200%;image-rendering:pixelated;filter:drop-shadow(0 4px 4px #37171a)}
+#laneStops .laneCat{background:url(./assets/face-cat.png) center/72% no-repeat}
+#laneStops b,#laneStops small{position:relative;box-sizing:border-box;width:100%;background:#ffe1a7;color:#56221c;text-shadow:none;font-size:12px;line-height:1.4;border-radius:0 0 8px 8px;padding:2px 2px 5px}
+#laneStops b{font-size:16px;border-radius:8px 8px 0 0;background:#772e1e;color:#fff2b6;padding:3px}
+#laneStops button:disabled b{background:#235752}
+#laneStops button:disabled i{opacity:.68}
+#laneNote{display:grid;align-items:center;min-height:3em;padding:7px 10px;border:2px solid #d98d50;border-radius:12px;background:#421c23f2;color:#fff1c5}
+#lane .laneLedger{background:#fff0cf;color:#552412;border:3px solid #9f4e2d;border-radius:9px;padding:8px 12px;box-shadow:0 4px #4f1b16;font-size:13px;text-align:left}
+#laneMoney{float:right;color:#226052}
+#laneWeek>div{display:flex;align-items:center;gap:6px;margin:5px 0}
+#laneWeek progress{accent-color:#287165;width:0;flex:1}
+#laneFee{border-top:1px dashed #ce965e;padding-top:5px}
+#lane .laneReset{font-size:12px;color:#ffd597}
+@media(max-height:650px){
+ #laneStops i{width:68px}
+ #laneStops small{font-size:11px}
+ #lane main{gap:5px}
+ #laneStops{gap:5px}
+ #laneNote,#lane .laneLedger{font-size:12px;padding:4px 7px}
+ body #mask .paper-ticket #lampOffer{min-height:22px;padding:1px!important}
+ body #mask .paper-ticket #cashSummary,body #mask .paper-ticket #gradeLine,body #mask .paper-ticket #discount{margin:0!important}
+}
 </style><body><div class="diary-sky"></div>
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <dialog id="pickFood" aria-labelledby="pickTitle">
@@ -2988,13 +3076,15 @@ body #maskHome #nest:not([data-mode="edit"]) #fineMove,body #maskHome #nest #fin
       <div><span>今晚进货</span><b id="mCost">0</b></div>
       <div><span>信誉变化</span><b id="mRep">0</b></div>
     </div>
+    <div id="nightBill"></div>
     <div id="cashSummary">营业现金 <b id="cashLine"></b></div>
     <div id="gradeLine"></div><span id="receiptSeal"></span>
     <p id="discount"></p>
-    <div class="fund-row">家园基金 <b id="fundChange"></b> <button id="afterHome">回家歇歇</button></div>
+    <div class="fund-row">家园基金 <b id="fundChange"></b></div>
     <small id="nextForecast"></small>
     <button id="lampOffer"></button>
-    <button id="btnCloseModal">挑选契约</button>
+    <button id="btnCloseModal">准备下一晚营业</button>
+    <button id="afterHome">回家歇歇</button>
   </div>
 </div>
 
@@ -3216,6 +3306,21 @@ body #maskHome #nest:not([data-mode="edit"]) #fineMove,body #maskHome #nest #fin
   </div>
 </div>
 
+
+<dialog id="lane" aria-label="街坊小巷">
+  <main>
+    <div class="laneHead"><b>街坊小巷</b><button id="laneBack">回小窝</button></div>
+    <div id="laneDay"></div>
+    <div id="laneStops"></div>
+    <output id="laneNote" aria-live="polite"></output>
+    <div class="laneLedger">
+      <b id="laneMoney"></b><b>这周的约定</b>
+      <div id="laneWeek"></div>
+      <div id="laneFee"></div>
+    </div>
+    <div class="laneReset">按本地时间每天零点换新 · 每周一零点重置周任务</div>
+  </main>
+</dialog>
 
 <div id="fxLayer"></div>
 
@@ -5041,6 +5146,8 @@ function deliver(c, sausage){
   if(crit)msgEl.prepend('×'+Number(st.critMult.toFixed(2))+' ');
   rememberGuest(c,grade);
   S.cash+=pay; S.income+=pay; S.sold++;
+  const bonus=recordSales(pay);
+  if(bonus)msgEl.append(' · 周任务达成，小费罐 +'+bonus+' 元');
   S.maxPay=Math.max(S.maxPay,pay);
   if(crit) S.totalCrit++;
   c.result = crit ? 'crit' : grade;  // good | crit | mid | bad
@@ -5328,6 +5435,7 @@ function renderCondiment(){
 bindTap($('btnSpicy'),()=>{
   if(frozen())return;
   if(S.spicyInv<=0)return restock('btnBuySpicy',$('btnSpicy'));
+  if(tutActive&&!S.ready.length)return setMsg('先把熟食放上餐盘，再按订单加料');
   if(S.condiment!=='spicy'){ S.condiment='spicy'; S.condDose=1; }
   else if((S.condDose||1)<CFG.maxSpicyDose) S.condDose++;
   else { S.condiment='none'; S.condDose=1; }
@@ -5413,7 +5521,7 @@ function replayNight(n){
     for(let i=0;i<100;i++)sum+=receiptFor(r.grade,r.due,1,i).paid
     return total+sum/100-r.paid
   },0)
-  const net=n.income-n.cost
+  const net=n.income-n.cost-(n.bill?.paid??0)
   return {mistakes:wrong.length,net,full:net+discount,expected:net+expected,discount}
 }
 function openSimulator(){
@@ -5430,7 +5538,7 @@ function openSimulator(){
     const n=nights[source.selectedIndex]
     const {net,full,expected,discount,mistakes}=replayNight(n)
     const complete=Number.isFinite(n.sold)&&n.sold===(n.receipts||[]).length
-    $('ledgerCompare').textContent='实收 '+n.income+' − 进货 '+n.cost+' = 结余 '+net+' 元\n'+
+    $('ledgerCompare').textContent='实收 '+n.income+' − 进货 '+n.cost+' − 摊租实付 '+(n.bill?.paid??0)+' = 结余 '+net+' 元\n'+
       '售出 '+(n.sold??'—')+' · 流失 '+(n.lost??'—')+
       (complete?' · 错单 '+mistakes+' · 减免 '+discount+' 元\n错单不减免时结余 '+full+' 元\n按当前减免概率复算，平均结余 '+expected.toFixed(1)+' 元':'\n旧记录缺少逐单明细，无法复算。')
   }
@@ -5454,11 +5562,11 @@ const TUT_STEPS=[
   {t:'btnStart',   text:'点这里开张'},
   {t:'supplyBox', text:'点空烤位上架，多种餐品可选'},
   {t:'slots',text:'亮金标翻面，亮绿标收盘'},
-  {t:'btnSpicy',   text:'选调料后点餐盘，口味匹配会自动交付'},
+  {t:'seasonGuide', text:'原味直接点餐盘。需要加料时，先点调料再点餐盘'},
   {t:'readySlots', text:'点餐盘交队首，点焦食两次可丢弃'},
   {t:'productBar', text:'餐品和调料用完后，点一下直接补货'},
 ];
-const CAKE_TUT_TEXT={btnStart:'点这里开张',supplyBox:'点空烤位上年糕',slots:'合圈时点年糕，两拍都要点',btnSpicy:'撒料加味',
+const CAKE_TUT_TEXT={btnStart:'点这里开张',supplyBox:'点空烤位上年糕',slots:'合圈时点年糕，两拍都要点',seasonGuide:'原味直接点盘，加料先选调料',
   readySlots:'点年糕交付',productBar:'年糕用完后，原位点补货'};
 let tutTimers=[], tutBound=[], tutStep=-1, tutActive=false, tutRetry=0;
 function tutMarkDone(){ try{diaryStore.setItem(TUT_KEY,'1');}catch(e){} }
@@ -5482,11 +5590,13 @@ function tutPlace(){
   tutClear();
   const st=TUT_STEPS[tutStep];
   if(!st) return endTutorial();
-  let el=$(st.t);
+  const guide=st.t==='seasonGuide';
+  let el=guide?$('btnSpicy'):$(st.t);
   if(st.t==='supplyBox')el=document.querySelector('#slots .slot');
   if(st.t==='slots') el=document.querySelector('#slots .slot');
   if(!el) return tutNext();
   const r=el.getBoundingClientRect(), pad=6;
+  if(guide)r.width=$(isFishMode()?'btnTeriyaki':'btnKetchup').getBoundingClientRect().right-r.left;
   /* 目标尚未布局（隐藏或 0 尺寸）时不要按 0 定位：先隐藏引导层，等一帧重试，避免高亮缩到左上角、气泡甩到顶部 */
   if(r.width<4 || r.height<4){
     if(tutRetry++>8){ tutRetry=0; return tutNext(); }
@@ -5505,6 +5615,7 @@ function tutPlace(){
   spot.style.left=(r.left-pad)+'px'; spot.style.top=(r.top-pad)+'px';
   spot.style.width=(r.width+pad*2)+'px'; spot.style.height=(r.height+pad*2)+'px';
   const fg=$('tutFinger');
+  if(guide)fg.style.visibility='hidden';
   fg.style.left=(r.left+r.width/2-14)+'px'; fg.style.top=(r.top+r.height+pad+2)+'px';
   $('tutText').textContent=(isCakeMode() && CAKE_TUT_TEXT[st.t]) || st.text;
   $('tutDots').innerHTML=TUT_STEPS.map((_,i)=>'<i class="'+(i<=tutStep?'on':'')+'"></i>').join('');
@@ -5518,7 +5629,7 @@ function tutPlace(){
   tip.style.top=ty+'px';
   tip.style.left=Math.max(10,Math.min(window.innerWidth-tw-10,r.left+r.width/2-tw/2))+'px';
   const fn=()=>tutNext();
-  el.addEventListener('pointerdown',fn,true); tutBound.push({el,fn});
+  if(!guide){el.addEventListener('pointerdown',fn,true); tutBound.push({el,fn});}
   tutTimers.push(setTimeout(tutNext,6000));
 }
 function startTutorial(){
@@ -6054,7 +6165,9 @@ function trafficFor(rep){return rep>=60?1.10:rep>=30?1.05:1;}
 function fillSettlement(){
   const discounted=S.receipts.filter(r=>r.type!=='原价');
   $('discount').textContent='半价 '+discounted.filter(r=>r.type==='半价').length+' · 免单 '+discounted.filter(r=>r.type==='免单').length+' · 减免 '+discounted.reduce((sum,r)=>sum+r.due-r.paid,0)+' 元'+(S.day<CFG.cycleDays?' · 下一晚客流 ×'+trafficFor(S.rep):'');
-  const profit=S.income-S.cost;
+  const entry=S.dayLog.find(x=>x.day===S.day);
+  const profit=entry?.profit??(S.income-S.cost);
+  showBill(entry);
   $('mIncome').textContent=S.income;
   $('mCost').textContent=S.cost;
   $('mRep').textContent=(S.repDelta>=0?'+':'')+S.repDelta;
@@ -6070,20 +6183,26 @@ function fillSettlement(){
   else if(profit>=0) comment='平稳收摊，明天再加把劲～';
   else comment='略有亏损，调整下节奏再来';
   $('mComment').textContent=comment;
-  $('btnCloseModal').textContent = S.day>=CFG.cycleDays ? '查看六日手账' : '挑选契约';
+  const next=$('btnCloseModal')
+  next.textContent=S.day>=CFG.cycleDays?'查看六日手账':'准备第 '+(S.day+1)+' 晚营业'
+  if(S.day<CFG.cycleDays){
+    const steps=document.createElement('small')
+    steps.textContent='先选契约，再逛商店，开摊后开始计时'
+    next.append(steps)
+  }
   $('maskTitle').textContent='收 摊 啦 · 第 '+S.day+' 晚';
   tally(profit);
 }
 function closeShop(){
   S.open=false; S.paused=false; syncPause();clearPlate();closeBin();
-  const profit=S.income-S.cost;
   if(!S.dayLog.some(x=>x.day===S.day)){
+    const bill=collectFees(),profit=S.income-S.cost-bill.paid;
     FX.sound('settle');
-    S.dayLog.push({day:S.day,lost:S.lost,repDelta:S.repDelta,sold:S.sold,receipts:S.receipts,income:S.income,cost:S.cost,profit,combo:S.nightCombo||0,crit:S.critCount,rep:S.rep});
+    S.dayLog.push({bill,day:S.day,lost:S.lost,repDelta:S.repDelta,sold:S.sold,receipts:S.receipts,income:S.income,cost:S.cost,profit,combo:S.nightCombo||0,crit:S.critCount,rep:S.rep});
     S.totalIncome+=S.income; S.totalProfit+=profit;
     S.homeFund+=Math.max(0,profit);
     if(S.dayElapsed>=CFG.dayLength/CFG.timeScale)S.life.nights++;
-    S.life.log.unshift({day:S.day,rep:S.rep,repDelta:S.repDelta,lost:S.lost,profit,receipts:S.receipts,income:S.income,cost:S.cost,combo:S.nightCombo,sold:S.sold,crit:S.critCount});
+    S.life.log.unshift({bill,day:S.day,rep:S.rep,repDelta:S.repDelta,lost:S.lost,profit,receipts:S.receipts,income:S.income,cost:S.cost,combo:S.nightCombo,sold:S.sold,crit:S.critCount});
     S.life.log.length=Math.min(30,S.life.log.length);
     if(S.day===6 && S.life.ticket && S.life.visits>=2)S.life.display=true;
   }
@@ -6309,7 +6428,7 @@ function renderFinalReport(){
     el.innerHTML = rec
       ? `<div class="jd-head">第 ${d} 晚</div><div class="jd-profit">${rec.profit>=0?'+':''}${rec.profit} 元</div>
          <div class="jd-rep">${reputationLine(rec)}</div>
-         <div class="jd-line">营收 ${rec.income} · 进货 ${rec.cost}</div>
+         <div class="jd-line">营收 ${rec.income} · 进货 ${rec.cost} · 摊租 ${rec.bill?.paid??0}</div>
          <div class="jd-line">连击 ×${rec.combo} · 暴击 ${rec.crit}</div>`
       : `<div class="jd-head">第 ${d} 晚</div><div class="jd-line">未营业</div>`;
     cal.appendChild(el);
@@ -6400,9 +6519,13 @@ function buyDecor(id){
 }
 $('btnHome').onclick=()=>{
   if(S.open){ setMsg('营业中先忙完这单，打烊后再回家园～','bad'); return; }
-  openHome();
+  goHome();
 };
-$('btnHomeClose').onclick=()=>{ endLife(); $('maskHome').classList.remove('show'); renderMainMeta(); saveGame(); };
+$('btnHomeClose').onclick=()=>{
+  const leave=()=>{endLife();$('maskHome').classList.remove('show');renderMainMeta();saveGame()}
+  if($('maskLevel').classList.contains('show')||$('maskFinal').classList.contains('show'))leave()
+  else travel(false,leave)
+};
 $('btnFinalHome').onclick=()=>{ openHome(); };  // 手账保持打开，关掉家园自然回到手账
 $('btnFinalRestart').onclick=()=>{ const level=S.level;openLevelPanel();chooseLevel(level); };
 $('btnNextLevel').onclick=()=>{ startNextLevel(); };
@@ -6482,7 +6605,7 @@ function freshLife(){
 }
 S.life=freshLife();
 S.receipts=[];
-$('afterHome').onclick=openHome;
+$('afterHome').onclick=goHome;
 const houses=[
  ['夜市二楼',0,'阳台听雨',2.6],
  ['湖畔小院',120,'摘薄荷',1921/819],
@@ -6579,7 +6702,7 @@ function ledger(i){
   const items=[['回手账',journal]];
   if(i>0)items.unshift(['更新一页',()=>ledger(i-1)]);
   if(i+1<log.length)items.push(['往前翻',()=>ledger(i+1)]);
-  tell('第 '+n.day+' 晚 · '+reputationLine(n)+'\n营收 '+(n.income??'—')+' · 成本 '+(n.cost??'—')+' · 最高连击 '+(n.combo??'—')+'\n'+
+  tell('第 '+n.day+' 晚 · '+reputationLine(n)+'\n营收 '+(n.income??'—')+' · 进货 '+(n.cost??'—')+' · 摊租实付 '+(n.bill?.paid??0)+' · 最高连击 '+(n.combo??'—')+'\n'+
     (n.receipts||[]).map(r=>'#'+r.id+' '+({good:'好评',mid:'错味',bad:'错品'}[r.grade])+' '+r.type+'  '+r.due+' → '+r.paid+' 元').join('\n'),items);
 }
 function stargaze(){
@@ -6701,9 +6824,9 @@ function tour(){
     S.life.house=visiting;saveGame();renderHome();startLife();
   };
   const actions=[['返回住所',startLife]];
-  if(owned)actions.push(['免费入住',confirmMove]);
-  else if(can)actions.push(['查看租约',()=>tell('家园基金 '+S.homeFund+'，一次付清 '+cost+'，剩 '+(S.homeFund-cost)+'。猫和家具一起搬，搬回免费。',[['取消',tour],['确认签约',confirmMove]])]);
-  tell(name+(owned?' · 已有居住权':' · 长租 '+cost+' 基金 · 完整营业 '+S.life.nights+'/6 晚'+(S.homeFund<cost?'，还差 '+(cost-S.homeFund):'')),actions);
+  if(owned)actions.push(['搬入',confirmMove]);
+  else if(can)actions.push(['查看租约',()=>tell('家园基金 '+S.homeFund+'，签约费 '+cost+'，剩 '+(S.homeFund-cost)+'。每晚房租 '+nightRent[visiting]+' 元，搬回免签约费。',[['取消',tour],['确认签约',confirmMove]])]);
+  tell(name+' · 房租 '+nightRent[visiting]+' 元/晚'+(owned?' · 已有居住权':' · 签约 '+cost+' 基金 · 完整营业 '+S.life.nights+'/6 晚'+(S.homeFund<cost?'，还差 '+(cost-S.homeFund):'')),actions);
 }
 function positions(){
   return draft||S.life.rooms[visiting]||{};
@@ -7129,7 +7252,7 @@ const nest=$('nest')
 const covered=[]
 function enterHomeScene(){
   for(const node of document.body.children){
-    if(node.contains($('maskHome'))||node.contains($('furnitureStore'))||node.inert||node.tagName==='SCRIPT')continue
+    if(node.id==='lane'||node.id==='journey'||node.contains($('maskHome'))||node.contains($('furnitureStore'))||node.inert||node.tagName==='SCRIPT')continue
     node.inert=true
     covered.push(node)
   }
@@ -7184,8 +7307,8 @@ function lifeMenu(){
   setHomeMode('idle')
   room.querySelector('.active-piece')?.classList.remove('active-piece')
   room.classList.remove('zoomed','twinkle')
-  options('lifeNav',[['家具店',openFurnitureStore,'shop-entry'],['布置',()=>arrange()],['搬家',()=>{rememberView();tour();centerRoom()}]])
-  const icons=['basket','chair','house']
+  options('lifeNav',[['家具店',openFurnitureStore,'shop-entry'],['街坊',openLane],['布置',()=>arrange()],['搬家',()=>{rememberView();tour();centerRoom()}]])
+  const icons=['basket','sign','chair','house']
   for(const [i,b] of Array.from($('lifeNav').children).entries()){
     b.insertAdjacentHTML('afterbegin',ic(icons[i],'ic-sm'))
   }
@@ -7251,7 +7374,7 @@ pan.addEventListener('click',e=>{
   if(y>=[66,60,60,60][visiting])walkHome(x,Math.min(91,y))
 })
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
+  if($('lane').open||$('journey')||e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
   if($('collection').open)$('collection').open=false
   else if(nest.dataset.mode==='action')leaveAction()
   else if(draft||nest.dataset.mode==='tour')startLife()
@@ -7419,6 +7542,163 @@ function visitPiece(i,drink=false){
   const mid=(keeper.goalX+x)/2
   pan.scrollLeft=room.offsetWidth*mid/100-pan.clientWidth/2
   if(drink)$('activity').dataset.title=(i===1?'茶几旁':i===0?'沙发上':'水壶旁')+' · '+(S.life.tea||'喝茶')
+}
+
+// One modal trip, with a single hand-off under the street scene.
+// Loading a saved room, editor previews and navigation from the title stay instant.
+function travel(home,arrive){
+  if($('journey'))return
+  if(page||S.life.calm||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    arrive()
+    return
+  }
+  const dialog=document.createElement('dialog')
+  dialog.id='journey'
+  dialog.className=home?'homeward':'marketward'
+  const heading=home?'收好摊，回家啦':'回到夜市'
+  dialog.setAttribute('aria-label',heading)
+  dialog.innerHTML=`<div class="walkStreet"></div><div class="dusk"></div>
+    <div class="routeCaption"><small></small><strong></strong></div>
+    <div class="walker"><canvas width="88" height="114"></canvas></div>
+    <div class="nearLights"><i></i><i></i><i></i></div>
+    <button type="button" aria-label="跳过过场">轻点跳过</button>`
+  dialog.querySelector('strong').textContent=heading
+  dialog.querySelector('small').textContent=home?'第 '+S.day+' 晚 · '+houses[S.life.house][0]:
+    S.day>=CFG.cycleDays?'六晚的故事，写进手账':'明晚的生意，慢慢准备'
+  const ctx=dialog.querySelector('canvas').getContext('2d')
+  document.body.append(dialog)
+  dialog.showModal()
+  const start=performance.now()
+  let landed=false,frameId
+  function land(){
+    if(landed)return
+    landed=true
+    arrive()
+  }
+  function finish(){
+    if(!dialog.isConnected)return
+    cancelAnimationFrame(frameId)
+    clearTimeout(timer)
+    try{land()}finally{dialog.close();dialog.remove()}
+  }
+  dialog.onclick=finish
+  dialog.oncancel=e=>{e.preventDefault();finish()}
+  const timer=setTimeout(finish,2600)
+  function step(now){
+    const elapsed=now-start
+    if(elapsed>=2200)return finish()
+    if(elapsed>=1100)land()
+    drawKeeper(ctx,elapsed/1000,elapsed<1870?'walk':'idle',home?1:-1)
+    frameId=requestAnimationFrame(step)
+  }
+  step(start)
+}
+function goHome(){
+  if($('maskLevel').classList.contains('show'))return openHome()
+  travel(true,openHome)
+}
+
+// Dates follow the device's civil calendar. UTC here only numbers local dates across DST.
+const nightRent=[3,5,6,8],stallFee=5
+const errands=[
+ ['代收晚报','把报纸放进邻居的信箱','今日新闻',0],
+ ['喂小橘','给路灯下的小猫添一勺粮','小橘蹭蹭你的裤脚，拨来一枚亮闪闪的硬币。','cat'],
+ ['捎个包裹','把包裹递给楼上的邻居','“正等着这盒针线呢，辛苦你跑一趟！”',2],
+ ['帮忙浇花','给花店门口的薄荷浇水','“新叶子冒头啦，给你留了杯薄荷茶。”',1],
+ ['挂灯笼','把灯笼挂回小店檐下','“亮了！这下夜班回家的人能看清路了。”',4],
+ ['送还雨伞','把落在摊边的伞送回去','“失而复得！还好你记得这把伞。”',3],
+ ['摆好单车','把挡路的单车推到路边','“多谢啦，我的送货车终于能拐进来了。”',5],
+ ['收好招牌','帮隔壁小店收起门口的木牌','“收工咯。明天早点来尝尝我的新点心！”',0]
+]
+const bulletins=['旧书摊收到一箱连环画，小朋友围着读了一下午。','河堤的桂花开了，晚风把香气吹到了夜市。','巷尾修好了老路灯，晚归的街坊不用摸黑走路啦。','街角面包店试做了猫爪小饼干，一出炉就卖光了。','小橘又在报刊亭睡着了，今天的报纸多了一串梅花印。']
+const goals=[['sales','营业额',150,6],['helps','帮街坊',12,4]]
+function laneBook(now=new Date()){
+  const date=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+  const week=date-(now.getDay()+6)%7
+  const book=S.life.lane??={tips:0}
+  if(book.week!==week)Object.assign(book,{week,sales:0,helps:0,claimed:[]})
+  if(book.date!==date){
+    // The two halves of each rotation cover the whole pool.
+    const base=Math.floor(date/2)+4*(date%2)
+    Object.assign(book,{date,done:[],tasks:[0,1,2,3].map(i=>(base+3*i)%8)})
+  }
+  return book
+}
+function awardWeek(b){
+  let total=0
+  for(const [key,,target,reward] of goals){
+    if(b[key]<target||b.claimed.includes(key))continue
+    b.claimed.push(key)
+    b.tips+=reward
+    total+=reward
+  }
+  return total
+}
+function recordSales(pay){
+  const b=laneBook()
+  b.sales+=pay
+  return awardWeek(b)
+}
+function collectFees(){
+  const b=laneBook(),rent=nightRent[S.life.house]
+  const tips=Math.min(b.tips,stallFee+rent)
+  const due=stallFee+rent-tips
+  // Keep enough for a batch even if tomorrow's supplier raises prices.
+  const paid=Math.min(due,Math.max(0,S.cash-reservePlan(S.cash).peak))
+  b.tips-=tips
+  S.cash-=paid
+  return {stall:stallFee,rent,tips,paid,waived:due-paid}
+}
+function showBill(entry){
+  const b=entry?.bill,el=$('nightBill')
+  el.hidden=!b
+  if(b)el.textContent='摊位费 '+b.stall+' · 房租 '+b.rent+(b.tips?' · 抵扣 '+b.tips:'')+(b.waived?' · 减免 '+b.waived:'')+' · 实付 '+b.paid+' 元'
+}
+const lane=$('lane')
+let laneTimer
+function openLane(){
+  paintLane()
+  lane.showModal()
+  laneTimer=setInterval(()=>{if(+lane.dataset.date!==laneBook().date)paintLane('新的一天，街坊们有新消息了。')},1000)
+}
+lane.onclose=()=>clearInterval(laneTimer)
+$('laneBack').onclick=()=>lane.close()
+function paintLane(message){
+  const b=laneBook(),today=new Date(b.date*86400000)
+  lane.dataset.date=b.date
+  $('laneDay').textContent=(today.getUTCMonth()+1)+' 月 '+today.getUTCDate()+' 日　·　今日 '+b.done.length+' / 4'
+  $('laneMoney').textContent='小费罐 '+b.tips+' 元'
+  $('laneFee').textContent='每晚摊位费 '+stallFee+' 元，房租 '+nightRent[S.life.house]+' 元。小费自动抵扣，余额可留到下次。'
+  $('laneNote').textContent=message||(b.done.length===4?'街坊们都忙完了，明天再来吧。':'点街坊帮个小忙，每件赚 1 元小费。')
+  const note=$('laneNote')
+  note.classList.toggle('news',!!message?.startsWith('今日新闻'))
+  note.classList.remove('pop')
+  if(message&&!S.life.calm){void note.offsetWidth;note.classList.add('pop')}
+  $('laneStops').replaceChildren()
+  for(const id of b.tasks){
+    const stamp=b.date
+    const [title,hint,reply,role]=errands[id],done=b.done.includes(id)
+    const stop=document.createElement('button')
+    stop.disabled=done
+    stop.dataset.errand=id
+    stop.innerHTML='<i></i><b>'+title+'</b><small>'+(done?'已帮忙 · +1 元':hint)+'</small>'
+    const art=stop.firstChild
+    if(role==='cat')art.className='laneCat'
+    else art.style.backgroundPosition=(role%3)*50+'% '+Math.floor(role/3)*100+'%'
+    stop.onclick=()=>{
+      const current=laneBook()
+      if(current.date!==stamp||!current.tasks.includes(id)||current.done.includes(id))return paintLane()
+      current.done.push(id)
+      current.helps++
+      current.tips++
+      const extra=awardWeek(current)
+      saveGame()
+      const story=id===0?'今日新闻 · '+bulletins[b.date%bulletins.length]+' 邻居送来小费。':reply
+      paintLane(story+'  +1 元'+(extra?'　周奖励 +'+extra+' 元':''))
+    }
+    $('laneStops').append(stop)
+  }
+  $('laneWeek').innerHTML=goals.map(([key,label,target,reward])=>'<div><b>'+label+' '+b[key]+' / '+target+(key==='sales'?' 元':' 次')+'</b><progress value="'+b[key]+'" max="'+target+'"></progress><span>'+(b.claimed.includes(key)?'已入罐 ':'')+'+'+reward+' 元</span></div>').join('')
 }
 
 // Dialogue has its own random stream so cosmetic choices never reroll food or rewards.
@@ -8109,8 +8389,7 @@ $('lampOffer').onclick=()=>{
  saveGame()
  $('lampOffer').hidden=true
  $('fundChange').textContent='现有 '+S.homeFund
- openHome()
- $('roomGuide').textContent='暖光吊灯亮了 · 家园基金 −30'
+ travel(true,()=>{openHome();$('roomGuide').textContent='暖光吊灯亮了 · 家园基金 −30'})
 }
 function nextForecast(){
  // Snapshot before tomorrow's random event, shop and contract.
