@@ -2952,7 +2952,15 @@ body #lane :is(#laneTasks,#laneBack){background:#41321de8!important}
 #lane .laneHead button{pointer-events:auto}
 #lane #laneTasks,#laneMoney{position:absolute;right:12px;top:max(56px,calc(env(safe-area-inset-top) + 44px));text-shadow:1px 2px #300f20}
 #laneMoney{left:12px;right:auto;background:#2c1028d9;border-radius:12px;padding:5px 10px;font-size:13px}
-#laneNote{position:absolute;top:15%;text-wrap:balance;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;box-sizing:border-box;display:block;padding:7px 12px;border:1px solid #d29c64;border-radius:12px;background:#47321ce8;font-size:13px;pointer-events:none}
+#laneNote{--paper:#fff1cf;--rim:#6d351f;position:absolute;z-index:4;box-sizing:border-box;display:block;width:max-content;max-width:min(216px,78%);padding:9px 12px;background:var(--paper);border:2px solid var(--rim);border-radius:14px;color:#482216;text-align:left;text-wrap:balance;font:600 14px/1.4 "Microsoft YaHei",sans-serif;box-shadow:0 3px 0 #401d1955;pointer-events:none}
+#laneNote small{display:block;color:#904720;font-size:12px;margin-top:4px}
+#laneNote b{display:table;border:2px solid var(--rim);border-radius:9px;background:#8b3a20;color:#fff1ba;font-size:12px;line-height:1.5;margin:-21px 0 5px -6px;padding:0 9px}
+#laneNote:after{content:"";position:absolute;height:12px;width:12px;left:var(--tip);bottom:-8px;transform:translateX(-50%) rotate(45deg);background:var(--paper);border:solid var(--rim);border-width:0 2px 2px 0}
+#laneNote[data-kind="hello"]{padding:7px 11px;--paper:#ffecac}
+#laneNote[data-kind="thought"]{--paper:#fff4db;max-width:min(200px,75%)}
+#laneNote[data-kind="thought"]:after{border:2px solid var(--rim);border-radius:50%;width:6px;height:6px;bottom:-11px}
+@media(prefers-reduced-motion:no-preference){#lane:not(.quiet) #laneNote{transform-origin:var(--tip) bottom;animation:streetHello .18s ease-out}}
+@keyframes streetHello{from{opacity:.15;transform:translateY(5px) scale(.9)}to{opacity:1;transform:none}}
 #quayCast{image-rendering:pixelated}
 body[data-light="night"] #quayCast{filter:brightness(.91) saturate(1.12)}
 #quayCast,#evening{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -2962,11 +2970,11 @@ body[data-light="night"] #quayCast{filter:brightness(.91) saturate(1.12)}
 #laneStops .needsHand b{font-size:0;line-height:0;width:10px;height:10px;padding:0;border-radius:100%;border:1px solid #fff9c5;background:#ffcb61;box-shadow:0 0 8px #ffb846}
 #laneStops .needsHand b:after,#laneStops .helped b{display:none}
 @media(hover:hover){#laneStops .needsHand:hover b,#laneStops .needsHand:focus-visible b{font-size:12px;line-height:1.3;padding:4px;width:auto;height:auto;border-radius:10px}}
-#laneNote.news{background:#fff0c9;color:#542217;border:4px double #74321e}
+#laneNote.news{border:4px double #74321e}
 #streetGuide{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:50%;translate:-50%;width:min(95%,460px);display:flex;justify-content:space-around;background:#422f1dec;border:1px solid #cb885a;border-radius:14px;padding:3px}
 body #lane #streetGuide button{position:relative;flex:1;min-width:0!important;width:auto!important;min-height:33px;padding:5px 1px!important;background:none!important;color:#ffebbe!important;border:0!important;box-shadow:none!important;font-size:13px!important;border-radius:10px}
 body #lane #streetGuide [aria-current=true]{background:#996029!important}
-@media(max-height:650px){#laneNote{top:16%;font-size:12px;padding:4px}#laneStops b{font-size:12px}}
+@media(max-height:650px){#laneNote{font-size:13px;max-width:192px}#laneStops b{font-size:12px}}
 @media(max-height:650px){body #mask .paper-ticket #lampOffer{min-height:22px;padding:1px!important}
  body #mask .paper-ticket #cashSummary,body #mask .paper-ticket #gradeLine,body #mask .paper-ticket #discount{margin:0!important}
 }
@@ -7724,10 +7732,10 @@ const landmarks=[
  [2148,514,48,150,2044,616,'伞柄上刻着一个小小的熊掌。'],
  [1767,494,164,128,1683,604,'车筐里还有几片从河边带回来的落叶。'],
  [2081,525,85,131,1986,600,'黑板上写着：今晚有热汤面。'],
- [149,429,83,92,231,600,'獾伯伯：“我年轻那会儿，河对岸连一盏灯都没有。”'],
- [754,472,95,134,855,594,'小兔：“你轻一点，小橘刚刚才睡着。”'],
- [1616,485,82,147,1519,602,'阿旺：“忙完这一趟，我想去桥上吹会儿风。”'],
- [2046,403,85,91,1954,608,'熊师傅：“今天不赶时间吧？坐下喝口汤。”'],
+ [149,429,83,92,231,600,'“我年轻那会儿，河对岸连一盏灯都没有。”'],
+ [754,472,95,134,855,594,'“你轻一点，小橘刚刚才睡着。”'],
+ [1616,485,82,147,1519,602,'“忙完这一趟，我想去桥上吹会儿风。”'],
+ [2046,403,85,91,1954,608,'“今天不赶时间吧？坐下喝口汤。”'],
  [301,493,71,159,381,610,'红邮筒上贴着一张纸条：每天傍晚收信。'],
  [1010,508,181,108,1006,538,''],
  [1052,411,525,80,1115,581,'纸船顺着水流，慢慢漂向桥那头。'],
@@ -7747,15 +7755,17 @@ let resting='',noteTimeout,lastRiver
 const leisure=[]
 function linger(id){
   const [x,y,,,,,text]=landmarks[id]
-  if(id===13||id===22){
+  if(id>=8&&id<=11){
+    streetNote(text,id)
+  }else if(id===13||id===22){
     resting=id===13?'rest':'sip'
     lane.classList.add('lingering')
-    streetNote(id===13?'坐一会儿吧。点石板路就能起身。':text)
+    streetNote(id===13?'坐一会儿吧。点石板路就能起身。':'喝口热茶，慢慢来。',id===22?11:-1)
   }else if(id===14||id===15||id>=16&&id<=18){
     leisure.push({id,x:id===14?1040:x,y:id===14?423:y,born:performance.now()})
     if(leisure.length>8)leisure.shift()
-    streetNote(text)
-  }else streetNote(text)
+    streetNote(id===15?'嘎！嘎嘎～':text,id===15?15:-1)
+  }else streetNote(id===1?'喵呜……呼噜噜。':text,id===1?1:-1)
 }
 function riverLight(now){
   const ctx=$('evening').getContext('2d')
@@ -7816,6 +7826,7 @@ function openLane(id){
   syncDaylight()
   if(!lane.open){
     reactions.clear()
+    nearby.clear()
     lane.showModal()
     outing=null
     resting=''
@@ -7828,12 +7839,82 @@ function openLane(id){
   if(Number.isInteger(id))visitLandmark(id)
 }
 $('laneBack').onclick=()=>{outing=null;lane.close()}
-function streetNote(message){
+// World-space heads, in the same 2172 × 724 coordinates as drawQuay.
+const streetSpeakers={
+  8:{x:146,y:379,name:'獾伯伯',hi:['来啦！今天的报纸刚到。','慢点走，石板还有点滑。','过来歇歇脚？']},
+  9:{x:754,y:411,name:'兔小花',hi:['快看，绣球开啦！','今天也来河边散步呀？','小橘刚才还在找你呢。']},
+  10:{x:1612,y:422,name:'阿旺',hi:['嘿，捎你一程？','好巧！我刚送完这趟。','今天摊上忙不忙？']},
+  11:{x:2056,y:351,name:'熊师傅',hi:['来碗热汤面？','老远就看见你啦！','锅里还温着汤呢。']},
+  1:{x:667,y:495,name:'小橘',hi:['喵呜～','咪！','呼噜噜……']},
+  15:{x:1268,y:486,name:'河边的小鸭',hi:['嘎，嘎嘎！','嘎？','嘎嘎～']}
+}
+const speech=$('laneNote'),nearby=new Set(),lastHello=new Map(),helloLine=new Map()
+let speaker=-1,lastCall=-Infinity
+function streetNote(message,id=-1,greeting=false){
   clearTimeout(noteTimeout)
-  $('laneNote').hidden=!message
-  if(message)noteTimeout=setTimeout(()=>{$('laneNote').hidden=true},4800)
-  $('laneNote').textContent=message
-  $('laneNote').classList.toggle('news',message.startsWith('今日新闻'))
+  speech.hidden=!message
+  if(!message)return
+  speaker=id
+  const person=streetSpeakers[id]
+  speech.dataset.speaker=String(id)
+  speech.dataset.kind=greeting?'hello':person?'chat':'thought'
+  speech.classList.toggle('news',message.startsWith('今日新闻'))
+  speech.replaceChildren()
+  if(person&&!greeting){
+    const name=document.createElement('b')
+    name.textContent=person.name
+    speech.append(name)
+  }
+  const [line,tip]=message.split('　小费 ')
+  speech.append(document.createTextNode(line.replace(/^“|”$/g,'')))
+  if(tip){
+    const reward=document.createElement('small')
+    reward.textContent='小费 '+tip
+    speech.append(reward)
+  }
+  positionSpeech()
+  noteTimeout=setTimeout(()=>{speech.hidden=true},greeting?2700:4800)
+}
+function positionSpeech(){
+  const head=streetSpeakers[speaker]
+  const width=promenade.clientWidth,height=promenade.clientHeight
+  const x=(head?.x??streetX)*streetWorld.offsetWidth/2172-promenade.scrollLeft
+  if(x<0||x>width){
+    if(speech.dataset.kind==='hello')speech.hidden=true
+    speech.style.visibility='hidden'
+    return
+  }
+  speech.style.visibility='visible'
+  const w=speech.offsetWidth,h=speech.offsetHeight
+  const left=Math.max(9,Math.min(width-w-9,x-w*.5))
+  const y=head?head.y/724:streetY/724-(22+(streetY-578)*.034)/100
+  speech.style.left=Math.round(left)+'px'
+  speech.style.top=Math.round(Math.max(6,height*y-h-12))+'px'
+  speech.style.setProperty('--tip',Math.round(Math.max(14,Math.min(w-14,x-left)))+'px')
+}
+function streetTalk(now){
+  if(!speech.hidden)positionSpeech()
+  if(resting||missions.open)return
+  for(const id of [8,9,10,11,1,15]){
+    const person=streetSpeakers[id]
+    const dx=Math.abs(streetX-person.x)
+    const animal=id===1||id===15
+    const range=animal?76:122
+    if(dx>range+50){nearby.delete(id);continue}
+    if(dx>range||nearby.has(id)||(animal&&outing))continue
+    if(outing?.id!=null){nearby.add(id);continue}
+    const screenX=person.x*streetWorld.offsetWidth/2172-promenade.scrollLeft
+    if(screenX<20||screenX>promenade.clientWidth-20)continue
+    if(!speech.hidden||now-lastCall<2900)continue
+    nearby.add(id)
+    if(now-(lastHello.get(id)??-Infinity)<30000)continue
+    const index=helloLine.get(id)??Math.floor(Math.random()*person.hi.length)
+    helloLine.set(id,(index+1)%person.hi.length)
+    lastHello.set(id,now);lastCall=now
+    streetNote(person.hi[index],id,true)
+    reactions.set(id,now)
+    break
+  }
 }
 function walkStreet(x,y,id=null,second=false){
   if(outing?.job)return
@@ -7862,7 +7943,7 @@ function updateOuting(now){
   const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1
   streetX=fromX+(x-fromX)*t;streetY=fromY+(y-fromY)*t
   const target=id===null?x:second?landmarks[id][7][0]:landmarks[id][0]
-  const focus=(target+x)/2
+  const focus=job&&id===3?(x+streetSpeakers[9].x)/2:(target+x)/2
   const end=Math.max(0,Math.min(promenade.scrollWidth-promenade.clientWidth,focus*streetWorld.offsetWidth/2172-promenade.clientWidth/2))
   promenade.scrollLeft=step.scroll+(end-step.scroll)*t
   streetFace=t<1||id===null?(x>=fromX?1:-1):(target>x?1:-1)
@@ -7962,6 +8043,7 @@ promenade.addEventListener('pointerup',()=>{setTimeout(()=>{mousePan=null},0)})
 function streetTick(now){
   if(!lane.open)return
   const pose=updateOuting(now)
+  streetTalk(now)
   laneActor.style.left=100*streetX/2172+'%'
   laneActor.style.top=100*streetY/724+'%'
   laneActor.style.height=(22+(streetY-578)*.034)+'%'
@@ -7983,17 +8065,17 @@ function finishErrand({id,stamp}){
   const extra=awardWeek(b)
   saveGame()
   const text=id===0?'今日新闻 · '+bulletins[b.date%bulletins.length]:errands[id][2]
-  paintLane(text+'　小费 +1 元'+(extra?'　周奖励 +'+extra+' 元':''))
+  paintLane((id===1?'喵呜～':text)+'　小费 +1 元'+(extra?'　周奖励 +'+extra+' 元':''),[-1,1,10,9,11,11,10,11][id])
   refreshGoals()
 }
-function paintLane(message){
+function paintLane(message,voice=-1){
   const b=laneBook()
   outing=null
   lane.dataset.date=b.date
   lane.classList.toggle('quiet',streetCalm())
   $('laneTasks').textContent='街坊小事 ›'
   $('laneMoney').textContent='小费罐 '+b.tips+' 元'
-  streetNote(message||'左右滑动逛逛，点长椅坐坐，点河面放纸船')
+  streetNote(message||'点长椅坐坐，或者放只纸船吧。',voice)
   $('laneStops').replaceChildren()
   landmarks.forEach(([x,y,w,h],id)=>{
     const stop=document.createElement('button')
