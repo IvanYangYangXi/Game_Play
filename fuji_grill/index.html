@@ -7265,10 +7265,10 @@ if(auditionOnly){
   const panel=document.createElement('dialog');
   panel.id='listenPanel';
   panel.innerHTML='<h2>富士山夜摊</h2><p>点一下，听听摊位的声音</p>';
-  panel.appendChild($('audioCheck'));
+  const controls=$('audioCheck');panel.appendChild(controls);
   for(const [kind,label] of [['turn','翻面'],['burnt','烤糊'],['stress','加压']]){
     const b=document.createElement('button');b.textContent=label;
-    b.onclick=()=>FX.preview(kind);$('audioCheck').appendChild(b);
+    b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
   const back=document.createElement('a');back.href='./?v=fuji-sound3';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
