@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v61 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v62 · 四味炭烤</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -542,11 +542,6 @@
   .fx-shake{animation:fxShake .32s ease-out;}
   @keyframes fxShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}
     40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,-1px)}}
-  .cash-pop{animation:cashPop .45s ease-out;}
-  @keyframes cashPop{0%{transform:scale(1)}35%{transform:scale(1.5);color:var(--gold)}
-    70%{transform:scale(.94)}100%{transform:scale(1)}}
-  .cash-pop.spend{animation:cashPopSpend .45s ease-out;}
-  @keyframes cashPopSpend{0%{transform:scale(1)}35%{transform:scale(1.25);color:var(--bad)}100%{transform:scale(1)}}
   /* 顶部功能图标：内联 SVG，不依赖 emoji 字体，保证跨端与微信内置浏览器可见 */
   .hdr-btn{
     width:38px;height:38px;flex:0 0 38px;padding:0;
@@ -2655,15 +2650,16 @@
   clip-path:polygon(50% 0,65% 32%,100% 39%,75% 65%,81% 100%,50% 82%,19% 100%,25% 65%,0 39%,35% 32%)
 }
 .glint::before{background:#fffad1;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
-.ribbon{animation-duration:1.02s}
-.ribbon::before{
-  aspect-ratio:1/2.7;background:linear-gradient(140deg,var(--paper-color) 34%,#fff4eb 47%,var(--paper-color) 53%);
+.joy-star:nth-child(n+10){animation-duration:.76s}
+.joy-ribbon{animation-duration:.8s}
+.joy-ribbon::before{
+  aspect-ratio:1/2.32;background:linear-gradient(140deg,var(--paper-color) 34%,#fff4eb 47%,var(--paper-color) 53%);
   clip-path:polygon(25% 0,96% 5%,62% 35%,100% 61%,56% 100%,0 95%,37% 63%,0 34%);
-  animation:paperTurn .94s var(--lag) ease-out both
+  animation:paperTurn .8s var(--lag) ease-out both
 }
 @keyframes paperTurn{
   0%{transform:translate(-50%,-50%) rotate(0deg)}
-  55%{transform:translate(-50%,-50%) rotate(var(--turn)) scaleX(.56)}
+  55%{transform:translate(-50%,-50%) rotate(var(--turn)) scaleX(.8)}
   100%{transform:translate(-50%,-50%) rotate(calc(var(--turn) + 145deg))}
 }
 @keyframes prizeBurst{
@@ -3230,7 +3226,7 @@
   100%{opacity:0;transform:translate(calc(-41 * var(--u)),calc(-.099 * var(--stall-h))) rotate(-25deg) scale(.66)}
 }
 @media(prefers-reduced-motion:reduce){
-  .sale-pop,.cust.good .face,.cust.crit .face,.joy-heart,#cash.cash-pop{animation:none}
+  .sale-pop,.cust.good .face,.cust.crit .face,.joy-heart{animation:none}
   .joy::before,.joy::after,.joy-ring,.prize-piece,.payout,.sale-pop.critical::before,.sale-pop.critical::after{display:none}
 }
 </style>
@@ -3735,16 +3731,16 @@ function ic(k,cls){ const n=ICO_SRC[k]?k:'leaf';
 const jackpotArt=(()=>{
   const stars=[[-36,-28,15,80,-16],[-13,-41,14,110,9],[19,-39,16,75,14],[39,-20,13,99,12],
     [-42,1,11,118,-20],[41,6,12,85,16],[-32,22,14,78,-6],[30,24,14,112,8],
-    [-24,-16,11,281,-20],[8,-26,18,269,12],[29,-12,11,242,20]];
+    [-29,-23,11,336,-20],[2,-34,18,390,12],[29,-20,11,351,20]];
   const glints=[[-42,-11,9,145,0],[41,-35,9,154,12],[1,-42,9,187,-8],[-12,26,9,192,3]];
-  const ribbons=[[-43,-38,6,90,-205],[32,-39,6,109,217],[-26,-32,7,141,-145],
-    [7,-36,6,88,120],[-44,14,6,152,-182],[43,18,7,124,164],[-28,4,6,100,-132],[38,-5,6,163,215]];
-  const colors=['#ff5781','#71f6d6','#ffe045','#ff7683','#6af2eb','#ff739d','#ffd644','#ff9294'];
+  const ribbons=[[-39,-39,8,115,-215],[32,-36,8,125,226],[-25,-33,7,202,-145],
+    [7,-38,7,134,140],[-40,14,7,174,-172],[39,18,7,182,164],[-37,-18,8,328,-150],[39,-12,8,361,211]];
+  const colors=['#ff4279','#27ebd2','#ffab26','#ff6580','#27e9e4','#ff4b81','#44ead3','#ff7393'];
   function pieces(kind,points){
     return points.map(([x,y,size,lag,turn],i)=>
-      `<i class="prize-piece ${kind}" style="--x:${x}%;--y:${y}%;--sz:${size}%;--lag:${lag}ms;--turn:${turn}deg;${kind==='ribbon'?'--paper-color:'+colors[i]:''}"></i>`).join('');
+      `<i class="prize-piece ${kind}" style="--x:${x}%;--y:${y}%;--sz:${size}%;--lag:${lag}ms;--turn:${turn}deg;${kind==='joy-ribbon'?'--paper-color:'+colors[i]:''}"></i>`).join('');
   }
-  return '<i class="joy-ring"></i>'+pieces('joy-star',stars)+pieces('glint',glints)+pieces('ribbon',ribbons);
+  return '<i class="joy-ring"></i>'+pieces('joy-star',stars)+pieces('glint',glints)+pieces('joy-ribbon',ribbons);
 })();
 function faceImg(f){
   /* 旧存档里 c.face 是人类 emoji：稳定散列到一只小动物，保证续档不崩、外观统一 */
@@ -5390,7 +5386,7 @@ const FX = (()=>{
       tone(784,.06,.19,'triangle',.14); tone(1047,.12,.26,'sine',.14);
       tone(1319,.18,.28,'sine',.105); tone(1568,.25,.37,'triangle',.09);
       tone(2093,.36,.39,'sine',.075);
-      if(chain>=2) tone(chain%5===0?2637:1568,.5,.34,'sine',.065);
+      if(chain>=2) tone(chain%5===0?2637:1568,.645,.30,'sine',.065);
     },
     mid:    ()=>{ tone(520,0,.12,'sine',.09); },
     season: ()=>{ tone(880,0,.05,'triangle',.08); tone(1320,.045,.07,'triangle',.07); },
@@ -5460,12 +5456,25 @@ const FX = (()=>{
     const milestone=!season && n%5===0;
     salePop(row,kind+(milestone?' milestone':''),season?'调味':'连击','×'+n,milestone?5.9:5.15);
   }
-  function cashPop(spend){
-    const e=$('cash'); if(!e) return;
-    e.classList.remove('cash-pop','spend'); void e.offsetWidth;
-    e.classList.add('cash-pop');
-    if(spend) e.classList.add('spend');
-    setTimeout(()=>e.classList.remove('cash-pop','spend'),480);
+  // 余额即时生效。数字回弹可重触发，暴击飞币抵达时单独点亮金币。
+  let cashMotion,coinMotion;
+  function cashPop(spend,crit=false){
+    const e=$('cash');
+    cashMotion?.cancel();
+    if(!e?.animate||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    cashMotion=e.animate([
+      {transform:'scale(1)'},
+      {transform:spend?'scale(1.18)':crit?'scale(1.28)':'scale(1.16)',color:spend?'#be3834':'#c56013',offset:.32},
+      {transform:'scale(.96)',offset:.68},
+      {transform:'scale(1)'}
+    ],{duration:390,easing:'ease-out'});
+    if(crit){
+      coinMotion?.cancel();
+      coinMotion=e.previousElementSibling?.animate?.([
+        {transform:'scale(1)'},{transform:'scale(1.34) rotate(15deg)',filter:'brightness(1.32)',offset:.34},
+        {transform:'scale(.96) rotate(-5deg)',offset:.72},{transform:'scale(1)'}
+      ],{delay:590,duration:338,easing:'ease-out'});
+    }
   }
   /* 交付赚钱统一入口：grade = good | crit | mid | bad */
   function earn(amount,grade,streak){
@@ -5489,7 +5498,7 @@ const FX = (()=>{
       $('stall').appendChild(flight);
       setTimeout(()=>flight.remove(),900);
     }
-    cashPop(false);
+    cashPop(false,crit);
     sound(grade,streak);
   }
   /* 花钱统一入口：补货 / 买道具 / 抽卡 / 换卡 */
