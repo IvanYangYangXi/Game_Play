@@ -55,6 +55,13 @@
     box-shadow:0 3px 0 rgba(90,70,54,.14);
   }
   .tools-drawer.open{display:flex;}
+  #listenPanel{margin:auto;padding:24px 20px;border-radius:24px;border:2px solid #e8ad79;background:#fff5e4;color:#623119;text-align:center;box-shadow:0 8px 30px #4c1c1766}
+  #listenPanel::backdrop{background:#2715268a;backdrop-filter:blur(4px)}
+  #listenPanel h2{font-size:22px;margin:0 0 6px}
+  #listenPanel p{font-size:14px;margin:0 0 16px}
+  #listenPanel #audioCheck{max-width:min(245px,72vw);gap:7px}
+  #listenPanel #audioCheck button{flex:1 0 28%;min-height:46px;font-size:15px}
+  #listenPanel a{display:block;background:#974124;color:white;border-radius:22px;padding:10px;margin-top:20px;text-decoration:none}
   #audioCheck{display:flex;gap:5px;flex-wrap:wrap;max-width:190px}
   #audioStatus{width:100%;font-size:12px;color:#774427;font-weight:700;line-height:1.55}
   #audioCheck button{flex:1;min-height:36px;border:1px solid #d99c69;border-radius:12px;background:#ffebc2;color:#743d21;padding:3px;font-size:13px;font-weight:700}
@@ -4497,7 +4504,9 @@ function currentPhase(){
   if(S.open) return 'open';
   return 'idle';
 }
+const auditionOnly=typeof location!=='undefined' && new URLSearchParams(location.search).get('listen')==='1';
 function saveGame(){
+  if(auditionOnly)return;
   try{
     const data={
       v:1, phase:currentPhase(), level:S.level||1, maxLevel:S.maxLevel||1,
@@ -5539,7 +5548,7 @@ const FX = (()=>{
     if(!S.fxOn){setSound(true);saveGame()}
     unlock();
     clearTimeout(previewTimer);
-    const label={sample:'滋滋声',good:'好评',crit:'暴击'}[kind];
+    const label={sample:'滋滋声',good:'好评',crit:'暴击',turn:'翻面',burnt:'烤糊',stress:'加压'}[kind];
     status('试听 · '+label);
     sound(kind);
     const data=new Uint8Array(1024);
@@ -7222,17 +7231,19 @@ bindTap($('btnShopSkip'),closeShopPanel);
 $('btnRetry').onclick=()=>{ openLevelPanel(); };
 
 /* ================= 启动 ================= */
-const _hadSave=loadGame();
+const _hadSave=!auditionOnly && loadGame();
 warmStall();
 normalizeHome();   // v50：无论新开局还是旧存档续档，都先规范小窝家具
 ensureDayEvent();
 initSlots();
-if(_hadSave){
+if(auditionOnly){
+  renderHeader();renderReady();
+}else if(_hadSave){
   renderReady(); renderQueue(); restoreSession(); renderHeader();
 }else{
   openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
 }
-requestAnimationFrame(tick);
+if(!auditionOnly)requestAnimationFrame(tick);
 
 /* 顶部工具：数值模拟器 / 清档重开 */
 $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
@@ -7250,6 +7261,20 @@ $('btnReset').onclick=()=>{
   setMsg('存档已清除，选择难度后开始新的一局！','good');
 };
 window.addEventListener('beforeunload',saveGame);
+if(auditionOnly){
+  const panel=document.createElement('dialog');
+  panel.id='listenPanel';
+  panel.innerHTML='<h2>富士山夜摊</h2><p>点一下，听听摊位的声音</p>';
+  panel.appendChild($('audioCheck'));
+  for(const [kind,label] of [['turn','翻面'],['burnt','烤糊'],['stress','加压']]){
+    const b=document.createElement('button');b.textContent=label;
+    b.onclick=()=>FX.preview(kind);$('audioCheck').appendChild(b);
+  }
+  const back=document.createElement('a');back.href='./?v=fuji-sound3';back.textContent='返回游戏';
+  panel.appendChild(back);document.body.appendChild(panel);
+  panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
+  panel.showModal();
+}
 
 /* ================= 成就 / 六日手账 / 家园小窝 ================= */
 function checkAchievements(quiet){
