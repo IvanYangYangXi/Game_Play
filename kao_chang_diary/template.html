@@ -4688,76 +4688,159 @@ function dropFeedback(elm){
    音效为 Web Audio 实时合成，零音频资源、零外部依赖。 */
 const FX = (()=>{
   const layer=$('fxLayer');
-  let actx=null;
-  function ctx(){
-    if(!S.fxOn) return null;
+  // One shared oil bed. Its envelope expires if the host stops sending steps.
+  let a,master,noise,bed,oil,filter,nextMix=0,seed=71;
+  const recent=new Map();
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  function unlock(){
+    if(page||!S.fxOn||document.hidden)return;
     try{
-      if(!actx){
+      if(!a){
         const AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC) return null;
-        actx=new AC();
+        if(!AC)return;
+        a=new AC();
+        master=a.createGain();
+        const limiter=a.createDynamicsCompressor();
+        limiter.threshold.value=-13; limiter.ratio.value=5;
+        master.connect(limiter); limiter.connect(a.destination);
+        noise=a.createBuffer(1,Math.round(a.sampleRate*2.3),a.sampleRate);
+        const samples=noise.getChannelData(0);
+        for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1;
       }
-      if(actx.state==='suspended') actx.resume();
-      return actx;
-    }catch(e){ return null; }
+      if(a.state!=='running')a.resume().catch(()=>{});
+    }catch(e){master=null}
   }
-  function tone(freq,start,dur,type='sine',vol=.14){
-    const a=ctx(); if(!a) return;
+  for(const event of ['pointerdown','touchend','keydown','click'])
+    document.addEventListener(event,unlock,true);
+  function quiet(){
+    if(!master)return;
+    master.gain.value=0;
+    if(bed){bed.stop();bed=null}
+    nextMix=0;recent.clear();
+  }
+  function syncAudio(){
+    if(!S.fxOn||document.hidden)quiet();
+    else if(master)master.gain.value=1;
+  }
+  document.addEventListener('visibilitychange',syncAudio);
+  window.addEventListener('pagehide',quiet);
+  window.addEventListener('pageshow',syncAudio);
+
+  function envelope(node,start,dur,vol,attack){
+    const g=a.createGain(),t=a.currentTime+start;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+attack);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    node.connect(g);g.connect(master);
+    return t;
+  }
+  function tone(freq,start,dur,type='sine',vol=.14,end=freq){
+    const o=a.createOscillator(),t=envelope(o,start,dur,vol,.006);
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    o.frequency.exponentialRampToValueAtTime(end,t+dur);
+    o.start(t);o.stop(t+dur+.01);
+  }
+  function puff(hz,start,dur,vol,rate=1){
+    const src=a.createBufferSource(),f=a.createBiquadFilter();
+    src.buffer=noise;src.playbackRate.value=rate;
+    f.type='bandpass';f.frequency.value=hz;f.Q.value=.85;
+    src.connect(f);
+    const t=envelope(f,start,dur,vol,.003);
+    src.start(t,rand());src.stop(t+dur+.01);
+  }
+  function bell(hz,t,v=.1,d=.42){
+    tone(hz,t,d,'sine',v);tone(hz*2.01,t,d*.47,'sine',v*.28);
+  }
+  function grillAudio(active){
+    if(!master)return;
     try{
-      const o=a.createOscillator(), g=a.createGain();
-      o.type=type; o.frequency.setValueAtTime(freq,a.currentTime+start);
-      g.gain.setValueAtTime(0,a.currentTime+start);
-      g.gain.linearRampToValueAtTime(vol,a.currentTime+start+.012);
-      g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+start+dur);
-      o.connect(g); g.connect(a.destination);
-      o.start(a.currentTime+start); o.stop(a.currentTime+start+dur+.02);
-    }catch(e){}
-  }
-  function sizzle(){
-    const a=ctx()
-    if(!a)return
-    const buf=a.createBuffer(1,Math.round(.23*a.sampleRate),a.sampleRate)
-    const data=buf.getChannelData(0)
-    // Seeded transient noise does not draw from the order/contract RNG.
-    for(let i=0,z=17;i<data.length;i++){
-      z=z*16807%2147483647
-      data[i]=(z/1073741824-1)*Math.exp(-4*i/data.length)
-    }
-    const src=a.createBufferSource(),filter=a.createBiquadFilter(),gain=a.createGain()
-    filter.type='bandpass';filter.frequency.value=4200;gain.gain.value=.13
-    src.buffer=buf;src.connect(filter);filter.connect(gain);gain.connect(a.destination)
-    src.start(a.currentTime+.34)
+      let count=0,heat=0;
+      if(active&&S.fxOn&&!document.hidden){
+        for(const s of S.slots){
+          if(s.state==='empty'||s.state==='burnt')continue;
+          count++;heat+=s.state==='done'?1:s.state==='half'?.65:.2;
+        }
+      }
+      const t=a.currentTime;
+      if(!count){
+        if(bed){
+          oil.gain.cancelScheduledValues(t);
+          oil.gain.setTargetAtTime(0,t,.022);bed.stop(t+.11);bed=null;
+        }
+        nextMix=0;return;
+      }
+      if(t<nextMix)return;
+      nextMix=t+.09;
+      if(!bed){
+        bed=a.createBufferSource();bed.buffer=noise;bed.loop=true;
+        filter=a.createBiquadFilter();filter.type='bandpass';filter.Q.value=.65;
+        oil=a.createGain();oil.gain.value=0;
+        bed.connect(filter);filter.connect(oil);oil.connect(master);bed.start();
+      }
+      heat/=count;
+      filter.frequency.setTargetAtTime(2350+heat*1700+rand()*500,t,.08);
+      oil.gain.cancelScheduledValues(t);
+      oil.gain.setTargetAtTime((.026+.013*Math.sqrt(count)+heat*.022)*(.8+.3*rand()),t,.04);
+      oil.gain.setTargetAtTime(0,t+.23,.035);
+      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.05+rand()*.09);
+    }catch(e){ /* Audio is optional on embedded browsers. */ }
   }
   const SOUND={
-    turn:()=>{tone(710,0,.055,'triangle',.075);tone(1000,.05,.07,'triangle',.05);sizzle()},
+    place:()=>{tone(340,0,.12,'triangle',.12,165);puff(4200,.018,.52,.26);puff(1950,.09,.15,.12)},
+    turn:()=>{puff(950,0,.19,.21);tone(820,.03,.08,'triangle',.075,480);puff(4900,.095,.47,.23)},
+    cue:()=>{tone(740,0,.09,'triangle',.085);tone(990,.06,.14,'triangle',.06)},
+    ready:()=>{bell(1318,0,.095);bell(1760,.105,.07)},
+    hot:()=>{puff(5100,0,.36,.2);[0,.135].forEach(t=>tone(830,t,.11,'triangle',.09,620))},
+    dish:()=>{puff(820,0,.09,.13);bell(1135,.01,.08,.2);bell(1710,.052,.045,.28)},
+    powder:kind=>{for(let i=0;i<5;i++)puff((kind==='spicy'?4600:2900)+rand()*800,i*.039,.075,.125)},
+    sauce:()=>{tone(380,0,.13,'sine',.1,150);puff(700,.02,.3,.19);tone(520,.11,.14,'sine',.08,235)},
+    season:()=>tone(690,0,.08,'triangle',.065,930),
+    good:()=>{tone(530,0,.22,'sine',.12,820);bell(784,.085,.085);bell(988,.19,.08,.54)},
+    crit:()=>{
+      tone(365,0,.32,'sine',.19,95);puff(2500,0,.48,.23);
+      [523,659,784,1047,1319,1568].forEach((hz,i)=>bell(hz,.03+i*.059,.115,.65));
+      [2093,1568,2637,2093].forEach((hz,i)=>bell(hz,.41+i*.075,.046,.46));
+    },
+    burnt:()=>{
+      puff(4300,0,.58,.31);puff(810,.045,.74,.25);
+      for(let i=0;i<6;i++)puff(1250+rand()*2700,rand()*.25,.065,.21);
+      tone(350,.075,.53,'triangle',.14,88);
+    },
+    impatient:()=>{[0,.19].forEach(t=>{puff(1150,t,.065,.12);tone(470,t,.098,'triangle',.085,350)})},
+    stress:()=>{
+      const p=S.stress/CFG.stressMax;
+      for(const t of [0,.23-p*.09]){
+        tone(202+p*65,t,.24,'triangle',.16,93);puff(580,t,.13,.135);
+      }
+      if(p>=.75)tone(390,.31,.26,'triangle',.09,210);
+    },
+    relief:()=>{puff(1250,0,.55,.11);bell(659,.05);bell(880,.18)},
+    coin:()=>bell(1480,0,.07),
+    trash:()=>{puff(850,0,.28,.16);tone(280,.115,.18,'triangle',.1,108);puff(560,.13,.15,.2)},
+    spend:()=>{bell(1568,0,.065,.2);bell(1175,.07,.06,.22)},
+    bad:()=>tone(392,0,.35,'triangle',.105,185),
+    loss:()=>{tone(445,0,.35,'triangle',.075,280);tone(260,.19,.36,'sine',.08,160)},
+    chain:(k=2)=>bell([784,880,988,1175,1319,1568,1760][Math.min(6,k-2)],.27,.047,.24),
+    combo:()=>{bell(1175,.32,.062);bell(1568,.43,.06)},
     settle:()=>{[440,554,659,880].forEach((hz,i)=>tone(hz,.12+i*.16,.19,'triangle',.08));tone(146,1.1,.12,'triangle',.12)},
     tap:()=>tone(710,0,.04,'sine',.04),
     closing: limit=>{for(const [i,n] of (limit===10?[784,988,1175]:[659,880]).entries())tone(n,.16*i,.27,'triangle',.16)},
-    good:   ()=>{ tone(880,0,.14,'sine',.13); tone(1320,.07,.16,'sine',.10); },
-    crit:   ()=>{ tone(880,0,.13,'triangle',.16); tone(1320,.08,.16,'triangle',.14);
-                  tone(1760,.16,.24,'sine',.13); tone(2640,.24,.28,'sine',.08); },
     mid:    ()=>{ tone(520,0,.12,'sine',.09); },
-    season: ()=>{ tone(880,0,.05,'triangle',.08); tone(1320,.045,.07,'triangle',.07); },
-    place:  ()=>{ tone(520,0,.045,'triangle',.07); tone(1040,.035,.055,'sine',.055); },
-    /* v35 年糕翻面：短促三连上扬，随翻面次数由 setMsg/飘字表达节奏 */
     cakeflip:()=>{ tone(620,0,.05,'triangle',.08); tone(930,.04,.08,'sine',.07); tone(1240,.1,.12,'triangle',.05); },
-    bad:    ()=>{ tone(220,0,.2,'sawtooth',.07); tone(160,.09,.22,'sine',.08); },
-    spend:  ()=>{ tone(660,0,.08,'square',.05); tone(440,.06,.12,'sine',.07); },
     card:   ()=>{ tone(660,0,.1,'triangle',.1); tone(990,.08,.14,'triangle',.1); tone(1480,.16,.22,'sine',.1); },
     reroll: ()=>{ tone(500,0,.07,'square',.05); tone(700,.06,.09,'square',.05); },
-    combo:  ()=>{ tone(1046,0,.1,'sine',.12); tone(1568,.09,.16,'sine',.11); },
-    dish: ()=>{tone(1320,0,.085,'sine',.065);tone(1976,.034,.13,'sine',.045);},
-    burnt:  ()=>{ tone(190,0,.26,'sawtooth',.09); tone(130,.12,.3,'square',.06); tone(88,.26,.3,'sine',.06); },
-    trash:  ()=>{ tone(320,0,.07,'square',.06); tone(200,.06,.13,'triangle',.07); },
-    chain:  (k=2)=>{ const f=620+Math.min(12,k)*55; tone(f,0,.07,'sine',.09); tone(f*1.5,.05,.1,'sine',.07); },
-    stress: ()=>{ tone(240,0,.12,'sawtooth',.08); tone(180,.1,.16,'square',.07); tone(140,.22,.22,'sine',.06); },
-    /* v32 契约抽卡：封蜡低鸣 / 翻牌脆响 / 得之上扬 / 失之下行 */
     seal:   ()=>{ tone(196,0,.18,'sine',.08); tone(294,.09,.22,'triangle',.06); tone(392,.2,.3,'sine',.05); },
     flip:   ()=>{ tone(720,0,.05,'triangle',.07); tone(1080,.045,.09,'sine',.06); },
     gain:   ()=>{ tone(660,0,.12,'sine',.10); tone(990,.09,.16,'sine',.09); tone(1480,.2,.26,'triangle',.07); },
-    loss:   ()=>{ tone(330,0,.22,'sawtooth',.06); tone(220,.1,.28,'sine',.09); tone(146,.24,.34,'triangle',.06); },
   };
-  function sound(kind,arg){ if(!S.fxOn) return; try{ (SOUND[kind]||SOUND.mid)(arg); }catch(e){} }
+  const gaps={cue:.3,ready:.26,hot:.42,burnt:.32,stress:.24,impatient:1.4,spend:.12};
+  function sound(kind,arg){
+    if(!master||!S.fxOn||document.hidden||a.state!=='running')return;
+    const t=a.currentTime;
+    if(t-recent.get(kind)<(gaps[kind]||.035))return;
+    recent.set(kind,t);
+    try{(SOUND[kind]||SOUND.mid)(arg)}catch(e){}
+  }
   function at(elm){
     if(elm && elm.getBoundingClientRect){
       const r=elm.getBoundingClientRect();
@@ -4855,10 +4938,9 @@ const FX = (()=>{
     d.appendChild(b); d.appendChild(sp);
     add(d,4300);
   }
-  function setSound(on){ S.fxOn=!!on; const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
-  return {sound,floatText,coins,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,comboAnchor,curse};
+  function setSound(on){ S.fxOn=!!on; if(on && navigator.userActivation?.isActive)unlock(); syncAudio(); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
+  return {sound,grillAudio,floatText,coins,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,comboAnchor,curse};
 })();
-
 
 /* ================= 逻辑 ================= */
 function rollOrder(draw){
@@ -5100,7 +5182,7 @@ function seasonReady(idx){
   r.taste=tasteName(cur);
   releaseTool();
   renderHeader();
-  FX.sound('season'); seasonPop(idx);
+  FX.sound(want==='teriyaki'?'sauce':'powder',want); seasonPop(idx);
   const c=S.customers.find(x=>!x.served&&!x.leaving);
   if(c && orderMatch(r,c)){
     S.ready.splice(idx,1);
@@ -5239,7 +5321,6 @@ function leaveCustomer(c){
   setTimeout(()=>{ S.customers=S.customers.filter(x=>x!==c); renderQueue(); },600);
 }
 
-
 /* ================= 主循环 ================= */
 let last=performance.now(), spawnTimer=0, _saveTick=0;
 function canTrade(st){
@@ -5260,15 +5341,17 @@ function tick(now){
   const dt=(now-last)/1000; last=now;
   syncStartBtn();
 
-  if(S.open && !S.paused && !drawerOpen() && !tutActive && !$('maskBuff').classList.contains('show')){
+  const trading=S.open && !S.paused && !drawerOpen() && !tutActive && !$('maskBuff').classList.contains('show');
+  FX.grillAudio(trading);
+  if(trading){
     const st=getStats();
     const before=closingSeconds()
     S.dayElapsed+=dt;
     closingAlert(before,closingSeconds())
     updateClock();
     const realLimit=CFG.dayLength/CFG.timeScale;
-    if(S.dayElapsed>=realLimit) return closeShop();
-    if(!canTrade(st)) return failShop('bankrupt');
+    if(S.dayElapsed>=realLimit) { FX.grillAudio(false); return closeShop(); }
+    if(!canTrade(st)) { FX.grillAudio(false); return failShop('bankrupt'); }
     spawnTimer+=dt;
     if(spawnTimer>=st.spawnGap && S.customers.length<st.maxCust){
       spawnTimer=0; addCustomer(); renderQueue();
@@ -5278,8 +5361,9 @@ function tick(now){
       if(!S.open||c.served||c.leaving) return;
       c.patience-=dt;
       if(c.patience<=0) leaveCustomer(c);
+      else if(c.patience<c.max*.2 && c.patience+dt>=c.max*.2) FX.sound('impatient');
     });
-    if(!S.open)return;
+    if(!S.open){FX.grillAudio(false);return;}
     queueEl.classList.toggle('busy',slotsEl.querySelectorAll('.ready-flip').length>=2);
     updateQueuePatience();
 
@@ -5301,6 +5385,15 @@ function tick(now){
         if(s.progress>=st.burntTime) s.state='burnt';
       }
       if(_before!=='burnt' && s.state==='burnt' && s.kind!=='ricecake') FX.sound('burnt');  // 年糕 MISS 已自带音效
+      if(s.state==='raw'){
+        const cue=s.kind==='ricecake'?cakeBeatWindow(s)[0]:st.flipStart;
+        if(s.progress-dt<cue && s.progress>=cue)FX.sound('cue');
+      }
+      if(s.state==='done'){
+        const warning=st.burntTime-Math.min(1.2,(st.burntTime-st.grillTime)*.45);
+        if(s.progress-dt<warning && s.progress>=warning)FX.sound('hot');
+        else if(_before!=='done')FX.sound('ready');
+      }
       updateSlot(i);
     });
 
@@ -5366,7 +5459,6 @@ bindTap($('btnPause'),()=>{
   setMsg(S.paused?'已暂停':'继续营业', S.paused?'':'good');
   syncPause(); saveGame();
 });
-
 
 // Controls that replace their page activate on release. Only grill timing uses first contact.
 function bindTap(el,fn,rapid){
@@ -6547,7 +6639,7 @@ function useRelaxItem(){
   const before=S.stress;
   S.stress=Math.max(0,S.stress-RELAX_STRESS);
   const real=before-S.stress;
-  FX.sound('chain');
+  FX.sound('relief');
   FX.floatText({x:window.innerWidth-58,y:window.innerHeight-92},`压力 −${real}`,'good');
   setMsg(`用了减压道具，压力 −${real}`,'good');
   renderHeader(); renderItemBar(); saveGame();
@@ -6614,7 +6706,6 @@ fitViewport();
 window.addEventListener('resize',fitViewport);
 window.addEventListener('orientationchange',()=>setTimeout(fitViewport,120));
 if(window.visualViewport) window.visualViewport.addEventListener('resize',fitViewport);
-
 
 // Transient confirmations are bound to the actual food and diner, never a slot number.
 let plate=null;

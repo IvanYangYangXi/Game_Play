@@ -5349,68 +5349,159 @@ function bindHoldFling(el,kind,idx,onTap){
    音效为 Web Audio 实时合成，零音频资源、零外部依赖。 */
 const FX = (()=>{
   const layer=$('fxLayer');
-  let actx=null;
-  function ctx(){
-    if(!S.fxOn) return null;
+  // One shared oil bed. Its envelope expires if the host stops sending steps.
+  let a,master,noise,bed,oil,filter,nextMix=0,seed=71;
+  const recent=new Map();
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  function unlock(){
+    if(!S.fxOn||document.hidden)return;
     try{
-      if(!actx){
+      if(!a){
         const AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC) return null;
-        actx=new AC();
+        if(!AC)return;
+        a=new AC();
+        master=a.createGain();
+        const limiter=a.createDynamicsCompressor();
+        limiter.threshold.value=-13; limiter.ratio.value=5;
+        master.connect(limiter); limiter.connect(a.destination);
+        noise=a.createBuffer(1,Math.round(a.sampleRate*2.3),a.sampleRate);
+        const samples=noise.getChannelData(0);
+        for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1;
       }
-      if(actx.state==='suspended') actx.resume();
-      return actx;
-    }catch(e){ return null; }
+      if(a.state!=='running')a.resume().catch(()=>{});
+    }catch(e){master=null}
   }
-  function tone(freq,start,dur,type='sine',vol=.14){
-    const a=ctx(); if(!a) return;
+  for(const event of ['pointerdown','touchend','keydown','click'])
+    document.addEventListener(event,unlock,true);
+  function quiet(){
+    if(!master)return;
+    master.gain.value=0;
+    if(bed){bed.stop();bed=null}
+    nextMix=0;recent.clear();
+  }
+  function syncAudio(){
+    if(!S.fxOn||document.hidden)quiet();
+    else if(master)master.gain.value=1;
+  }
+  document.addEventListener('visibilitychange',syncAudio);
+  window.addEventListener('pagehide',quiet);
+  window.addEventListener('pageshow',syncAudio);
+
+  function envelope(node,start,dur,vol,attack){
+    const g=a.createGain(),t=a.currentTime+start;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+attack);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    node.connect(g);g.connect(master);
+    return t;
+  }
+  function tone(freq,start,dur,type='sine',vol=.14,end=freq){
+    const o=a.createOscillator(),t=envelope(o,start,dur,vol,.006);
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    o.frequency.exponentialRampToValueAtTime(end,t+dur);
+    o.start(t);o.stop(t+dur+.01);
+  }
+  function puff(hz,start,dur,vol,rate=1){
+    const src=a.createBufferSource(),f=a.createBiquadFilter();
+    src.buffer=noise;src.playbackRate.value=rate;
+    f.type='bandpass';f.frequency.value=hz;f.Q.value=.85;
+    src.connect(f);
+    const t=envelope(f,start,dur,vol,.003);
+    src.start(t,rand());src.stop(t+dur+.01);
+  }
+  function bell(hz,t,v=.1,d=.42){
+    tone(hz,t,d,'sine',v);tone(hz*2.01,t,d*.47,'sine',v*.28);
+  }
+  function grillAudio(active){
+    if(!master)return;
     try{
-      const o=a.createOscillator(), g=a.createGain();
-      o.type=type; o.frequency.setValueAtTime(freq,a.currentTime+start);
-      g.gain.setValueAtTime(0,a.currentTime+start);
-      g.gain.linearRampToValueAtTime(vol,a.currentTime+start+.012);
-      g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+start+dur);
-      o.connect(g); g.connect(a.destination);
-      o.start(a.currentTime+start); o.stop(a.currentTime+start+dur+.02);
-    }catch(e){}
+      let count=0,heat=0;
+      if(active&&S.fxOn&&!document.hidden){
+        for(const s of S.slots){
+          if(s.state==='empty'||s.state==='burnt')continue;
+          count++;heat+=s.state==='done'?1:s.state==='half'?.65:.2;
+        }
+      }
+      const t=a.currentTime;
+      if(!count){
+        if(bed){
+          oil.gain.cancelScheduledValues(t);
+          oil.gain.setTargetAtTime(0,t,.022);bed.stop(t+.11);bed=null;
+        }
+        nextMix=0;return;
+      }
+      if(t<nextMix)return;
+      nextMix=t+.09;
+      if(!bed){
+        bed=a.createBufferSource();bed.buffer=noise;bed.loop=true;
+        filter=a.createBiquadFilter();filter.type='bandpass';filter.Q.value=.65;
+        oil=a.createGain();oil.gain.value=0;
+        bed.connect(filter);filter.connect(oil);oil.connect(master);bed.start();
+      }
+      heat/=count;
+      filter.frequency.setTargetAtTime(2350+heat*1700+rand()*500,t,.08);
+      oil.gain.cancelScheduledValues(t);
+      oil.gain.setTargetAtTime((.026+.013*Math.sqrt(count)+heat*.022)*(.8+.3*rand()),t,.04);
+      oil.gain.setTargetAtTime(0,t+.23,.035);
+      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.05+rand()*.09);
+    }catch(e){ /* Audio is optional on embedded browsers. */ }
   }
   const SOUND={
-    // 好评与暴击共享上行和弦。连击改变尾音，避免三套提示音同时起奏。
-    good:   (chain=0)=>{
-      tone(523,0,.14,'triangle',.14); tone(784,.055,.19,'sine',.13);
-      tone(1047,.135,.30,'sine',.105);
-      if(chain>=2) tone(chain%5===0?2093:1319,.24,.27,'sine',.08);
+    place:()=>{tone(340,0,.12,'triangle',.12,165);puff(4200,.018,.52,.26);puff(1950,.09,.15,.12)},
+    turn:()=>{puff(950,0,.19,.21);tone(820,.03,.08,'triangle',.075,480);puff(4900,.095,.47,.23)},
+    cue:()=>{tone(740,0,.09,'triangle',.085);tone(990,.06,.14,'triangle',.06)},
+    ready:()=>{bell(1318,0,.095);bell(1760,.105,.07)},
+    hot:()=>{puff(5100,0,.36,.2);[0,.135].forEach(t=>tone(830,t,.11,'triangle',.09,620))},
+    dish:()=>{puff(820,0,.09,.13);bell(1135,.01,.08,.2);bell(1710,.052,.045,.28)},
+    powder:kind=>{for(let i=0;i<5;i++)puff((kind==='spicy'?4600:2900)+rand()*800,i*.039,.075,.125)},
+    sauce:()=>{tone(380,0,.13,'sine',.1,150);puff(700,.02,.3,.19);tone(520,.11,.14,'sine',.08,235)},
+    season:()=>tone(690,0,.08,'triangle',.065,930),
+    good:()=>{tone(530,0,.22,'sine',.12,820);bell(784,.085,.085);bell(988,.19,.08,.54)},
+    crit:()=>{
+      tone(365,0,.32,'sine',.19,95);puff(2500,0,.48,.23);
+      [523,659,784,1047,1319,1568].forEach((hz,i)=>bell(hz,.03+i*.059,.115,.65));
+      [2093,1568,2637,2093].forEach((hz,i)=>bell(hz,.41+i*.075,.046,.46));
     },
-    crit:   (chain=0)=>{
-      tone(196,0,.21,'triangle',.18); tone(523,0,.21,'triangle',.13);
-      tone(784,.06,.19,'triangle',.14); tone(1047,.12,.26,'sine',.14);
-      tone(1319,.18,.28,'sine',.105); tone(1568,.25,.37,'triangle',.09);
-      tone(2093,.36,.39,'sine',.075);
-      if(chain>=2) tone(chain%5===0?2637:1568,.645,.30,'sine',.065);
+    burnt:()=>{
+      puff(4300,0,.58,.31);puff(810,.045,.74,.25);
+      for(let i=0;i<6;i++)puff(1250+rand()*2700,rand()*.25,.065,.21);
+      tone(350,.075,.53,'triangle',.14,88);
     },
+    impatient:()=>{[0,.19].forEach(t=>{puff(1150,t,.065,.12);tone(470,t,.098,'triangle',.085,350)})},
+    stress:()=>{
+      const p=S.stress/CFG.stressMax;
+      for(const t of [0,.23-p*.09]){
+        tone(202+p*65,t,.24,'triangle',.16,93);puff(580,t,.13,.135);
+      }
+      if(p>=.75)tone(390,.31,.26,'triangle',.09,210);
+    },
+    relief:()=>{puff(1250,0,.55,.11);bell(659,.05);bell(880,.18)},
+    coin:()=>bell(1480,0,.07),
+    trash:()=>{puff(850,0,.28,.16);tone(280,.115,.18,'triangle',.1,108);puff(560,.13,.15,.2)},
+    spend:()=>{bell(1568,0,.065,.2);bell(1175,.07,.06,.22)},
+    bad:()=>tone(392,0,.35,'triangle',.105,185),
+    loss:()=>{tone(445,0,.35,'triangle',.075,280);tone(260,.19,.36,'sine',.08,160)},
+    chain:(k=2)=>bell([784,880,988,1175,1319,1568,1760][Math.max(0,Math.min(6,k-2))],.27,.047,.24),
+    combo:()=>{bell(1175,.32,.062);bell(1568,.43,.06)},
+    settle:()=>{[440,554,659,880].forEach((hz,i)=>tone(hz,.12+i*.16,.19,'triangle',.08));tone(146,1.1,.12,'triangle',.12)},
+    tap:()=>tone(710,0,.04,'sine',.04),
+    closing: limit=>{for(const [i,n] of (limit===10?[784,988,1175]:[659,880]).entries())tone(n,.16*i,.27,'triangle',.16)},
     mid:    ()=>{ tone(520,0,.12,'sine',.09); },
-    season: ()=>{ tone(880,0,.05,'triangle',.08); tone(1320,.045,.07,'triangle',.07); },
-    place:  ()=>{ tone(520,0,.045,'triangle',.07); tone(1040,.035,.055,'sine',.055); },
-    /* v35 年糕翻面：短促三连上扬，随翻面次数由 setMsg/飘字表达节奏 */
     cakeflip:()=>{ tone(620,0,.05,'triangle',.08); tone(930,.04,.08,'sine',.07); tone(1240,.1,.12,'triangle',.05); },
-    bad:    ()=>{ tone(220,0,.2,'sawtooth',.07); tone(160,.09,.22,'sine',.08); },
-    spend:  ()=>{ tone(660,0,.08,'square',.05); tone(440,.06,.12,'sine',.07); },
     card:   ()=>{ tone(660,0,.1,'triangle',.1); tone(990,.08,.14,'triangle',.1); tone(1480,.16,.22,'sine',.1); },
     reroll: ()=>{ tone(500,0,.07,'square',.05); tone(700,.06,.09,'square',.05); },
-    combo:  ()=>{ tone(1046,0,.1,'sine',.12); tone(1568,.09,.16,'sine',.11); },
-    burnt:  ()=>{ tone(190,0,.26,'sawtooth',.09); tone(130,.12,.3,'square',.06); tone(88,.26,.3,'sine',.06); },
-    /* v39 丢弃：拿起→抛物→桶盖合拢的三段轻音，配合烤物飞入垃圾桶的动效 */
-    trash:  ()=>{ tone(520,0,.05,'sine',.05); tone(300,.14,.07,'square',.055);
-                  tone(190,.2,.16,'triangle',.075); },
-    chain:  (k=2)=>{ const f=620+Math.min(12,k)*55; tone(f,0,.07,'sine',.09); tone(f*1.5,.05,.1,'sine',.07); },
-    stress: ()=>{ tone(240,0,.12,'sawtooth',.08); tone(180,.1,.16,'square',.07); tone(140,.22,.22,'sine',.06); },
-    /* v32 契约抽卡：封蜡低鸣 / 翻牌脆响 / 得之上扬 / 失之下行 */
     seal:   ()=>{ tone(196,0,.18,'sine',.08); tone(294,.09,.22,'triangle',.06); tone(392,.2,.3,'sine',.05); },
     flip:   ()=>{ tone(720,0,.05,'triangle',.07); tone(1080,.045,.09,'sine',.06); },
     gain:   ()=>{ tone(660,0,.12,'sine',.10); tone(990,.09,.16,'sine',.09); tone(1480,.2,.26,'triangle',.07); },
-    loss:   ()=>{ tone(330,0,.22,'sawtooth',.06); tone(220,.1,.28,'sine',.09); tone(146,.24,.34,'triangle',.06); },
   };
-  function sound(kind,arg){ if(!S.fxOn) return; try{ (SOUND[kind]||SOUND.mid)(arg); }catch(e){} }
+  const gaps={cue:.3,ready:.26,hot:.42,burnt:.32,stress:.24,impatient:1.4,spend:.12};
+  function sound(kind,arg){
+    if(!master||!S.fxOn||document.hidden||a.state!=='running')return;
+    const t=a.currentTime;
+    if(t-recent.get(kind)<(gaps[kind]||.035))return;
+    recent.set(kind,t);
+    try{(SOUND[kind]||SOUND.mid)(arg)}catch(e){}
+  }
   function at(elm){
     if(elm && elm.getBoundingClientRect){
       const r=elm.getBoundingClientRect();
@@ -5499,7 +5590,7 @@ const FX = (()=>{
       setTimeout(()=>flight.remove(),900);
     }
     cashPop(false,crit);
-    sound(grade,streak);
+    sound(grade,streak); if(streak>=2) sound(streak%5?'chain':'combo',streak);
   }
   /* 花钱统一入口：补货 / 买道具 / 抽卡 / 换卡 */
   function spend(amount,anchor){
@@ -5519,8 +5610,8 @@ const FX = (()=>{
     d.appendChild(b); d.appendChild(sp);
     add(d,4300);
   }
-  function setSound(on){ S.fxOn=!!on; const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
-  return {sound,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
+  function setSound(on){ S.fxOn=!!on; if(on && navigator.userActivation?.isActive)unlock(); syncAudio(); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
+  return {sound,grillAudio,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
 })();
 
 /* ================= 逻辑 ================= */
@@ -5642,7 +5733,7 @@ function rubItem(i,src){
   FX.sound('cakeflip');
   const r=root.getBoundingClientRect();
   if(s.rubs>=need){
-    s.state='done';
+    s.state='done'; FX.sound('ready');
     FX.floatText({x:r.left+r.width/2,y:r.top+6},'翻好啦！','supply');
     setMsg(`${nm}翻好啦，点它放进出餐台`,'good');
   }else{
@@ -5676,7 +5767,7 @@ function onSlotClick(i){
     if(isRubKind(s.kind)){ hintRub(i); return; }
     const st=getStats();
     if(s.progress<st.flipStart){ setMsg('还没到翻面时机，再等一会儿～',''); return; }
-    s.state='half';
+    s.state='half'; FX.sound('turn');
     updateSlot(i);
     setMsg('翻面啦，继续烤～');
   }
@@ -5689,7 +5780,7 @@ function onSlotClick(i){
     if(S.ready.length<getStats().maxReady){
       S.ready.push({taste:s.taste,kind:s.kind||'sausage',state:hot?'over':'done'});
       s.state='empty'; s.progress=0;
-      updateSlot(i); renderReady();
+      FX.sound('dish'); updateSlot(i); renderReady();
       setMsg(hot?'火大了，赶紧端走！已放入出餐台':'已放入出餐台，点一下交给要这口味的客人','good');
     }else{
       // v53 出餐台已满：烤架上的熟肠按同一规则端给「要这份菜单」的客人，无匹配则留在烤架
@@ -5773,7 +5864,7 @@ function seasonReady(idx){
   r.taste=tasteName(cur);
   /* v48：撒料一次即释放工具，界面立刻回到普通备餐态，不再滞留撒料界面 */
   releaseSpiceTool();
-  FX.sound('season'); seasonPop(idx,want);
+  FX.sound(want==='teriyaki'?'sauce':'powder',want); seasonPop(idx,want);
   const now=performance.now();
   S.seasonChain = (now-S._lastSeasonAt < CFG.seasonChainWindow*1000) ? S.seasonChain+1 : 1;
   S._lastSeasonAt=now;
@@ -5926,7 +6017,9 @@ function tick(now){
   syncStartBtn();
   syncLastCall();   // v38：每帧同步吊牌与营业状态，打烊 / 跨天 / 暂停都不会留下牌子
 
-  if(S.open && !S.paused && !tutActive && !$('maskBuff').classList.contains('show')){
+  const trading=S.open && !S.paused && !tutActive && !$('maskBuff').classList.contains('show');
+  FX.grillAudio(trading);
+  if(trading){
     const st=getStats();
     S.dayElapsed+=dt;
     autoRestock();          // v49：补完即超过阈值，低频触发；放在破产判定之前避免误判
@@ -5951,6 +6044,7 @@ function tick(now){
       if(c.served||c.leaving) return;
       c.patience-=dt;
       if(c.patience<=0) leaveCustomer(c);
+      else if(c.patience<c.max*.2 && c.patience+dt>=c.max*.2) FX.sound('impatient');
     });
     updateQueuePatience();
 
@@ -5962,7 +6056,7 @@ function tick(now){
       if(s.state==='raw' && isRubKind(s.kind) && !freeHand(s.kind) && !s._rubHinted){
         const rw=rubWindow(s);
         if(s.progress>=rw[0] && s.progress<=rw[1]){
-          s._rubHinted=true;
+          s._rubHinted=true; FX.sound('cue');
           setMsg(`↔️ 箭头亮了！按住${rubName(s.kind)}左右搓动，来回 ${rubTarget(s.kind)} 次～`,'good');
         }
       }
@@ -5992,12 +6086,15 @@ function tick(now){
       }else if(s.state==='over'){
         if(s.progress>=st.burntTime) s.state='burnt';
       }
+      if(s.state==='raw' && !isRubKind(s.kind) && !freeHand(s.kind) && s.progress-dt<st.flipStart && s.progress>=st.flipStart) FX.sound('cue');
+      if(s.state==='done' && _before!=='done') FX.sound('ready');
+      if(s.state==='over' && _before!=='over') FX.sound('hot');
       /* v46：火大了是新增的抢救窗口，给一次明确提示，不改变成交评级 */
       if(_before!=='over' && s.state==='over'){
         setMsg('火大了！趁现在端走还来得及～','');
       }
       /* v40：烤糊时明确告知「按住甩出」；年糕 MISS 已自带音效与文案，不重复覆盖 */
-      if(_before!=='burnt' && s.state==='burnt' && s.kind!=='ricecake'){
+      if(_before!=='burnt' && s.state==='burnt' && !(_before==='raw' && isRubKind(s.kind))){
         FX.sound('burnt'); setMsg('烤糊啦，按住它再甩出去丢掉～','bad');
       }
       updateSlot(i,st);
@@ -7248,7 +7345,7 @@ function useRelaxItem(){
   const before=S.stress;
   S.stress=Math.max(0,S.stress-RELAX_STRESS);
   const real=before-S.stress;
-  FX.sound('chain');
+  FX.sound('relief');
   FX.floatText({x:window.innerWidth-58,y:window.innerHeight-92},`压力 −${real}`,'good');
   setMsg(`用了减压道具，压力 −${real}`,'good');
   renderHeader(); renderItemBar(); saveGame();
