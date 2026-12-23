@@ -1,6 +1,6 @@
 # 夜市小摊日记 · GitHub Pages
 
-Source: IvanYangYangXi/kao_chang_diary@32c20292adc4d96d5d9a9edacccd51feeb620ff1
+Source: IvanYangYangXi/kao_chang_diary@e96b861dc3fdff7bd4629d57931c1691c2a92b3a
 
 This static release uses a lightweight browser host for the Shanque template protocol. It does not require a running editor or a CloudBase deployment.
 - template.html joins the styles, markup and scripts in view.json order. The entry point is index.html, which resolves the original asset paths from art.json before launching the sandbox.

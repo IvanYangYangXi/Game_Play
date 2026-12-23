@@ -2896,36 +2896,56 @@ body #mask .paper-ticket #lampOffer{font-size:12px!important;margin:2px auto!imp
 body #maskHome #nest[data-mode="idle"] #lifeNav button{display:flex;align-items:center;flex-direction:column;gap:3px;min-width:0;flex:1;padding:6px 2px!important;font-size:14px!important}
 #nightBill{font-size:12px;line-height:1.45;text-align:center;color:#88351b}
 #lane{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(#24112294,#29122c18 43%,#281323ed 87%),url(./assets/007-street.png) center/cover;color:#fff1c6;text-align:center;font:600 14px/1.5 "Microsoft YaHei",sans-serif;overflow:auto}
-#lane main{box-sizing:border-box;margin:auto;width:min(96%,470px);min-height:100%;padding:max(12px,env(safe-area-inset-top)) 6px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-evenly;gap:8px}
-#lane header,#lane footer,#lane section{position:static;display:block;background:none;border:0;padding:0;margin:0;height:auto;width:auto;box-shadow:none}
-#lane .laneHead{display:flex;justify-content:space-between;align-items:center;color:#ffd892;text-shadow:0 1px 3px #210816}
-#lane .laneHead b{font-size:23px;letter-spacing:3px}
-body #lane #laneBack{flex:none;width:auto!important;font-size:14px!important;padding:6px 15px!important;background:#381d29ed!important;border:1px solid #efc08a!important;box-shadow:0 3px #261122!important;color:#ffe8bb!important;border-radius:15px}
-body #lane #laneNote.news{background:#ffedc7;color:#512116;border:3px double #713c21;box-shadow:0 4px 8px #26112288;font:700 14px/1.5 serif}
-@media(prefers-reduced-motion:no-preference){#laneNote.pop{animation:readNote .26s ease-out}}
-@keyframes readNote{from{transform:translateY(10px) scale(.94);opacity:.5}to{transform:none;opacity:1}}
-#laneStops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-body #lane #laneStops button{display:flex;align-items:center;flex-direction:column;justify-content:end;min-height:0;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;white-space:normal;opacity:1!important;filter:none!important}
-#laneStops i{display:block;width:clamp(76px,14vh,134px);aspect-ratio:1;background:url(./assets/007-cast.png) 0 0/300% 200%;image-rendering:pixelated;filter:drop-shadow(0 4px 4px #37171a)}
-#laneStops .laneCat{background:url(./assets/face-cat.png) center/72% no-repeat}
-#laneStops b,#laneStops small{position:relative;box-sizing:border-box;width:100%;background:#ffe1a7;color:#56221c;text-shadow:none;font-size:12px;line-height:1.4;border-radius:0 0 8px 8px;padding:2px 2px 5px}
-#laneStops b{font-size:16px;border-radius:8px 8px 0 0;background:#772e1e;color:#fff2b6;padding:3px}
-#laneStops button:disabled b{background:#235752}
-#laneStops button:disabled i{opacity:.68}
-#laneNote{display:grid;align-items:center;min-height:3em;padding:7px 10px;border:2px solid #d98d50;border-radius:12px;background:#421c23f2;color:#fff1c5}
-#lane .laneLedger{background:#fff0cf;color:#552412;border:3px solid #9f4e2d;border-radius:9px;padding:8px 12px;box-shadow:0 4px #4f1b16;font-size:13px;text-align:left}
-#laneMoney{float:right;color:#226052}
-#laneWeek>div{display:flex;align-items:center;gap:6px;margin:5px 0}
-#laneWeek progress{accent-color:#287165;width:0;flex:1}
-#laneFee{border-top:1px dashed #ce965e;padding-top:5px}
-#lane .laneReset{font-size:12px;color:#ffd597}
-@media(max-height:650px){
- #laneStops i{width:68px}
- #laneStops small{font-size:11px}
- #lane main{gap:5px}
- #laneStops{gap:5px}
- #laneNote,#lane .laneLedger{font-size:12px;padding:4px 7px}
- body #mask .paper-ticket #lampOffer{min-height:22px;padding:1px!important}
+
+body #maskHome #places{pointer-events:auto;cursor:pointer}
+#places:after{content:'⌄';color:#ffd285}
+#missionHud{position:absolute;right:12px;top:max(70px,calc(env(safe-area-inset-top) + 52px));z-index:5;display:grid;gap:5px;justify-items:end}
+#nest:not([data-mode="idle"]) #missionHud{display:none}
+body #maskHome #missionHud button,body #lane #laneTasks,body #lane #laneBack{
+ background:#34192ae8!important;border:1px solid #dfaf72!important;box-shadow:0 2px #2e1420!important;border-radius:13px;color:#ffe8bb!important;font:700 13px/1.45 "Microsoft YaHei",sans-serif!important;width:auto!important;min-height:34px;padding:6px 10px!important}
+body #maskHome #missionHud #dailyHud,body #maskHome #missionHud .earned{background:#7b311eec!important;color:#fff1bd!important}
+body #maskHome #nest[data-mode="tour"] #choices button{font-size:13px!important;padding:7px!important}
+body dialog.bookSheet{width:min(91%,400px);max-width:none;max-height:85%;box-sizing:border-box;padding:14px;border:4px solid #8f441f;border-radius:16px;background:linear-gradient(#fff0c9,#ffdfaa);margin:auto;text-align:center;color:#542217;font:600 14px/1.5 "Microsoft YaHei",sans-serif}
+.bookSheet::backdrop{background:#1c0c20aa}
+body .bookSheet h2{font-size:21px;margin:0 0 10px;color:#692812}
+body dialog.bookSheet button{background:#81351f!important;box-shadow:0 3px #47211b!important;color:#ffe7bd!important;padding:9px 12px!important;font-size:14px!important;border:1px solid #bc7346!important;border-radius:10px;margin:0;min-height:36px;width:100%}
+#sheetList{display:grid;gap:11px;margin:12px 0}
+#missionTabs{display:flex;gap:6px}
+body dialog.bookSheet :is(button[aria-pressed=true],#sheetBack,#missionBack){background:#28594d!important}
+#missionHint{font-size:12px;text-align:left;margin:10px 0}
+#missionList{display:grid;gap:7px;margin-bottom:10px;max-height:46vh;overflow:auto;padding:1px}
+#missionList section{display:grid;grid-template-columns:1fr auto auto;gap:3px 7px;align-items:center;text-align:left;background:#fff2cf;padding:9px;border-radius:9px}
+#missionList b,#missionList small{grid-column:1/3}
+#missionList progress{width:100%;accent-color:#317469}
+#missionList strong{font-size:11px}
+body #missionList section button{grid-column:3;grid-row:1/4;width:auto;padding:6px!important;font-size:12px!important}
+body #missionList section button:disabled{background:transparent!important;box-shadow:none!important;border:0!important;color:#775338!important;opacity:1}
+#lane{overflow:hidden;background:linear-gradient(#240c22ad,transparent 35%,transparent 66%,#230d23aa),url(./assets/007-street.png) 55% bottom/auto 138%;image-rendering:pixelated}
+body #lane #laneBack{flex:none}
+#lane .laneHead{display:flex;justify-content:space-between;align-items:center;margin:16px;font-size:21px;letter-spacing:3px;text-shadow:1px 2px #300f20}
+#lane #laneTasks,#laneMoney{position:absolute;right:16px;top:68px;text-shadow:1px 2px #300f20}
+#laneMoney{left:16px;right:auto;top:74px}
+#laneActor,#laneStops button{position:absolute;translate:-50% -100%;image-rendering:pixelated}
+#laneActor{pointer-events:none;filter:drop-shadow(1px 3px 2px #36101f70)}
+body #lane #laneStops button{display:block;aspect-ratio:1;height:auto!important;min-width:0;min-height:0;border:none!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1!important;filter:none!important;padding:0!important;margin:0}
+#laneStops i{display:block;top:-5%;width:100%;height:100%;background:url(./assets/007-cast.png) 0 0/300% 200%;position:relative;filter:drop-shadow(0 4px 3px #37171a)}
+#laneStops .laneCat{background-image:url(./assets/010-items.png);background-repeat:no-repeat;top:0}
+#laneStops button:before{content:'';position:absolute;left:21%;bottom:-3%;width:58%;height:13%;border-radius:100%;background:#31102390}
+#laneStops button:not(:has(.laneCat)):after{content:'';position:absolute;bottom:-6%;left:29%;width:42%;height:16%;background:linear-gradient(90deg,#401e1c 41%,transparent 41% 58%,#401e1c 58%);border-radius:28%;z-index:-1}
+#laneStops b{position:absolute;left:50%;translate:-50% 0;bottom:103%;white-space:nowrap;color:#56221c;background:#ffe6ad;border:2px solid #883f24;padding:4px 7px;border-radius:12px;text-shadow:none;font-size:13px}
+#laneStops button:disabled b{color:#fff3c6;background:#28594d;border-color:#ffdb9f}
+#laneStops .parcel{position:absolute;bottom:0;left:8%;width:34%;height:34%}
+#laneStops .target b{background:#ffbc54!important;color:#572210!important}
+#laneNote{position:absolute;left:4%;width:92%;bottom:2%;box-sizing:border-box;display:block;padding:10px;border:1px solid #e0ae72;border-radius:14px;background:#361725ed;font-size:14px;z-index:100}
+#laneNote.news{background:#fff0c9;color:#542217;border:4px double #74321e}
+@media(prefers-reduced-motion:no-preference){
+ #laneStops .helping .parcel{animation:giveProp .5s ease-out}
+ #laneStops .helping i{animation:greet .48s ease}
+}
+@keyframes giveProp{50%{transform:translateY(-130%) scale(1.45)}}
+@keyframes greet{50%{transform:translateY(-10%) rotate(6deg)}}
+@media(max-height:665px){#laneNote{font-size:12px;padding:6px}#laneStops b{font-size:12px}}
+@media(max-height:650px){body #mask .paper-ticket #lampOffer{min-height:22px;padding:1px!important}
  body #mask .paper-ticket #cashSummary,body #mask .paper-ticket #gradeLine,body #mask .paper-ticket #discount{margin:0!important}
 }
 </style><body><div class="diary-sky"></div>
@@ -3273,7 +3293,8 @@ body #lane #laneStops button{display:flex;align-items:center;flex-direction:colu
 <div class="mask" id="maskHome">
   <div class="home-modal">
     <section id="nest">
-      <div class="life-title"><i class="homeMoon"></i><div><b id="address"></b><span id="wallet"></span></div></div>
+      <div class="life-title" id="places" role="button" tabindex="0" aria-label="切换场景"><i class="homeMoon"></i><div><b id="address"></b><span id="wallet"></span></div></div>
+      <div id="missionHud"><button id="dailyHud" data-tab="day"></button><button id="weekHud" data-tab="week"></button><button id="careerHud" data-tab="career"></button></div>
       <div id="pan"><div id="room"></div></div>
       <div class="lightDust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div id="roomHud">
@@ -3308,18 +3329,19 @@ body #lane #laneStops button{display:flex;align-items:center;flex-direction:colu
 
 
 <dialog id="lane" aria-label="街坊小巷">
-  <main>
-    <div class="laneHead"><b>街坊小巷</b><button id="laneBack">回小窝</button></div>
-    <div id="laneDay"></div>
-    <div id="laneStops"></div>
-    <output id="laneNote" aria-live="polite"></output>
-    <div class="laneLedger">
-      <b id="laneMoney"></b><b>这周的约定</b>
-      <div id="laneWeek"></div>
-      <div id="laneFee"></div>
-    </div>
-    <div class="laneReset">按本地时间每天零点换新 · 每周一零点重置周任务</div>
-  </main>
+  <div class="laneHead"><b>街坊小巷</b><button id="laneBack">回小窝</button></div>
+  <div id="laneMoney"></div><button id="laneTasks" data-tab="day"></button>
+  <div id="laneStops"></div>
+  <canvas id="laneActor" width="88" height="114"></canvas>
+  <output id="laneNote" aria-live="polite"></output>
+</dialog>
+<dialog id="homeSheet" class="bookSheet" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle"></h2><div id="sheetList"></div><button id="sheetBack">回小窝</button>
+</dialog>
+<dialog id="missions" class="bookSheet" aria-label="任务手账">
+  <h2>任务手账</h2>
+  <nav id="missionTabs"><button data-tab="day">每日</button><button data-tab="week">每周</button><button data-tab="career">成长</button></nav>
+  <p id="missionHint"></p><div id="missionList"></div><button id="missionBack">收起手账</button>
 </dialog>
 
 <div id="fxLayer"></div>
@@ -5139,6 +5161,8 @@ function deliver(c, sausage){
     setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${Math.round(2*st.badStressMul)}`, 'bad');
   }
   const plain=kind=>kind==='fishball'?st.fishPrice:kind==='ricecake'?st.cakePrice:st.price;
+  const uplift=crit?Math.ceil(base*st.critMult)-base:0;
+  const withoutBonus=Math.round((pay-uplift)*(st.payMul??1));
   const receipt=receiptFor(grade,match?pay:Math.min(plain(c.kind),plain(sausage.kind)),st.payMul??1,match?null:Math.floor(Math.random()*100));
   S.receipts.push({id:c.id,grade,served:true,...receipt});
   pay=receipt.paid;
@@ -5146,6 +5170,7 @@ function deliver(c, sausage){
   if(crit)msgEl.prepend('×'+Number(st.critMult.toFixed(2))+' ');
   rememberGuest(c,grade);
   S.cash+=pay; S.income+=pay; S.sold++;
+  trackOrder(pay,crit?Math.max(0,pay-withoutBonus):0);
   const bonus=recordSales(pay);
   if(bonus)msgEl.append(' · 周任务达成，小费罐 +'+bonus+' 元');
   S.maxPay=Math.max(S.maxPay,pay);
@@ -5660,6 +5685,8 @@ function startShop(){
     saveGame();
     return;
   }
+  if(S.level===2)career().fish=1;
+  if(S.level===3)career().cake=1;
   S.open=true;
   if(S.life.bell&&S.fxOn&&S.life.rooms[S.life.house]?.[3]){chime(S.life.bell[0]);setTimeout(()=>{if(S.open&&S.life.bell)chime(S.life.bell[1]);},220);}
   S.paused=false; syncPause();
@@ -6239,6 +6266,7 @@ function failShop(reason='stress'){
 function restartRun(keepMeta){
   S.pendingCurse=null;
   if(!keepMeta) S.life=freshLife();
+  career().runCrit=0;
   S.life.visits=0;
   S.life.last=null;
   S.contractsSigned=0;
@@ -6809,25 +6837,6 @@ function rememberView(){
     S.life.camera[visiting]=(pan.scrollLeft+pan.clientWidth/2)/room.offsetWidth;
 }
 function endLife(){keeper=null;rememberView();quietRoom();draft=null;restoreStage();saveGame();}
-function tour(){
-  setHomeMode('tour');
-  quietRoom();
-  showRoom();
-  options('lifeNav',houses.map(([title],i)=>[title,()=>{visiting=i;showRoom();centerRoom();tour();}]));
-  const [name,cost]=houses[visiting],owned=S.life.owned.includes(visiting);
-  const can=S.life.nights>=6&&S.homeFund>=cost;
-  const confirmMove=()=>{
-    if(!S.life.owned.includes(visiting)){
-      if(S.life.nights<6||S.homeFund<cost)return;
-      S.homeFund-=cost;S.life.owned.push(visiting);
-    }
-    S.life.house=visiting;saveGame();renderHome();startLife();
-  };
-  const actions=[['返回住所',startLife]];
-  if(owned)actions.push(['搬入',confirmMove]);
-  else if(can)actions.push(['查看租约',()=>tell('家园基金 '+S.homeFund+'，签约费 '+cost+'，剩 '+(S.homeFund-cost)+'。每晚房租 '+nightRent[visiting]+' 元，搬回免签约费。',[['取消',tour],['确认签约',confirmMove]])]);
-  tell(name+' · 房租 '+nightRent[visiting]+' 元/晚'+(owned?' · 已有居住权':' · 签约 '+cost+' 基金 · 完整营业 '+S.life.nights+'/6 晚'+(S.homeFund<cost?'，还差 '+(cost-S.homeFund):'')),actions);
-}
 function positions(){
   return draft||S.life.rooms[visiting]||{};
 }
@@ -7252,7 +7261,7 @@ const nest=$('nest')
 const covered=[]
 function enterHomeScene(){
   for(const node of document.body.children){
-    if(node.id==='lane'||node.id==='journey'||node.contains($('maskHome'))||node.contains($('furnitureStore'))||node.inert||node.tagName==='SCRIPT')continue
+    if(node.classList.contains('bookSheet')||node.id==='lane'||node.id==='journey'||node.contains($('maskHome'))||node.contains($('furnitureStore'))||node.inert||node.tagName==='SCRIPT')continue
     node.inert=true
     covered.push(node)
   }
@@ -7307,13 +7316,17 @@ function lifeMenu(){
   setHomeMode('idle')
   room.querySelector('.active-piece')?.classList.remove('active-piece')
   room.classList.remove('zoomed','twinkle')
-  options('lifeNav',[['家具店',openFurnitureStore,'shop-entry'],['街坊',openLane],['布置',()=>arrange()],['搬家',()=>{rememberView();tour();centerRoom()}]])
-  const icons=['basket','sign','chair','house']
+  options('lifeNav',[['商城',mall,'shop-entry'],['布置',()=>arrange()],['外出',()=>openLane()]])
+  refreshGoals()
+  const icons=['basket','chair','sign']
   for(const [i,b] of Array.from($('lifeNav').children).entries()){
     b.insertAdjacentHTML('afterbegin',ic(icons[i],'ic-sm'))
   }
   if(keeper&&keeper.node.dataset.pose)walkHome(100*(pan.scrollLeft+pan.clientWidth/2)/room.offsetWidth,81)
   $('roomGuide').textContent=Object.keys(positions()).length?'左右拖动 · 点家具上的标记':S.decor.length?'点「布置」，把收藏的家具摆出来':'从家具店挑一件，开启家的第一件小事'
+  const soon=Object.keys(S.life.leases||{}).find(i=>S.life.leases[i]-Date.now()<=3*leaseDay)
+  if(soon)$('roomGuide').textContent=houses[soon][0]+' 将在 3 天内到期 · 商城可续租'
+  if(S.life.notice){$('roomGuide').textContent=S.life.notice;delete S.life.notice}
   $('story').replaceChildren()
   $('choices').replaceChildren()
 }
@@ -7374,7 +7387,7 @@ pan.addEventListener('click',e=>{
   if(y>=[66,60,60,60][visiting])walkHome(x,Math.min(91,y))
 })
 document.addEventListener('keydown',e=>{
-  if($('lane').open||$('journey')||e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
+  if($('homeSheet').open||$('missions').open||$('lane').open||$('journey')||e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
   if($('collection').open)$('collection').open=false
   else if(nest.dataset.mode==='action')leaveAction()
   else if(draft||nest.dataset.mode==='tour')startLife()
@@ -7599,7 +7612,7 @@ function goHome(){
 }
 
 // Dates follow the device's civil calendar. UTC here only numbers local dates across DST.
-const nightRent=[3,5,6,8],stallFee=5
+const stallFee=5
 const errands=[
  ['代收晚报','把报纸放进邻居的信箱','今日新闻',0],
  ['喂小橘','给路灯下的小猫添一勺粮','小橘蹭蹭你的裤脚，拨来一枚亮闪闪的硬币。','cat'],
@@ -7640,7 +7653,7 @@ function recordSales(pay){
   return awardWeek(b)
 }
 function collectFees(){
-  const b=laneBook(),rent=nightRent[S.life.house]
+  const b=laneBook(),rent=baseRent()
   const tips=Math.min(b.tips,stallFee+rent)
   const due=stallFee+rent-tips
   // Keep enough for a batch even if tomorrow's supplier raises prices.
@@ -7655,51 +7668,305 @@ function showBill(entry){
   if(b)el.textContent='摊位费 '+b.stall+' · 房租 '+b.rent+(b.tips?' · 抵扣 '+b.tips:'')+(b.waived?' · 减免 '+b.waived:'')+' · 实付 '+b.paid+' 元'
 }
 const lane=$('lane')
-let laneTimer
-function openLane(){
-  paintLane()
-  lane.showModal()
-  laneTimer=setInterval(()=>{if(+lane.dataset.date!==laneBook().date)paintLane('新的一天，街坊们有新消息了。')},1000)
+const laneActor=$('laneActor')
+const alleySpots=[[25,61,19],[76,65,21],[15,83,26],[83,86,28]]
+let alleyFrame,alleyStep,alleyX=50,alleyY=80
+function openLane(id){
+  if(!lane.open){
+    lane.showModal()
+    alleyX=50;alleyY=80
+    alleyStep=null
+    paintLane()
+    cancelAnimationFrame(alleyFrame)
+    laneTick(performance.now())
+  }
+  if(Number.isInteger(id))$('laneStops').querySelector('[data-errand="'+id+'"]:enabled')?.click()
 }
-lane.onclose=()=>clearInterval(laneTimer)
 $('laneBack').onclick=()=>lane.close()
+function laneTick(now){
+  if(!lane.open)return
+  let pose='idle',face=1
+  const step=alleyStep
+  if(step){
+    const elapsed=Math.max(0,now-step.start)
+    const t=Math.min(1,elapsed/step.travel)
+    alleyX=step.x+(step.toX-step.x)*t
+    alleyY=step.y+(step.toY-step.y)*t
+    face=step.face
+    if(t<1)pose='walk'
+    else if(step.node&&elapsed<step.travel+520){
+      pose=step.id===0?'read':'pet'
+      step.node.classList.add('helping')
+    }else{
+      alleyStep=null
+      if(step.node)finishErrand(step)
+    }
+  }
+  laneActor.style.left=alleyX+'%'
+  laneActor.style.top=alleyY+'%'
+  laneActor.style.width=Math.min(32,18+(alleyY-54)*.38)+'%'
+  laneActor.style.zIndex=Math.round(alleyY)
+  drawKeeper(laneActor.getContext('2d'),now/1000,pose,face)
+  alleyFrame=requestAnimationFrame(laneTick)
+}
+function stroll(toX,toY,node,id){
+  if(alleyStep?.node)return
+  const distance=Math.hypot((toX-alleyX)*.55,toY-alleyY)
+  const step={start:performance.now(),x:alleyX,y:alleyY,travel:180+distance*19,toX,toY,node,id,face:(node?toX<50:toX<alleyX)?-1:1,stamp:+lane.dataset.date}
+  if(node){
+    $('laneNote').textContent=errands[id][1]+'…'
+    node.classList.add('target')
+    for(const btn of $('laneStops').children)btn.disabled=true
+  }
+  if(S.life.calm||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    alleyX=toX;alleyY=toY;alleyStep=null
+    if(node)finishErrand(step)
+  }else alleyStep=step
+}
+lane.onclick=e=>{
+  if(e.target.closest('button,output')||missions.open)return
+  const box=lane.getBoundingClientRect(),y=100*(e.clientY-box.top)/box.height
+  if(y>51)stroll(Math.max(12,Math.min(88,100*(e.clientX-box.left)/box.width)),Math.min(87,y))
+}
+function finishErrand({id,stamp}){
+  const b=laneBook()
+  if(stamp!==b.date||b.done.includes(id)||!b.tasks.includes(id))return paintLane()
+  b.done.push(id);b.helps++;b.tips++
+  const extra=awardWeek(b)
+  saveGame()
+  const text=id===0?'今日新闻 · '+bulletins[b.date%bulletins.length]:errands[id][2]
+  paintLane(text+'　小费 +1 元'+(extra?'　周奖励 +'+extra+' 元':''))
+  refreshGoals()
+}
 function paintLane(message){
-  const b=laneBook(),today=new Date(b.date*86400000)
+  const b=laneBook()
+  alleyStep=null
   lane.dataset.date=b.date
-  $('laneDay').textContent=(today.getUTCMonth()+1)+' 月 '+today.getUTCDate()+' 日　·　今日 '+b.done.length+' / 4'
+  $('laneTasks').textContent='每日任务 '+b.done.length+'/4 ›'
   $('laneMoney').textContent='小费罐 '+b.tips+' 元'
-  $('laneFee').textContent='每晚摊位费 '+stallFee+' 元，房租 '+nightRent[S.life.house]+' 元。小费自动抵扣，余额可留到下次。'
-  $('laneNote').textContent=message||(b.done.length===4?'街坊们都忙完了，明天再来吧。':'点街坊帮个小忙，每件赚 1 元小费。')
   const note=$('laneNote')
+  note.textContent=message||(b.done.length===4?'街坊们都忙完了，明天再来吧。':'点街坊帮个忙，点石板路走走。')
   note.classList.toggle('news',!!message?.startsWith('今日新闻'))
-  note.classList.remove('pop')
-  if(message&&!S.life.calm){void note.offsetWidth;note.classList.add('pop')}
   $('laneStops').replaceChildren()
-  for(const id of b.tasks){
-    const stamp=b.date
-    const [title,hint,reply,role]=errands[id],done=b.done.includes(id)
+  b.tasks.forEach((id,index)=>{
+    const [title,,,role]=errands[id],done=b.done.includes(id)
+    const [x,y,w]=alleySpots[index]
     const stop=document.createElement('button')
     stop.disabled=done
     stop.dataset.errand=id
-    stop.innerHTML='<i></i><b>'+title+'</b><small>'+(done?'已帮忙 · +1 元':hint)+'</small>'
+    stop.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;z-index:'+y
+    stop.innerHTML='<i></i><b>'+(done?'✓ ': '')+title+'</b>'+ic(['book','fish','box','plant','lamp','cloud','run','sign'][id],'parcel')
     const art=stop.firstChild
-    if(role==='cat')art.className='laneCat'
+    if(role==='cat'){art.className='laneCat';paintPiece(art,5)}
     else art.style.backgroundPosition=(role%3)*50+'% '+Math.floor(role/3)*100+'%'
-    stop.onclick=()=>{
-      const current=laneBook()
-      if(current.date!==stamp||!current.tasks.includes(id)||current.done.includes(id))return paintLane()
-      current.done.push(id)
-      current.helps++
-      current.tips++
-      const extra=awardWeek(current)
-      saveGame()
-      const story=id===0?'今日新闻 · '+bulletins[b.date%bulletins.length]+' 邻居送来小费。':reply
-      paintLane(story+'  +1 元'+(extra?'　周奖励 +'+extra+' 元':''))
-    }
+    stop.onclick=()=>stroll(x<50?x+w*.83:x-w*.83,y+1,stop,id)
     $('laneStops').append(stop)
-  }
-  $('laneWeek').innerHTML=goals.map(([key,label,target,reward])=>'<div><b>'+label+' '+b[key]+' / '+target+(key==='sales'?' 元':' 次')+'</b><progress value="'+b[key]+'" max="'+target+'"></progress><span>'+(b.claimed.includes(key)?'已入罐 ':'')+'+'+reward+' 元</span></div>').join('')
+  })
 }
+
+// Purchased rights from earlier saves retain their original cost basis.
+const leaseDay=86400000
+function propertyBook(now=Date.now()){
+  const l=S.life
+  l.leases??={}
+  l.prices??={}
+  if(!l.owned.includes(0))l.owned.unshift(0)
+  for(const id of l.owned)l.prices[id]??=houses[id][1]
+  for(const [key,until] of Object.entries(l.leases)){
+    if(until>now)continue
+    delete l.leases[key]
+    l.notice=houses[key][0]+'租约已到期，布置已保留'
+    if(l.house===+key)l.house=0
+  }
+  return l
+}
+function baseRent(){
+  const l=propertyBook()
+  return l.owned.length>1||Object.keys(l.leases).length?0:3
+}
+function selectHome(i){
+  const l=propertyBook()
+  if(!l.owned.includes(i)&&!l.leases[i])return startLife()
+  l.house=i
+  saveGame();renderHome();startLife()
+}
+function tour(){
+  setHomeMode('tour')
+  quietRoom()
+  const l=propertyBook(),id=visiting,[name,cost]=houses[id]
+  showRoom();centerRoom()
+  options('lifeNav',houses.map(([title],i)=>[title,()=>{visiting=i;tour()}]))
+  const owned=l.owned.includes(id),until=l.leases[id]
+  const actions=[['返回住所',startLife]]
+  if((owned||until)&&l.house!==id)actions.push(['入住',()=>selectHome(id)])
+  let state=owned?'永久持有':until?'租至 '+new Date(until).toLocaleString('zh-CN'):'可租可买'
+  if(!id)state+=' · 永久保留，持有其他房产时免租，否则每晚 3 元'
+  else if(!owned&&!until&&l.nights<6)state='完整营业 6 晚后开放 · '+l.nights+'/6'
+  else{
+    function deal(label,price,days=0){
+      const release=price<=0
+      const action=()=>{
+        if(price>S.homeFund)return tell('还差 '+(price-S.homeFund)+' 基金。',[['返回',tour]])
+        const info=release?(price?'返还买价的 80%，共 '+(-price)+' 基金。':'立即退租，剩余租金不退。')+'保留家具布局。':
+          '支付 '+price+' 基金，剩余 '+(S.homeFund-price)+'。'+(days?'租期 '+days+' 天，到期不自动续费，提前退租不退款。':'永久持有，出售返还买价的 80%。')
+        tell(name+' · '+label+'\n'+info,[['取消',tour],['确认'+label,()=>{
+          const now=Date.now()
+          if(propertyBook(now)!==l||l.leases[id]!==until||l.owned.includes(id)!==owned||S.homeFund<price)return tour()
+          S.homeFund-=price
+          if(release){
+            l.owned=l.owned.filter(i=>i!==id)
+            delete l.leases[id];delete l.prices[id]
+            if(l.house===id)l.house=0
+          }else if(days)l.leases[id]=(until||now)+days*leaseDay
+          else{l.owned.push(id);l.prices[id]=price}
+          selectHome(release||until?l.house:id)
+        }]])
+      }
+      actions.push([label+(price>0?' '+price:''),action])
+    }
+    if(owned)deal('出售',-Math.floor(l.prices[id]*.8))
+    else{
+      deal(until?'续租30天':'月租',cost,30)
+      deal(until?'续租365天':'年租',Math.round(cost*12*.8),365)
+      if(until)deal('退租',0)
+      else deal('买入',cost*20)
+      state+=' · 30 天 / 365 天（八折）'
+    }
+  }
+  tell(name+' · '+state+'\n家园基金 '+S.homeFund,actions)
+}
+function homeSheet(title,items){
+  const sheet=$('homeSheet')
+  $('sheetTitle').textContent=title
+  options('sheetList',items.map(([label,action])=>[label,()=>{sheet.close();action()}]))
+  sheet.showModal()
+}
+$('sheetBack').onclick=()=>$('homeSheet').close()
+function mall(){
+  homeSheet('商城 · '+S.homeFund+' 基金',[
+    ['家具店',openFurnitureStore],['房产',()=>{rememberView();tour()}],
+    ['道具店',()=>{openCollection();$('itemShop').scrollIntoView({block:'nearest'})}]
+  ])
+}
+$('places').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('places').click()}}
+$('places').onclick=()=>{
+  if(nest.dataset.mode!=='idle')return
+  const l=propertyBook()
+  rememberView()
+  const items=houses.flatMap(([name],i)=>l.owned.includes(i)||l.leases[i]?[[name+(l.house===i?' · 当前':'') ,()=>selectHome(i)]]:[])
+  items.push(['街坊小巷',()=>openLane()])
+  if($('btnHomeClose').textContent.trim()==='返回摊位')items.push(['返回摊位',()=>$('btnHomeClose').click()])
+  homeSheet('切换场景',items)
+}
+function checkResidence(){
+  const l=S.life
+  if(!Object.values(l.leases||{}).some(t=>t<=Date.now()))return
+  const prev=l.house
+  propertyBook()
+  if(document.body.classList.contains('at-home')&&prev!==l.house){
+    for(const id of ['furnitureStore','homeSheet','missions','lane'])$(id).close()
+    renderHome();startLife()
+  }
+  if($('maskLevel').classList.contains('show'))renderMainMeta()
+  saveGame()
+}
+
+const milestones=[
+ ['gross','第一桶金','累计营业额',100,10],
+ ['fish','双炉开张','开一次进阶鱼丸摊',1,10],
+ ['crits','火候正好','一局内暴击额外收入',25,15],
+ ['cake','两拍正好','开一次年糕夜市',1,10],
+ ['tips','熟客满街','一局内靠小费赚取',30,20],
+ ['chain','手不停歇','连续获得好评',8,15],
+ ['gross','夜市招牌','累计营业额',1000,40],
+ ['crits','暴击高手','一局内暴击额外收入',100,30],
+ ['tips','服务之星','一局内靠小费赚取',100,30],
+ ['gross','金牌摊主','累计营业额',5000,80]
+]
+function career(){
+  if(S.life.career)return S.life.career
+  const logs=S.life.log||[]
+  const previous=Math.max(S.totalIncome,logs.reduce((sum,n)=>sum+(n.income||0),0))
+  return S.life.career={gross:previous+(S.dayLog.some(n=>n.day===S.day)?0:S.income),
+    chain:Math.max(S.bestCombo,...logs.map(n=>n.combo||0)),tips:S.tipTotal,claimed:[]}
+}
+function trackOrder(pay,extra){
+  const c=career()
+  c.gross+=pay
+  c.runCrit=(c.runCrit||0)+extra
+  c.crits=Math.max(c.crits||0,c.runCrit)
+  c.chain=Math.max(c.chain||0,S.combo)
+  c.tips=Math.max(c.tips||0,S.tipTotal)
+}
+function progressAt(i){
+  const [key,,,target]=milestones[i]
+  return Math.min(target,career()[key]||0)
+}
+function readyMilestone(i){
+  return !career().claimed.includes(i)&&progressAt(i)>=milestones[i][3]
+}
+function refreshGoals(){
+  const b=laneBook()
+  const todo=b.tasks.find(id=>!b.done.includes(id))
+  $('dailyHud').textContent='每日任务 '+b.done.length+'/4 · '+(todo===undefined?'已完成':errands[todo][0])
+  $('weekHud').textContent=b.sales<150?'每周 · 营业额 '+b.sales+'/150':'每周 · 帮忙 '+Math.min(12,b.helps)+'/12'
+  const i=milestones.findIndex((_,n)=>readyMilestone(n)),j=milestones.findIndex((_,n)=>!career().claimed.includes(n))
+  $('careerHud').classList.toggle('earned',i>=0)
+  $('careerHud').textContent=i>=0?'成长 · 有奖励可领':j<0?'成长 · 全部达成':'成长 · '+(j===0?'营业额':milestones[j][1])+' '+progressAt(j)+'/'+milestones[j][3]
+}
+const missions=$('missions')
+function showGoals(tab){
+  const b=laneBook(),c=career(),list=$('missionList')
+  missions.dataset.tab=tab
+  list.replaceChildren()
+  for(const btn of $('missionTabs').children)btn.setAttribute('aria-pressed',String(btn.dataset.tab===tab))
+  function row(title,info,value,target,label,action){
+    const el=document.createElement('section')
+    el.innerHTML='<b>'+title+'</b><small>'+info+'</small><progress value="'+value+'" max="'+target+'"></progress><strong>'+value+' / '+target+'</strong>'
+    const button=document.createElement('button')
+    button.textContent=label;button.disabled=!action
+    button.onclick=action
+    el.append(button);list.append(el)
+  }
+  if(tab==='day'){
+    for(const id of b.tasks){
+      const done=b.done.includes(id)
+      row(errands[id][0],errands[id][1]+' · 1 元',+done,1,done?'已完成':'前往',done?null:()=>{
+        missions.close()
+        openLane(id)
+      })
+    }
+  }else if(tab==='week'){
+    for(const [key,label,target,award] of goals)row(label,'本周累计'+(key==='sales'?'实收营业额':'帮助街坊次数')+' · 小费 '+award+' 元',Math.min(b[key],target),target,b.claimed.includes(key)?'已入罐':'自动发放')
+  }else{
+    const order=milestones.map((_,i)=>i).sort((a,b)=>Number(readyMilestone(b))-Number(readyMilestone(a))||Number(c.claimed.includes(a))-Number(c.claimed.includes(b)))
+    for(const i of order){
+      const [key,name,desc,target,reward]=milestones[i]
+      const ready=readyMilestone(i)
+      row(name,desc+(['crits','tips','gross'].includes(key)?'（元）':'')+' · '+reward+' 基金',progressAt(i),target,c.claimed.includes(i)?'已领取':ready?'领取':'进行中',ready?()=>{
+        if(!readyMilestone(i))return
+        c.claimed.push(i);S.homeFund+=reward
+        renderHome();renderMainMeta();saveGame();refreshGoals();showGoals(tab)
+      }:null)
+    }
+  }
+  $('missionHint').textContent=tab==='career'?'基金 '+S.homeFund+' · 一局为连续六晚，记录最佳成绩。选暴击或小费加成可加快进度。':
+    (tab==='day'?'每天零点换新':'每周一零点重置')+' · 按设备时间。小费罐 '+b.tips+' 元，自动抵扣摊位费和房租。'
+  if(!missions.open)missions.showModal()
+  missions.scrollTop=0
+}
+for(const btn of document.querySelectorAll('#missionTabs button,#missionHud button,#laneTasks'))btn.onclick=()=>showGoals(btn.dataset.tab)
+$('missionBack').onclick=()=>missions.close()
+let hudDate
+setInterval(()=>{
+  checkResidence()
+  if(!document.body.classList.contains('at-home'))return
+  const date=laneBook().date
+  if(date===hudDate)return
+  hudDate=date;refreshGoals()
+  if(lane.open&&+lane.dataset.date!==date)paintLane()
+  if(missions.open)showGoals(missions.dataset.tab)
+},1000)
 
 // Dialogue has its own random stream so cosmetic choices never reroll food or rewards.
 const streetVoices=(()=>{
@@ -8490,7 +8757,7 @@ $('previewBack').onclick=()=>$('previewCard').close()
 
 /* ================= 启动 ================= */
 const _hadSave=loadGame();
-syncOptions();
+propertyBook();career();syncOptions();
 ensureDayEvent();
 initSlots(); renderHeader(); renderReady(); renderQueue(); renderCondiment();
 if(_hadSave) restoreSession(); else openLevelPanel();
