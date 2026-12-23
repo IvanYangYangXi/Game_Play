@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v58 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v59 · 四味炭烤</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -529,19 +529,12 @@
     text-shadow:0 2px 0 var(--line),0 0 12px rgba(255,255,255,.65);
     transform:translate(-50%,-50%);animation:fxFloat 1.1s cubic-bezier(.2,.8,.3,1) forwards;white-space:nowrap;}
   .fx-float.earn{color:var(--gold);}
-  .fx-float.crit{color:#FFD75E;font-size:32px;}
   .fx-float.spend{color:#FF8A7A;font-size:19px;}
   .fx-float.info{color:var(--brand);font-size:18px;}
   @keyframes fxFloat{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}
     18%{opacity:1;transform:translate(-50%,-60%) scale(1.18)}
     32%{transform:translate(-50%,-65%) scale(1)}
     100%{opacity:0;transform:translate(-50%,-160%) scale(.95)}}
-  .fx-coin{position:fixed;width:16px;height:16px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#FFF3B0,var(--gold) 60%,#C8871B);
-    border:2px solid var(--line);transform:translate(-50%,-50%);
-    animation:fxCoin .85s ease-out forwards;}
-  @keyframes fxCoin{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5) rotate(var(--rot))}}
   .fx-flash{position:fixed;inset:0;z-index:78;pointer-events:none;
     background:radial-gradient(circle at 50% 45%,rgba(255,201,79,.55),rgba(255,201,79,0) 62%);
     animation:fxFlash .5s ease-out forwards;}
@@ -549,29 +542,11 @@
   .fx-shake{animation:fxShake .32s ease-out;}
   @keyframes fxShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}
     40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,-1px)}}
-  .fx-combo{position:fixed;left:50%;top:32%;font-size:36px;font-weight:900;color:var(--gold);
-    text-shadow:0 3px 0 var(--line),0 0 22px rgba(255,201,79,.85);
-    white-space:nowrap;animation:fxCombo 1.2s ease-out forwards;}
-  @keyframes fxCombo{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}
-    22%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(3deg)}
-    38%{transform:translate(-50%,-50%) scale(1) rotate(0)}
-    100%{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
   .cash-pop{animation:cashPop .45s ease-out;}
   @keyframes cashPop{0%{transform:scale(1)}35%{transform:scale(1.5);color:var(--gold)}
     70%{transform:scale(.94)}100%{transform:scale(1)}}
   .cash-pop.spend{animation:cashPopSpend .45s ease-out;}
   @keyframes cashPopSpend{0%{transform:scale(1)}35%{transform:scale(1.25);color:var(--bad)}100%{transform:scale(1)}}
-  .cust.good{animation:custGood .55s ease-out;}
-  .cust.crit{animation:custCrit .65s ease-out;}
-  @keyframes custGood{0%{transform:scale(1)}35%{transform:scale(1.12);box-shadow:0 0 0 4px rgba(79,190,124,.5)}100%{transform:scale(1)}}
-  @keyframes custCrit{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-4deg);box-shadow:0 0 0 5px rgba(255,201,79,.85)}
-    60%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1)}}
-  .fx-ring{position:fixed;width:40px;height:40px;border-radius:50%;
-    border:4px solid rgba(255,201,79,.9);transform:translate(-50%,-50%);
-    animation:fxRing .6s ease-out forwards;}
-  @keyframes fxRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}
-    100%{opacity:0;transform:translate(-50%,-50%) scale(3.5)}}
-
   /* 顶部功能图标：内联 SVG，不依赖 emoji 字体，保证跨端与微信内置浏览器可见 */
   .hdr-btn{
     width:38px;height:38px;flex:0 0 38px;padding:0;
@@ -1285,11 +1260,9 @@
     box-shadow:0 0 0 2px rgba(246,196,69,.42) !important;}
 
   /* 赚钱特效：在夜空与奶油纸两种底上都清晰 */
-  .fx-float,.fx-combo{text-shadow:0 2px 0 #A83A63,0 0 14px rgba(255,255,255,.85) !important;}
-  .fx-float.earn,.fx-combo{color:#FFDD72 !important;}
+  .fx-float{text-shadow:0 2px 0 #A83A63,0 0 14px rgba(255,255,255,.85) !important;}
+  .fx-float.earn{color:#FFDD72 !important;}
   .fx-float.spend{color:#FF9DAA !important;}
-  .fx-coin{background-image:radial-gradient(circle at 35% 30%,#FFF6C0,#F6C445 60%,#C68B2F) !important;
-    border:2px solid #A83A63 !important;}
   .fx-flash{background:radial-gradient(circle at 50% 45%,rgba(255,214,120,.6),rgba(255,214,120,0) 62%) !important;}
   .ic,.face-img{filter:drop-shadow(0 2px 2px rgba(26,34,72,.16)) !important;}
 
@@ -1475,9 +1448,6 @@
     color:#8E3F66 !important;font-weight:700;}
   .msg.good{color:#3F9169 !important;} .msg.bad{color:#C2416F !important;}
   .msg .ic{width:18px !important;height:18px !important;vertical-align:-.24em;}
-  /* 4) 每次连击都有贴着顾客卡的飘字（每 5 连的大字 FX.combo 仍保留） */
-  .fx-float.combo{color:#FF8FB4;font-size:24px;
-    text-shadow:0 2px 0 #A83A63,0 0 14px rgba(255,255,255,.9) !important;}
   /* ===== 标注收口 v6：熟度进度条改竖向（贴在烤肠右侧，自下而上填充） ===== */
   .slot .sausage{overflow:visible !important;}
   .slot .sausage::after{
@@ -1488,10 +1458,7 @@
     border-radius:999px !important;opacity:.95;
     box-shadow:0 1px 3px rgba(168,58,99,.34),inset 0 1px 0 rgba(255,255,255,.7) !important;
     filter:none;}
-  /* ===== 标注收口 v7：连击飘字固定到顾客卡一带，不再跟随成交顾客落到画面中间 ===== */
-  .fx-float.combo{font-size:20px;color:#FF8FB4;
-    text-shadow:0 2px 0 #A83A63,0 0 14px rgba(255,255,255,.9) !important;}
-  .fx-combo{font-size:28px !important;}
+  .fx-float.burnt{font-size:20px;color:#FF8FB4}
   /* ===== 标注收口 v8：进度条长升式 + 全长粉框；顾客徽记去紫框 / 去暴击 / 换好评爱心 ===== */
   /* 1) ::before 是固定全长的粉色框，标出进度条的最终长度 */
   .slot .sausage::before{
@@ -2611,18 +2578,22 @@
     box-shadow:none !important;outline:none !important;}
   #readySlots .ready-slot.ready-season,#readySlots .ready-slot.ready-trash{
     box-shadow:inset 0 0 0 3px rgba(246,196,69,.85),0 0 0 3px rgba(168,58,99,.30) !important;}
-  /* 2) 好评（含暴击）只放大小动物头像本身，整卡动效保持原样；
-        轻微回弹 + 摆头，让「客人满意」落在动物表情上而不是卡片上。 */
+  /* 队列横向可滑动。保持卡片尺寸，只让头像在卡片留白内跳动。 */
   @keyframes faceGoodPop{
-    0%{transform:scale(1) rotate(0)}
-    30%{transform:scale(1.55) rotate(-6deg)}
-    56%{transform:scale(.94) rotate(3deg)}
-    78%{transform:scale(1.16) rotate(-2deg)}
-    100%{transform:scale(1) rotate(0)}}
+    0%,100%{transform:none}
+    14%{transform:scale(1.02,.95)}
+    36%{transform:translateY(var(--hop)) scale(var(--pop)) rotate(-2deg)}
+    63%{transform:translateY(-1%) scale(.98) rotate(1deg)}
+    81%{transform:translateY(-3%)}}
   .cust.good .face-img,.cust.crit .face-img{
-    animation:faceGoodPop .72s cubic-bezier(.22,1.2,.36,1) both !important;
-    transform-origin:50% 62%;}
-  .cust.crit .face-img{animation-duration:.86s !important;}
+    --pop:1.02;--hop:-5%;transform-origin:50% 80%;
+    animation:faceGoodPop .59s ease-in-out both;}
+  .cust.crit .face-img{--pop:1.06;--hop:-9%;animation-duration:.72s}
+  #stall .cust.good .want-icon,#stall .cust.crit .want-icon{
+    transform-origin:50% 0;transform:scale(.76);opacity:.6;transition:transform .14s,opacity .14s;}
+  #stall .cust .love-badge{top:1%;left:auto;right:-2%}
+  #stall .cust :is(.love-badge,.face-badge),#stall .cust :is(.love-badge,.face-badge) .ic{
+    width:calc(5.3 * var(--u)) !important;height:calc(5.3 * var(--u)) !important}
 
   /* ===== v45：一瓶一味 —— 顾客需求 ↔ 调料瓶的关联链路 =====
      设计边界：瓶子是「物料」，同款小图标徽章是「需求语义」，两者职责分离。
@@ -3093,10 +3064,68 @@
 #stall #queue .cust .want-icon .mini-sausage::before,#stall #queue .cust .want-icon .mini-sausage::after{display:none!important}
 #stall #productBar .product-btn .stock-art {height:72%!important;top:11%!important;}
 </style>
+<style id="sale-feedback">
+/* 顶栏止于 8.27%，顾客区始于 21.9%。两行反馈跟随摊位的实际尺寸。 */
+#saleFx{
+  position:absolute;top:9.7%;height:11.1%;left:4%;right:4%;z-index:13;
+  pointer-events:none;white-space:nowrap;-webkit-text-size-adjust:none;
+  font-family:ui-rounded,"Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:900;line-height:1;
+}
+#saleFx>div{display:flex;justify-content:center;align-items:center;height:50%;gap:calc(4 * var(--u))}
+.sale-pop{
+  --ink:#8b4623;--rim:#ffedb6;--top:#e89b39;--base:#c66e2a;
+  display:flex;position:relative;align-items:center;gap:.22em;color:#fff4c2;
+  font-size:calc(var(--size) * var(--u));font-variant-numeric:tabular-nums;
+  animation:saleLift 1.18s ease-out both;
+}
+.sale-pop .sale-label{
+  color:#fffaf0;letter-spacing:.04em;font-size:.7em;font-weight:800;
+  padding:.17em .4em .2em;border-radius:.48em;border:.075em solid var(--rim);
+  background:linear-gradient(var(--top),var(--base));box-shadow:0 .09em 0 var(--ink),0 .13em .22em #31163440;
+  text-shadow:0 .07em .03em var(--ink);transform:rotate(-4deg);
+}
+.sale-pop .sale-value{
+  font-weight:900;letter-spacing:-.025em;paint-order:stroke fill;-webkit-text-stroke:.105em var(--ink);
+  text-shadow:0 .095em 0 var(--ink),0 .13em .16em #31163455;
+}
+.sale-pop.critical{--ink:#9b391c;--top:#f6792b;--base:#cb381d;color:#ffdf68}
+.sale-pop.streak,.sale-pop.season{
+  --ink:#155765;--top:#16a090;--base:#0d6b78;--rim:#bfffee;color:#9effe5;
+}
+.sale-pop.season{--ink:#2a497f;--top:#599bdc;--base:#4066a2;--rim:#d5f3ff;color:#c2edff}
+.sale-pop.milestone .sale-label{border-color:#ffe899;transform:rotate(-6deg)}
+/* 金币由文字两侧向外飘，始终留在天空区。 */
+.sale-pop.critical::before,.sale-pop.critical::after{
+  content:"";position:absolute;top:30%;width:.45em;height:.45em;
+  background:url(./assets/ico-coin.webp) center/contain no-repeat;
+  animation:saleCoin .9s ease-out both;
+}
+.sale-pop.critical::before{right:103%;--drift:-70%}
+.sale-pop.critical::after{left:103%;--drift:70%;animation-delay:.09s}
+.sale-pop.critical:not(:only-child)::before,
+.sale-pop.critical:not(:only-child)::after{display:none}
+@keyframes saleLift{
+  0%{opacity:0;transform:translateY(12%) scale(.78)}
+  15%{opacity:1;transform:translateY(0) scale(1)}
+  72%{opacity:1;transform:translateY(-3%)}
+  100%{opacity:0;transform:translateY(-22%) scale(.97)}
+}
+@keyframes saleCoin{
+  0%{opacity:0;transform:scale(.6)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(var(--drift),-105%) rotate(55deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sale-pop,.cust.good .face-img,.cust.crit .face-img{animation:none}
+  .sale-pop.critical::before,.sale-pop.critical::after{display:none}
+}
+</style>
 </head>
 <body id="fuji">
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <div class="wrap" id="stall">
+  <div id="saleFx" aria-hidden="true"><div id="salePay"></div><div id="saleChain"></div></div>
   <button class="tools-entry" id="btnTools" title="工具" aria-label="工具">···</button><header>
     <div class="stats">
       <div class="stat"><img class="ic ic-sm" src="./assets/ico-coin.webp" alt=""> <b id="cash">0</b></div>
@@ -5249,13 +5278,6 @@ const FX = (()=>{
     }
     return {x:window.innerWidth/2, y:window.innerHeight/2};
   }
-  /* 连击飘字锚点：固定取队列首个顾客卡，避免长队列里飘字跑到画面中间压住烤架 */
-  function comboAnchor(){
-    const c=document.querySelector('#queue .cust');
-    if(!c) return null;
-    const r=c.getBoundingClientRect();
-    return {x:r.left+r.width/2, y:r.top+r.height*0.42};
-  }
   function add(node,life){ layer.appendChild(node); setTimeout(()=>node.remove(),life); }
   function floatText(pos,text,type){
     const d=document.createElement('div');
@@ -5263,25 +5285,6 @@ const FX = (()=>{
     d.textContent=text;
     d.style.left=pos.x+'px'; d.style.top=pos.y+'px';
     add(d,1150);
-  }
-  function coins(pos,n){
-    for(let i=0;i<n;i++){
-      const c=document.createElement('div');
-      c.className='fx-coin';
-      c.style.left=pos.x+'px'; c.style.top=pos.y+'px';
-      const ang=(Math.PI*2*i/n)+Math.random()*.6;
-      const dist=50+Math.random()*70;
-      c.style.setProperty('--dx',(Math.cos(ang)*dist).toFixed(0)+'px');
-      c.style.setProperty('--dy',(Math.sin(ang)*dist-40).toFixed(0)+'px');
-      c.style.setProperty('--rot',(Math.random()*540-270).toFixed(0)+'deg');
-      c.style.animationDelay=(Math.random()*.12).toFixed(2)+'s';
-      add(c,1000);
-    }
-  }
-  function ring(pos){
-    const d=document.createElement('div');
-    d.className='fx-ring'; d.style.left=pos.x+'px'; d.style.top=pos.y+'px';
-    add(d,650);
   }
   function flash(){ add(Object.assign(document.createElement('div'),{className:'fx-flash'}),550); }
   function shake(){
@@ -5291,12 +5294,27 @@ const FX = (()=>{
     b.classList.add('fx-shake');
     setTimeout(()=>b.classList.remove('fx-shake'),360);
   }
-  function combo(n){
-    document.querySelectorAll('.fx-float.combo').forEach(e=>e.remove());
-    const d=document.createElement('div');
-    d.className='fx-combo'; d.textContent=`连击 ×${n}`;
-    const a=comboAnchor(); if(a){ d.style.left=a.x+'px'; d.style.top=a.y+'px'; }
-    add(d,1250);
+  // 收入最多并排两笔。调味和出餐各有一个计数，刷新时只替换同类提示。
+  function salePop(row,type,label,value,size){
+    const el=document.createElement('div');
+    el.className='sale-pop '+type;
+    if(label){
+      const tag=document.createElement('span');
+      tag.className='sale-label';tag.textContent=label;el.appendChild(tag);
+    }
+    const num=document.createElement('span');
+    num.className='sale-value';num.textContent=value;el.appendChild(num);
+    // 为并排显示预留宽度，长金额只缩字号，不截断数字。
+    el.style.setProperty('--size',Math.min(size,39/(value.length*.8+(label?2.7:0))));
+    row.appendChild(el);
+    setTimeout(()=>el.remove(),1200);
+  }
+  function combo(n,season=false){
+    const row=$('saleChain'), kind=season?'season':'streak';
+    row.querySelector('.'+kind)?.remove();
+    if(n<2) return;
+    const milestone=!season && n%5===0;
+    salePop(row,kind+(milestone?' milestone':''),season?'调味':'连击','×'+n,milestone?5.9:5.15);
   }
   function cashPop(spend){
     const e=$('cash'); if(!e) return;
@@ -5306,20 +5324,14 @@ const FX = (()=>{
     setTimeout(()=>e.classList.remove('cash-pop','spend'),480);
   }
   /* 交付赚钱统一入口：grade = good | crit | mid | bad */
-  function earn(amount,grade,anchor,milestone){
-    const pos=at(anchor);
+  function earn(amount,grade,streak){
+    const crit=grade==='crit', row=$('salePay');
+    if(row.children.length>=2) row.firstChild.remove();
+    salePop(row,crit?'critical':'income',crit?'暴击':'','+¥'+amount,crit?6.4:5.4);
+    combo(streak);
     cashPop(false);
-    if(grade==='crit'){
-      floatText({x:pos.x,y:pos.y-46},`暴击 +¥${amount}`,'crit');
-      coins(pos,10); ring(pos); flash(); shake(); sound('crit');
-    }else if(grade==='good'){
-      floatText(pos,`+¥${amount}`,'earn'); coins(pos,5); sound('good');
-    }else if(grade==='mid'){
-      floatText(pos,`+¥${amount}`,'earn'); coins(pos,3); sound('mid');
-    }else{
-      floatText(pos,`+¥${amount}`,'earn'); sound('bad');
-    }
-    if(milestone){ combo(milestone); sound('combo'); }
+    sound(grade);
+    if(streak>=2 && streak%5===0) sound('combo');
   }
   /* 花钱统一入口：补货 / 买道具 / 抽卡 / 换卡 */
   function spend(amount,anchor){
@@ -5340,7 +5352,7 @@ const FX = (()=>{
     add(d,4300);
   }
   function setSound(on){ S.fxOn=!!on; const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
-  return {sound,floatText,coins,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,comboAnchor,curse};
+  return {sound,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
 })();
 
 /* ================= 逻辑 ================= */
@@ -5443,7 +5455,7 @@ function rubMiss(i,why){
   root.classList.remove('beat-burst'); void root.offsetWidth; root.classList.add('beat-burst');
   setTimeout(()=>root.classList.remove('beat-burst'),440);
   const r=root.getBoundingClientRect();
-  FX.floatText({x:r.left+r.width/2,y:r.top+6},'糊了','combo');
+  FX.floatText({x:r.left+r.width/2,y:r.top+6},'糊了','burnt');
   setMsg(`${why} · ${rubName(s.kind)}烤糊了，按住甩出去再烤一份`,'bad');
   updateSlot(i);
 }
@@ -5598,7 +5610,7 @@ function seasonReady(idx){
   S.seasonChain = (now-S._lastSeasonAt < CFG.seasonChainWindow*1000) ? S.seasonChain+1 : 1;
   S._lastSeasonAt=now;
   S.bestSeasonChain=Math.max(S.bestSeasonChain,S.seasonChain);
-  if(S.seasonChain>=2){ FX.combo(S.seasonChain); FX.sound('chain', S.seasonChain); }
+  if(S.seasonChain>=2){ FX.combo(S.seasonChain,true); FX.sound('chain', S.seasonChain); }
   checkAchievements();
   /* v53：唯一一次自动出餐判定就在撒料 / 撤回成功的此刻；deliver 会自行刷新界面与提示 */
   if(tryAutoServe(idx)) return;
@@ -5668,11 +5680,6 @@ function deliver(c, sausage){
     S.bestCombo=Math.max(S.bestCombo,S.combo);
     if(S.combo>=2){
       FX.sound('chain', S.combo);   // 连击随次数升调
-      const ca=FX.comboAnchor();
-      if(ca){
-        document.querySelectorAll('.fx-float.combo').forEach(e=>e.remove());
-        FX.floatText(ca,`连击 ×${S.combo}`,'combo');
-      }
     }
     const bonus=Math.floor(S.combo/CFG.comboRepBonusEvery);
     const repGain=CFG.repGood+bonus;
@@ -5699,8 +5706,7 @@ function deliver(c, sausage){
   S.maxPay=Math.max(S.maxPay,pay);
   if(crit) S.totalCrit++;
   c.result = crit ? 'crit' : grade;  // good | crit | mid | bad
-  const milestone=(S.combo>0 && S.combo%5===0 && (grade==='good'||grade==='crit')) ? S.combo : 0;
-  FX.earn(pay, c.result, (c.el&&c.el.root)||null, milestone); // 重建队列前取锚点，飘金币/闪光/音效
+  FX.earn(pay,c.result,grade==='good'?S.combo:0);
   renderHeader(); renderQueue(); renderReady();
   setTimeout(()=>{ S.customers=S.customers.filter(x=>x.id!==c.id); renderQueue(); }, 1200);
   checkAchievements();
