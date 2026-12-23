@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v57 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v58 · 四味炭烤</title>
+<link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/fuji/wood.webp">
+<link rel="preload" as="image" href="./assets/grill.webp">
+<link rel="preload" as="image" href="./assets/tray.webp">
 <link rel="icon" href="../shanque-128.png">
 <link rel="apple-touch-icon" href="../shanque_emo.png">
 <meta name="description" content="在富士山下为小动物烤串，搭配增益卡，经营你的湖边小摊。">
@@ -3543,6 +3547,48 @@ const FACE_SRC = {
   squirrel:'./assets/face-squirrel.webp'
 };
 const FACE_KEYS = Object.keys(FACE_SRC);
+// 让浏览器复用与 CSS 相同的地址。只给当前关卡备图，不阻塞营业或等待下载。
+const warmStall = (()=>{
+  const images=new Map();
+  let pending=[], active=0;
+  function pump(){
+    while(active<3 && pending.length){
+      const src=pending.shift();
+      if(images.has(src)) continue;
+      const img=new Image();
+      images.set(src,img);
+      active++;
+      img.decoding='async';
+      img.fetchPriority='low';
+      img.onload=img.onerror=e=>{
+        img.onload=img.onerror=null;
+        if(e.type==='error') images.delete(src);
+        else if(img.decode) img.decode().catch(()=>{});
+        active--;
+        pump();
+      };
+      img.src=src;
+    }
+  }
+  return function(){
+    if(typeof Image==='undefined') return;
+    // 切关时替换尚未发出的任务，已加载和下载中的图片不再排队。
+    const food=activeKinds().map(k=>framePrefix[k]);
+    const list=[];
+    for(const phase of ['raw','half','done','over','burnt']){
+      for(const kind of food) list.push('./assets/'+kind+'-'+phase+'.webp');
+      if(phase==='raw') {
+        for(const kind of food) list.push('./assets/shadows/grill-'+kind+'.webp');
+        list.push('./assets/fuji/bubble.webp');
+      }
+      if(phase==='done') for(const kind of food) list.push('./assets/shadows/plate-'+kind+'.webp');
+    }
+    if(!navigator.connection?.saveData) list.push(...Object.values(FACE_SRC));
+    pending=list.filter(src=>!images.has(src));
+    pump();
+  };
+})();
+
 function ic(k,cls){ const n=ICO_SRC[k]?k:'leaf';
   return '<img class="ic '+(cls||'')+'" src="'+ICO_SRC[n]+'" alt="">'; }
 function faceImg(f){
@@ -4455,8 +4501,8 @@ function restoreSession(){
     $('dayTag').textContent=S.build?'待营业':'未营业';
   }
   _lastClockTxt=''; updateClock();
-  /* v35：年糕关刷新恢复后按存档的 flips/kind 立即还原烤架与出餐台 DOM，前两关不变 */
-  if(isCakeMode()){ updateAllSlots(); renderReady(); }
+  // 所有关卡在首帧前按存档还原烤架。
+  updateAllSlots();
   syncPause(); syncStartBtn();
 }
 
@@ -4513,54 +4559,61 @@ function initSlots(){
   updateAllSlots();
 }
 
-function updateSlot(i){
-  const s=S.slots[i], el=s.el, st=getStats(), empty=(s.state==='empty');
-  const cake = !empty && s.kind==='ricecake';
-  const zuc  = !empty && s.kind==='zucchini';
-  const rub  = !empty && isRubKind(s.kind) && !freeHand(s.kind);
-  /* 增量更新 class：不整块重设 className，否则每帧重启动画 → 烤架闪烁/尺寸抖动 */
+function updateSlot(i,st=getStats()){
+  const s=S.slots[i], el=s.el, empty=s.state==='empty';
+  const manual=!empty && s.state==='raw' && !freeHand(s.kind);
+  const rub=!empty && isRubKind(s.kind) && !freeHand(s.kind);
+  const windowRange=rub && manual ? rubWindow(s) : null;
+  const inWindow=!!windowRange && s.progress>=windowRange[0] && s.progress<=windowRange[1];
+  const canFlip=manual && (rub?inWindow:s.progress>=st.flipStart);
+  // 连续变化的只有进度和搓动提示。按半个百分点更新显示，判定仍用完整时间精度。
+  if(!empty){
+    const meter=Math.min(200,Math.round(200*s.progress/(rub?rubTotalTime(s):st.grillTime)));
+    if(el.meter!==meter){
+      el.meter=meter;
+      el.box.style.setProperty('--pct',(meter/2)+'%');
+    }
+  }
+  if(windowRange && el.beat){
+    const [a,b]=windowRange;
+    const q=Math.max(0,Math.min(1,(s.progress-a)/(b-a)));
+    const step=Math.round(q*200);
+    if(el.step!==step){
+      el.step=step;
+      el.beatApp.style.transform='scale('+(1+1.15*(1-q)).toFixed(3)+')';
+      el.beatApp.style.opacity=(0.45+0.55*q).toFixed(2);
+    }
+    el.beat.classList.toggle('near',inWindow && q<0.35);
+  }
+  // 缓存只挂在当前烤位的 DOM 引用上，换关重建后自然失效。
+  const view=el.view;
+  if(view && view.kind===s.kind && view.state===s.state && view.taste===s.taste &&
+     view.flips===s.flips && view.rubs===s.rubs && view.rub===rub && view.canFlip===canFlip) return;
+  el.view={kind:s.kind,state:s.state,taste:s.taste,flips:s.flips,rubs:s.rubs,rub,canFlip};
+  const cake=!empty && s.kind==='ricecake';
   el.root.classList.toggle('empty',empty);
   el.root.classList.toggle('fish',!empty && s.kind==='fishball');
   el.root.classList.toggle('cake',cake);
-  el.root.classList.toggle('zucchini',zuc);
+  el.root.classList.toggle('zucchini',!empty && s.kind==='zucchini');
   el.root.classList.toggle('rub',rub);
-  /* v47：搓动品类在整段读条窗口内都可左右搓，其余品类走普通翻面 */
-  const canFlip = !empty && s.state==='raw' && !freeHand(s.kind) && (rub
-    ? (s.progress>=rubWindow(s)[0] && s.progress<=rubWindow(s)[1])
-    : s.progress>=st.flipStart);
   el.root.classList.toggle('ready-flip',canFlip);
-  /* v40：烤糊的烤位用珊瑚色呼吸边提示「按住甩出可丢」，垃圾桶只在抓起后短暂出现 */
-  el.root.classList.toggle('can-discard',!empty && s.state==='burnt');
-  el.root.classList.toggle('over-hot',!empty && s.state==='over');
+  el.root.classList.toggle('can-discard',s.state==='burnt');
+  el.root.classList.toggle('over-hot',s.state==='over');
   el.root.classList.remove('ready-season');
-  el.box.style.display = empty ? 'none' : 'block';
-  el.flipIcon.style.display = (!rub && canFlip) ? 'block' : 'none';  // v47：搓动品类只显示 ↔️ 引导
+  el.box.style.display=empty?'none':'block';
+  el.flipIcon.style.display=(!rub && canFlip)?'block':'none';
   el.seasonIcon.style.display='none';
-  el.doneBadge.style.display = (!empty && s.state==='done') ? 'block' : 'none';
-  el.kindTag.style.display='none';
-  el.kindTag.innerHTML='';
-  el.label.textContent='';
-  /* v55：↔ 引导箭头与次数角标只在「可搓窗口」内出现；窗口前不诱导玩家去搓，
-     否则提前按住左右搓动会被手势层判成甩出、把烤物丢掉。手势层本身按用户要求不动。 */
-  const wRub=rubWindow(s);
-  const inRubWin = rub && s.state==='raw' && s.progress>=wRub[0] && s.progress<=wRub[1];
+  el.doneBadge.style.display=s.state==='done'?'block':'none';
   if(el.flipTag){
-    el.flipTag.style.display = inRubWin ? 'block' : 'none';
+    el.flipTag.style.display=inWindow?'block':'none';
     if(rub) el.flipTag.textContent=`↔ ${s.rubs||0}/${rubTarget(s.kind)}`;
   }
-  if(el.rubGuide) el.rubGuide.style.display = inRubWin ? 'flex' : 'none';
+  if(el.rubGuide) el.rubGuide.style.display=inWindow?'flex':'none';
   if(el.beat){
-    const on=rub && s.state==='raw';
-    el.beat.style.display=on?'block':'none';
-    if(on){
-      const w=rubWindow(s), inRub=s.progress>=w[0] && s.progress<=w[1];
-      const q=Math.max(0,Math.min(1,(s.progress-w[0])/(w[1]-w[0])));
-      el.beatApp.style.transform='scale('+(1+1.15*(1-q)).toFixed(3)+')';
-      el.beatApp.style.opacity=(0.45+0.55*q).toFixed(2);
-      el.beat.classList.toggle('near',inRub && q<0.35);
-      el.beat.classList.toggle('hit',inRub);
-      el.beatCore.textContent=inRub?String(Math.max(0,rubTarget(s.kind)-(s.rubs||0))):'等';
-    }
+    el.beat.style.display=windowRange?'block':'none';
+    el.beat.classList.toggle('hit',inWindow);
+    if(windowRange) el.beatCore.textContent=inWindow?String(Math.max(0,rubTarget(s.kind)-(s.rubs||0))):'等';
+    else el.beat.classList.remove('near');
   }
   if(empty){ if(el.box.dataset.frame) delete el.box.dataset.frame; el.spicyTag.style.display='none'; return; }
   const sprite=heatFrame(s);
@@ -4577,10 +4630,11 @@ function updateSlot(i){
     el.box.dataset.key=key;
   }
   el.spicyTag.style.display = s.taste!=='none' ? 'block' : 'none';
-  const pct=Math.min(100, s.progress/(rub?rubTotalTime(s):st.grillTime)*100);
-  el.box.style.setProperty('--pct', pct+'%');
 }
-function updateAllSlots(){ S.slots.forEach((_,i)=>updateSlot(i)); }
+function updateAllSlots(){
+  const st=getStats();
+  S.slots.forEach((_,i)=>updateSlot(i,st));
+}
 
 /* ================= 渲染 ================= */
 let _lastClockTxt='';
@@ -4614,7 +4668,7 @@ function syncLastCall(){
 /* 开始营业：只在待营业、且无任何弹窗时出现；营业后彻底隐藏 */
 function syncStartBtn(){
   const b=$('btnStart');
-  const masked=['mask','maskBuild','maskBuff','maskShop','maskDose','maskFail','maskGacha','maskFinal','maskHome','maskQuit','contractReveal']
+  const masked=S.open || ['mask','maskBuild','maskBuff','maskShop','maskDose','maskFail','maskGacha','maskFinal','maskHome','maskQuit','contractReveal']
     .some(id=>$(id).classList.contains('show'));
   const d=(S.open||masked)?'none':'';
   if(b.style.display!==d) b.style.display=d;
@@ -4715,18 +4769,19 @@ const STOCK_DEFS=[
 function renderStock(){
   STOCK_DEFS.forEach(d=>{
     const b=$(d.btn), n=d.inv();
-    const e=$(d.stock); if(e) e.textContent=n;
+    const e=$(d.stock); if(e && e.textContent!==String(n)) e.textContent=n;
     b.classList.toggle('sv-empty',n<=0);
     b.classList.toggle('sv-low',  n>0 && n<=3);
     b.classList.toggle('sv-mid',  n>3 && n<10);
     b.classList.toggle('sv-full', n>=10);
     const price=b.querySelector('.s-price');
-    b.dataset.label=d.label;
-    b.title=`${d.label} +${d.qty()}（${price?price.textContent:'—'}）· 现有 ${n}`;
+    if(b.dataset.label!==d.label) b.dataset.label=d.label;
+    const title=`${d.label} +${d.qty()}（${price?price.textContent:'—'}）· 现有 ${n}`;
+    if(b.title!==title) b.title=title;
   });
   const empty=STOCK_DEFS.filter(d=>{
     const btn=$(d.btn);
-    return getComputedStyle(btn).display!=='none' && d.inv()<=0;
+    return btn.style.display!=='none' && d.inv()<=0;
   }).length;
   const badge=$('stockBadge');
   if(badge){ badge.textContent=empty; badge.classList.toggle('show',empty>0); }
@@ -4819,10 +4874,13 @@ function syncLine(){
 queueEl.addEventListener('scroll',syncLine,{passive:true});
 $('moreOrders').onclick=()=>queueEl.scrollTo({left:$('moreOrders').dataset.next==='1'?queueEl.scrollLeft+queueEl.clientWidth:0,behavior:'smooth'});
 function renderQueue(){
-  const prevScroll=queueEl.scrollLeft;
-  queueEl.innerHTML='';
+  // 订单只会追加或离开，保留队列节点、滑动位置和正在播放的反馈动画。
+  const keep=new Set(S.customers.map(c=>c.el?.root));
+  for(const child of Array.from(queueEl.children)) if(!keep.has(child)) child.remove();
   S.customers.forEach(c=>{
-    const d=document.createElement('div');
+    const key=[c.kind,c.taste,c.face,c.quick,c.leaving,c.result].join('|');
+    if(c.el?.key===key && c.el.root.parentElement===queueEl && c.el.barI?.isConnected) return;
+    const d=c.el?.root || document.createElement('div');
     const cls=c.leaving?'cust leave':'cust';
     d.className = (c.result ? `${cls} ${c.result}` : cls)
       + (c.kind==='fishball'?' fish-order':c.kind==='ricecake'?' cake-order':c.kind==='zucchini'?' zucchini-order':'');
@@ -4833,20 +4891,18 @@ function renderQueue(){
     const faceIcon = c.result==='good'||c.result==='crit' ? ic('good','ic-xs') : c.result==='mid' ? ic('leaf','ic-xs') : c.result==='bad' ? ic('angry','ic-xs') : '';
     if(faceIcon) badge+=`<div class="face-badge">${faceIcon}</div>`;
     if(c.quick) badge+='<div class="love-badge">'+ic('star','ic-xs')+'</div>';
-    const pct0=Math.max(0,Math.min(100,c.patience/(c.max>0?c.max:(getStats().patience||20))*100));
     d.innerHTML=`<div class="want-icon">${wantIcon}</div>
       <div class="face-wrap"><div class="face">${faceImg(c.face)}</div>${badge}</div>
-      <div class="patience"><i style="width:${pct0.toFixed(2)}%"></i></div>`;
+      <div class="patience"><i style="width:100%;transform-origin:left"></i></div>`;
     d.dataset.custId=c.id;
-    c.el={ root:d, barI:d.querySelector('.patience i') };
+    c.el={ key, root:d, barI:d.querySelector('.patience i') };
     d.dataset.spices=arr.length;
-    queueEl.appendChild(d);
+    if(d.parentElement!==queueEl) queueEl.appendChild(d);
   });
-  queueEl.scrollLeft=prevScroll;
   syncLine();
   updateQueuePatience();
 }
-/* 每帧只更新耐心条宽度，不重建卡片，避免整排闪烁 */
+/* 耐心条只改变缩放，不反复改变布局宽度。 */
 let _patienceFixing=false;
 function updateQueuePatience(){
   /* 卡片被清空/重建后引用可能失效 → 一次性重建，避免耐心条停在旧节点上 */
@@ -4858,14 +4914,23 @@ function updateQueuePatience(){
     const max=c.max>0?c.max:(getStats().patience||20);
     const pat=Number.isFinite(c.patience)?c.patience:max;
     const pct=Math.max(0,Math.min(100,pat/max*100));
-    c.el.barI.style.width=pct.toFixed(2)+'%'; c.el.barI.parentElement.classList.toggle('urgent',pct<25);
+    const amount=Math.round(pct*2);
+    if(c.el.amount!==amount){
+      c.el.barI.style.transform='scaleX('+amount/200+')';
+      c.el.amount=amount;
+    }
+    if(c.el.urgent!==(pct<25)){
+      c.el.urgent=pct<25;
+      c.el.barI.parentElement.classList.toggle('urgent',pct<25);
+    }
   });
 }
 
 let _readyCells=[];
 function renderReady(){
-  const readyMax=getStats().maxReady; readyEl.dataset.cap=readyMax;
+  const readyMax=getStats().maxReady;
   if(_readyCells.length!==readyMax){
+    readyEl.dataset.cap=readyMax;
     readyEl.innerHTML=''; _readyCells=[];
     readyEl.style.gridTemplateColumns=`repeat(${readyMax},1fr)`;
     for(let i=0;i<readyMax;i++){
@@ -4878,7 +4943,12 @@ function renderReady(){
   const showSeason=SPICE_TOOLS.includes(S.condiment);
   _readyCells.forEach((d,i)=>{
     const r=S.ready[i];
-    let cls='ready-slot', html='', key='empty';
+    const key=r?[r.kind,r.taste,r.state||'done'].join('|'):'empty';
+    if(d.dataset.key===key){
+      d.classList.toggle('ready-season',!!r && showSeason);
+      return;
+    }
+    let cls='ready-slot', html='';
     if(r){
       const arr=parseTaste(r.taste);
       if(r.kind==='fishball') cls+=' fish';
@@ -4893,24 +4963,25 @@ function renderReady(){
       if(arr.includes('teriyaki')) borderCls.push('teriyaki');
       const tasteIcon=arr.length?`<div class="taste-icon">${tasteIcons(r.taste,'ic-sm')}</div>`:'';
       html=`<div data-frame="${dishFrame(r.kind,r.state==='over'?'over':'done')}" class="sausage ${r.state==='over'?'over':'done'}${borderCls.length?' '+borderCls.join(' '):''}"><span class="skewer-art" aria-hidden="true"></span></div>${tasteIcon}`;
-      key=[r.kind,r.taste,r.state||'done',showSeason?'s':'-'].join('|');
     }
-    if(d.dataset.key!==key){ d.className=cls; d.innerHTML=html; d.dataset.key=key; }
+    d.className=cls; d.innerHTML=html; d.dataset.key=key;
     d.style.cursor=r?'pointer':'';
   });
 }
 function seasonPop(idx,want){
   const d=readyEl.children[idx]; if(!d) return;
-  d.classList.remove('season-pop'); void d.offsetWidth; d.classList.add('season-pop');
-  setTimeout(()=>d.classList.remove('season-pop'),300);
-  /* v45/v48：撒料来自哪只瓶子，就让哪只瓶子倾倒并撒出微粒
-     （v48 撒完即释放工具，condiment 此时已清空，故必须靠 want 传参） */
-  const jar = want==='spicy' ? 'btnSpicy' : want==='ketchup' ? 'btnKetchup'
-    : want==='teriyaki' ? 'btnTeriyaki' : null;
-  if(jar){ const b=$(jar); if(b){
-    b.classList.remove('jar-pour'); void b.offsetWidth; b.classList.add('jar-pour');
-    setTimeout(()=>b.classList.remove('jar-pour'),520);
-  } }
+  const b=$(want==='spicy'?'btnSpicy':want==='ketchup'?'btnKetchup':'btnTeriyaki');
+  const restart=d.classList.contains('season-pop')||b.classList.contains('jar-pour');
+  if(restart){
+    d.classList.remove('season-pop');
+    b.classList.remove('jar-pour');
+    void d.offsetWidth;
+  }
+  d.classList.add('season-pop');
+  b.classList.add('jar-pour');
+  clearTimeout(d.popTimer); clearTimeout(b.pourTimer);
+  d.popTimer=setTimeout(()=>d.classList.remove('season-pop'),300);
+  b.pourTimer=setTimeout(()=>b.classList.remove('jar-pour'),520);
 }
 
 let toastTimer;
@@ -5031,7 +5102,7 @@ function endFling(f){
     setMsg('甩出去啦，烤位空出来～');
   }else{
     S.ready.splice(f.idx,1);
-    renderReady(); renderQueue();
+    renderReady();
     setMsg('甩出去啦，出餐台空出一格～');
   }
   FX.sound('trash');
@@ -5312,7 +5383,7 @@ function pickCustomerKind(){
 function addCustomer(){
   if(lastCallActive()) return;   // v38：停止营业后不再有新客（主循环之外的硬拦截）
   const st=getStats();
-  const faces=FACE_KEYS.map(k=>k);
+  const faces=FACE_KEYS;
   const r=Math.random();
   const ketchupUnlocked = earlySpice() || S.day>=2;   // v49：仅新 3 关第 1 天起
   const comboUnlocked = earlySpice() || S.day>=3;
@@ -5356,7 +5427,8 @@ function putOnGrill(i,k){
   s.state='raw'; s.progress=0; s.taste='none';
   s.kind=cake?'ricecake':(zuc?'zucchini':(fish?'fishball':'sausage')); s.flips=0; s.rubs=0;
   s._rubHinted=false;   // v55：进入可搓窗口时只提示一次
-  updateSlot(i); renderHeader();
+  updateSlot(i); renderProductBar(); renderStock();
+  $('stockWarn').style.display=coreInvTotal()<=0?'block':'none';
   setMsg(cake?'年糕已上烤架：等 ↔️ 箭头亮起，再按住左右搓动 6 次～'
     : (zuc?'西葫芦已上烤架：等 ↔️ 箭头亮起，再左右搓动 3 次，熟得更快～'
       : (fish?'鱼丸已上烤架，耐心等它烤熟～':'肠已上烤架，耐心等它烤熟～')));
@@ -5503,9 +5575,9 @@ function seasonReady(idx){
     cur.splice(cur.indexOf(want),1);
     r.taste=tasteName(cur);
     releaseSpiceTool();                // v48：撤回同样是「料理已改完」，立刻退出持料
-    renderHeader(); renderReady(); renderQueue();  // renderHeader 内含 renderCondiment
     FX.sound('season'); seasonPop(idx,want);
     if(tryAutoServe(idx)) return;
+    renderCondiment(); renderStock(); renderReady();
     noOrderHint(r.taste);
     return;
   }
@@ -5513,15 +5585,14 @@ function seasonReady(idx){
   const needSpicy = want==='spicy' ? add*spiceCost() : 0;
   const needKetchup = want==='ketchup' ? add : 0;
   const needTeriyaki = want==='teriyaki' ? add : 0;
-  if(S.spicyInv<needSpicy){ renderHeader(); renderCondiment(); setMsg('辣椒用完了，点补辣椒按钮','bad'); return; }
-  if(S.ketchupInv<needKetchup){ renderHeader(); renderCondiment(); setMsg('孜然用完了，快补孜然','bad'); return; }
-  if(S.teriyakiInv<needTeriyaki){ renderHeader(); renderCondiment(); setMsg('照烧酱用完了，快补照烧','bad'); return; }
+  if(S.spicyInv<needSpicy){ renderHeader(); setMsg('辣椒用完了，点补辣椒按钮','bad'); return; }
+  if(S.ketchupInv<needKetchup){ renderHeader(); setMsg('孜然用完了，快补孜然','bad'); return; }
+  if(S.teriyakiInv<needTeriyaki){ renderHeader(); setMsg('照烧酱用完了，快补照烧','bad'); return; }
   S.spicyInv-=needSpicy; S.ketchupInv-=needKetchup; S.teriyakiInv-=needTeriyaki;
   for(let k=0;k<add;k++) cur.push(want);
   r.taste=tasteName(cur);
   /* v48：撒料一次即释放工具，界面立刻回到普通备餐态，不再滞留撒料界面 */
   releaseSpiceTool();
-  renderHeader(); renderReady(); renderQueue();
   FX.sound('season'); seasonPop(idx,want);
   const now=performance.now();
   S.seasonChain = (now-S._lastSeasonAt < CFG.seasonChainWindow*1000) ? S.seasonChain+1 : 1;
@@ -5531,6 +5602,7 @@ function seasonReady(idx){
   checkAchievements();
   /* v53：唯一一次自动出餐判定就在撒料 / 撤回成功的此刻；deliver 会自行刷新界面与提示 */
   if(tryAutoServe(idx)) return;
+  renderCondiment(); renderStock(); renderReady();
   noOrderHint(r.taste);
 }
 function addRep(delta){
@@ -5757,7 +5829,7 @@ function tick(now){
       if(_before!=='burnt' && s.state==='burnt' && s.kind!=='ricecake'){
         FX.sound('burnt'); setMsg('烤糊啦，按住它再甩出去丢掉～','bad');
       }
-      updateSlot(i);
+      updateSlot(i,st);
     });
 
     // 盘中状态每 2 现实秒自动存档一次，刷新可续（顾客耐心/烤制进度/时钟）
@@ -5860,7 +5932,8 @@ bindTap($('btnToolCake'),()=>placeProduct('ricecake'));
 bindTap($('btnToolZucchini'),()=>placeProduct('zucchini'));
 function renderProductBar(){
   for(const [name,n] of [['Sausage',S.inv],['Fish',S.fishInv],['Cake',S.cakeInv],['Zucchini',S.zucchiniInv]]){
-    $('btnTool'+name).querySelector('b').textContent=n;
+    const count=$('btnTool'+name).querySelector('b');
+    if(count.textContent!==String(n)) count.textContent=n;
   }
   const fm=isFishMode(), cm=isCakeMode(), zc=hasZucchini();
   $('btnToolFish').style.display=fm?'':'none';
@@ -5880,7 +5953,7 @@ bindTap($('btnTeriyaki'),()=>{
   if(!isFishMode()) return;
   S.condiment = S.condiment==='teriyaki' ? 'none' : 'teriyaki';
   S.condDose=1;
-  renderCondiment(); updateAllSlots(); renderReady(); renderQueue();
+  renderCondiment(); renderReady();
   FX.sound('season');
   setMsg(S.condiment==='teriyaki'?'已选照烧，点鱼丸刷酱，撒完自动退出':'已取消小料');
 });
@@ -5922,7 +5995,7 @@ bindTap($('btnSpicy'),()=>{
   if(S.condiment!=='spicy'){ S.condiment='spicy'; S.condDose=1; }
   else if((S.condDose||1)<CFG.maxSpicyDose) S.condDose++;
   else { S.condiment='none'; S.condDose=1; }
-  renderCondiment(); updateAllSlots(); renderReady(); renderQueue();
+  renderCondiment(); renderReady();
   FX.sound('season');
   setMsg(S.condiment==='none' ? '已取消小料'
     : (S.condDose===2 ? '×2 中辣：点一份餐品撒料，撒完自动退出'
@@ -5932,7 +6005,7 @@ bindTap($('btnSpicy'),()=>{
 bindTap($('btnKetchup'),()=>{
   S.condiment = S.condiment==='ketchup' ? 'none' : 'ketchup';
   S.condDose=1;
-  renderCondiment(); updateAllSlots(); renderReady(); renderQueue();
+  renderCondiment(); renderReady();
   FX.sound('season');
   setMsg(S.condiment==='ketchup'?'已选孜然，点一份餐品撒料，撒完自动退出':'已取消小料');
 });
@@ -5957,7 +6030,7 @@ bindTap($('btnBuySpicy'),()=>{
   FX.spend(c, $('btnBuySpicy'));
   stockFloat($('btnBuySpicy'),CFG.spicyQty);
   setMsg(`补辣椒 +${CFG.spicyQty} 份，成本 ${c} 元`);
-  renderHeader(); renderCondiment(); saveGame();
+  renderHeader(); saveGame();
 });
 bindTap($('btnBuyKetchup'),()=>{
   if(frozen()) return;
@@ -5968,7 +6041,7 @@ bindTap($('btnBuyKetchup'),()=>{
   FX.spend(c, $('btnBuyKetchup'));
   stockFloat($('btnBuyKetchup'),CFG.ketchupQty);
   setMsg(`补孜然 +${CFG.ketchupQty} 份，成本 ${c} 元`);
-  renderHeader(); renderCondiment(); saveGame();
+  renderHeader(); saveGame();
 });
 
 /* ================= 数值模拟器（按真实 CFG / 流派派生） ================= */
@@ -6725,6 +6798,7 @@ function renderLevels(){
 }
 function chooseLevel(id){
   S.level=id;
+  warmStall();
   S.homeOpen=false;   // v51：选定难度开下一个周期，重新上锁
   S.cash = id===4 ? CFG.level3Cash : (id===3 ? CFG.levelZucchiniCash : (id>=2 ? CFG.level2Cash : 50));
   if(id===4){ S.cakeInv=5; S.zucchiniInv=5; S.tool='ricecake'; S.condiment='none'; S.condDose=1; }
@@ -6733,7 +6807,7 @@ function chooseLevel(id){
   S.paused=false; syncPause(); spawnTimer=0;
   S.dayEvents=[]; S.contractCurses=[]; S.dailyContract=null;
   S.kindStreak={kind:null,count:0};   // v54：换关卡 = 新产品线组合，序列重新开始
-  initSlots();                              // 按难度重建烤架格数（进阶 6 格）
+  if(S.slots.length!==grillSlotCount()) initSlots(); // 只有烤位数变化时才需要新节点
   renderReady();                            // 同步重建出餐台格数，避免跨难度切换残留旧格
   $('maskLevel').classList.remove('show');
   renderHeader();
@@ -6800,7 +6874,7 @@ function resetDay(){
     $('evtCloud').classList.add('pulse');
     setTimeout(()=>$('evtCloud').classList.remove('pulse'),3200);
   }
-  renderHeader(); renderQueue(); updateAllSlots(); renderReady(); renderCondiment();
+  renderHeader(); renderQueue(); updateAllSlots(); renderReady();
   syncLastCall();   // v38：跨天重置后确保吊牌与状态文字回到待营业态
   /* 自己签下的「今日契约」在新的一天生效时明确告知，并让乌云入口脉冲提示可点开看 */
   const _dc=activeContract();
@@ -6827,11 +6901,15 @@ $('btnRetry').onclick=()=>{ openLevelPanel(); };
 
 /* ================= 启动 ================= */
 const _hadSave=loadGame();
+warmStall();
 normalizeHome();   // v50：无论新开局还是旧存档续档，都先规范小窝家具
 ensureDayEvent();
-initSlots(); renderHeader(); renderReady(); renderQueue(); renderCondiment();
-if(_hadSave) restoreSession(); else openLevelPanel();
-renderHeader();
+initSlots();
+if(_hadSave){
+  renderReady(); renderQueue(); restoreSession(); renderHeader();
+}else{
+  openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
+}
 requestAnimationFrame(tick);
 
 /* 顶部工具：数值模拟器 / 清档重开 */
