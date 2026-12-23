@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v60 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v61 · 四味炭烤</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -2578,38 +2578,44 @@
     box-shadow:none !important;outline:none !important;}
   #readySlots .ready-slot.ready-season,#readySlots .ready-slot.ready-trash{
     box-shadow:inset 0 0 0 3px rgba(246,196,69,.85),0 0 0 3px rgba(168,58,99,.30) !important;}
-/* 出餐后把点单气泡的位置留给表情和爱心。只动头像，保持队列与触摸区稳定。 */
-#stall .cust .face{position:relative}
-.smile-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 同一只顾客共用四格图，前爪固定在柜台边。 */
+#stall .cust .winter-portrait{
+  display:block;width:100%;height:100%;background-size:200% 200%;background-repeat:no-repeat;
+  background-position:0 0;pointer-events:none;filter:drop-shadow(0 1px 1px #6224054d)
+}
+#stall .cust.impatient .winter-portrait{background-position:100% 0}
+#stall .cust.good .winter-portrait{background-position:0 100%}
+#stall .cust.crit .winter-portrait{background-position:100% 100%}
 .cust.good .face,.cust.crit .face{transform-origin:50% 65%;animation:happyBounce 1.17s ease-in-out both}
 .cust.crit .face{animation-name:jackpotBounce}
 @keyframes happyBounce{
   0%{transform:none}
-  8%{transform:translateY(3%) scale(1.06,.88)}
-  27%{transform:translateY(-24%) rotate(-4deg) scale(1.04,1.08)}
-  44%{transform:translateY(1%) scale(1.05,.93)}
-  60%{transform:translateY(-6%) rotate(3deg)}
-  78%{transform:none}
-  92%{transform:translateY(-3%);opacity:1}
+  9%{transform:translateY(2%) scale(1.04,.91)}
+  26%{transform:translateY(-17%) rotate(-3deg) scale(1.03,1.05)}
+  44%{transform:translateY(1%) scale(1.04,.95)}
+  61%{transform:translateY(-4%) rotate(2deg)}
+  78%,92%{transform:none;opacity:1}
   100%{transform:translateY(7%) scale(.94);opacity:0}
 }
 @keyframes jackpotBounce{
   0%{transform:none}
-  8%{transform:translateY(4%) scale(1.1,.81)}
-  18%{transform:translateY(-34%) rotate(-3deg) scale(1.01,1.19)}
-  26%{transform:translateY(-45%) rotate(-4deg) scale(1.05,1.1)}
-  42%{transform:translateY(2%) scale(1.09,.86)}
-  58%{transform:translateY(-29%) rotate(4deg) scale(1.05,1.09)}
-  73%{transform:translateY(1%) scale(1.06,.92)}
-  85%{transform:translateY(-6%) rotate(-2deg) scale(1.04)}
-  93%{transform:none;opacity:1}
+  8%{transform:translateY(4%) scale(1.12,.79)}
+  18%{transform:translateY(-38%) rotate(-3deg) scale(1.09,1.23)}
+  26%{transform:translateY(-52%) rotate(-1.5deg) scale(1.16,1.18)}
+  43%{transform:translateY(2%) scale(1.16,.85)}
+  60%{transform:translateY(-33%) rotate(2.5deg) scale(1.135,1.17)}
+  74%{transform:translateY(1%) scale(1.13,.94)}
+  85%{transform:translateY(-8%) rotate(-2deg) scale(1.11)}
+  93%{transform:scale(1.08);opacity:1}
   100%{transform:translateY(7%) scale(.94);opacity:0}
 }
 .cust:is(.good,.crit) .patience{opacity:0;transition:opacity .12s}
-.joy{position:absolute;z-index:0;overflow:hidden;inset:0;pointer-events:none}
-.joy::before,.joy::after{content:"";position:absolute;left:2%;width:96%;top:17%;height:64%;border-radius:50%;
-  background:radial-gradient(ellipse,#fffddd 12%,#ffb3a9a8 45%,transparent 72%);
-  animation:joyGlow .78s ease-out both}
+.joy{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.joy::before,.joy::after{
+  content:"";position:absolute;left:0;width:100%;top:18%;height:66%;border-radius:50%;
+  background:radial-gradient(ellipse,#fff1ed 10%,#ff9bbbc9 42%,#ff7cad00 72%);
+  animation:joyGlow .92s ease-out both
+}
 .crit .joy::before{background:radial-gradient(ellipse,#fffde1 22%,#ffd43ed9 48%,transparent 72%);animation-duration:1.1s}
 .joy::after{display:none}
 .crit .joy::after{display:block;background:repeating-conic-gradient(#fffbcd 0 6deg,transparent 8deg 28deg);
@@ -2617,29 +2623,20 @@
   animation:joyGlow .68s .05s ease-out both}
 @keyframes joyGlow{
   0%{opacity:0;transform:scale(.32)}
-  23%{opacity:1;transform:scale(1.12)}
+  23%{opacity:1;transform:scale(1.1)}
   62%{opacity:.8;transform:scale(.97) rotate(14deg)}
   100%{opacity:0;transform:scale(1.1) rotate(27deg)}
 }
-.joy-heart,.joy-star{position:absolute;z-index:1;aspect-ratio:1;animation:joySpark 1.12s ease-out both;
-  background:url(./assets/ico-good.webp) center/contain no-repeat}
-.joy-heart{width:29%;left:35.5%;top:12%;--twist:-8deg}
-.crit .joy-heart{top:3%;width:27%;left:36.5%}
-.joy-star{width:15%;top:24%;left:12%;--twist:-15deg;
-  background:linear-gradient(#fffde0 15%,#ffcc27);clip-path:polygon(50% 0,64% 34%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 34%)}
-.joy-star:nth-child(3){left:73%;top:20%;--twist:15deg;animation-delay:.055s}
-.crit .joy-star{top:10%;width:18%;left:8%}
-.crit .joy-star:nth-child(3){left:74%;top:11%}
-.crit .joy-heart.mini{top:23%;width:20%;left:13%;--twist:-20deg;animation-delay:.4s;animation-duration:.76s}
-.crit .joy-heart.mini:last-child{left:67%;--twist:20deg;animation-delay:.44s}
+.joy-heart{position:absolute;z-index:1;width:30%;left:35%;top:10%;aspect-ratio:1;
+  background:url(./assets/ico-good.webp) center/contain no-repeat;animation:joySpark 1.12s ease-out both}
 @keyframes joySpark{
   0%{opacity:0;transform:translateY(110%) scale(.1)}
-  18%{opacity:1;transform:translateY(3%) rotate(var(--twist)) scale(1.16)}
-  32%{transform:rotate(var(--twist)) scale(.91)}
+  18%{opacity:1;transform:translateY(3%) rotate(-8deg) scale(1.16)}
+  32%{transform:rotate(-8deg) scale(.91)}
   61%{opacity:1;transform:translateY(16%) scale(1.05)}
   100%{opacity:0;transform:translateY(-12%) scale(.58)}
 }
-.crit .joy-ring{position:absolute;left:6%;width:88%;top:18%;height:62%;border-radius:50%;
+.joy-ring{position:absolute;left:6%;width:88%;top:18%;height:62%;border-radius:50%;
   border:calc(.78 * var(--u)) solid #fff7bc;box-shadow:0 0 calc(1.8 * var(--u)) #ffb627;
   animation:joyRing .44s .07s ease-out both}
 @keyframes joyRing{
@@ -2647,7 +2644,35 @@
   30%{opacity:1}
   100%{transform:scale(1.12);opacity:0}
 }
-  #stall .cust .love-badge{top:auto;bottom:-17%;left:auto;right:-3%}
+/* 粒子在角色背后从同一中心向四周飞散。轨迹用顾客格宽高的百分比。 */
+.prize-piece{position:absolute;inset:0;z-index:1;animation:prizeBurst .91s var(--lag) cubic-bezier(.12,.68,.32,1) both}
+.prize-piece::before{
+  content:"";position:absolute;left:50%;top:50%;width:var(--sz);aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(var(--turn))
+}
+.joy-star::before{
+  background:radial-gradient(circle at 39% 33%,#fffdeb 10%,#ffec77 37%,#ffb220 68%);
+  clip-path:polygon(50% 0,65% 32%,100% 39%,75% 65%,81% 100%,50% 82%,19% 100%,25% 65%,0 39%,35% 32%)
+}
+.glint::before{background:#fffad1;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
+.ribbon{animation-duration:1.02s}
+.ribbon::before{
+  aspect-ratio:1/2.7;background:linear-gradient(140deg,var(--paper-color) 34%,#fff4eb 47%,var(--paper-color) 53%);
+  clip-path:polygon(25% 0,96% 5%,62% 35%,100% 61%,56% 100%,0 95%,37% 63%,0 34%);
+  animation:paperTurn .94s var(--lag) ease-out both
+}
+@keyframes paperTurn{
+  0%{transform:translate(-50%,-50%) rotate(0deg)}
+  55%{transform:translate(-50%,-50%) rotate(var(--turn)) scaleX(.56)}
+  100%{transform:translate(-50%,-50%) rotate(calc(var(--turn) + 145deg))}
+}
+@keyframes prizeBurst{
+  0%{opacity:0;transform:translate(0,0) scale(.14)}
+  9%{opacity:1}
+  35%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+  63%{opacity:1;transform:translate(var(--x),calc(var(--y) + 4%)) scale(.92)}
+  100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 19%)) scale(.48)}
+}
   #stall .cust :is(.love-badge,.face-badge),#stall .cust :is(.love-badge,.face-badge) .ic{
     width:calc(5.3 * var(--u)) !important;height:calc(5.3 * var(--u)) !important}
 
@@ -2949,9 +2974,11 @@
 #stall .want-emoji .need-chip,#stall #queue .cust .need-chip{width:100% !important;height:100% !important;flex:1 1 0 !important;min-width:0 !important;border:0 !important;box-shadow:none !important}
 #stall .want-emoji .need-chip .ic{width:100% !important;height:100% !important;max-width:none !important;object-fit:contain !important;filter:none !important}
 #stall #queue[data-need-active="spicy"] .need-chip.spicy,#stall #queue[data-need-active="ketchup"] .need-chip.ketchup,#stall #queue[data-need-active="teriyaki"] .need-chip.teriyaki{filter:drop-shadow(0 0 3px #ffaf13) !important;animation:needPulse .85s infinite !important}
-#stall .cust .face-wrap{position:absolute !important;bottom:15% !important;height:46% !important;width:84% !important;left:8% !important;display:block !important}
-#stall .cust .face,#stall .cust .face-img{display:block !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:contain !important;object-position:center bottom !important;background:none !important;border:0 !important;border-radius:0 !important;filter:drop-shadow(0 1px 1px #6224054d) !important}
-#stall .cust .face{filter:none !important}
+#stall .cust .face-wrap{
+  position:absolute !important;bottom:14% !important;left:0;right:0;margin:auto;
+  width:min(84%,calc(.103 * var(--stall-h)));aspect-ratio:8/7;display:block !important
+}
+#stall .cust .face{display:block;width:100%;height:100%;filter:none !important}
 #stall .cust .face-badge{bottom:7% !important;left:-2% !important}
 #stall .cust .patience{position:absolute !important;left:16% !important;bottom:2.5% !important;height:9.2% !important;min-height:0 !important;width:68% !important;border:2px solid #fff6de !important;box-shadow:0 1px 3px #7e452ace,inset 0 1px 2px #9f694455 !important;background:#e8cfaa !important;overflow:hidden !important;border-radius:80px !important}
 #stall .cust .patience i{background:linear-gradient(#a7cc76,#80b763) !important;border-radius:60px !important}
@@ -3203,8 +3230,8 @@
   100%{opacity:0;transform:translate(calc(-41 * var(--u)),calc(-.099 * var(--stall-h))) rotate(-25deg) scale(.66)}
 }
 @media(prefers-reduced-motion:reduce){
-  .sale-pop,.cust.good .face,.cust.crit .face,.joy-heart,.joy-star,#cash.cash-pop{animation:none}
-  .joy::before,.joy::after,.joy-ring,.payout,.sale-pop.critical::before,.sale-pop.critical::after{display:none}
+  .sale-pop,.cust.good .face,.cust.crit .face,.joy-heart,#cash.cash-pop{animation:none}
+  .joy::before,.joy::after,.joy-ring,.prize-piece,.payout,.sale-pop.critical::before,.sale-pop.critical::after{display:none}
 }
 </style>
 </head>
@@ -3644,22 +3671,20 @@ const ICO_SRC = {
   thermo:'./assets/ico-thermo.webp',
   zen:'./assets/ico-zen.webp'
 };
-/* v42：客人头像换成水彩围巾小动物拼图里的 12 只（3×4），连通域抠白底，128×128 透明 PNG。
-   键名与动物一一对应，且回到最初的 12 个语义名：更早的旧存档 c.face 也能精确对上，
-   只有人类 emoji 等未知 face 才走 faceImg() 的散列兜底。 */
+/* 每只一张图，左上等餐、右上低耐心、左下好评、右下暴击。保留旧存档的键和顺序。 */
 const FACE_SRC = {
-  bear:'./assets/face-bear.webp',
-  bird:'./assets/face-bird.webp',
-  cat:'./assets/face-cat.webp',
-  deer:'./assets/face-deer.webp',
-  dog:'./assets/face-dog.webp',
-  fox:'./assets/face-fox.webp',
-  frog:'./assets/face-frog.webp',
-  penguin:'./assets/face-penguin.webp',
-  pig:'./assets/face-pig.webp',
-  rabbit:'./assets/face-rabbit.webp',
-  sheep:'./assets/face-sheep.webp',
-  squirrel:'./assets/face-squirrel.webp'
+  bear:'./assets/face-winter-bear.webp',
+  bird:'./assets/face-winter-bird.webp',
+  cat:'./assets/face-winter-cat.webp',
+  deer:'./assets/face-winter-deer.webp',
+  dog:'./assets/face-winter-dog.webp',
+  fox:'./assets/face-winter-fox.webp',
+  frog:'./assets/face-winter-frog.webp',
+  penguin:'./assets/face-winter-penguin.webp',
+  pig:'./assets/face-winter-pig.webp',
+  rabbit:'./assets/face-winter-rabbit.webp',
+  sheep:'./assets/face-winter-sheep.webp',
+  squirrel:'./assets/face-winter-squirrel.webp'
 };
 const FACE_KEYS = Object.keys(FACE_SRC);
 // 让浏览器复用与 CSS 相同的地址。只给当前关卡备图，不阻塞营业或等待下载。
@@ -3706,42 +3731,27 @@ const warmStall = (()=>{
 
 function ic(k,cls){ const n=ICO_SRC[k]?k:'leaf';
   return '<img class="ic '+(cls||'')+'" src="'+ICO_SRC[n]+'" alt="">'; }
-// 表情与原图共用坐标系，分别标定眼睛、脸颊和笑口。保留鸟喙和小狗原本的吐舌表情。
-const smileMap = {
-  bear:     [136,115,45,52.5,100,51,6,31,65,116,62,'f3ac70','eaa063',74,66,11,10],
-  bird:     [140,114,69,65,114,56.5,6,56,78,127,67,'ffe196','ffe092'],
-  cat:      [128,128,55.5,61,94.5,55.5,4.8,43,73,106,63,'fce2c2','fbdfc1',79,69,6,7],
-  deer:     [128,128,31,82,76,87,5,24,93,83,99,'facba1','f8c799',50,99,7,7],
-  dog:      [128,128,52,51.5,90,44.5,4.5,43,63,99,55,'efb982','efbc89'],
-  fox:      [128,128,54,75.5,95.5,70,5,43,88,107,82,'f0a363','efa467',79,86,7,7],
-  frog:     [135,124,35.5,52,102,53,9.6,24,71,114,71,'eadd7c','e5d375',69,70,16,15],
-  penguin:  [128,128,46.5,55.5,97.5,49,5.5,36,68,109,59,'fbe0c1','fde0c1'],
-  pig:      [128,128,54,66.5,103,61,4.7,45,81,113,74,'fcccad','fbcaae',77,88,7,6],
-  rabbit:   [149,135,43.5,79.5,91,79.5,6,29,90,105,90,'fce3c7','fde3c7',67.5,91,8,8],
-  sheep:    [128,128,54.5,68,90.5,63.5,4.6,46,79,101,72,'fadbbc','f9dbb9',76,75,5,6],
-  squirrel: [128,128,29.5,73.5,81,76,5.9,18,83,95,91,'f9cda2','facda1',49,89,8,8]
-};
-function smileArt(key,crit){
-  const [w,h,x,y,X,Y,r,a,b,A,B,left,right,m,n,rx,ry]=smileMap[key];
-  const angle=Math.atan2(Y-y,X-x)*180/Math.PI;
-  const eye=(u,v,color)=>`<g transform="translate(${u} ${v}) rotate(${angle})">
-    <circle r="${r+1.7}" fill="#${color}" opacity=".55"/><circle r="${r+.45}" fill="#${color}"/>
-    <path d="M-8 2 Q0 -9 8 2" transform="scale(${Math.min(1.5,r/5)})" stroke="#653319" stroke-width="3.8" stroke-linecap="round" fill="none"/>
-    </g>`;
-  const cheek=(u,v)=>`<g transform="translate(${u} ${v}) rotate(${angle})">
-    <ellipse rx="10" ry="7" fill="#ff7165" opacity="${crit ? .42 : .26}"/>
-    <path d="M-4 2l2 -4 M1 2l2 -4" stroke="#fff1cf" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>`;
-  const mouth=crit && rx ? `<g transform="translate(${m} ${n}) rotate(${angle}) scale(${rx/10} ${ry/10})">
-    <path d="M-10 -2 Q0 1 10 -2 C9 14 -9 14 -10 -2Z" stroke="#683019" fill="#893f34" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M-6 5 Q0 1 6 5 Q0 12 -6 5" fill="#ff9383"/></g>` : '';
-  return `<svg class="smile-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet">${eye(x,y,left)}${eye(X,Y,right)}${cheek(a,b)}${cheek(A,B)}${mouth}</svg>`;
-}
-function faceImg(f,happy=false,crit=false){
+// 轨迹为 [横移%, 纵移%, 大小%, 延时ms, 旋转角]，不消耗游戏的随机数。
+const jackpotArt=(()=>{
+  const stars=[[-36,-28,15,80,-16],[-13,-41,14,110,9],[19,-39,16,75,14],[39,-20,13,99,12],
+    [-42,1,11,118,-20],[41,6,12,85,16],[-32,22,14,78,-6],[30,24,14,112,8],
+    [-24,-16,11,281,-20],[8,-26,18,269,12],[29,-12,11,242,20]];
+  const glints=[[-42,-11,9,145,0],[41,-35,9,154,12],[1,-42,9,187,-8],[-12,26,9,192,3]];
+  const ribbons=[[-43,-38,6,90,-205],[32,-39,6,109,217],[-26,-32,7,141,-145],
+    [7,-36,6,88,120],[-44,14,6,152,-182],[43,18,7,124,164],[-28,4,6,100,-132],[38,-5,6,163,215]];
+  const colors=['#ff5781','#71f6d6','#ffe045','#ff7683','#6af2eb','#ff739d','#ffd644','#ff9294'];
+  function pieces(kind,points){
+    return points.map(([x,y,size,lag,turn],i)=>
+      `<i class="prize-piece ${kind}" style="--x:${x}%;--y:${y}%;--sz:${size}%;--lag:${lag}ms;--turn:${turn}deg;${kind==='ribbon'?'--paper-color:'+colors[i]:''}"></i>`).join('');
+  }
+  return '<i class="joy-ring"></i>'+pieces('joy-star',stars)+pieces('glint',glints)+pieces('ribbon',ribbons);
+})();
+function faceImg(f){
   /* 旧存档里 c.face 是人类 emoji：稳定散列到一只小动物，保证续档不崩、外观统一 */
-  let k=FACE_SRC[f]?f:null;
+  let k=Object.prototype.hasOwnProperty.call(FACE_SRC,f)?f:null;
   if(!k){ let n=0; for(const ch of String(f||'')) n=(n*31+ch.codePointAt(0))>>>0;
     k=FACE_KEYS[n%FACE_KEYS.length]; }
-  return '<img class="face-img" src="'+FACE_SRC[k]+'" alt="">'+(happy ? smileArt(k,crit) : '');
+  return '<span class="winter-portrait" aria-hidden="true" style="background-image:url('+FACE_SRC[k]+')"></span>';
 }
 
 
@@ -5034,12 +5044,12 @@ function renderQueue(){
     const wantIcon = `<div class="mini-sausage${c.kind==='fishball'?' fish':c.kind==='ricecake'?' cake':c.kind==='zucchini'?' zucchini':''}"></div>` + (arr.length ? `<span class="want-emoji">${wantIcons(shownTaste,'ic-sm')}</span>` : '');
     const crit=c.result==='crit', happy=crit||c.result==='good';
     const faceIcon = c.result==='mid' ? ic('leaf','ic-xs') : c.result==='bad' ? ic('angry','ic-xs') : '';
-    let badge=faceIcon ? `<div class="face-badge">${faceIcon}</div>` : '';
-    if(c.quick) badge+='<div class="love-badge">'+ic('star','ic-xs')+'</div>';
-    const reaction=happy ? `<div class="joy" aria-hidden="true"><i class="joy-heart"></i><i class="joy-star"></i><i class="joy-star"></i>
-      ${crit ? '<i class="joy-ring"></i><i class="joy-heart mini"></i><i class="joy-heart mini"></i>' : ''}</div>` : `<div class="want-icon">${wantIcon}</div>`;
+    const badge=faceIcon ? `<div class="face-badge">${faceIcon}</div>` : '';
+    const reaction=happy
+      ? `<div class="joy" aria-hidden="true">${crit ? jackpotArt : '<i class="joy-heart"></i>'}</div>`
+      : `<div class="want-icon">${wantIcon}</div>`;
     d.innerHTML=`${reaction}
-      <div class="face-wrap"><div class="face">${faceImg(c.face,happy,crit)}</div>${badge}</div>
+      <div class="face-wrap"><div class="face">${faceImg(c.face)}</div>${badge}</div>
       <div class="patience"><i style="width:100%;transform-origin:left"></i></div>`;
     d.dataset.custId=c.id;
     c.el={ key, root:d, barI:d.querySelector('.patience i') };
@@ -5061,6 +5071,12 @@ function updateQueuePatience(){
     const max=c.max>0?c.max:(getStats().patience||20);
     const pat=Number.isFinite(c.patience)?c.patience:max;
     const pct=Math.max(0,Math.min(100,pat/max*100));
+    // 不用取整后的条长判断。只在跨过阈值时改变表情，收到餐品后由结果接管。
+    const impatient=!c.result && pat < max/5;
+    if(c.el.impatient!==impatient){
+      c.el.root.classList.toggle('impatient',impatient);
+      c.el.impatient=impatient;
+    }
     const amount=Math.round(pct*2);
     if(c.el.amount!==amount){
       c.el.barI.style.transform='scaleX('+amount/200+')';
@@ -5458,8 +5474,8 @@ const FX = (()=>{
     const good=grade==='good';
     salePop(row,crit?'critical':good?'income praise':'income',crit?'暴击':good?'好评':'','+¥'+amount,crit?6.65:5.4);
     combo(streak);
-    if(good||crit){
-      if(crit && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
+    if(crit){
+      if(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
         // 短促的镜头回弹只作用于窗景，保持操作区和顾客队列稳定。
         document.querySelector(".fuji-sky")?.animate?.([
           {transform:"none"},{transform:"translateY(.65%) scale(1.028)"},
@@ -5467,9 +5483,9 @@ const FX = (()=>{
         ],{duration:235,easing:"ease-out"});
       }
       const flight=document.createElement('div');
-      flight.className=crit?'payout jackpot':'payout';
+      flight.className='payout jackpot';
       flight.setAttribute('aria-hidden','true');
-      flight.innerHTML='<i></i>'.repeat(crit?5:1);
+      flight.innerHTML='<i></i>'.repeat(5);
       $('stall').appendChild(flight);
       setTimeout(()=>flight.remove(),900);
     }
