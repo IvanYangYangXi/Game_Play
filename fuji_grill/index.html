@@ -55,6 +55,10 @@
     box-shadow:0 3px 0 rgba(90,70,54,.14);
   }
   .tools-drawer.open{display:flex;}
+  #audioCheck{display:flex;gap:5px;flex-wrap:wrap;max-width:190px}
+  #audioStatus{width:100%;font-size:12px;color:#774427;font-weight:700;line-height:1.55}
+  #audioCheck button{flex:1;min-height:36px;border:1px solid #d99c69;border-radius:12px;background:#ffebc2;color:#743d21;padding:3px;font-size:13px;font-weight:700}
+  #audioCheck button:active{background:#ffd18e}
   .drawer-stats{display:flex;gap:12px;font-size:12px;color:var(--sub);align-items:center;}
   .tools-drawer .board-tools-inner{flex-wrap:wrap;gap:6px;}
   .tools-drawer .hdr-btn{width:40px;height:40px;min-height:40px;flex:0 0 40px;}
@@ -3260,6 +3264,10 @@
         <button class="hdr-btn" id="btnReset" title="清档重开" aria-label="清档重开"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 2.2 5.9"/><path d="M4 5.5v6h6"/></svg></button>
       </div>
     </div>
+    <div id="audioCheck">
+      <span id="audioStatus" role="status">音效试听</span>
+      <button id="tryGrill">滋滋声</button><button id="tryGood">好评</button><button id="tryCrit">暴击</button>
+    </div>
     <button class="weak-btn" id="btnNextDay">打烊</button>
     <button class="weak-btn" id="btnEndRun">结束营业</button>
   </div>
@@ -5353,27 +5361,45 @@ const FX = (()=>{
   let a,master,noise,bed,oil,filter,nextMix=0,seed=71;
   const recent=new Map();
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  let pending=[], meter=null, previewTimer=0;
+  function status(label){const el=$('audioStatus');if(el)el.textContent=label}
+  function drain(){
+    if(!S.fxOn||!master||document.hidden||a.state!=='running')return;
+    const now=performance.now();
+    for(const item of pending.splice(0))if(now-item.time<900)sound(item.kind,item.arg);
+  }
   function unlock(){
     if(!S.fxOn||document.hidden)return;
     try{
-      if(!a){
+      if(!a||!master||a.state==='closed'){
+        bed=null;nextMix=0;recent.clear();meter=null;
         const AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC)return;
+        if(!AC){status('当前浏览器不支持音效');return}
+        try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
         a=new AC();
         master=a.createGain();
         const limiter=a.createDynamicsCompressor();
         limiter.threshold.value=-13; limiter.ratio.value=5;
-        master.connect(limiter); limiter.connect(a.destination);
+        master.connect(limiter);
+        if(a.createAnalyser){
+          meter=a.createAnalyser();meter.fftSize=1024;
+          limiter.connect(meter);meter.connect(a.destination);
+        }else limiter.connect(a.destination);
+        a.onstatechange=drain;
         noise=a.createBuffer(1,Math.round(a.sampleRate*2.3),a.sampleRate);
         const samples=noise.getChannelData(0);
         for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1;
       }
-      if(a.state!=='running')a.resume().catch(()=>{});
-    }catch(e){master=null}
+      if(a.state!=='running'){
+        a.resume().then(drain).catch(()=>status('播放受限 · 点下方重试'));
+      }else drain();
+    }catch(e){master=null;status('音效启动失败 · 点下方重试')}
   }
-  for(const event of ['pointerdown','touchend','keydown','click'])
+  for(const event of ['pointerdown','pointerup','touchstart','touchend','keydown','click'])
     document.addEventListener(event,unlock,true);
   function quiet(){
+    pending.length=0;clearTimeout(previewTimer);
+    if(!S.fxOn){try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto'}catch{}}
     if(!master)return;
     master.gain.value=0;
     if(bed){bed.stop();bed=null}
@@ -5381,7 +5407,7 @@ const FX = (()=>{
   }
   function syncAudio(){
     if(!S.fxOn||document.hidden)quiet();
-    else if(master)master.gain.value=1;
+    else if(master){master.gain.value=1;unlock()}
   }
   document.addEventListener('visibilitychange',syncAudio);
   window.addEventListener('pagehide',quiet);
@@ -5441,13 +5467,15 @@ const FX = (()=>{
       heat/=count;
       filter.frequency.setTargetAtTime(2350+heat*1700+rand()*500,t,.08);
       oil.gain.cancelScheduledValues(t);
-      oil.gain.setTargetAtTime((.026+.013*Math.sqrt(count)+heat*.022)*(.8+.3*rand()),t,.04);
+      oil.gain.setTargetAtTime((.065+.022*Math.sqrt(count)+heat*.036)*(.8+.3*rand()),t,.04);
       oil.gain.setTargetAtTime(0,t+.23,.035);
-      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.05+rand()*.09);
+      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.105+rand()*.125);
     }catch(e){ /* Audio is optional on embedded browsers. */ }
   }
   const SOUND={
-    place:()=>{tone(340,0,.12,'triangle',.12,165);puff(4200,.018,.52,.26);puff(1950,.09,.15,.12)},
+    sample:()=>{SOUND.place();for(let i=0;i<12;i++)puff(2500+rand()*2200,.06+i*.075,.32,.13)},
+    open:()=>{bell(659,0,.12);bell(988,.12,.11)}, 
+    place:()=>{tone(340,0,.12,'triangle',.12,165);puff(3400,.018,.7,.38);puff(1950,.09,.15,.12)},
     turn:()=>{puff(950,0,.19,.21);tone(820,.03,.08,'triangle',.075,480);puff(4900,.095,.47,.23)},
     cue:()=>{tone(740,0,.09,'triangle',.085);tone(990,.06,.14,'triangle',.06)},
     ready:()=>{bell(1318,0,.095);bell(1760,.105,.07)},
@@ -5496,11 +5524,36 @@ const FX = (()=>{
   };
   const gaps={cue:.3,ready:.26,hot:.42,burnt:.32,stress:.24,impatient:1.4,spend:.12};
   function sound(kind,arg){
-    if(!master||!S.fxOn||document.hidden||a.state!=='running')return;
+    if(!S.fxOn||document.hidden)return;
+    if(!master||a.state!=='running'){
+      pending.push({kind,arg,time:performance.now()});
+      if(pending.length>5)pending.shift();
+      return;
+    }
     const t=a.currentTime;
     if(t-recent.get(kind)<(gaps[kind]||.035))return;
     recent.set(kind,t);
-    try{(SOUND[kind]||SOUND.mid)(arg)}catch(e){}
+    try{(SOUND[kind]||SOUND.mid)(arg)}catch(e){status('音效异常 · 点下方重试')}
+  }
+  function preview(kind){
+    if(!S.fxOn){setSound(true);saveGame()}
+    unlock();
+    clearTimeout(previewTimer);
+    const label={sample:'滋滋声',good:'好评',crit:'暴击'}[kind];
+    status('试听 · '+label);
+    sound(kind);
+    const data=new Uint8Array(1024);
+    let attempts=0;
+    function check(){
+      if(!S.fxOn||document.hidden)return;
+      if(meter && a.state==='running'){
+        meter.getByteTimeDomainData(data);
+        if(data.some(v=>Math.abs(v-128)>1)){status('音效已输出 · '+label);return}
+      }
+      if(++attempts<16)previewTimer=setTimeout(check,45);
+      else status('未检测到声音 · 点下方重试');
+    }
+    previewTimer=setTimeout(check,45);
   }
   function at(elm){
     if(elm && elm.getBoundingClientRect){
@@ -5610,8 +5663,8 @@ const FX = (()=>{
     d.appendChild(b); d.appendChild(sp);
     add(d,4300);
   }
-  function setSound(on){ S.fxOn=!!on; if(on && navigator.userActivation?.isActive)unlock(); syncAudio(); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
-  return {sound,grillAudio,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
+  function setSound(on){ S.fxOn=!!on; syncAudio(); status(on?'音效试听':'已静音 · 点试听开启'); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
+  return {sound,preview,grillAudio,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
 })();
 
 /* ================= 逻辑 ================= */
@@ -6131,6 +6184,7 @@ function toggleTools(force){
 }
 $('btnTools').addEventListener('click',e=>{ e.stopPropagation(); toggleTools(); });
 $('toolsDrawer').addEventListener('click',e=>{
+  if(e.target.closest && e.target.closest('#audioCheck,#btnSound'))return;
   if(e.target.closest && e.target.closest('button')) setTimeout(()=>toggleTools(false),0);
 });
 document.addEventListener('click',e=>{
@@ -6479,7 +6533,7 @@ function startShop(){
     saveGame();
     return;
   }
-  S.open=true;
+  S.open=true; FX.sound("open");
   S.paused=false; syncPause();
   S.dayElapsed=0;
   spawnTimer=Math.max(0,getStats().spawnGap*0.75);  // 首客约 1.7s 到，开局立刻有反馈
@@ -7185,7 +7239,10 @@ $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
 /* 微信内置浏览器：为右上角胶囊预留空间 */
 if(/MicroMessenger/i.test(navigator.userAgent)) document.body.classList.add('in-wechat');
 FX.setSound(S.fxOn);
-$('btnSound').onclick=()=>{ FX.setSound(!S.fxOn); saveGame(); };
+$('btnSound').onclick=()=>{ FX.setSound(!S.fxOn); saveGame(); if(S.fxOn)FX.preview('good'); };
+$('tryGrill').onclick=()=>FX.preview('sample');
+$('tryGood').onclick=()=>FX.preview('good');
+$('tryCrit').onclick=()=>FX.preview('crit');
 $('btnReset').onclick=()=>{
   if(!window.confirm('确定清除存档，从第 1 天重新开始吗？当前进度会丢失。')) return;
   restartRun();
