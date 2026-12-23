@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v62 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v63 · 四味炭烤</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3240,6 +3240,23 @@
   .sale-pop,.cust.good .face,.cust.crit .face,.joy-heart{animation:none}
   .joy::before,.joy::after,.joy-ring,.prize-piece,.payout,.sale-pop.critical::before,.sale-pop.critical::after{display:none}
 }
+/* 高优先级火候提示，持续显示剩余秒数；不改变烤串尺寸 */
+#stall #slots .slot .heat-hint{position:absolute;left:50%;top:-2%;transform:translateX(-50%);min-width:91%;white-space:nowrap;padding:4px 3px 5px;box-sizing:border-box;z-index:9;text-align:center;font:900 clamp(10px,calc(var(--u)*2.95),15px)/1.15 system-ui;color:#67371c;background:#ffe5a5;border:1px solid #ffedc7;border-radius:7px;box-shadow:0 2px 0 #9f5d24;overflow:hidden;pointer-events:none}
+#stall #slots .slot .heat-hint i{position:absolute;bottom:1px;left:3px;right:3px;height:2px;border-radius:4px;background:#a46123;transform-origin:left}
+#stall #slots .slot.flip-urgent .heat-hint{background:#b84a2e;color:white;border-color:#ffcf9e}
+#stall #slots .slot.flip-urgent .heat-hint i{background:#ffdb82}
+#stall #slots .slot.flip-soon .heat-hint{background:#f8ecd1;color:#955b28}
+#stall #slots .slot.ready-flip:not(.rub) .flip-icon{top:22%!important;width:64%!important;left:18%!important;animation:needPulse .75s ease-in-out infinite!important}
+#stall #slots .slot.flip-confirm .skewer-art{animation:fujiFlip .38s ease-out both}
+@keyframes fujiFlip{0%{transform:scaleX(1)}35%{transform:scaleX(.12) translateY(-6%)}65%{transform:scaleX(-1.05) translateY(-3%)}100%{transform:scaleX(1)}}
+#stall #slots .slot.flip-confirm::after{content:'✓';position:absolute;top:2%;left:33%;color:#fff;background:#679f58;border-radius:50%;width:33%;aspect-ratio:1;display:grid;place-items:center;font-weight:900;z-index:10}
+#stall #slots .slot.can-discard{animation:none!important}
+#stall #slots .slot .burnt-clear{position:absolute;left:0;right:0;bottom:0;z-index:10;height:24%;min-height:25px;border:1px solid #ffcf9d;background:#96442d;color:#fff0d6;font-weight:800;font-size:clamp(10px,calc(var(--u)*2.9),15px);border-radius:7px;touch-action:none;pointer-events:none}
+#fxLayer .fast-toss{position:fixed;pointer-events:none;z-index:99;background-position:center;background-size:contain;background-repeat:no-repeat;will-change:transform,opacity;transform-origin:center;contain:layout paint style}
+#fxLayer .fast-toss .skewer-art{filter:none!important}
+#fxLayer .fast-toss .skewer-art::before{display:none!important}
+#fxLayer .fast-toss.flying{animation:fujiToss .3s ease-out forwards!important}
+@keyframes fujiToss{from{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) rotate(-4deg);opacity:1}to{transform:translate3d(var(--ex,0px),var(--ey,80px),0) rotate(48deg) scale(.4);opacity:0}}
 </style>
 </head>
 <body id="fuji">
@@ -3805,7 +3822,15 @@ const CFG = {
   zucchiniRubWindow: 4.4,          // v47：西葫芦熟得更快，读条约年糕一半
   zucchiniRubs: 3,                 // v47：西葫芦左右搓动 3 次
   grillTime: 7.2,     // 熟透所需现实秒数（基准，第一天已加长 20%）
-  flipStartMul: 0.45,  // 进度到 45% 才可手动翻面
+  flipStartMul: 0.45,  // 正常烤时分配给第一面
+  flipWindow: 5.4,    // 实际秒：允许同时处理满架烤串
+  flipWindowMin: 4.2, // 恶劣事件下也保留操作时间
+  flipBuffer: .65,    // 稍早点击自动预约翻面
+  flipWarning: 1.6,   // 最后一段红色提醒
+  readyGraceMin: 3.2, // 熟透后安全端走时间
+  overGraceMin: 2.3,  // 过火抢救时间
+  minArrivalGap: 1.25,
+  minPatience: 12,
   flipDeadlineMul: 0.8,// 进度超 80% 仍未翻面 → 烤糊（余量按基准，不被快火压缩）
   burntMul: 1.5,       // 「火大了」起点（原变焦截止，基准时间，快火提速不缩短余量）
   overExtraMul: 0.22,  // v46：火大了 → 烤焦 的新增容错段 = 基准烤时 × 0.22 ≈ 1.58s
@@ -3910,10 +3935,12 @@ function autoStockGrill(){ return S.shopOwned.includes('rare_auto_grill'); }
 function autoStockSpice(){ return S.shopOwned.includes('rare_auto_spice'); }
 function rubTarget(k){ return k==='zucchini'?CFG.zucchiniRubs:(k==='ricecake'?CFG.cakeRubs:0); }
 function rubName(k){ return k==='zucchini'?'西葫芦':'年糕'; }
-function rubTotalTime(s){ return s.kind==='zucchini'?CFG.zucchiniRubWindow:CFG.cakeRubWindow; }
-function rubWindow(s){
-  const t=rubTotalTime(s);
-  return [t*CFG.cakeRubStartMul, t];
+function rubTotalTime(s,st=getStats()){ return rubWindow(s,st)[1]; }
+function rubWindow(s,st=getStats()){
+  const base=s.kind==='zucchini'?CFG.zucchiniRubWindow:CFG.cakeRubWindow;
+  const warm=Math.max(.65,base*CFG.cakeRubStartMul*st.cookMul);
+  const work=Math.max(s.kind==='zucchini'?5.0:7.2,base*(1-CFG.cakeRubStartMul)*st.riskMul);
+  return [warm,warm+work];
 }
 /* 收拢进度：>0 表示还剩多少比例收拢到位，-1 表示尚未进入预告 */
 function cakeApproachRatio(s){
@@ -4137,7 +4164,7 @@ const DEBUFFS = [
 const DAY_EVENTS = [
   ...DEBUFFS.map(d=>({id:'ev_'+d.id, name:d.name, desc:d.desc, mods:d.mods})),
   {id:'ev_notip',  name:'钱包捂紧', desc:'今天没有小费（小费收益归零）',      mods:{tipMul:0}},
-  {id:'ev_burn',   name:'炉火偏旺', desc:'烤肠糊得更快（变焦时间 ×0.75）',   mods:{burntTimeMul:0.75}},
+  {id:'ev_burn',   name:'炉火偏旺', desc:'火候更急（容错时间缩短，保留最低操作窗口）',   mods:{burntTimeMul:0.75}},
   {id:'ev_sale',   name:'今日打折', desc:'每单售价 −2 元',                    mods:{priceBonus:-2}},
   {id:'ev_stock',  name:'原料翻倍', desc:'进货价格 ×2',                       mods:{buyCostMul:2}},
   {id:'ev_slow',   name:'门前冷清', desc:'客流减少（来客间隔 ×1.3）',         mods:{spawnGapMul:1.3}},
@@ -4373,6 +4400,18 @@ function levelFlow(){
 function midUnlockDay(){ return levelScale().midUnlockDay; }
 function eventDays(){ return levelScale().eventDays||[]; }
 
+/* 生产速度和反应时间使用不同的参数。翻面时重新从第二面起点计时，烤熟后拥有完整的端走时间。 */
+function heatStats(speed,risk){
+  const cookMul=Math.max(.35,Math.min(3,speed));
+  const riskMul=Math.max(.5,Math.min(2,risk));
+  const first=Math.max(1.05,CFG.grillTime*CFG.flipStartMul*cookMul);
+  const second=Math.max(1.15,CFG.grillTime*(1-CFG.flipStartMul)*cookMul);
+  const grillTime=first+second;
+  const ready=Math.max(CFG.readyGraceMin,CFG.grillTime*(CFG.burntMul-1)*riskMul);
+  const rescue=Math.max(CFG.overGraceMin,CFG.grillTime*CFG.overExtraMul*riskMul);
+  return {cookMul,riskMul,flipStart:first,flipDeadline:first+Math.max(CFG.flipWindowMin,CFG.flipWindow*riskMul),
+          grillTime,overTime:grillTime+ready,burntTime:grillTime+ready+rescue};
+}
 /* 依据当前流派 + 已选增益卡 + 时间梯度派生本局实际数值 */
 function getStats(){
   const b=BUILDS.find(x=>x.id===S.build)||{mods:{}};
@@ -4387,7 +4426,7 @@ function getStats(){
   const dayIdx=Math.max(0, Math.min(cycleDays()-1, S.day-1));
   const dayCap=CFG.maxCustCap+(S.day-1)*2;
   const custBase=Math.min(dayCap, CFG.maxCust+CFG.maxCustGrowthPerStage*stage+(S.day-1)*CFG.dayCustStep);
-  const baseGrill=CFG.grillTime; // 基准烤时：翻面/变焦余量按此计算，不被快火压缩
+  const heat=heatStats(mul('grillTimeMul'),mul('burntTimeMul'));
   const dayFlow = CFG.dayFlowMul[dayIdx];  // 逐日缩短来客间隔：第 1 天最松，客流随日期递增
   const unit = CFG.price+sum('priceBonus')+sum('spicyPriceBonus');  // 所有口味同价
   return {
@@ -4396,15 +4435,11 @@ function getStats(){
     cakePrice: unit+CFG.cakePriceBonus, cakeTime: cakeTotalTime(),
     zucchiniPrice: unit+CFG.zucchiniPriceBonus,
     seasonPriceRate: sum('seasonPriceRate'),
-    grillTime: baseGrill*mul('grillTimeMul'), // 烤熟时间（快火可缩短）
-    flipStart: baseGrill*CFG.flipStartMul,
-    flipDeadline: baseGrill*CFG.flipDeadlineMul*mul('burntTimeMul'),
-    overTime: baseGrill*CFG.burntMul*mul('burntTimeMul'),               // 火大了起点 = 原变焦截止
-    burntTime: baseGrill*(CFG.burntMul+CFG.overExtraMul)*mul('burntTimeMul'), // 真正烤焦（仅追加容错段）
-    spawnGap: gapBase*mul('spawnGapMul')*dayFlow/(levelFlow()*CFG.trafficMul),
-    maxCust: custBase+sum('maxCustBonus')+lv.maxCust,
+    ...heat,
+    spawnGap: Math.max(CFG.minArrivalGap,gapBase*mul('spawnGapMul')*dayFlow/(levelFlow()*CFG.trafficMul)),
+    maxCust: Math.min(dayCap+4,custBase+sum('maxCustBonus')+lv.maxCust),
     maxReady: Math.min(CFG.maxReadyCap, readySlotCount()+sum('maxReadyBonus')),
-    patience: CFG.patience*mul('patienceMul')*lv.patience,
+    patience: Math.max(CFG.minPatience,CFG.patience*mul('patienceMul')*lv.patience),
     critRate: Math.min(0.95, CFG.critRate+sum('critRateBonus')),
     critMult: CFG.critMult+sum('critMultBonus'),
     tipBonus: sum('tipBonus')*mul('tipMul'),
@@ -4412,8 +4447,8 @@ function getStats(){
     buyCostMul: mul('buyCostMul'),
     quickService: sum('quickService')>0,
     quickTipBonus: sum('quickTipBonus'),
-    badStressMul: mul('badStressMul')*lv.stress,
-    leaveStressMul: mul('leaveStressMul')*lv.stress,
+    badStressMul: Math.max(0,Math.min(3,mul('badStressMul')*lv.stress)),
+    leaveStressMul: Math.max(0,Math.min(4,mul('leaveStressMul')*lv.stress)),
   };
 }
 
@@ -4536,7 +4571,7 @@ function saveGame(){
         id:c.id, face:c.face, taste:c.taste, kind:c.kind||'sausage', patience:c.patience, max:c.max, quick:!!c.quick
       })),
       slots:S.slots.map(s=>({state:s.state,progress:s.progress,taste:s.taste,
-        kind:s.kind||'sausage',flips:s.flips||0,rubs:s.rubs||0})),
+        kind:s.kind||'sausage',flips:s.flips||0,rubs:s.rubs||0,heatVersion:2,queuedFlip:!!s.queuedFlip})),
       spawnTimer:spawnTimer,
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -4611,7 +4646,16 @@ function restoreSession(){
          否则合法的两拍已成年糕(flips=2)会被错钳成 1，恢复后重新进入判定而烤糊。
          v36 三拍旧档 flips=3 仍会被钳到 2，不会越界。 */
       s.flips=(x.kind==='ricecake')?Math.min(CFG.cakeFlips,x.flips||0):(x.flips||0);
-      s.rubs=isRubKind(x.kind)?Math.min(rubTarget(x.kind),x.rubs||0):0; } });
+      s.rubs=isRubKind(x.kind)?Math.min(rubTarget(x.kind),x.rubs||0):0;
+      s.queuedFlip=!!x.queuedFlip;
+      if(!x.heatVersion){
+        const st=getStats();
+        if(s.state==='raw')s.progress=Math.min(s.progress,isRubKind(s.kind)?rubWindow(s,st)[0]:st.flipStart);
+        else if(s.state==='half')s.progress=st.flipStart;
+        else if(s.state==='done')s.progress=st.grillTime;
+        else if(s.state==='over')s.progress=st.overTime;
+      }
+    } });
   }
   spawnTimer=S._savedSpawn||0;
   const ph=S._savedPhase||'idle';
@@ -4680,10 +4724,10 @@ const framePrefix={sausage:'sg',fishball:'fb3',ricecake:'rc',zucchini:'zc'};
 function dishFrame(kind,state){
   return (framePrefix[kind]||'sg')+'-'+state;
 }
-function heatFrame(s){
+function heatFrame(s,st){
   // 年糕和西葫芦搓动完成前在玩法上保持 raw。首搓或进入可操作时间段后显示微熟。
   const warming=s.state==='raw' && isRubKind(s.kind) &&
-    ((s.rubs||0)>0 || s.progress>=rubWindow(s)[0]);
+    ((s.rubs||0)>0 || s.progress>=rubWindow(s,st)[0]);
   return dishFrame(s.kind,warming?'half':s.state);
 }
 function initSlots(){
@@ -4697,6 +4741,8 @@ function initSlots(){
     root.innerHTML =
       '<div class="sausage" style="display:none"><span class="skewer-art" aria-hidden="true"></span></div>' +
       '<div class="flip-icon">'+ic('flip','ic-sm')+'</div>' +
+      '<div class="heat-hint" style="display:none"><span></span><i></i></div>' +
+      '<button class="burnt-clear" type="button" aria-label="丢弃烤焦食材" style="display:none">丢弃</button>' +
       '<div class="season-icon">'+ic('chili','ic-sm')+'</div>' +
       '<div class="done-badge">'+ic('check','ic-sm')+'</div>' +
       '<div class="spicy-tag" style="display:none"></div>' +
@@ -4709,6 +4755,8 @@ function initSlots(){
       root,
       box: root.querySelector('.sausage'),
       flipIcon: root.querySelector('.flip-icon'),
+      hint:root.querySelector('.heat-hint'), hintLabel:root.querySelector('.heat-hint span'),
+      hintFill:root.querySelector('.heat-hint i'), clear:root.querySelector('.burnt-clear'),
       seasonIcon: root.querySelector('.season-icon'),
       doneBadge: root.querySelector('.done-badge'),
       spicyTag: root.querySelector('.spicy-tag'),
@@ -4731,12 +4779,33 @@ function updateSlot(i,st=getStats()){
   const s=S.slots[i], el=s.el, empty=s.state==='empty';
   const manual=!empty && s.state==='raw' && !freeHand(s.kind);
   const rub=!empty && isRubKind(s.kind) && !freeHand(s.kind);
-  const windowRange=rub && manual ? rubWindow(s) : null;
+  const windowRange=rub && manual ? rubWindow(s,st) : null;
   const inWindow=!!windowRange && s.progress>=windowRange[0] && s.progress<=windowRange[1];
   const canFlip=manual && (rub?inWindow:s.progress>=st.flipStart);
+  const nearFlip=manual&&!rub&&s.progress<st.flipStart&&s.progress>=st.flipStart-CFG.flipBuffer;
+  const urgent=canFlip&&(rub?windowRange[1]-s.progress:st.flipDeadline-s.progress)<=CFG.flipWarning;
+  const hint=manual&&(canFlip||nearFlip||s.queuedFlip);
+  if(hint){
+    const end=rub?windowRange[1]:st.flipDeadline;
+    const start=rub?windowRange[0]:st.flipStart;
+    const q=Math.max(0,Math.min(1,(end-s.progress)/(end-start)));
+    const seconds=Math.ceil(Math.max(0,end-s.progress));
+    const label=rub?'搓 '+(rubTarget(s.kind)-(s.rubs||0))+'次':s.queuedFlip?'已预约':nearFlip?'准备翻':urgent?'快翻 '+seconds+'s':'点翻 '+seconds+'s';
+    if(el.hintLabel.textContent!==label)el.hintLabel.textContent=label;
+    const step=Math.round(q*50);
+    if(el.hintStep!==step){el.hintStep=step;el.hintFill.style.transform='scaleX('+(step/50)+')'}
+  }
+  if(el.hintShown!==hint){el.hintShown=hint;el.hint.style.display=hint?'block':'none'}
+  if(el.urgent!==urgent){el.urgent=urgent;el.root.classList.toggle('flip-urgent',urgent)}
+  if(el.nearFlip!==nearFlip){el.nearFlip=nearFlip;el.root.classList.toggle('flip-soon',nearFlip)}
+  const clear=s.state==='burnt';
+  if(el.clearShown!==clear){el.clearShown=clear;el.clear.style.display=clear?'block':'none'}
+  if(!manual)s.queuedFlip=false;
   // 连续变化的只有进度和搓动提示。按半个百分点更新显示，判定仍用完整时间精度。
   if(!empty){
-    const meter=Math.min(200,Math.round(200*s.progress/(rub?rubTotalTime(s):st.grillTime)));
+    let fraction=s.state==='raw'?(rub?Math.min(.88,.88*s.progress/rubTotalTime(s,st)):.5*Math.min(1,s.progress/st.flipStart)):
+      s.state==='half'?.5+.5*Math.max(0,Math.min(1,(s.progress-st.flipStart)/(st.grillTime-st.flipStart))):1;
+    const meter=Math.min(200,Math.round(200*fraction));
     if(el.meter!==meter){
       el.meter=meter;
       el.box.style.setProperty('--pct',(meter/2)+'%');
@@ -4784,7 +4853,7 @@ function updateSlot(i,st=getStats()){
     else el.beat.classList.remove('near');
   }
   if(empty){ if(el.box.dataset.frame) delete el.box.dataset.frame; el.spicyTag.style.display='none'; return; }
-  const sprite=heatFrame(s);
+  const sprite=heatFrame(s,st);
   if(el.box.dataset.frame!==sprite) el.box.dataset.frame=sprite;
   /* 状态/口味类只在真正变化时改，图标 innerHTML 不每帧重建 */
   const key=s.state+'|'+s.taste+'|'+s.kind+'|'+(cake?(s.flips||0):0);
@@ -5163,8 +5232,8 @@ function seasonPop(idx,want){
 let toastTimer;
 function setMsg(t,type){
   clearTimeout(toastTimer);
-  msgEl.innerHTML=t;
-  msgEl.className='msg present'+(type?' '+type:'');
+  if(msgEl.innerHTML!==t)msgEl.innerHTML=t;
+  const cls='msg present'+(type?' '+type:'');if(msgEl.className!==cls)msgEl.className=cls;
   toastTimer=setTimeout(()=>msgEl.classList.remove('present'),t.length>22?3600:2200);
 }
 /* ================= v40 按住抓起 + 甩出去丢弃 =================
@@ -5172,193 +5241,171 @@ function setMsg(t,type){
    《Food Flick!》「轻甩 + 命中垃圾桶加分」、《Scribble Chef Toss》抛物线重力。
    职责分离：手势层只判定短按 / 按住 / 甩出；视觉层（克隆体 + 垃圾桶）只做动画；
    玩法层在甩出成立那一刻清空数据，其余交互沿用 onSlotClick / onReadyClick。 */
-const HOLD_MS=200, FLING_DIST=34, FLING_SPEED=.30;
-let fling=null;   // 全局唯一抓起态，便于打烊 / 跨天 / 结束营业强制收尾
+const HOLD_MS=180, FLING_DIST=34;
+let fling=null, activeGesture=null;
+let tossGhost=null,tossTimer=0;
 function flingPayload(kind,idx){
   if(kind==='slot'){
     const s=S.slots[idx];
-    if(!s||s.state==='empty'||!s.el) return null;
-    return {root:s.el.root, box:s.el.box,
-      cls:s.el.box.className+(s.kind==='fishball'?' fish':s.kind==='ricecake'?' cake':s.kind==='zucchini'?' zucchini':'')};
+    return s&&s.state!=='empty'?{item:s,root:s.el.root,box:s.el.box}:null;
   }
-  const r=S.ready[idx], d=readyEl.children[idx];
-  if(!r||!d) return null;
-  const box=d.querySelector('.sausage');
-  if(!box) return null;
-  return {root:d, box,
-    cls:box.className+(r.kind==='fishball'?' fish':r.kind==='ricecake'?' cake':r.kind==='zucchini'?' zucchini':'')};
+  const r=S.ready[idx],d=readyEl.children[idx],box=d?.querySelector('.sausage');
+  return r&&box?{item:r,root:d,box}:null;
 }
-/* 垃圾桶浮在 fxLayer（fixed），不挂进烤位/出餐台 DOM，避免 updateSlot / renderReady 冲掉动画 */
-function discardFloatingFx(root){
-  const fx=document.createElement('div');
-  fx.className='discard-fx floating armed';
-  fx.innerHTML='<div class="discard-bin"><div class="bin-body"></div><div class="bin-lid"></div></div>';
-  const r=root.getBoundingClientRect();
-  fx.style.left=r.left+'px'; fx.style.top=r.top+'px';
-  fx.style.width=r.width+'px'; fx.style.height=r.height+'px';
-  $('fxLayer').appendChild(fx);
-  return fx;
+function removeToss(){
+  clearTimeout(tossTimer);
+  if(tossGhost){tossGhost.remove();tossGhost=null}
+}
+function makeToss(p,r){
+  removeToss();
+  const g=document.createElement('div');
+  g.className='sausage fling-ghost fast-toss';
+  g.dataset.frame=p.box.dataset.frame;
+  g.innerHTML='<span class="skewer-art" aria-hidden="true"></span>';
+  // 一次读取位置，后续只改 transform；不克隆原烤位的滤镜和进度条。
+  Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  $('fxLayer').appendChild(g);
+  tossGhost=g; return g;
 }
 function cancelFling(f,silent){
-  if(!f) return;
-  clearTimeout(f.timer); f.aborted=true;
-  if(f.ghost){
-    const g=f.ghost; g.classList.remove('grabbed'); g.classList.add('returning');
-    if(f.home){ g.style.left=f.home.x+'px'; g.style.top=f.home.y+'px'; }
-    setTimeout(()=>g.remove(),190);
-  }
-  if(f.fx) f.fx.remove();
-  if(f.root) f.root.classList.remove('fling-hold','fling-toss','fling-ready');
-  if(fling===f) fling=null;
-  if(!silent) setMsg('没甩出去，放回原位啦');
+  if(!f)return;
+  f.aborted=true;
+  if(f.root)f.root.classList.remove('fling-hold','fling-ready');
+  if(f.ghost===tossGhost)removeToss();
+  if(fling===f)fling=null;
+  if(activeGesture===f)activeGesture=null;
+  if(!silent)setMsg('已放回原位');
 }
-function clearFling(){ if(fling) cancelFling(fling,true); }
+function clearFling(){
+  cancelFling(activeGesture||fling,true);removeToss();
+}
 function beginFling(f){
   const p=flingPayload(f.kind,f.idx);
-  if(!p || frozen() || !S.open || document.querySelector('.mask.show')){ cancelFling(f,true); return; }
-  const r=p.box.getBoundingClientRect();
-  f.p=p; f.active=true; fling=f;
-  f.home={x:r.left,y:r.top};
-  f.offx=f.x0-r.left; f.offy=f.y0-r.top;
-  const g=p.box.cloneNode(true);
-  g.className='fling-ghost grabbed '+p.cls;
-  g.removeAttribute('style');
-  g.style.left=r.left+'px'; g.style.top=r.top+'px';
-  g.style.width=r.width+'px'; g.style.height=r.height+'px';
-  $('fxLayer').appendChild(g); f.ghost=g;
-  f.fx=discardFloatingFx(p.root);
+  if(!p||f.p&&p.item!==f.p.item||frozen()||!S.open){cancelFling(f,true);return}
+  f.p=p;f.active=true;fling=f;f.root=p.root;
+  f.rect=p.box.getBoundingClientRect();
+  f.ghost=makeToss(p,f.rect);
   p.root.classList.add('fling-hold');
   FX.sound('season');
-  setMsg('按住啦，甩出去就能丢掉～');
 }
 function moveFling(f,x,y){
-  const g=f.ghost; if(!g) return;
-  g.style.left=(x-f.offx)+'px'; g.style.top=(y-f.offy)+'px';
-  const dist=Math.hypot(x-f.x0,y-f.y0), speed=Math.hypot(f.vx,f.vy);
-  const ready=dist>=FLING_DIST || speed>=FLING_SPEED;
-  f.root.classList.toggle('fling-ready',ready);
-  f.fx.classList.toggle('fling-ready',ready);
-  if(ready && !f.hinted){ f.hinted=true; setMsg('松手，甩出去！'); }
+  if(!f.ghost||f.aborted)return;
+  f.x=x;f.y=y;
+  if(f.rafPending)return;
+  f.rafPending=true;
+  requestAnimationFrame(()=>{
+    f.rafPending=false;
+    if(!f.active||f.aborted||f.ghost!==tossGhost)return;
+    const dx=f.x-f.x0,dy=f.y-f.y0;
+    f.ghost.style.setProperty('--drag-x',dx+'px');
+    f.ghost.style.setProperty('--drag-y',dy+'px');
+    f.ghost.style.transform='translate3d('+dx+'px,'+dy+'px,0) rotate(-4deg)';
+  });
 }
-function endFling(f){
-  if(f.aborted) return;
-  const dist=Math.hypot(f.x-f.x0,f.y-f.y0), speed=Math.hypot(f.vx,f.vy);
-  if(!(dist>=FLING_DIST || speed>=FLING_SPEED)){ cancelFling(f); return; }
-  const g=f.ghost, fx=f.fx, root=f.root;
-  const bin=fx.querySelector('.discard-bin').getBoundingClientRect();
-  const bc={x:bin.left+bin.width/2,y:bin.top+bin.height/2};
-  const dx=f.x-f.x0, dy=f.y-f.y0, spd=Math.hypot(dx,dy)||1;
-  const hit=(dx>0&&dy>0) || Math.hypot(f.x-bc.x,f.y-bc.y)<100;
-  const cur={x:parseFloat(g.style.left)+g.offsetWidth/2,
-             y:parseFloat(g.style.top)+g.offsetHeight/2};
-  let ex,ey;
-  if(hit){ ex=bc.x; ey=bc.y; }
-  else{
-    const k=Math.min(2.4,Math.max(1,260/spd));
-    ex=cur.x+dx*k; ey=cur.y+dy*k+90;   // 沿甩动方向外推 + 一点重力，飞出屏幕边缘
-  }
-  const mx=cur.x+(ex-cur.x)*.55, my=cur.y+(ey-cur.y)*.55-18;
-  const rot=Math.max(70,Math.min(320,spd*3))*(dx<0?-1:1);
-  g.style.setProperty('--mx',(mx-cur.x)+'px');
-  g.style.setProperty('--my',(my-cur.y)+'px');
-  g.style.setProperty('--ex',(ex-cur.x)+'px');
-  g.style.setProperty('--ey',(ey-cur.y)+'px');
-  g.style.setProperty('--r2',(rot*.55)+'deg');
-  g.style.setProperty('--re',rot+'deg');
-  g.classList.remove('grabbed'); g.classList.add('flying');
-  fx.classList.remove('armed','fling-ready'); fx.classList.add('toss');
-  fx.insertAdjacentHTML('beforeend',
-    '<i class="discard-puff p1"></i><i class="discard-puff p2"></i><i class="discard-puff p3"></i>');
-  root.classList.remove('fling-hold','fling-ready'); root.classList.add('fling-toss');
-  /* 玩法层立刻清空：动画只是克隆体，不占烤位、不干扰烤制主循环 */
-  if(f.kind==='slot'){
-    const s=S.slots[f.idx];
-    s.state='empty'; s.progress=0; s.taste='none'; s.kind='sausage'; s.flips=0;
-    updateSlot(f.idx);
-    setMsg('甩出去啦，烤位空出来～');
+function releaseFood(kind,idx,item){
+  if(kind==='slot'){
+    const s=S.slots[idx];if(s!==item||s.state==='empty')return false;
+    s.state='empty';s.progress=0;s.taste='none';s.kind='sausage';s.flips=0;s.rubs=0;s.queuedFlip=false;s._warned=false;
+    updateSlot(idx);
   }else{
-    S.ready.splice(f.idx,1);
-    renderReady();
-    setMsg('甩出去啦，出餐台空出一格～');
+    idx=S.ready.indexOf(item);if(idx<0)return false;
+    S.ready.splice(idx,1);renderReady();
   }
   FX.sound('trash');
-  fling=null;
-  setTimeout(()=>{ fx.remove(); root.classList.remove('fling-toss'); },820);
-  setTimeout(()=>g.remove(),640);
+  setMsg(kind==='slot'?'已清理，烤位空出来啦～':'已清理餐盘');
+  return true;
 }
-/* 烤位 / 出餐台统一手势层；短按仍派发给原有函数，长按+甩才走丢弃 */
+function animateToss(g,dx,dy){
+  g.style.setProperty('--drag-x',dx+'px');g.style.setProperty('--drag-y',dy+'px');
+  const mag=Math.hypot(dx,dy)||1,k=Math.min(2.2,180/mag);
+  g.style.setProperty('--ex',(dx+dx*k)+'px');g.style.setProperty('--ey',(dy+dy*k+75)+'px');
+  g.classList.add('flying');
+  tossTimer=setTimeout(()=>{if(tossGhost===g)removeToss()},340);
+}
+function endFling(f){
+  if(f.aborted||!S.open||S.paused){cancelFling(f,true);return}
+  const dx=f.x-f.x0,dy=f.y-f.y0;
+  if(Math.hypot(dx,dy)<FLING_DIST){cancelFling(f,true);return}
+  f.active=false;fling=null;if(activeGesture===f)activeGesture=null;
+  f.root.classList.remove('fling-hold','fling-ready');
+  if(!releaseFood(f.kind,f.idx,f.p.item)){cancelFling(f,true);return}
+  animateToss(f.ghost,dx,dy);
+}
+function discardSlot(i){
+  const p=flingPayload('slot',i);
+  if(!p||p.item.state!=='burnt'||!S.open||S.paused)return;
+  const g=makeToss(p,p.box.getBoundingClientRect());
+  if(releaseFood('slot',i,p.item))animateToss(g,0,0);
+}
 function bindHoldFling(el,kind,idx,onTap){
-  if(!el) return;
-  let f=null;
-  const xy=e=>{
-    const t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;
-    return {x:t.clientX,y:t.clientY};
-  };
+  if(!el)return;
+  let f=null, suppressClickUntil=0;
+  const xy=e=>{const t=e.touches?.[0]||e.changedTouches?.[0]||e;return {x:t.clientX,y:t.clientY}};
+  const belongs=e=>f&&(f.id===undefined||e.pointerId===undefined||e.pointerId===f.id);
   const down=e=>{
-    if(f) return;
-    if(e.pointerType==='mouse' && e.button!==0) return;
-    if(frozen() || !S.open || document.querySelector('.mask.show')) return;
-    const p=xy(e), now=performance.now();
-    f={kind,idx,root:el,x0:p.x,y0:p.y,x:p.x,y:p.y,t0:now,
-       lt:p.x,ltt:now,vx:0,vy:0,active:false,timer:0,aborted:false};
-    /* v46d：年糕读条窗口内改走「左右搓动」手势，不进入按住甩出，避免两种手势抢同一按住 */
-    const cs=f.kind==='slot'?S.slots[f.idx]:null;
-    const rw=cs?rubWindow(cs):null;
-    f.rub=!!(cs && isRubKind(cs.kind) && !freeHand(cs.kind) && cs.state==='raw' && rw &&
-             cs.progress>=rw[0] && cs.progress<=rw[1]);
-    f.lx=p.x; f.dir=0;
-    if(!f.rub) f.timer=setTimeout(()=>{ if(f&&!f.active) beginFling(f); },HOLD_MS);
-    if(e.type==='pointerdown' && el.setPointerCapture){ try{el.setPointerCapture(e.pointerId)}catch(_){} }
+    if(f?.aborted)f=null;
+    if(f||activeGesture||e.pointerType==='mouse'&&e.button!==0||frozen()||!S.open||document.querySelector('.mask.show'))return;
+    const p=xy(e),payload=flingPayload(kind,idx);
+    if(!payload)return;
+    f={kind,idx,root:el,p:payload,id:e.pointerId,x0:p.x,y0:p.y,x:p.x,y:p.y,t0:performance.now(),active:false,aborted:false,initial:payload.item.state};
+    activeGesture=f;
+    const cs=kind==='slot'?payload.item:null;
+    f.rub=!!(cs&&isRubKind(cs.kind)&&!freeHand(cs.kind)&&cs.state==='raw');
+    f.lx=p.x;f.dir=0;
+    if(e.type==='pointerdown'&&el.setPointerCapture){try{el.setPointerCapture(e.pointerId)}catch{}}
   };
   const move=e=>{
-    if(!f) return;
-    const p=xy(e), now=performance.now(), dt=Math.max(1,now-f.ltt);
-    f.vx=(p.x-f.lt)/dt; f.vy=(p.y-f.lt)/dt;
-    f.lt=p.x; f.ltt=now; f.x=p.x; f.y=p.y;
+    if(!belongs(e)||f.aborted||!S.open||S.paused)return;
+    const p=xy(e);f.x=p.x;f.y=p.y;
+    if(e.cancelable)e.preventDefault();
     if(f.rub){
+      const cs=f.p.item;
+      if(cs.state!=='raw')return;
+      const w=rubWindow(cs);
+      if(cs.progress<w[0]){f.lx=p.x;f.dir=0;return}
       const dx=p.x-f.lx;
-      if(Math.abs(dx)>=6){
+      if(Math.abs(dx)>=8){
         const dir=dx>0?1:-1;
-        if(f.dir && dir!==f.dir) rubItem(f.idx,'swipe');  // 左右换向算一次有效搓动
-        f.dir=dir; f.lx=p.x;
+        if(f.dir&&dir!==f.dir)rubItem(f.idx,'swipe');
+        f.dir=dir;f.lx=p.x;
       }
-      if(e.cancelable) e.preventDefault();
       return;
     }
-    if(!f.active) return;
-    if(e.cancelable) e.preventDefault();
-    moveFling(f,p.x,p.y);
+    const dist=Math.hypot(p.x-f.x0,p.y-f.y0);
+    // 普通翻面短按不再等待 180ms。长按并移动才进入有意丢弃。
+    if(!f.active&&dist>=FLING_DIST&&performance.now()-f.t0>=HOLD_MS)beginFling(f);
+    if(f.active)moveFling(f,p.x,p.y);
   };
   const up=e=>{
-    if(!f) return;
-    const g=f; f=null;
-    clearTimeout(g.timer);
-    const p=xy(e); g.x=p.x; g.y=p.y;
-    if(g.aborted) return;
-    if(g.active){ endFling(g); return; }
-    if(Math.hypot(p.x-g.x0,p.y-g.y0)<16) onTap();
+    if(!belongs(e))return;
+    const g=f;f=null;
+    if(activeGesture===g)activeGesture=null;
+    suppressClickUntil=performance.now()+500;
+    if(g.aborted||!S.open||S.paused)return;
+    const p=xy(e);g.x=p.x;g.y=p.y;
+    if(g.active){endFling(g);return}
+    if(Math.hypot(p.x-g.x0,p.y-g.y0)>=16)return;
+    const payload=flingPayload(kind,idx);
+    if(!payload||payload.item!==g.p.item)return;
+    // 按下时还没焦，抬手时烤焦：只提示，不意外清除。
+    if(kind==='slot'&&g.initial!=='burnt'&&payload.item.state==='burnt'){setMsg('烤糊了，点丢弃清理','bad');return}
+    onTap();
   };
-  const cancel=()=>{
-    if(!f) return;
-    const g=f; f=null; clearTimeout(g.timer);
-    if(g.active){ cancelFling(g,true); return; }
-    /* 轻微位移被浏览器判成 pointercancel 时，仍按轻点派发，避免 webview「点了没反应」 */
-    if(Math.hypot(g.x-g.x0,g.y-g.y0)<16) onTap();
+  const cancel=e=>{
+    if(!belongs(e))return;
+    const g=f;f=null;if(activeGesture===g)activeGesture=null;cancelFling(g,true);
   };
   if(window.PointerEvent){
-    el.addEventListener('pointerdown',down);
-    el.addEventListener('pointermove',move);
-    el.addEventListener('pointerup',up);
-    el.addEventListener('pointercancel',cancel);
+    el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);
   }else{
-    el.addEventListener('touchstart',down,{passive:true});
-    el.addEventListener('touchmove',move,{passive:false});
-    el.addEventListener('touchend',up);
-    el.addEventListener('touchcancel',cancel);
-    el.addEventListener('mousedown',down);
-    window.addEventListener('mousemove',move);
-    window.addEventListener('mouseup',up);
+    el.addEventListener('touchstart',down,{passive:true});el.addEventListener('touchmove',move,{passive:false});
+    el.addEventListener('touchend',up);el.addEventListener('touchcancel',cancel);
+    // 鼠标兼容路径不为每个餐盘注册永久 window 监听器。
+    el.addEventListener('mousedown',down);el.addEventListener('mousemove',move);el.addEventListener('mouseup',up);el.addEventListener('mouseleave',cancel);
   }
+  el.addEventListener('click',e=>{if(e.detail===0&&performance.now()>=suppressClickUntil)onTap()});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
 /* ================= 赚钱反馈特效 FX =================
@@ -5759,7 +5806,8 @@ function putOnGrill(i,k){
   if(cake) S.cakeInv--; else if(zuc) S.zucchiniInv--; else if(fish) S.fishInv--; else S.inv--;
   s.state='raw'; s.progress=0; s.taste='none';
   s.kind=cake?'ricecake':(zuc?'zucchini':(fish?'fishball':'sausage')); s.flips=0; s.rubs=0;
-  s._rubHinted=false;   // v55：进入可搓窗口时只提示一次
+  s._rubHinted=false; s.queuedFlip=false; s._warned=false;
+  clearTimeout(s.flipTimer);s.el.root.classList.remove('flip-confirm');
   updateSlot(i); renderProductBar(); renderStock();
   $('stockWarn').style.display=coreInvTotal()<=0?'block':'none';
   setMsg(cake?'年糕已上烤架：等 ↔️ 箭头亮起，再按住左右搓动 6 次～'
@@ -5773,11 +5821,10 @@ function rubMiss(i,why){
   const s=S.slots[i], root=s.el.root;
   s.state='burnt';
   FX.sound('burnt'); FX.shake();
-  root.classList.remove('beat-burst'); void root.offsetWidth; root.classList.add('beat-burst');
+  root.classList.add('beat-burst');
   setTimeout(()=>root.classList.remove('beat-burst'),440);
-  const r=root.getBoundingClientRect();
-  FX.floatText({x:r.left+r.width/2,y:r.top+6},'糊了','burnt');
-  setMsg(`${why} · ${rubName(s.kind)}烤糊了，按住甩出去再烤一份`,'bad');
+
+  setMsg(`${why} · ${rubName(s.kind)}烤糊了，点丢弃或甩出去再烤`,'bad');
   updateSlot(i);
 }
 /* v47：↔️ 左右搓动是唯一有效动作；每次换向计一次，左右箭头交替高亮给出方向反馈。
@@ -5790,16 +5837,13 @@ function rubItem(i,src){
   if(s.progress>w[1]) return false;
   s.rubs=(s.rubs||0)+1;
   const root=s.el.root, toRight=!!(s.rubs%2);
-  root.classList.remove('rub-left','rub-right','cake-rub-l','cake-rub-r'); void root.offsetWidth;
+  root.classList.remove('rub-left','rub-right','cake-rub-l','cake-rub-r');
   root.classList.add(toRight?'rub-right':'rub-left', toRight?'cake-rub-r':'cake-rub-l');
   FX.sound('cakeflip');
-  const r=root.getBoundingClientRect();
   if(s.rubs>=need){
-    s.state='done'; FX.sound('ready');
-    FX.floatText({x:r.left+r.width/2,y:r.top+6},'翻好啦！','supply');
+    s.state='done'; s.progress=getStats().grillTime; FX.sound('ready');
+
     setMsg(`${nm}翻好啦，点它放进出餐台`,'good');
-  }else{
-    FX.floatText({x:r.left+r.width/2,y:r.top+6},`↔ ${s.rubs}/${need}`,'supply');
   }
   updateSlot(i);
   return true;
@@ -5815,6 +5859,19 @@ function hintRub(i){
   setTimeout(()=>root.classList.remove('rub-hint'),520);
   setMsg(`↔️ 按住${rubName(s.kind)}左右搓动，来回 ${rubTarget(s.kind)} 次～`,'');
 }
+function completeFlip(i,st,manual=true){
+  const s=S.slots[i];
+  s.state='half';s.progress=st.flipStart;s.queuedFlip=false;s._warned=false;
+  if(manual){
+    FX.sound('turn');
+    const root=s.el.root;
+    root.classList.add('flip-confirm');
+    clearTimeout(s.flipTimer);
+    s.flipTimer=setTimeout(()=>root.classList.remove('flip-confirm'),400);
+    setMsg('✓ 翻面成功！另一面正在烤','good');
+  }
+  updateSlot(i,st);
+}
 function onSlotClick(i){
   if(frozen()) return;
   if(!S.open){ setMsg('先点「开始营业」','bad'); return; }
@@ -5828,10 +5885,12 @@ function onSlotClick(i){
     if(freeHand(s.kind)){ setMsg('已开启「解放双手」，这份会自动烤熟，熟了记得点它端走～',''); return; }
     if(isRubKind(s.kind)){ hintRub(i); return; }
     const st=getStats();
-    if(s.progress<st.flipStart){ setMsg('还没到翻面时机，再等一会儿～',''); return; }
-    s.state='half'; FX.sound('turn');
-    updateSlot(i);
-    setMsg('翻面啦，继续烤～');
+    if(s.progress<st.flipStart){
+      if(s.progress>=st.flipStart-CFG.flipBuffer){s.queuedFlip=true;updateSlot(i,st);setMsg('已预约翻面，马上翻好～','good')}
+      else setMsg('第一面正在烤，等金色「点翻」提示～','');
+      return;
+    }
+    completeFlip(i,st);
   }
   else if(s.state==='half'){
     setMsg('还在烤制中，稍等～');
@@ -5860,7 +5919,7 @@ function onSlotClick(i){
   else if(s.state==='burnt'){
     /* v40：丢弃统一交给「按住 + 甩出」手势层；轻点这里只给一句明确提示，
        不写任何玩法状态，生 / 半熟 / 熟的翻面、收进出餐台等交互逐字不变。 */
-    setMsg('烤糊啦，按住它再甩出去就能丢掉～','bad');
+    discardSlot(i);
   }
 }
 
@@ -6074,8 +6133,11 @@ function autoRestock(){
 
 /* ================= 主循环 ================= */
 let last=performance.now(), spawnTimer=0, _saveTick=0;
+function liveTick(now){if(now-last>250) last=now-250;tick(now)}
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)clearFling()});
 function tick(now){
-  const dt=(now-last)/1000; last=now;
+  const dt=Math.max(0,(now-last)/1000); last=now;
+  if(document.hidden)return requestAnimationFrame(liveTick);
   syncStartBtn();
   syncLastCall();   // v38：每帧同步吊牌与营业状态，打烊 / 跨天 / 暂停都不会留下牌子
 
@@ -6087,12 +6149,12 @@ function tick(now){
     autoRestock();          // v49：补完即超过阈值，低频触发；放在破产判定之前避免误判
     updateClock();
     const realLimit=CFG.dayLength/CFG.timeScale;
-    if(S.dayElapsed>=realLimit){ closeShop(); }
+    if(S.dayElapsed>=realLimit){ closeShop(); FX.grillAudio(false);return requestAnimationFrame(liveTick); }
 
     // 现金耗尽且无货可卖 → 破产
     const coreInv = coreInvTotal();
     const noStock = coreInv<=0 && S.ready.length===0 && !S.slots.some(s=>['raw','half','done','over'].includes(s.state));
-    if(S.cash<=0 && noStock){ failShop('bankrupt'); }
+    if(S.cash<=0 && noStock){ failShop('bankrupt'); FX.grillAudio(false);return requestAnimationFrame(liveTick); }
 
     /* v38：挂牌后停止新客流（addCustomer 内还有一道硬拦截），队列里已有的客人继续服务 */
     if(!lastCallActive()){
@@ -6103,11 +6165,12 @@ function tick(now){
     }
 
     S.customers.forEach(c=>{
-      if(c.served||c.leaving) return;
+      if(!S.open||c.served||c.leaving) return;
       c.patience-=dt;
       if(c.patience<=0) leaveCustomer(c);
       else if(c.patience<c.max*.2 && c.patience+dt>=c.max*.2) FX.sound('impatient');
     });
+    if(!S.open)return requestAnimationFrame(liveTick);
     updateQueuePatience();
 
     S.slots.forEach((s,i)=>{
@@ -6116,7 +6179,7 @@ function tick(now){
       s.progress+=dt;
       /* v55：箭头刚亮起（进入可搓窗口）时提示一次，之后不再刷屏 */
       if(s.state==='raw' && isRubKind(s.kind) && !freeHand(s.kind) && !s._rubHinted){
-        const rw=rubWindow(s);
+        const rw=rubWindow(s,st);
         if(s.progress>=rw[0] && s.progress<=rw[1]){
           s._rubHinted=true; FX.sound('cue');
           setMsg(`↔️ 箭头亮了！按住${rubName(s.kind)}左右搓动，来回 ${rubTarget(s.kind)} 次～`,'good');
@@ -6127,15 +6190,16 @@ function tick(now){
            到 done 仍需玩家自己点击端进备餐区。 */
         if(freeHand(s.kind)){
           if(isRubKind(s.kind)){
-            if(s.progress>=rubWindow(s)[1]) s.state='done';
+            if(s.progress>=rubWindow(s,st)[0]+Math.max(1,st.grillTime-st.flipStart)){s.state='done';s.progress=st.grillTime}
           }else if(s.progress>=st.flipStart){
-            s.state='half';
+            completeFlip(i,st,false);
           }
         }
         // 还没翻面：搓动品类读条走完没搓够才糊；其余品类超翻面截止糊
         else if(isRubKind(s.kind)){
-          if(s.state==='raw' && s.progress>=rubWindow(s)[1]+1e-6) rubMiss(i,'↔️ 搓动读条走完');
-        }else if(s.progress>=st.flipDeadline) s.state='burnt';
+          if(s.state==='raw' && s.progress>=rubWindow(s,st)[1]+1e-6) rubMiss(i,'↔️ 搓动读条走完');
+        }else if(s.queuedFlip&&s.progress>=st.flipStart){completeFlip(i,st);}
+        else if(s.progress>=st.flipDeadline) s.state='burnt';
       }else if(s.state==='half'){
         // 翻面后：到烤熟时间即 done；v46 火大了/烤焦截止按基准时间，不被快火压缩
         if(s.progress>=st.burntTime) s.state='burnt';
@@ -6148,8 +6212,14 @@ function tick(now){
       }else if(s.state==='over'){
         if(s.progress>=st.burntTime) s.state='burnt';
       }
-      if(s.state==='raw' && !isRubKind(s.kind) && !freeHand(s.kind) && s.progress-dt<st.flipStart && s.progress>=st.flipStart) FX.sound('cue');
-      if(s.state==='done' && _before!=='done') FX.sound('ready');
+      if(s.state==='raw'&&!freeHand(s.kind)){
+        const w=isRubKind(s.kind)?rubWindow(s,st):[st.flipStart,st.flipDeadline];
+        if(!isRubKind(s.kind)&&s.progress-dt<w[0]&&s.progress>=w[0]){
+          FX.sound('cue');setMsg('金色提示亮起 · 点烤串翻面','good');
+        }
+        if(s.progress>=w[1]-CFG.flipWarning&&!s._warned){s._warned=true;FX.sound('hot')}
+      }
+      if(s.state==='done' && _before!=='done'){s.progress=st.grillTime;FX.sound('ready');}
       if(s.state==='over' && _before!=='over') FX.sound('hot');
       /* v46：火大了是新增的抢救窗口，给一次明确提示，不改变成交评级 */
       if(_before!=='over' && s.state==='over'){
@@ -6157,7 +6227,7 @@ function tick(now){
       }
       /* v40：烤糊时明确告知「按住甩出」；年糕 MISS 已自带音效与文案，不重复覆盖 */
       if(_before!=='burnt' && s.state==='burnt' && !(_before==='raw' && isRubKind(s.kind))){
-        FX.sound('burnt'); setMsg('烤糊啦，按住它再甩出去丢掉～','bad');
+        FX.sound('burnt'); setMsg('烤糊啦，点「丢弃」清理，或按住甩出～','bad');
       }
       updateSlot(i,st);
     });
@@ -6166,7 +6236,7 @@ function tick(now){
     _saveTick+=dt;
     if(_saveTick>=2){ _saveTick=0; saveGame(); }
   }
-  requestAnimationFrame(tick);
+  requestAnimationFrame(liveTick);
 }
 
 /* v34 补货入口：只负责开合与缺货汇总，补货项保持可连点 */
@@ -6216,7 +6286,7 @@ function frozen(){
 }
 bindTap($('btnPause'),()=>{
   if(!S.open){ setMsg('开张后才能暂停',''); return; }
-  S.paused=!S.paused;
+  S.paused=!S.paused;if(S.paused)clearFling();
   setMsg(S.paused?'⏸ 已暂停':'▶ 继续营业', S.paused?'':'good');
   syncPause(); saveGame();
 });
@@ -6228,18 +6298,18 @@ bindTap($('btnPause'),()=>{
    现在 touchstart / pointerdown / mousedown 三者谁先到谁立即执行，用手势守卫而非时间窗去重：
    随后合成的 click 只负责解除守卫，轻点、慢点、长按都恰好触发一次；键盘与自动化 .click() 仍走 click 分支。 */
 function bindTap(el,fn,rapid){
-  if(!el) return;
-  let guard=false, timer=0;
-  /* v35-v37：年糕烤位拍点间隔 2.16s，短于 2500ms 兜底；
-     对这些烤位缩短兜底到 260ms（足够吃掉同一次手势合成的 click），前两关仍为 2500ms。 */
-  const arm=()=>{ guard=true; clearTimeout(timer);
-    timer=setTimeout(()=>{ guard=false; },rapid?260:2500); };  // 手势被取消、click 永不到来时兜底复位
-  const fire=e=>{ if(guard) return; arm(); fn(e); };
-  el.addEventListener('touchstart',fire,{passive:true});
-  el.addEventListener('pointerdown',fire);
-  el.addEventListener('mousedown',fire);
+  if(!el)return;
+  let consumed=false, lastTouch=-Infinity;
+  const fire=e=>{consumed=true;fn(e)};
+  if(window.PointerEvent){
+    el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;fire(e)});
+  }else{
+    el.addEventListener('touchstart',e=>{lastTouch=performance.now();fire(e)},{passive:true});
+    el.addEventListener('mousedown',e=>{if(performance.now()-lastTouch>600)fire(e)});
+  }
   el.addEventListener('click',e=>{
-    if(guard){ clearTimeout(timer); guard=false; return; }
+    if(e.detail===0){consumed=false;fn(e);return}
+    if(consumed){consumed=false;return}
     fn(e);
   });
 }
@@ -6386,7 +6456,7 @@ function statsFor(buildId){
   return {
     price: unit, spicyPrice: unit, ketchupPrice: unit, spicy2Price: unit,
     fishPrice: unit+CFG.fishPriceBonus,
-    grillTime: CFG.grillTime*mul('grillTimeMul'),
+    ...heatStats(mul('grillTimeMul'),mul('burntTimeMul')),
     spawnGapMul: mul('spawnGapMul')/(levelFlow()*CFG.trafficMul),
     critRate: Math.min(0.95, CFG.critRate+sum('critRateBonus')),
     critMult: CFG.critMult+sum('critMultBonus'),
@@ -6395,8 +6465,8 @@ function statsFor(buildId){
     buyCostMul: mul('buyCostMul'),
     quickService: sum('quickService')>0,
     quickTipBonus: sum('quickTipBonus'),
-    badStressMul: mul('badStressMul')*lv.stress,
-    leaveStressMul: mul('leaveStressMul')*lv.stress,
+    badStressMul: Math.max(0,Math.min(3,mul('badStressMul')*lv.stress)),
+    leaveStressMul: Math.max(0,Math.min(4,mul('leaveStressMul')*lv.stress)),
   };
 }
 function simulateOnce(st, useCap){
@@ -6404,7 +6474,7 @@ function simulateOnce(st, useCap){
   const segSec=CFG.flowStageMin*60/CFG.timeScale;           // 每档现实秒
   const totalStages=Math.ceil(CFG.dayLength/60/CFG.flowStageMin);
   for(let s=0;s<totalStages;s++){
-    const gap=Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*s)*st.spawnGapMul;
+    const gap=Math.max(CFG.minArrivalGap,Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*s)*st.spawnGapMul);
     const demand=1/gap;
     const capacity=grillSlotCount()/st.grillTime;
     const rate=useCap?Math.min(demand,capacity):demand;
@@ -7054,7 +7124,7 @@ function showFailModal(reason){
   $('maskFail').classList.add('show');
 }
 function failShop(reason='stress'){
-  S.open=false;
+  S.open=false;clearFling();
   S.failReason=reason;
   S.homeOpen=true;   // v51 出口 3：经营失败（压力满 / 破产）
   showFailModal(reason);
@@ -7243,7 +7313,7 @@ if(auditionOnly){
 }else{
   openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
 }
-if(!auditionOnly)requestAnimationFrame(tick);
+if(!auditionOnly)requestAnimationFrame(liveTick);
 
 /* 顶部工具：数值模拟器 / 清档重开 */
 $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
@@ -7270,7 +7340,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-sound3';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v63';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
