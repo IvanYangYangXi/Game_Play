@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v64 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v65 · 四味炭烤</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -209,7 +209,6 @@
   /* v55：对应的补货按钮同步呼吸高亮，玩家一眼知道该补哪一瓶 */
   @keyframes lowStockPulse{0%,100%{box-shadow:0 0 0 0 rgba(216,69,106,.55)}
     50%{box-shadow:0 0 0 5px rgba(216,69,106,0)}}
-  button.stock-item.low-pulse{animation:lowStockPulse 1.2s ease-in-out infinite;}
   .condiment-hint{font-size:12px; color:var(--sub); min-height:18px;}
 
   /* 备餐区：底部通栏四格 */
@@ -1644,47 +1643,10 @@
     background-size:100% 100% !important;
     border:2px solid #E3A7BF !important;}
   .cust.fish-order .want-icon{gap:2px;}
-  /* ===== 标注收口 v14：补货系统优化（按钮显余量 / 分级配色 / 补货飘字 / 删底部库存行） ===== */
-  .stock-panel{gap:5px;}
-  button.stock-item{position:relative;gap:3px;}
-  button.stock-item .s-stock{font-size:13px;font-weight:900;color:#4A2F4C;
-    font-variant-numeric:tabular-nums;min-width:14px;text-align:center;line-height:1;}
-  button.stock-item .s-price{font-size:10px;}
-  /* 充足：柔和绿，提示无需再补 */
-  button.stock-item.sv-full{background-color:#E7F5EB !important;border-color:#8CCBA8 !important;
-    color:#3F9169 !important;}
-  button.stock-item.sv-full .s-stock{color:#2E7D57 !important;}
-  button.stock-item.sv-full .s-price{color:#3F9169 !important;}
-  /* 正常：奶油纸 */
-  button.stock-item.sv-mid{background-color:#FFFDF5 !important;border-color:#E3A7BF !important;}
-  /* 偏低：暖黄预警 */
-  button.stock-item.sv-low{background-color:#FFF0D4 !important;border-color:#EFAF4E !important;
-    color:#8A5A16 !important;}
-  button.stock-item.sv-low .s-stock{color:#A8671C !important;}
-  button.stock-item.sv-low .s-price{color:#A8671C !important;}
-  /* 耗尽：红色 + 呼吸强调 */
-  button.stock-item.sv-empty{background-color:#FFB3C6 !important;border-color:#D8456A !important;
-    color:#A8203F !important;animation:stockPulse 1.25s ease-in-out infinite;}
-  button.stock-item.sv-empty .s-stock{color:#C2183F !important;}
-  button.stock-item.sv-empty .s-price{color:#A8203F !important;}
-  button.stock-item.sv-empty .s-ico .ic{filter:grayscale(.12) drop-shadow(0 1px 2px rgba(194,65,111,.4)) !important;}
   @keyframes stockPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(228,102,126,.42)}
     50%{transform:scale(1.045);box-shadow:0 0 0 4px rgba(228,102,126,.24)}}
-  /* 补货飘字：小字、偏上，与 -¥ 花钱反馈错开 */
-  .fx-float.supply{font-size:15px !important;color:#FFD34E !important;
-    text-shadow:0 2px 0 #A83A63,0 0 12px rgba(255,255,255,.95) !important;
-    animation:fxSupply 1.15s cubic-bezier(.2,.8,.3,1) .08s forwards !important;}
-  @keyframes fxSupply{0%{opacity:0;transform:translate(-50%,-10%) scale(.7)}
-    20%{opacity:1;transform:translate(-50%,-100%) scale(1.12)}
-    100%{opacity:0;transform:translate(-50%,-360%) scale(.95)}}
   /* 底部库存 chip 行已移除，footer 收紧 */
   footer{gap:6px;}
-  /* ===== v14b：补货条避开右下道具栏，去掉重复的缺货横幅 ===== */
-  .stock-panel{padding-right:52px;box-sizing:border-box;}
-  button.stock-item{gap:1px;padding:3px 1px;}
-  button.stock-item .s-ico .ic{width:20px !important;height:20px !important;}
-  button.stock-item .s-stock{font-size:12px;min-width:12px;}
-  button.stock-item .s-price{font-size:8.5px;}
   #stockWarn{display:none !important;}
   .item-bar{right:6px;bottom:4px;}
   /* ===== v15：耐心条不被压缩 / 鱼丸保持插画比例 / 去掉鱼丸标签 ===== */
@@ -3239,86 +3201,107 @@
 @keyframes fujiToss{from{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) rotate(-4deg);opacity:1}to{transform:translate3d(var(--ex,0px),var(--ey,80px),0) rotate(48deg) scale(.4);opacity:0}}
 </style>
 <style id="stock-cabinet">
-/* The cabinet lives above its existing fridge button. Only the shelves scroll on short screens. */
+/* One row of fixed-position stock tiles. Only the compartment count changes the width. */
+#stall #btnStockEntry .fridge {
+  filter:hue-rotate(93deg) saturate(.8) brightness(1.13) drop-shadow(0 2px 2px #52351566) !important;
+}
+#stall #btnStockEntry.active .fridge {
+  filter:hue-rotate(93deg) saturate(.85) brightness(1.22) drop-shadow(0 0 4px #dff6ff) !important;
+}
+#stall #stockBadge.show {
+  background:#ce3546; color:white; animation:none; font:900 13px/18px system-ui;
+}
+#stall #stockBadge.low {background:#c7620b}
 #stall #stockPanel {
-  display:none;
-  position:absolute;
-  left:3%; bottom:10.5%; width:min(94%, 460px); max-height:56%; z-index:36;
-  box-sizing:border-box; padding:0; gap:0;
-  flex-direction:column; flex-wrap:nowrap; overflow:hidden;
-  border:2px solid #446d61; border-radius:19px;
-  background:linear-gradient(100deg,#bdd6bd,#e1ebd4 70%,#9dbda7);
-  box-shadow:0 4px 0 #436658, 0 10px 24px #482b255f, inset 0 1px 0 #faffef;
+  --tile:clamp(53px,calc(18 * var(--u)),80px);
+  --gap:clamp(3px,var(--u),6px);
+  display:none; position:absolute; left:4.5%; bottom:10.8%; z-index:36;
+  box-sizing:border-box; width:max-content; max-width:91%; padding:0 6px 7px;
+  flex-direction:column; gap:0; border:1.5px solid #6c9ccd; border-radius:15px;
+  background:linear-gradient(115deg,#f7fcff,#dcefff 55%,#c5e4ff);
+  box-shadow:inset 0 2px 1px white,0 3px 0 #608ab1,0 6px 10px #572d2740;
+  font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
 }
-#stall #stockPanel.open {display:flex;}
-.stock-canopy {
-  flex:none; display:flex; align-items:center; justify-content:space-between;
-  height:40px; padding:0 4px 0 12px; color:#2e6259;
+#stall #stockPanel.open {display:flex}
+#stockPanel .stock-canopy {
+  display:flex; align-items:center; justify-content:space-between;
+  height:clamp(26px,calc(7 * var(--u)),32px); position:relative;
 }
-.stock-cold-mark {display:flex; align-items:center; gap:8px;}
-.stock-flake {font-size:21px; line-height:1; color:#326759; text-shadow:0 1px #f5fff7;}
-.stock-vent {
-  width:33px; height:11px; border-radius:4px;
-  background:repeating-linear-gradient(to bottom,#55796b 0 1px,transparent 1px 4px);
-  opacity:.56;
+#stockPanel .stock-flake {
+  color:#4483bd; font:700 19px/1 system-ui; margin-left:4px; text-shadow:0 1px white;
+}
+#stockPanel .stock-canopy::before {
+  content:""; width:34%; height:4px; position:absolute; left:33%; border-radius:8px;
+  background:#fff; box-shadow:inset 0 1px 1px #99c3ec,0 1px 4px #a3dcff;
 }
 #stall #stockClose {
-  display:grid; place-items:center; flex:0 0 44px; width:44px; height:40px; margin:0 0 0 auto; padding:0;
-  border:0 !important; background:transparent !important; box-shadow:none !important;
-  color:#2e6259 !important; font:700 25px/1 system-ui,sans-serif;
+  display:grid; place-items:center; flex:none; width:36px; height:100%; min-height:0;
+  padding:0; margin-right:-5px; border:0 !important; background:none !important;
+  box-shadow:none !important; color:#426c9c !important; font:700 20px/1 system-ui;
   text-shadow:none !important; touch-action:manipulation;
 }
-.stock-interior {
-  min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
-  margin:0 7px 7px; padding:9px 7px 7px;
-  border:1px solid #65968b; border-radius:11px;
-  background:linear-gradient(#f6fff9 0 2px,#bedfd8 5px,#dceee8 48%,#c1ddd7);
-  box-shadow:inset 0 3px 9px #406f6842,0 1px #f9fff2;
+#stockPanel .stock-interior {
+  display:flex; gap:var(--gap); padding:4px 4px 5px; border-radius:10px;
+  background:linear-gradient(#b0d4f3,#e0f2ff 32%,#cbe6ff);
+  box-shadow:inset 0 2px 4px #618eba69,0 2px 0 #fff,0 3px 0 #87b4db;
 }
-.stock-shelf {
-  display:flex; gap:clamp(5px,1.5vw,10px); align-items:stretch; padding:2px 2px 8px;
-  border-bottom:5px solid #84aba3; border-radius:4px;
-  box-shadow:0 2px 0 #54877c, inset 0 -4px #f0fffb;
-}
-.stock-shelf + .stock-shelf {margin-top:8px;}
+#stockPanel .stock-shelf {display:contents}
 #stockPanel .stock-item {
-  display:flex; flex:1 1 0; flex-direction:column; position:relative;
-  align-items:center; justify-content:flex-end; gap:3px;
-  min-width:0; width:auto; height:clamp(72px,22vw,98px) !important; min-height:72px !important;
-  padding:4px !important; border-radius:10px !important;
-  border:1px solid #a9c8be !important; background:#f6fcf7 !important;
-  box-shadow:0 2px 2px #305e5026 !important; animation:none !important;
-  touch-action:pan-y !important;
+  --ink:#1e426f; --rim:#c1ddf5;
+  display:flex; position:relative; flex:0 1 var(--tile); width:var(--tile);
+  min-width:0; flex-direction:column; justify-content:center; align-items:center;
+  height:clamp(65px,calc(20 * var(--u)),88px) !important; min-height:0 !important;
+  box-sizing:border-box; gap:2px; padding:4px 0 !important; border-radius:8px !important;
+  border:1.5px solid var(--rim) !important; background:white !important;
+  box-shadow:0 1px 2px #2b6da72b !important; text-shadow:none !important;
+  touch-action:manipulation !important; transition:transform 55ms ease-out !important;
 }
-#stockPanel .stock-item .s-ico {
-  position:relative; flex:1 1 0; min-height:0; width:100%;
+#stockPanel .stock-item>* {pointer-events:none}
+#stockPanel .s-ico {
+  display:block; position:relative; width:100%; flex:1; min-height:0;
 }
 #stockPanel .stock-item .s-ico .ic {
-  position:absolute; inset:0; margin:auto; width:min(70%, 58px) !important; height:100% !important;
-  max-height:58px !important; aspect-ratio:auto; object-fit:contain !important;
-  filter:drop-shadow(0 2px 1px #384c4538) !important;
+  position:absolute; inset:0; display:block; margin:auto;
+  width:83% !important; height:100% !important; object-fit:contain !important;
+  filter:none !important;
 }
 #stockPanel .stock-item .s-stock {
-  position:absolute; top:3px; right:3px; padding:2px 4px;
-  min-width:22px; box-sizing:border-box; border-radius:5px; background:#d7ebe3;
-  color:#28544c !important; font-size:clamp(10px,3vw,12px); line-height:1;
-  font-variant-numeric:tabular-nums; text-shadow:none !important;
+  display:block; font:900 clamp(17px,calc(5.2 * var(--u)),24px)/1.05 ui-rounded,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink) !important; letter-spacing:-.02em;
 }
-#stockPanel .stock-item .s-stock::before {content:"×"; margin-right:1px;}
-#stockPanel .stock-item.sv-low .s-stock,
-#stockPanel .stock-item.low-pulse .s-stock {background:#ffe3a5;color:#704514 !important;}
-#stockPanel .stock-item.sv-empty .s-stock {background:#fbd3c4;color:#8b342a !important;}
-#stockPanel .stock-item .s-price {
-  display:flex; flex:none; align-items:center; justify-content:center; gap:3px;
-  width:100%; min-height:24px; padding:2px; box-sizing:border-box;
-  color:#fff9e8 !important; background:#326c58; border:1px solid #245644; border-radius:6px;
-  font-size:clamp(11px,3.1vw,14px); line-height:1; text-shadow:none !important;
-  white-space:nowrap; font-variant-numeric:tabular-nums;
+#stockPanel .stock-item .s-stock::before {content:"×"; font-size:.68em; margin-right:1px; opacity:.7}
+#stockPanel .stock-item.many .s-stock {font-size:clamp(13px,calc(4 * var(--u)),19px)}
+#stockPanel .stock-item.sv-low {
+  --rim:#ef9a37; --ink:#b85305; background:linear-gradient(white 45%,#fff2da) !important;
 }
-.stock-add {font-size:1.1em; color:#f5e2a6;}
-#stockPanel .stock-item.unaffordable .s-price {background:#536a65;border-color:#405853;}
+#stockPanel .stock-item.sv-empty {
+  --rim:#dc4052; --ink:#c4203b; background:linear-gradient(#fffafa,#ffe2e6) !important;
+}
+#stockPanel .stock-item.priority {
+  box-shadow:inset 0 0 0 1px var(--rim),0 1px 3px #86472826 !important;
+}
+#stockPanel .stock-item.priority::after {
+  content:"!"; position:absolute; top:-4px; right:-3px; border:1.5px solid white;
+  border-radius:50%; width:16px; height:16px; font:900 13px/16px system-ui;
+  color:white; background:var(--ink); box-shadow:0 1px 2px #5222363b;
+}
+#stockPanel .stock-item:active {transform:scale(.96) !important; background:#e5f4ff !important}
 #stall #stockPanel button:focus-visible,#stall #btnStockEntry:focus-visible {
-  outline:2px solid #164c40 !important; outline-offset:-2px;
+  outline:2px solid #205ea7 !important; outline-offset:-2px;
+}
+#stockReceipt {
+  position:absolute; pointer-events:none; left:50%; bottom:calc(100% + 5px);
+  padding:4px 9px; border-radius:12px; background:#213f64; color:white;
+  transform:translateX(-50%); font-size:13px; font-weight:800; white-space:nowrap;
+  box-shadow:0 1px 3px #18314a42;
+}
+#stockReceipt:empty {display:none}
+#stockReceipt.short {background:#aa343f}
+@media (max-height:445px), (max-width:280px) {
+  #stall #stockPanel {width:91%; padding:0 3px 5px}
+  #stockPanel .stock-interior {flex-wrap:wrap; padding:3px}
+  #stockPanel .stock-item {flex:1 0 27%; height:49px !important; gap:0; padding:2px 0 !important}
+  #stockPanel .stock-item .s-stock {font-size:14px}
 }
 </style>
 </head>
@@ -3412,20 +3395,21 @@
       </footer>
       <div class="stock-panel" id="stockPanel" role="region" aria-label="补货冰箱">
         <div class="stock-canopy">
-          <span class="stock-cold-mark" aria-hidden="true"><span class="stock-flake">❄</span><span class="stock-vent"></span></span>
+          <span class="stock-flake" aria-hidden="true">❄︎</span>
+          <span id="stockReceipt" role="status" aria-live="polite"></span>
           <button type="button" id="stockClose" aria-label="关闭冰箱">×</button>
         </div>
         <div class="stock-interior">
           <div class="stock-shelf" role="group" aria-label="食材">
-            <button class="stock-item" id="btnBuyCake" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/rc-raw.webp" alt=""></span><b class="s-stock" id="stockCake">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥20</span></span></button>
-            <button class="stock-item" id="btnBuyZucchini" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/zc-raw.webp" alt=""></span><b class="s-stock" id="stockZucchini">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥20</span></span></button>
-            <button class="stock-item" id="btnBuy"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/sg-raw.webp" alt=""></span><b class="s-stock" id="stockBuy">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥20</span></span></button>
-            <button class="stock-item" id="btnBuyFish" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/fb3-raw.webp" alt=""></span><b class="s-stock" id="stockFish">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥25</span></span></button>
+            <button class="stock-item" id="btnBuyCake" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/rc-raw.webp" alt=""></span><b class="s-stock" id="stockCake">0</b></button>
+            <button class="stock-item" id="btnBuyZucchini" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/zc-raw.webp" alt=""></span><b class="s-stock" id="stockZucchini">0</b></button>
+            <button class="stock-item" id="btnBuy"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/sg-raw.webp" alt=""></span><b class="s-stock" id="stockBuy">0</b></button>
+            <button class="stock-item" id="btnBuyFish" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/icons/fb3-raw.webp" alt=""></span><b class="s-stock" id="stockFish">0</b></button>
           </div>
           <div class="stock-shelf" role="group" aria-label="调料">
-            <button class="stock-item" id="btnBuySpicy"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-shaker-chili.webp" alt=""></span><b class="s-stock" id="stockSpicy">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥12</span></span></button>
-            <button class="stock-item" id="btnBuyKetchup" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-shaker-cumin.webp" alt=""></span><b class="s-stock" id="stockKetchup">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥12</span></span></button>
-            <button class="stock-item" id="btnBuyTeriyaki" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/fuji/soy.webp" alt=""></span><b class="s-stock" id="stockTeriyaki">0</b><span class="s-price"><span class="stock-add" aria-hidden="true">+</span><span class="s-cost">¥12</span></span></button>
+            <button class="stock-item" id="btnBuySpicy"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-shaker-chili.webp" alt=""></span><b class="s-stock" id="stockSpicy">0</b></button>
+            <button class="stock-item" id="btnBuyKetchup" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/ico-shaker-cumin.webp" alt=""></span><b class="s-stock" id="stockKetchup">0</b></button>
+            <button class="stock-item" id="btnBuyTeriyaki" style="display:none"><span class="s-ico"><img class="ic ic-sm" src="./assets/fuji/soy.webp" alt=""></span><b class="s-stock" id="stockTeriyaki">0</b></button>
           </div>
         </div>
       </div>
@@ -4613,7 +4597,19 @@ function currentPhase(){
   return 'idle';
 }
 const auditionOnly=typeof location!=='undefined' && new URLSearchParams(location.search).get('listen')==='1';
+// Coalesce rapid replenishments. A regular save or page exit flushes the latest state.
+let stockSaveTimer=null;
+function scheduleStockSave(){
+  if(stockSaveTimer===null) stockSaveTimer=setTimeout(saveGame,160);
+}
+function flushStockSave(){
+  if(stockSaveTimer!==null) saveGame();
+}
+window.addEventListener('pagehide',flushStockSave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden) flushStockSave()});
 function saveGame(){
+  clearTimeout(stockSaveTimer);
+  stockSaveTimer=null;
   if(auditionOnly)return;
   try{
     const data={
@@ -4709,7 +4705,11 @@ function loadGame(){
   S._savedPhase=d.phase||'idle';
   return true;
 }
-function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function clearSave(){
+  clearTimeout(stockSaveTimer);
+  stockSaveTimer=null;
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+}
 /* DOM 初始化后调用：把存档里的烤架/计时/阶段还原到界面 */
 function restoreSession(){
   if(S._savedSlots){
@@ -5055,45 +5055,80 @@ function renderEventBadge(){
   dot.textContent=n;
   if(!show) hideEventBubble();
 }
-/* Keep the stock badge and purchase price separate, with full details for assistive tech. */
+/* Inventory order stays fixed while warnings follow the lowest visible stock. */
 const STOCK_DEFS=[
-  {btn:'btnBuyCake',     stock:'stockCake',     name:'年糕',   inv:()=>S.cakeInv,     qty:()=>CFG.cakeQty,     cost:()=>CFG.cakeCost},
-  {btn:'btnBuyZucchini', stock:'stockZucchini', name:'西葫芦', inv:()=>S.zucchiniInv, qty:()=>CFG.zucchiniQty, cost:()=>CFG.zucchiniCost},
-  {btn:'btnBuy',         stock:'stockBuy',      name:'烤肠',   inv:()=>S.inv,         qty:()=>CFG.buyQty,      cost:()=>CFG.buyCost},
-  {btn:'btnBuyFish',     stock:'stockFish',     name:'鱼丸',   inv:()=>S.fishInv,     qty:()=>CFG.fishQty,     cost:()=>CFG.fishCost},
-  {btn:'btnBuySpicy',    stock:'stockSpicy',    name:'辣椒',   inv:()=>S.spicyInv,    qty:()=>CFG.spicyQty,    cost:()=>CFG.spicyCost},
-  {btn:'btnBuyKetchup',  stock:'stockKetchup',  name:'孜然',   inv:()=>S.ketchupInv,  qty:()=>CFG.ketchupQty,  cost:()=>CFG.ketchupCost},
-  {btn:'btnBuyTeriyaki', stock:'stockTeriyaki', name:'照烧',   inv:()=>S.teriyakiInv, qty:()=>CFG.teriyakiQty, cost:()=>CFG.teriyakiCost},
+  {btn:'btnBuyCake',     stock:'stockCake',     name:'年糕',   key:'cakeInv',     qty:CFG.cakeQty,     cost:CFG.cakeCost},
+  {btn:'btnBuyZucchini', stock:'stockZucchini', name:'西葫芦', key:'zucchiniInv', qty:CFG.zucchiniQty, cost:CFG.zucchiniCost},
+  {btn:'btnBuy',         stock:'stockBuy',      name:'烤肠',   key:'inv',         qty:CFG.buyQty,      cost:CFG.buyCost},
+  {btn:'btnBuyFish',     stock:'stockFish',     name:'鱼丸',   key:'fishInv',     qty:CFG.fishQty,     cost:CFG.fishCost},
+  {btn:'btnBuySpicy',    stock:'stockSpicy',    name:'辣椒',   key:'spicyInv',    qty:CFG.spicyQty,    cost:CFG.spicyCost},
+  {btn:'btnBuyKetchup',  stock:'stockKetchup',  name:'孜然',   key:'ketchupInv',  qty:CFG.ketchupQty,  cost:CFG.ketchupCost},
+  {btn:'btnBuyTeriyaki', stock:'stockTeriyaki', name:'照烧',   key:'teriyakiInv', qty:CFG.teriyakiQty, cost:CFG.teriyakiCost},
 ];
-function renderStock(){
-  const multiplier=getStats().buyCostMul||1;
-  let empty=0;
-  STOCK_DEFS.forEach(d=>{
-    const button=$(d.btn), inventory=d.inv();
-    const count=$(d.stock), price=button.querySelector('.s-cost');
-    const cost=Math.round(d.cost()*multiplier);
-    if(count.textContent!==String(inventory)) count.textContent=inventory;
-    if(price && price.textContent!=='¥'+cost) price.textContent='¥'+cost;
-    button.classList.toggle('sv-empty',inventory<=0);
-    button.classList.toggle('sv-low',inventory>0 && inventory<=3);
-    button.classList.toggle('unaffordable',S.cash<cost);
-    const label=`补货：${d.name}，库存 ${inventory}，¥${cost} 补 ${d.qty()}`;
+const STOCK_LOW=3;
+function renderStock(multiplier=getStats().buyCostMul||1){
+  const visible=STOCK_DEFS.filter(d=>$(d.btn).style.display!=='none');
+  const minimum=Math.min(...visible.map(d=>S[d.key]));
+  let lowCount=0;
+  for(const d of visible){
+    const button=$(d.btn), count=$(d.stock), n=S[d.key];
+    const urgent=n<=STOCK_LOW && n===minimum;
+    if(n<=STOCK_LOW) lowCount++;
+    if(count.textContent!==String(n)) count.textContent=n;
+    button.classList.toggle('sv-empty',n<=0);
+    button.classList.toggle('sv-low',n>0 && n<=STOCK_LOW);
+    button.classList.toggle('priority',urgent);
+    button.classList.toggle('many',n>=100);
+    const cost=Math.round(d.cost*multiplier);
+    const label=`${d.name}，库存 ${n}${urgent?'，优先补货':''}，¥${cost} 补 ${d.qty}`;
     if(button.title!==label){
       button.title=label;
       button.setAttribute('aria-label',label);
     }
-    if(button.style.display!=='none' && inventory<=0) empty++;
-  });
-  const badge=$('stockBadge');
-  if(badge){
-    if(badge.textContent!==String(empty)) badge.textContent=empty;
-    badge.classList.toggle('show',empty>0);
   }
+  const badge=$('stockBadge');
+  if(badge.textContent!==String(lowCount)) badge.textContent=lowCount;
+  badge.classList.toggle('show',lowCount>0);
+  badge.classList.toggle('low',minimum>0);
 }
-function stockFloat(b,qty){
-  if(!b) return;
-  const r=b.getBoundingClientRect();
-  FX.floatText({x:r.left+r.width/2+6,y:r.top-4},`补货 +${qty}`,'supply');
+let receiptTimer,receiptMotion;
+function stockReceipt(text,short=false){
+  const receipt=$('stockReceipt');
+  clearTimeout(receiptTimer);
+  receiptMotion?.cancel();
+  receipt.textContent=text;
+  receipt.classList.toggle('short',short);
+  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+    receiptMotion=receipt.animate?.([
+      {transform:'translate(-50%,5px)',opacity:.6},
+      {transform:'translate(-50%,0)',opacity:1,offset:.15},
+      {transform:'translate(-50%,-2px)',opacity:1,offset:.77},
+      {transform:'translate(-50%,-9px)',opacity:0}
+    ],{duration:950,fill:'forwards'});
+  }
+  receiptTimer=setTimeout(()=>{receipt.textContent=''},950);
+}
+function renderPurchase(multiplier){
+  renderCash();
+  renderProductBar();
+  renderCondiment();
+  renderStock(multiplier);
+  FX.sound('spend');
+  scheduleStockSave();
+}
+function buyStock(d){
+  if(frozen() || $(d.btn).style.display==='none') return;
+  const multiplier=getStats().buyCostMul||1;
+  const cost=Math.round(d.cost*multiplier);
+  if(S.cash<cost){
+    stockReceipt(`还差 ¥${cost-S.cash}`,true);
+    return;
+  }
+  S.cash-=cost;
+  S.cost+=cost;
+  S[d.key]+=d.qty;
+  renderPurchase(multiplier);
+  stockReceipt(`${d.name} +${d.qty}　−¥${cost}`);
 }
 function renderMainMeta(){
   $('mainCoin').textContent=S.homeFund;
@@ -5118,8 +5153,12 @@ $('evtCloud').addEventListener('click',e=>{
 document.addEventListener('click',e=>{ if(!e.target.closest('#evtWrap')) hideEventBubble(); });
 $('btnMainHome').addEventListener('click',()=>{ openHome(); });
 
+function renderCash(){
+  $('cash').textContent=S.cash;
+  $('cash').toggleAttribute('data-long',String(S.cash).length>4);
+}
 function renderHeader(){
-  $('cash').textContent=S.cash; $('cash').toggleAttribute('data-long',String(S.cash).length>4);
+  renderCash();
   $('rep').textContent=S.rep;
   $('day').textContent=S.day;
   $('lvTag').innerHTML='难度 <b>'+(S.level||1)+'</b>';
@@ -6187,15 +6226,19 @@ function autoRestock(){
   const defs=autoStockDefs();
   if(!defs.length) return;
   const m=getStats().buyCostMul||1, done=[];
+  let spent=0;
   for(const x of defs){
     if(S[x.inv]>=CFG.autoStockThreshold) continue;
     const c=Math.round(x.cost*m);
     if(S.cash<c) continue;                 // 现金不够就不补，也不刷提示
     S.cash-=c; S.cost+=c; S[x.inv]+=x.qty;
-    const b=$(x.btn); if(b){ FX.spend(c,b); stockFloat(b,x.qty); }
+    spent+=c;
     done.push(`${x.label} +${x.qty}`);
   }
-  if(done.length){ renderHeader(); setMsg(`自动补货：${done.join('、')}（按原价扣成本）`,''); }
+  if(done.length){
+    renderPurchase(m);
+    setMsg(`自动补货：${done.join('、')}　−¥${spent}`);
+  }
 }
 
 /* ================= 主循环 ================= */
@@ -6316,6 +6359,11 @@ function toggleStockPanel(force){
   entry.classList.toggle('active',open);
   entry.setAttribute('aria-expanded',String(open));
   if(open) renderStock();
+  else {
+    clearTimeout(receiptTimer);
+    receiptMotion?.cancel();
+    $('stockReceipt').textContent='';
+  }
 }
 $('btnStockEntry').addEventListener('click',()=>toggleStockPanel());
 $('stockClose').addEventListener('click',()=>toggleStockPanel(false));
@@ -6459,15 +6507,14 @@ function renderCondiment(){
   else if(S.condiment==='ketchup') hint.textContent=`孜然（剩 ${S.ketchupInv} 份）：点一份餐品撒料，撒完自动退出`;
   else if(S.condiment==='teriyaki') hint.textContent=`照烧（剩 ${S.teriyakiInv} 份）：点鱼丸刷酱，撒完自动退出`;
   else hint.textContent='';
-  /* v55：每种调料库存 <3 时，瓶身挂「剩 N」角标、对应补货按钮呼吸高亮。
-     只做提醒，按钮仍可点、库存与撒料成本规则不变。 */
-  [['lowSpicy','btnBuySpicy',S.spicyInv],
-   ['lowKetchup','btnBuyKetchup',S.ketchupInv],
-   ['lowTeriyaki','btnBuyTeriyaki',S.teriyakiInv]].forEach(([badge,buy,inv])=>{
-    const low=inv<CFG.lowSpiceThreshold, e=$(badge);
-    if(e){ e.textContent=low?`剩 ${inv}`:''; e.classList.toggle('show',low); }
-    $(buy).classList.toggle('low-pulse',low);
-  });
+  /* 瓶身显示剩余份数，柜内按全品类余量统一预警。 */
+  [['lowSpicy',S.spicyInv],['lowKetchup',S.ketchupInv],['lowTeriyaki',S.teriyakiInv]]
+    .forEach(([badge,inv])=>{
+      const low=inv<CFG.lowSpiceThreshold, e=$(badge);
+      const text=low?`剩 ${inv}`:'';
+      if(e.textContent!==text) e.textContent=text;
+      e.classList.toggle('show',low);
+    });
 }
 bindTap($('btnSpicy'),()=>{
   if(S.condiment!=='spicy'){ S.condiment='spicy'; S.condDose=1; }
@@ -6488,39 +6535,32 @@ bindTap($('btnKetchup'),()=>{
   setMsg(S.condiment==='ketchup'?'已选孜然，点一份餐品撒料，撒完自动退出':'已取消小料');
 });
 
-$('btnBuy').addEventListener('click',()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.buyCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补货','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.inv+=CFG.buyQty;
-  FX.spend(c, $('btnBuy'));
-  stockFloat($('btnBuy'),CFG.buyQty);
-  setMsg(`补肠 +${CFG.buyQty} 根，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-$('btnBuySpicy').addEventListener('click',()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.spicyCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补辣椒','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.spicyInv+=CFG.spicyQty;
-  FX.spend(c, $('btnBuySpicy'));
-  stockFloat($('btnBuySpicy'),CFG.spicyQty);
-  setMsg(`补辣椒 +${CFG.spicyQty} 份，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-$('btnBuyKetchup').addEventListener('click',()=>{
-  if(frozen()) return;
-  const c=Math.round(CFG.ketchupCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补孜然','bad'); return; }
-  S.cash-=c; S.cost+=c;
-  S.ketchupInv+=CFG.ketchupQty;
-  FX.spend(c, $('btnBuyKetchup'));
-  stockFloat($('btnBuyKetchup'),CFG.ketchupQty);
-  setMsg(`补孜然 +${CFG.ketchupQty} 份，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
+// Commit on release, skip the subsequent synthesized click and ignore canceled gestures.
+function bindStockTap(button,action){
+  let press=null, handled=false;
+  if(window.PointerEvent){
+    button.addEventListener('pointerdown',e=>{
+      if(e.isPrimary===false || e.button>0) return;
+      handled=true;
+      press={id:e.pointerId,x:e.clientX,y:e.clientY};
+    });
+    button.addEventListener('pointercancel',()=>{press=null});
+    button.addEventListener('pointerleave',()=>{press=null});
+    button.addEventListener('pointerup',e=>{
+      if(!press || e.pointerId!==press.id) return;
+      const delta=Math.hypot(e.clientX-press.x,e.clientY-press.y);
+      press=null;
+      if(delta<=16) action();
+    });
+  }
+  button.addEventListener('click',e=>{
+    if(!handled || e.detail===0) action();
+    handled=false;
+  });
+}
+for(const item of STOCK_DEFS){
+  bindStockTap($(item.btn),()=>buyStock(item));
+}
 
 /* ================= 数值模拟器（按真实 CFG / 流派派生） ================= */
 function statsFor(buildId){
@@ -7417,7 +7457,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v64';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v65';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -7506,50 +7546,6 @@ function closeHomeScene(){
   $('maskHome').classList.remove('show');
   homeMode='normal'; saveGame();
 }
-$('btnBuyFish').addEventListener('click',()=>{
-  if(frozen()) return;
-  if(!isFishMode()) return;
-  const c=Math.round(CFG.fishCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补鱼丸','bad'); return; }
-  S.cash-=c; S.cost+=c; S.fishInv+=CFG.fishQty;
-  FX.spend(c, $('btnBuyFish'));
-  stockFloat($('btnBuyFish'),CFG.fishQty);
-  setMsg(`补鱼丸 +${CFG.fishQty} 颗，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-$('btnBuyCake').addEventListener('click',()=>{
-  if(frozen() || !isCakeMode()) return;
-  const c=Math.round(CFG.cakeCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补年糕','bad'); return; }
-  S.cash-=c; S.cost+=c; S.cakeInv+=CFG.cakeQty;
-  FX.spend(c, $('btnBuyCake'));
-  stockFloat($('btnBuyCake'),CFG.cakeQty);
-  setMsg(`补年糕 +${CFG.cakeQty} 片，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-$('btnBuyZucchini').addEventListener('click',()=>{
-  /* v49d：西葫芦在新第 3 关与第 4 关都有，判定必须与按钮显示用同一边界 */
-  if(frozen() || !hasZucchini()) return;
-  const c=Math.round(CFG.zucchiniCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补西葫芦','bad'); return; }
-  S.cash-=c; S.cost+=c; S.zucchiniInv+=CFG.zucchiniQty;
-  FX.spend(c, $('btnBuyZucchini'));
-  stockFloat($('btnBuyZucchini'),CFG.zucchiniQty);
-  setMsg(`补西葫芦 +${CFG.zucchiniQty} 串，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-$('btnBuyTeriyaki').addEventListener('click',()=>{
-  if(frozen()) return;
-  if(!isFishMode()) return;
-  const c=Math.round(CFG.teriyakiCost*(getStats().buyCostMul||1));
-  if(S.cash<c){ setMsg('现金不够补照烧','bad'); return; }
-  S.cash-=c; S.cost+=c; S.teriyakiInv+=CFG.teriyakiQty;
-  FX.spend(c, $('btnBuyTeriyaki'));
-  stockFloat($('btnBuyTeriyaki'),CFG.teriyakiQty);
-  setMsg(`补照烧 +${CFG.teriyakiQty} 份，成本 ${c} 元`);
-  renderHeader(); saveGame();
-});
-
 /* ================= 金币道具：减压道具 500 金币 / 使用一次 −5 压力 =================
    常量已前置到状态区，供启动序列里的 renderHome() 读取 */
 function buyRelaxItem(){
