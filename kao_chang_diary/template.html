@@ -2920,31 +2920,47 @@ body dialog.bookSheet :is(button[aria-pressed=true],#sheetBack,#missionBack){bac
 #missionList strong{font-size:11px}
 body #missionList section button{grid-column:3;grid-row:1/4;width:auto;padding:6px!important;font-size:12px!important}
 body #missionList section button:disabled{background:transparent!important;box-shadow:none!important;border:0!important;color:#775338!important;opacity:1}
-#lane{overflow:hidden;background:linear-gradient(#240c22ad,transparent 35%,transparent 66%,#230d23aa),url(./assets/007-street.png) 55% bottom/auto 138%;image-rendering:pixelated}
+#lane{overflow:hidden;background:#281523;user-select:none}
+#promenade{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:none}
+#promenade::-webkit-scrollbar{display:none}
+#streetWorld{position:relative;overflow:hidden;height:100%;aspect-ratio:3;min-width:100%;background:url(./assets/golden-bank.png) center/100% 100% no-repeat;image-rendering:pixelated}
+#laneActor{position:absolute;translate:-50% -100%;width:auto;aspect-ratio:88/114;pointer-events:none;filter:drop-shadow(0 4px 2px #41111166)}
+body #lane #laneStops button{position:absolute;translate:-50% -50%;display:block;min-height:0!important;min-width:0!important;padding:0!important;margin:0!important;border:none!important;border-radius:0;background:transparent!important;box-shadow:none!important;opacity:1!important;filter:none!important;overflow:visible;touch-action:pan-x;cursor:pointer}
+#laneStops b{position:absolute;bottom:100%;left:50%;translate:-50% 0;white-space:nowrap;color:#56221c;background:#ffe7ae;border:2px solid #80321b;padding:4px 8px;border-radius:11px;text-shadow:none;font:700 13px/1.4 "Microsoft YaHei",sans-serif;box-shadow:0 2px 4px #37142166}
+#laneStops b:after{content:'';position:absolute;bottom:-6px;left:50%;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:inherit;border:solid #80321b;border-width:0 2px 2px 0}
+#laneStops .helped b{background:#245848;color:#fff0be}
+#laneStops [data-spot="5"] b{left:30%}
+#streetEffect,#streetEffect i{position:absolute;pointer-events:none;z-index:3}
+#streetEffect i{font:700 21px/1 sans-serif;text-shadow:0 1px 4px #852700;animation:handOver .76s both}
+@keyframes handOver{from{opacity:0;transform:translateY(8px) scale(.4)}33%{opacity:1}to{opacity:0;transform:translate(var(--drift),var(--lift)) scale(.7)}}
+#streetWorld.unlit [data-spot="4"]:after{content:'';position:absolute;inset:10% 3%;background:#50141c9e;border-radius:49%}
+#streetWorld>i{position:absolute;pointer-events:none;translate:-50% -50%}
+#streetWorld .steam{left:91.6%;top:56%;width:1.2%;height:6%;border-radius:50%;background:#ffebc3;filter:blur(6px);opacity:0}
+#streetWorld .glimmer{width:8%;height:24%;background:radial-gradient(#ffbb4277,transparent 68%);mix-blend-mode:screen}
+#lane:not(.quiet) .glimmer{animation:litStreet 3.7s ease-in-out infinite alternate}
+#lane:not(.quiet) .steam{animation:noodleSteam 3s linear infinite}
+@keyframes litStreet{from{opacity:.34}to{opacity:1}}
+@keyframes noodleSteam{from{opacity:0}35%{opacity:.44}to{opacity:0;transform:translate(12px,-80px) scale(1.6)}}
 body #lane #laneBack{flex:none}
-#lane .laneHead{display:flex;justify-content:space-between;align-items:center;margin:16px;font-size:21px;letter-spacing:3px;text-shadow:1px 2px #300f20}
-#lane #laneTasks,#laneMoney{position:absolute;right:16px;top:68px;text-shadow:1px 2px #300f20}
-#laneMoney{left:16px;right:auto;top:74px}
-#laneActor,#laneStops button{position:absolute;translate:-50% -100%;image-rendering:pixelated}
-#laneActor{pointer-events:none;filter:drop-shadow(1px 3px 2px #36101f70)}
-body #lane #laneStops button{display:block;aspect-ratio:1;height:auto!important;min-width:0;min-height:0;border:none!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1!important;filter:none!important;padding:0!important;margin:0}
-#laneStops i{display:block;top:-5%;width:100%;height:100%;background:url(./assets/007-cast.png) 0 0/300% 200%;position:relative;filter:drop-shadow(0 4px 3px #37171a)}
-#laneStops .laneCat{background-image:url(./assets/010-items.png);background-repeat:no-repeat;top:0}
-#laneStops button:before{content:'';position:absolute;left:21%;bottom:-3%;width:58%;height:13%;border-radius:100%;background:#31102390}
-#laneStops button:not(:has(.laneCat)):after{content:'';position:absolute;bottom:-6%;left:29%;width:42%;height:16%;background:linear-gradient(90deg,#401e1c 41%,transparent 41% 58%,#401e1c 58%);border-radius:28%;z-index:-1}
-#laneStops b{position:absolute;left:50%;translate:-50% 0;bottom:103%;white-space:nowrap;color:#56221c;background:#ffe6ad;border:2px solid #883f24;padding:4px 7px;border-radius:12px;text-shadow:none;font-size:13px}
-#laneStops button:disabled b{color:#fff3c6;background:#28594d;border-color:#ffdb9f}
-#laneStops .parcel{position:absolute;bottom:0;left:8%;width:34%;height:34%}
-#laneStops .target b{background:#ffbc54!important;color:#572210!important}
-#laneNote{position:absolute;left:4%;width:92%;bottom:2%;box-sizing:border-box;display:block;padding:10px;border:1px solid #e0ae72;border-radius:14px;background:#361725ed;font-size:14px;z-index:100}
+body #lane :is(#laneTasks,#laneBack){background:#41321de8!important}
+#lane .laneHead b{filter:drop-shadow(0 1px 3px #47321c)}
+#lane .laneHead{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:20px;letter-spacing:2px;text-shadow:0 2px 4px #300f20;pointer-events:none}
+#lane .laneHead button{pointer-events:auto}
+#lane #laneTasks,#laneMoney{position:absolute;right:12px;top:max(56px,calc(env(safe-area-inset-top) + 44px));text-shadow:1px 2px #300f20}
+#laneMoney{left:12px;right:auto;background:#2c1028d9;border-radius:12px;padding:5px 10px;font-size:13px}
+#laneNote{position:absolute;top:15%;text-wrap:balance;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;box-sizing:border-box;display:block;padding:7px 12px;border:1px solid #d29c64;border-radius:12px;background:#47321ce8;font-size:13px;pointer-events:none}
+#evening{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#laneNote[hidden],#laneMoney,#lane.lingering #streetGuide,#lane.lingering #laneTasks,#lane.lingering .laneHead b,#lane.lingering #laneStops b{display:none!important}
+#lane #laneTasks{left:12px;right:auto}
+#lane.lingering #laneBack{opacity:.58;margin-left:auto}
+#laneStops .needsHand b{font-size:0;line-height:0;width:10px;height:10px;padding:0;border-radius:100%;border:1px solid #fff9c5;background:#ffcb61;box-shadow:0 0 8px #ffb846}
+#laneStops .needsHand b:after,#laneStops .helped b{display:none}
+@media(hover:hover){#laneStops .needsHand:hover b,#laneStops .needsHand:focus-visible b{font-size:12px;line-height:1.3;padding:4px;width:auto;height:auto;border-radius:10px}}
 #laneNote.news{background:#fff0c9;color:#542217;border:4px double #74321e}
-@media(prefers-reduced-motion:no-preference){
- #laneStops .helping .parcel{animation:giveProp .5s ease-out}
- #laneStops .helping i{animation:greet .48s ease}
-}
-@keyframes giveProp{50%{transform:translateY(-130%) scale(1.45)}}
-@keyframes greet{50%{transform:translateY(-10%) rotate(6deg)}}
-@media(max-height:665px){#laneNote{font-size:12px;padding:6px}#laneStops b{font-size:12px}}
+#streetGuide{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:50%;translate:-50%;width:min(95%,460px);display:flex;justify-content:space-around;background:#422f1dec;border:1px solid #cb885a;border-radius:14px;padding:3px}
+body #lane #streetGuide button{position:relative;flex:1;min-width:0!important;width:auto!important;min-height:33px;padding:5px 1px!important;background:none!important;color:#ffebbe!important;border:0!important;box-shadow:none!important;font-size:13px!important;border-radius:10px}
+body #lane #streetGuide [aria-current=true]{background:#996029!important}
+@media(max-height:650px){#laneNote{top:16%;font-size:12px;padding:4px}#laneStops b{font-size:12px}}
 @media(max-height:650px){body #mask .paper-ticket #lampOffer{min-height:22px;padding:1px!important}
  body #mask .paper-ticket #cashSummary,body #mask .paper-ticket #gradeLine,body #mask .paper-ticket #discount{margin:0!important}
 }
@@ -3329,10 +3345,21 @@ body #lane #laneStops button{display:block;aspect-ratio:1;height:auto!important;
 
 
 <dialog id="lane" aria-label="街坊小巷">
+  <div id="promenade">
+    <div id="streetWorld">
+      <i class="glimmer" style="left:4.5%;top:56%"></i>
+      <i class="glimmer" style="left:88.5%;top:39%"></i>
+      <i class="glimmer" style="left:97.5%;top:42%"></i>
+      <i class="steam"></i>
+      <canvas id="evening" width="2172" height="724" aria-hidden="true"></canvas>
+      <div id="laneStops"></div>
+      <canvas id="laneActor" width="88" height="114"></canvas>
+      <div id="streetEffect" aria-hidden="true"></div>
+    </div>
+  </div>
   <div class="laneHead"><b>街坊小巷</b><button id="laneBack">回小窝</button></div>
   <div id="laneMoney"></div><button id="laneTasks" data-tab="day"></button>
-  <div id="laneStops"></div>
-  <canvas id="laneActor" width="88" height="114"></canvas>
+  <nav id="streetGuide" aria-label="沿街店铺"><button>报刊亭</button><button>花车</button><button>河岸</button><button>小货车</button><button>面馆</button></nav>
   <output id="laneNote" aria-live="polite"></output>
 </dialog>
 <dialog id="homeSheet" class="bookSheet" aria-labelledby="sheetTitle">
@@ -7614,14 +7641,14 @@ function goHome(){
 // Dates follow the device's civil calendar. UTC here only numbers local dates across DST.
 const stallFee=5
 const errands=[
- ['代收晚报','把报纸放进邻居的信箱','今日新闻',0],
- ['喂小橘','给路灯下的小猫添一勺粮','小橘蹭蹭你的裤脚，拨来一枚亮闪闪的硬币。','cat'],
- ['捎个包裹','把包裹递给楼上的邻居','“正等着这盒针线呢，辛苦你跑一趟！”',2],
- ['帮忙浇花','给花店门口的薄荷浇水','“新叶子冒头啦，给你留了杯薄荷茶。”',1],
- ['挂灯笼','把灯笼挂回小店檐下','“亮了！这下夜班回家的人能看清路了。”',4],
+ ['代收晚报','把晚报送到红邮筒','今日新闻',0],
+ ['喂小橘','给花车旁的小橘添一勺粮','小橘蹭蹭你的裤脚，拨来一枚亮闪闪的硬币。','cat'],
+ ['捎个包裹','把包裹递给快递员阿旺','“正等着这盒针线呢，辛苦你跑一趟！”',2],
+ ['帮忙浇花','给门前的绣球花浇水','“新叶子冒头啦，给你留了杯薄荷茶。”',1],
+ ['点灯笼','点亮面馆檐下的红灯笼','“亮了！这下夜班回家的人能看清路了。”',4],
  ['送还雨伞','把落在摊边的伞送回去','“失而复得！还好你记得这把伞。”',3],
- ['摆好单车','把挡路的单车推到路边','“多谢啦，我的送货车终于能拐进来了。”',5],
- ['收好招牌','帮隔壁小店收起门口的木牌','“收工咯。明天早点来尝尝我的新点心！”',0]
+ ['检查单车','帮阿旺检查单车铃铛','“叮铃！这下拐弯时大家都听得见啦。”',5],
+ ['擦净招牌','擦净面馆门口的木牌','“字都看清了！明天来尝尝我的新汤面。”',0]
 ]
 const bulletins=['旧书摊收到一箱连环画，小朋友围着读了一下午。','河堤的桂花开了，晚风把香气吹到了夜市。','巷尾修好了老路灯，晚归的街坊不用摸黑走路啦。','街角面包店试做了猫爪小饼干，一出炉就卖光了。','小橘又在报刊亭睡着了，今天的报纸多了一串梅花印。']
 const goals=[['sales','营业额',150,6],['helps','帮街坊',12,4]]
@@ -7667,66 +7694,263 @@ function showBill(entry){
   el.hidden=!b
   if(b)el.textContent='摊位费 '+b.stall+' · 房租 '+b.rent+(b.tips?' · 抵扣 '+b.tips:'')+(b.waived?' · 减免 '+b.waived:'')+' · 实付 '+b.paid+' 元'
 }
-const lane=$('lane')
-const laneActor=$('laneActor')
-const alleySpots=[[25,61,19],[76,65,21],[15,83,26],[83,86,28]]
-let alleyFrame,alleyStep,alleyX=50,alleyY=80
+const lane=$('lane'), promenade=$('promenade'), streetWorld=$('streetWorld'), laneActor=$('laneActor')
+// All anchors are in the 2172 × 724 illustration, including destination and effect origins.
+// x, y, hit width, hit height, standing x, standing y, ambient line, optional second stop
+const landmarks=[
+ [127,484,215,95,225,609,'晚报还带着油墨香。',[301,469,378]],
+ [675,555,139,59,799,615,'小橘翻了个身，尾巴尖轻轻扫过你的鞋面。'],
+ [1531,538,105,62,1440,600,'包裹上画着绣球花，里面是春天的种子。',[1615,482,1532]],
+ [614,449,156,84,531,609,'叶子上的水珠映着晚霞。'],
+ [2117,306,96,119,2018,606,'风一吹，纸灯笼就轻轻响。'],
+ [2148,514,48,150,2044,616,'伞柄上刻着一个小小的熊掌。'],
+ [1767,494,164,128,1683,604,'车筐里还有几片从河边带回来的落叶。'],
+ [2081,525,85,131,1986,600,'黑板上写着：今晚有热汤面。'],
+ [149,438,79,70,231,600,'獾伯伯：“我年轻那会儿，河对岸连一盏灯都没有。”'],
+ [732,469,78,141,818,594,'小兔：“你轻一点，小橘刚刚才睡着。”'],
+ [1616,485,82,147,1519,602,'阿旺：“忙完这一趟，我想去桥上吹会儿风。”'],
+ [2046,403,85,91,1954,608,'熊师傅：“今天不赶时间吧？坐下喝口汤。”'],
+ [301,493,71,159,381,610,'红邮筒上贴着一张纸条：每天傍晚收信。'],
+ [1010,508,181,108,1006,538,''],
+ [1052,411,525,80,1115,581,'纸船顺着水流，慢慢漂向桥那头。'],
+ [1260,513,97,65,1189,586,'一只叫了两声，另一只也跟着应了。'],
+ [409,641,198,60,410,644,''],
+ [1331,632,133,50,1331,632,''],
+ [1937,652,221,62,1937,647,''],
+ [432,420,106,238,439,601,'石阶尽头，谁家在练一首总弹不完的曲子。'],
+ [462,227,184,89,460,614,'晚风送来晒过太阳的棉布香。'],
+ [1428,456,131,138,1359,592,'车窗边夹着一张褪了色的海边明信片。'],
+ [1931,521,127,83,1925,546,'熊师傅推来一杯热茶。']
+]
+const neighbors=['獾伯伯','兔小花','阿旺','熊师傅','红邮筒','坐在长椅上','放纸船','看鸭子','踩水洼','踩水洼','踩水洼','石阶','晾衣绳','看小货车','坐下喝茶']
+const storefronts=[188,582,1113,1581,2010]
+const district=x=>[403,825,1340,1809,Infinity].findIndex(edge=>x<edge)
+let resting='',noteTimeout,lastRiver
+const leisure=[]
+function linger(id){
+  const [x,y,,,,,text]=landmarks[id]
+  if(id===13||id===22){
+    resting=id===13?'rest':'sip'
+    lane.classList.add('lingering')
+    streetNote(id===13?'坐一会儿吧。点石板路就能起身。':text)
+  }else if(id===14||id===15||id>=16&&id<=18){
+    leisure.push({id,x:id===14?1040:x,y:id===14?423:y,born:performance.now()})
+    if(leisure.length>8)leisure.shift()
+    streetNote(text)
+  }else streetNote(text)
+}
+function riverLight(now){
+  const ctx=$('evening').getContext('2d')
+  ctx.clearRect(0,0,2172,724)
+  const calm=streetCalm(),t=calm?1:now/1000
+  for(let i=0;i<76;i++){
+    const x=789+(i*113)%517,y=401+i*19%50
+    ctx.fillStyle='rgba(255,230,181,'+(.28+.27*Math.sin(t*2.8+i*7))+')'
+    ctx.fillRect(x+5*Math.sin(t+i),y,4+i%13,1.8)
+  }
+  for(let i=0;i<36;i++){
+    const x=92+i*153%2000+18*Math.sin(i+t*.53),y=320+205*Math.cos(t*.24+i*51)
+    ctx.fillStyle='rgba(255,235,152,'+(.36+.34*Math.sin(t*2+i))+')'
+    ctx.fillRect(x,y,3,3)
+  }
+  for(let j=leisure.length-1;j>=0;j--){
+    const {id,x,y,born}=leisure[j],age=Math.max(0,(now-born)/1000)
+    const life=id===14?14:1.8
+    if(age>life){leisure.splice(j,1);continue}
+    const u=calm?.35:age/life
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha=Math.min(1,3*(1-u))
+    if(id===14){
+      ctx.translate(240*u,2*Math.sin(age*3))
+      ctx.fillStyle='#84405577';ctx.fillRect(-14,5,29,2)
+      ctx.fillStyle='#ffeed7';ctx.fill(new Path2D('M-17 -6L-11 4H11L17 -6L6 -3L0 -13L-7 -3Z'))
+      ctx.fillStyle='#d9987c';ctx.fill(new Path2D('M-15 -6L0 1L14 -6L10 4H-10Z'))
+    }else if(id===15){
+      ctx.font='bold 20px sans-serif';ctx.fillStyle='#ffdd93'
+      ctx.fillText('♪',-25,-15-30*u);ctx.fillText('♫',12,-10-22*u)
+    }else{
+      ctx.strokeStyle='#ffddb9';ctx.lineWidth=2
+      for(let k=0;k<3;k++){
+        const r=Math.max(0,u*62-12*k)
+        ctx.beginPath();ctx.ellipse(0,0,r,r*.22,0,0,Math.PI*2);ctx.stroke()
+      }
+    }
+    ctx.restore()
+  }
+}
+let streetFrame,outing,streetX=1113,streetY=624,streetFace=1
+const streetCalm=()=>S.life.calm||matchMedia('(prefers-reduced-motion: reduce)').matches
+function lookAt(x){
+  promenade.scrollLeft=x*streetWorld.offsetWidth/2172-promenade.clientWidth/2
+}
+function locateStreet(){
+  const x=(promenade.scrollLeft+promenade.clientWidth/2)*2172/streetWorld.offsetWidth
+  for(const [i,button] of Array.from($('streetGuide').children).entries()){
+    button.setAttribute('aria-current',String(i===district(x)))
+  }
+}
+promenade.addEventListener('scroll',locateStreet,{passive:true})
+new ResizeObserver(()=>{if(lane.open)lookAt(streetX)}).observe(promenade)
+for(const [i,button] of Array.from($('streetGuide').children).entries()){
+  button.onclick=()=>walkStreet(storefronts[i],624)
+}
 function openLane(id){
   if(!lane.open){
     lane.showModal()
-    alleyX=50;alleyY=80
-    alleyStep=null
+    outing=null
+    resting=''
+    lane.classList.remove('lingering')
     paintLane()
-    cancelAnimationFrame(alleyFrame)
-    laneTick(performance.now())
+    lookAt(streetX);locateStreet()
+    cancelAnimationFrame(streetFrame)
+    streetTick(performance.now())
   }
-  if(Number.isInteger(id))$('laneStops').querySelector('[data-errand="'+id+'"]:enabled')?.click()
+  if(Number.isInteger(id))visitLandmark(id)
 }
-$('laneBack').onclick=()=>lane.close()
-function laneTick(now){
-  if(!lane.open)return
-  let pose='idle',face=1
-  const step=alleyStep
-  if(step){
-    const elapsed=Math.max(0,now-step.start)
-    const t=Math.min(1,elapsed/step.travel)
-    alleyX=step.x+(step.toX-step.x)*t
-    alleyY=step.y+(step.toY-step.y)*t
-    face=step.face
-    if(t<1)pose='walk'
-    else if(step.node&&elapsed<step.travel+520){
-      pose=step.id===0?'read':'pet'
-      step.node.classList.add('helping')
-    }else{
-      alleyStep=null
-      if(step.node)finishErrand(step)
+$('laneBack').onclick=()=>{outing=null;lane.close()}
+function streetNote(message){
+  clearTimeout(noteTimeout)
+  $('laneNote').hidden=!message
+  if(message)noteTimeout=setTimeout(()=>{$('laneNote').hidden=true},4800)
+  $('laneNote').textContent=message
+  $('laneNote').classList.toggle('news',message.startsWith('今日新闻'))
+}
+function walkStreet(x,y,id=null,second=false){
+  if(outing?.job)return
+  resting=''
+  lane.classList.remove('lingering')
+  const job=id!==null&&laneBook().tasks.includes(id)&&!laneBook().done.includes(id)
+  const duration=streetCalm()?0:Math.min(2450,Math.hypot(x-streetX,y-streetY)*2.65)
+  const start=performance.now()
+  outing={id,job,second,x,y,fromX:streetX,fromY:streetY,start,duration,stamp:+lane.dataset.date,
+    scroll:promenade.scrollLeft}
+  if(job){
+    for(const btn of $('laneStops').children)btn.disabled=true
+    streetNote(second?(id===0?'把晚报投进红邮筒…':'把包裹递给阿旺…'):errands[id][1]+'…')
+  }
+  if(!duration)updateOuting(start)
+}
+function visitLandmark(id){
+  const [,,,,x,y]=landmarks[id]
+  walkStreet(x,y,id)
+}
+function updateOuting(now){
+  const step=outing
+  if(!step)return resting||'idle'
+  const {x,y,id,start,duration,fromX,fromY,second,job}=step
+  const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1
+  streetX=fromX+(x-fromX)*t;streetY=fromY+(y-fromY)*t
+  const target=id===null?x:second?landmarks[id][7][0]:landmarks[id][0]
+  const focus=(target+x)/2
+  const end=Math.max(0,Math.min(promenade.scrollWidth-promenade.clientWidth,focus*streetWorld.offsetWidth/2172-promenade.clientWidth/2))
+  promenade.scrollLeft=step.scroll+(end-step.scroll)*t
+  streetFace=t<1||id===null?(x>=fromX?1:-1):(target>x?1:-1)
+  if(t<1)return 'walk'
+  if(job&&!step.started){
+    step.started=true
+    const [px,py]=second?landmarks[id][7]:landmarks[id]
+    const effect=$('streetEffect')
+    effect.style.left=100*px/2172+'%';effect.style.top=100*py/724+'%'
+    effect.replaceChildren()
+    const symbol=second?'✓':['✉','♥','✓','💧','✦','♪','✧','✦'][id]
+    if(!streetCalm()){
+      for(let i=0;i<5;i++){
+        const spark=document.createElement('i')
+        spark.textContent=id===3?'●':i===0?symbol:'✦'
+        spark.style.color=id===3?'#98edff':id===1?'#ff9891':'#ffed91'
+        spark.style.setProperty('--drift',(i-2)*13+'px')
+        spark.style.setProperty('--lift',id===3?'45px':'-45px')
+        spark.style.animationDelay=i*55+'ms'
+        effect.append(spark)
+      }
     }
   }
-  laneActor.style.left=alleyX+'%'
-  laneActor.style.top=alleyY+'%'
-  laneActor.style.width=Math.min(32,18+(alleyY-54)*.38)+'%'
-  laneActor.style.zIndex=Math.round(alleyY)
-  drawKeeper(laneActor.getContext('2d'),now/1000,pose,face)
-  alleyFrame=requestAnimationFrame(laneTick)
+  if(job&&!streetCalm()&&now-start-duration<690)return id===0?'read':'pet'
+  outing=null
+  if(id===null)return 'idle'
+  if(!job)linger(id)
+  else if(!second&&landmarks[id][7])walkStreet(landmarks[id][7][2],y,id,true)
+  else finishErrand(step)
+  return 'idle'
 }
-function stroll(toX,toY,node,id){
-  if(alleyStep?.node)return
-  const distance=Math.hypot((toX-alleyX)*.55,toY-alleyY)
-  const step={start:performance.now(),x:alleyX,y:alleyY,travel:180+distance*19,toX,toY,node,id,face:(node?toX<50:toX<alleyX)?-1:1,stamp:+lane.dataset.date}
-  if(node){
-    $('laneNote').textContent=errands[id][1]+'…'
-    node.classList.add('target')
-    for(const btn of $('laneStops').children)btn.disabled=true
+// Draw in keeper coordinates so the carried object travels with the hands.
+function carryInStreet(ctx,step,now){
+  if(!step?.job||(!step.second&&!step.started))return
+  const id=step.id
+  ctx.save()
+  ctx.translate(44,78+Math.round(1.6*Math.sin(now*.014)))
+  ctx.scale(streetFace,1)
+  ctx.lineWidth=1.5
+  ctx.strokeStyle='#542019'
+  function rect(x,y,w,h,c){
+    ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h)
   }
-  if(S.life.calm||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    alleyX=toX;alleyY=toY;alleyStep=null
-    if(node)finishErrand(step)
-  }else alleyStep=step
+  function line(d,c,w=1.5){
+    ctx.save();ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke(new Path2D(d));ctx.restore()
+  }
+  if(id===0){
+    ctx.rotate(-.1)
+    rect(-16,-7,34,20,'#fff0c7')
+    rect(-12,-1,10,9,'#b97653')
+    line('M-12 -4H14 M1 0H14 M1 4H14 M1 8H12','#744e44',2)
+  }else if(id===2){
+    rect(-16,-8,34,23,'#bd7339')
+    rect(-17,-9,36,7,'#f3af59')
+    rect(-1,-9,4,24,'#ffe1a0')
+  }else if(id===3){
+    ctx.rotate(.32)
+    line('M0 0Q-16 -4 -12 7T0 10M12 10L35 -6','#40222a',6)
+    line('M0 0Q-16 -4 -12 7T0 10M12 10L35 -6','#89c9be',3)
+    rect(-3,-3,22,19,'#498e89')
+    rect(-5,-6,26,5,'#99e5cb')
+    for(let i=0;i<3;i++){
+      const y=(now*.05+i*7)%20
+      line('M'+(36+i*3)+' '+(y-5)+'l1 3','#9feaff',2)
+    }
+  }else if(id===1){
+    rect(6,-2,18,15,'#bc4c2e')
+    rect(4,-4,22,4,'#ffce71')
+    for(let i=0;i<4;i++)rect(29+i*3,Math.round((now*.05+i*5)%20),3,3,'#f9bd60')
+  }else if(id===5){
+    line('M14 17V-7q0 -8 5 -6q4 2 1 5','#ffbc41',3)
+    rect(9,-4,10,22,'#f4ae24')
+  }else if(id===7)rect(13+Math.round(6*Math.sin(now*.02)),1,17,10,'#9cd9dc')
+  ctx.restore()
 }
-lane.onclick=e=>{
-  if(e.target.closest('button,output')||missions.open)return
-  const box=lane.getBoundingClientRect(),y=100*(e.clientY-box.top)/box.height
-  if(y>51)stroll(Math.max(12,Math.min(88,100*(e.clientX-box.left)/box.width)),Math.min(87,y))
+let mousePan
+promenade.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button===0)mousePan={x:e.clientX,left:promenade.scrollLeft}
+})
+promenade.addEventListener('pointermove',e=>{
+  if(!mousePan||!(e.buttons&1)||outing?.job)return
+  const dx=mousePan.x-e.clientX
+  if(Math.abs(dx)>6){
+    outing=null
+    mousePan.drag=true
+    promenade.setPointerCapture(e.pointerId)
+    promenade.scrollLeft=mousePan.left+dx
+  }
+})
+promenade.addEventListener('click',e=>{
+  if(mousePan?.drag){e.stopPropagation();mousePan=null}
+},true)
+promenade.addEventListener('pointercancel',()=>{mousePan=null})
+promenade.addEventListener('pointerup',()=>{setTimeout(()=>{mousePan=null},0)})
+function streetTick(now){
+  if(!lane.open)return
+  const pose=updateOuting(now)
+  laneActor.style.left=100*streetX/2172+'%'
+  laneActor.style.top=100*streetY/724+'%'
+  laneActor.style.height=(22+(streetY-578)*.034)+'%'
+  const ctx=laneActor.getContext('2d')
+  drawKeeper(ctx,streetCalm()?1:now/1000,pose,streetFace)
+  carryInStreet(ctx,outing,now)
+  if(!lastRiver||now-lastRiver>=50){riverLight(now);lastRiver=now}
+  streetFrame=requestAnimationFrame(streetTick)
+}
+streetWorld.onclick=e=>{
+  if(e.target.closest('button'))return
+  const rect=streetWorld.getBoundingClientRect(),y=724*(e.clientY-rect.top)/rect.height
+  if(y>=555)walkStreet(Math.max(65,Math.min(2107,2172*(e.clientX-rect.left)/rect.width)),Math.min(658,Math.max(572,y)))
 }
 function finishErrand({id,stamp}){
   const b=laneBook()
@@ -7740,26 +7964,28 @@ function finishErrand({id,stamp}){
 }
 function paintLane(message){
   const b=laneBook()
-  alleyStep=null
+  outing=null
   lane.dataset.date=b.date
-  $('laneTasks').textContent='每日任务 '+b.done.length+'/4 ›'
+  lane.classList.toggle('quiet',streetCalm())
+  $('laneTasks').textContent='街坊小事 ›'
   $('laneMoney').textContent='小费罐 '+b.tips+' 元'
-  const note=$('laneNote')
-  note.textContent=message||(b.done.length===4?'街坊们都忙完了，明天再来吧。':'点街坊帮个忙，点石板路走走。')
-  note.classList.toggle('news',!!message?.startsWith('今日新闻'))
+  streetNote(message||'左右滑动逛逛，点长椅坐坐，点河面放纸船')
   $('laneStops').replaceChildren()
-  b.tasks.forEach((id,index)=>{
-    const [title,,,role]=errands[id],done=b.done.includes(id)
-    const [x,y,w]=alleySpots[index]
+  landmarks.forEach(([x,y,w,h],id)=>{
     const stop=document.createElement('button')
-    stop.disabled=done
-    stop.dataset.errand=id
-    stop.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;z-index:'+y
-    stop.innerHTML='<i></i><b>'+(done?'✓ ': '')+title+'</b>'+ic(['book','fish','box','plant','lamp','cloud','run','sign'][id],'parcel')
-    const art=stop.firstChild
-    if(role==='cat'){art.className='laneCat';paintPiece(art,5)}
-    else art.style.backgroundPosition=(role%3)*50+'% '+Math.floor(role/3)*100+'%'
-    stop.onclick=()=>stroll(x<50?x+w*.83:x-w*.83,y+1,stop,id)
+    const task=b.tasks.includes(id),done=b.done.includes(id)
+    stop.dataset.spot=id
+    stop.setAttribute('aria-label',id<8?errands[id][0]:neighbors[id-8])
+    stop.style.cssText='left:'+100*x/2172+'%;top:'+100*y/724+'%;width:'+100*w/2172+'%;height:'+100*h/724+'%'
+    if(id===4)streetWorld.classList.toggle('unlit',task&&!done)
+    if(task){
+      stop.dataset.errand=id
+      stop.className=done?'helped':'needsHand'
+      const title=document.createElement('b')
+      title.textContent=done?'✓':errands[id][0]
+      stop.append(title)
+    }
+    stop.onclick=()=>visitLandmark(id)
     $('laneStops').append(stop)
   })
 }
