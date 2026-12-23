@@ -2731,6 +2731,11 @@ body #maskGacha #gachaCards .r-epic .r-tag{background:#9f3719!important;color:#f
 body #maskGacha #gachaCards .b-icon{display:grid;place-items:center;aspect-ratio:1;padding:2px}
 body #maskGacha #gachaCards button.scopeDetails{border:1px solid #d48e47!important}
 
+#stall #supplyBox{display:flex!important}
+#stall #supplyBox button{flex:1;min-width:0!important;height:100%;padding:0!important;border:0!important;margin:0!important;touch-action:manipulation}
+#stall #supplyFish[hidden]{display:none!important}
+#closingNotice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* Continuous room scene. Only the HUD and the current object's actions stay on screen. */
 body.at-home #stall,body.at-home .mask:not(#maskHome){visibility:hidden!important}
 body #maskHome.show{position:fixed!important;inset:0!important;display:block!important;width:100%;height:100%;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;overflow:hidden;background:#271327!important;backdrop-filter:none;animation:enterRoom .42s ease-out}
@@ -2825,6 +2830,16 @@ body #maskHome #nest #fineMove button:first-child{background:#276255!important;f
 #maskHome #nest[data-mode="edit"] #choices button:disabled{opacity:.58}
 body #maskHome #nest[data-mode="edit"] #choices button:last-child{background:#ffe19a!important;color:#4a1e16!important}
 @media(max-height:650px){body #maskHome #nest[data-mode="edit"] #fineMove{position:absolute;bottom:calc(100vh - 200px);width:100%}}
+
+#maskHome .room-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+body #maskHome #nest:not([data-mode="edit"]) #fineMove,body #maskHome #nest #fineMove:empty{display:none!important}
+#room.arranging .furn[data-piece="4"]:not(.chosen){pointer-events:none}
+
+#maskHome .keeper{position:absolute;pointer-events:none;height:clamp(105px,25%,235px);width:auto;transform:translate(-50%,-100%);image-rendering:pixelated;filter:drop-shadow(0 3px 2px #51221244)}
+#room.zoomed .keeper{visibility:hidden}
+#maskHome #nest[data-mode="action"] #activity{bottom:auto;top:max(78px,calc(env(safe-area-inset-top) + 62px));max-height:36%}
+#maskHome #nest[data-mode="action"] #activity:has(.stars){max-height:70%}
+@media(max-height:520px){#maskHome #nest[data-mode="action"] #activity{top:56px;max-height:54%}}
 </style><body><div class="diary-sky"></div>
 <img class="art-bg" src="./assets/bg.jpg" alt="">
 <dialog id="pickFood" aria-labelledby="pickTitle">
@@ -2833,7 +2848,7 @@ body #maskHome #nest[data-mode="edit"] #choices button:last-child{background:#ff
 </dialog>
 <div class="wrap" id="stall">
   <canvas id="marketFilm" aria-hidden="true"></canvas>
-  <button id="supplyBox" aria-label="从签盒上架"></button>
+  <div id="supplyBox"><button id="supplyMain" aria-label="烤肠"></button><button id="supplyFish" aria-label="鱼丸" hidden></button></div><span id="closingNotice" role="status"></span>
   <header>
     <div class="stats">
       <div class="stat"><img class="ic ic-sm" data-icon="coin" alt=""> <b id="cash">0</b></div>
@@ -4548,6 +4563,7 @@ const FX = (()=>{
     turn:()=>{tone(710,0,.055,'triangle',.075);tone(1000,.05,.07,'triangle',.05);sizzle()},
     settle:()=>{[440,554,659,880].forEach((hz,i)=>tone(hz,.12+i*.16,.19,'triangle',.08));tone(146,1.1,.12,'triangle',.12)},
     tap:()=>tone(710,0,.04,'sine',.04),
+    closing: limit=>{for(const [i,n] of (limit===10?[784,988,1175]:[659,880]).entries())tone(n,.16*i,.27,'triangle',.16)},
     good:   ()=>{ tone(880,0,.14,'sine',.13); tone(1320,.07,.16,'sine',.10); },
     crit:   ()=>{ tone(880,0,.13,'triangle',.16); tone(1320,.08,.16,'triangle',.14);
                   tone(1760,.16,.24,'sine',.13); tone(2640,.24,.28,'sine',.08); },
@@ -5057,13 +5073,24 @@ function canTrade(st){
   return supplies(st.buyCostMul||1).some(item=>item.count>0||S.cash>=item.cost)
 }
 function drawerOpen(){return $('simPanel').classList.contains('open')||$('pickFood').open||$('stockPanel').classList.contains('open')||$('toolsDrawer').classList.contains('open')}
+function closingSeconds(){return Math.max(0,CFG.dayLength/CFG.timeScale-S.dayElapsed)}
+function closingAlert(before,after){
+  if(after<=0)return
+  const limit=after<=10?10:30
+  if(before>limit&&after<=limit){
+    $('closingNotice').textContent='距离收摊还有 '+Math.ceil(after)+' 秒'
+    FX.sound('closing',limit)
+  }
+}
 function tick(now){
   const dt=(now-last)/1000; last=now;
   syncStartBtn();
 
   if(S.open && !S.paused && !drawerOpen() && !tutActive && !$('maskBuff').classList.contains('show')){
     const st=getStats();
+    const before=closingSeconds()
     S.dayElapsed+=dt;
+    closingAlert(before,closingSeconds())
     updateClock();
     const realLimit=CFG.dayLength/CFG.timeScale;
     if(S.dayElapsed>=realLimit) return closeShop();
@@ -5244,6 +5271,11 @@ function renderProductBar(){
     el.setAttribute('aria-label',el.title)
   }
   const fm=isFishMode(), cm=isCakeMode();
+  $('supplyFish').hidden=!fm
+  for(const [id,k] of [['supplyMain',cm?'ricecake':'sausage'],['supplyFish','fishball']]){
+    const {label,stock,buy}=products[k]
+    $(id).setAttribute('aria-label',label+(S[stock]?'剩 '+S[stock]+' 份，点击上架':'补货 '+$(buy).dataset.cost+' 元'))
+  }
   $('btnToolFish').style.display=fm?'':'none';
   $('btnToolSausage').style.display=cm?'none':'';
   $('btnToolCake').style.display=cm?'':'none';
@@ -6167,7 +6199,7 @@ function advanceDay(){
   resetDay();
 }
 function resetDay(){
-  clearPlate();closeBin();market.clear();
+  clearPlate();closeBin();market.clear();$('closingNotice').textContent='';
   S.lost=0;S.driverSeen=false;
   S.receipts=[];
   S.traffic=trafficFor(S.rep);
@@ -6464,7 +6496,7 @@ const furniture=[
 ];
 const stamps=['月牙','薄荷','梅花爪','星光','橘子','花瓣','茶杯'];
 let rainSource=null;
-let visiting=0,draft=null,selected=0,undoRoom=[],audioRoom,radio,stars=[];
+let visiting=0,draft=null,selected=null,undoRoom=[],audioRoom,radio,stars=[];
 const room=$('room'),pan=$('pan');
 function rainSound(){
   if(rainSource){rainSource.stop();rainSource=null;}
@@ -6531,7 +6563,7 @@ function journal(){
   const h=S.life;
   tell((h.lastFailure?'上回收摊 · '+h.lastFailure+'\n':'')+(h.note?h.note+'\n':'')+(h.stamps.length?'封面 · '+stamps[h.cover]+'　':'')+(h.display?'末班车票已装裱。':h.ticket?'手账里夹着一张司机留下的车票。':'')+
     (h.log.slice(0,6).map(n=>'\n第'+n.day+'晚　卖出 '+n.sold+' 份　暴击 '+n.crit+'　结余 '+n.profit).join('')||'第一晚打烊后，记下摊位的故事。'),
-    [['写一句话',()=>writeLine('今天想记下什么？',h.note,60,value=>{h.note=value;journal();})],
+    [...(positions()[18]?[['坐下喝茶',tea]]:[]),['写一句话',()=>writeLine('今天想记下什么？',h.note,60,value=>{h.note=value;journal();})],
     ['营业单据',()=>ledger(0)],
     ...(h.ticket?[['票根',()=>tell('末班车司机 · '+(h.stamped?'已盖章 · ':'')+h.ticketLine+'\n第一次接到车票的那晚，路灯刚好亮起来。')]]:[]),
     ['每日小事',daily],['贴纸册',()=>tell('选一张贴纸做封面。',stamps.slice(0,h.stamps.length).map((s,i)=>[s,()=>{h.cover=i;saveGame();journal();}]))]]);
@@ -6594,11 +6626,11 @@ function tea(){
   const h=S.life;
   function pour(drink){
     h.tea=drink;
+    visitPiece(positions()[1]?1:18,true)
     reward(drink+'泡好了。捧着杯子暖暖手。');
-    options('choices',[['带去窗边',()=>{pan.scrollLeft=pan.scrollWidth;tell('端着'+drink+'，看一会儿夜色。');}],
+    options('choices',[['带去窗边',()=>{pan.scrollLeft=pan.scrollWidth;walkHome(94,82,'sip');tell('端着'+drink+'，看一会儿夜色。');}],
       ...(positions()[0]?[['坐回沙发',()=>{
-        const seat=positions()[0]
-        if(seat)pan.scrollLeft=room.offsetWidth*seat[0]/100-pan.clientWidth/2
+        visitPiece(0,true)
         tell('坐下来慢慢喝。')
       }]]:[]),
       ['记下配方',()=>{h.recipe=drink;saveGame();tell('配方卡收好了，下次可以直接冲泡。');}]]);
@@ -6607,6 +6639,7 @@ function tea(){
   menu.push(['自己调配',()=>tell('先选茶底。',['红茶','乌龙茶','热牛奶'].map(base=>[base,()=>tell(base+'里加一点……',
     ['柠檬','蜂蜜','薄荷'].map(m=>[m,()=>pour(m+base)]))]))]);
   if(h.recipe)menu.push(['照配方冲泡',()=>pour(h.recipe)]);
+  visitPiece(18)
   tell('壶里的水开了，想喝什么？',menu);
 }
 function pet(){
@@ -6645,14 +6678,14 @@ function outdoor(){
 function startLife(){
   visiting=S.life.house;draft=null;
   $('collection').open=false;
-  setHomeMode('idle');showRoom();lifeMenu();rainSound();
+  setHomeMode('idle');showRoom();centerRoom();lifeMenu();rainSound();
   requestAnimationFrame(centerRoom);
 }
 function rememberView(){
   if(visiting===S.life.house&&room.offsetWidth&&!draft)
     S.life.camera[visiting]=(pan.scrollLeft+pan.clientWidth/2)/room.offsetWidth;
 }
-function endLife(){rememberView();quietRoom();draft=null;restoreStage();saveGame();}
+function endLife(){keeper=null;rememberView();quietRoom();draft=null;restoreStage();saveGame();}
 function tour(){
   setHomeMode('tour');
   quietRoom();
@@ -6709,12 +6742,14 @@ function showRoom(){
     };
     room.append(b);
   }
+  if(draft)drawPlacementGrid()
+  else if(nest.dataset.mode!=='tour')mountKeeper()
   refreshTrack()
 }
 function arrange(preferred){
-  if(!S.decor.length)return openFurnitureStore()
+  if(!S.decor.length&&preferred!=null)return openFurnitureStore()
   quietRoom();rememberView();
-  draft=JSON.parse(JSON.stringify(positions()));selected=preferred??ownedFurniture()[0].piece;undoRoom=[];
+  draft=JSON.parse(JSON.stringify(positions()));selected=preferred??null;undoRoom=[];
   showRoom();editMenu();
 }
 function editMenu(){
@@ -6736,6 +6771,12 @@ function editMenu(){
     if(draft[piece])button.append(' ✓')
     if(piece===selected)button.scrollIntoView({block:'nearest',inline:'nearest'})
   })
+  if(selected===null){
+    $('fineMove').replaceChildren()
+    tell(items.length?'点上方家具或房间里的物件，再选格子摆放。':'还没有家具，先去家具店挑一件吧。',
+      items.length?[['退出布置',startLife]]:[['退出布置',startLife],['家具店',()=>{startLife();openFurnitureStore()}]])
+    return
+  }
   const placed=!!draft[selected],item=shopPiece(selected)
   const hint=placed?'拖动家具或点空处移动':placementHint(selected)
   tell(item.name+' · '+hint,[
@@ -6769,33 +6810,89 @@ function focusPiece(center=true){
 function roomPoint(x,y,rect=room.getBoundingClientRect()){
   return {clientX:rect.left+x*rect.width/100,clientY:rect.top+y*rect.height/100}
 }
-// Prefer a visible spot near the middle of the view. Never replace a neighbour.
+// Percent anchors refer to feet, not image centres. Night Market (008), Lake (010),
+// waterside C (011) and the apartment each have a different door and wall line.
+const roomPlan={
+  //              二楼       湖畔       木屋       平层
+  0:  [[54,74],[29,70],[36,62],[49,69]], // sofa
+  1:  [[49,91],[29,89],[39,80],[48,85]],
+  2:  [[67,69],[43,68],[6,79],[18,67]],
+  3:  [[35,73],[18,69],[55,62],[64,66]],
+  4:  [[50,94],[29,96],[38,86],[49,91]],
+  5:  [[85,87],[85,75],[23,78],[34,85]],
+  6:  [[92,70],[77,62],[76,87],[83,69]],
+  7:  [[81,70],[59,70],[70,82],[91,66]],
+  8:  [[93,92],[75,76],[80,94],[87,84]],
+  10: [[50,18],[29,16],[13,16],[48,16]],
+  12: [[29,40],[13,39],[12,45],[12,41]],
+  13: [[37,87],[39,84],[28,94],[59,86]],
+  14: [[24,69],[9,68],[10,63],[9,67]],
+  15: [[7,72],[6,87],[9,88],[72,70]],
+  16: [[64,88],[44,91],[57,87],[93,87]],
+  17: [[16,75],[10,70],[14,62],[24,69]],
+  18: [[12,86],[14,83],[15,78],[22,82]],
+  19: [[88,72],[94,69],[65,75],[79,84]],
+  20: [[24,89],[63,90],[53,81],[12,87]],
+  21: [[17,43],[26,43],[16,33],[26,38]],
+  22: [[13,14],[10,12],[40,14],[77,15]]
+}
 function autoPlace(){
-  const rect=room.getBoundingClientRect(),item=shopPiece(selected)
-  const center=100*(pan.scrollLeft+pan.clientWidth/2)/rect.width
-  const target=item.mount?32:81
-  // A tall cabinet can hide the whole table behind it even when the feet clear.
-  // Keep the full silhouettes apart for automatic placement. Rugs can go underneath.
-  const occupied=Object.entries(draft).filter(([key])=>{
+  const item=shopPiece(selected)
+  if(!draft||!item)return
+  const rect=room.getBoundingClientRect(),[cx,cy]=roomPlan[selected][visiting]
+  const others=Object.entries(draft).filter(([key])=>{
     const j=Number(key)
     return j!==selected&&j!==4&&selected!==4&&
       (shopPiece(j)?.mount||'floor')===(item.mount||'floor')
   })
   let best=null,score=Infinity
   for(let x=1;x<100;x++){
-    if(occupied.some(([key,[other]])=>Math.abs(other-x)<(widthFor(Number(key))+widthFor(selected))/2+1))continue
-    for(let y=item.mount?12:60;y<=(item.mount?62:93);y+=item.mount==='ceiling'?100:1){
-      const distance=((x-center)*rect.width)**2+((y-target)*rect.height)**2
+    for(let y=item.mount?10:60;y<=(item.mount?63:97);y++){
+      const distance=((x-cx)*rect.width)**2+((y-cy)*rect.height)**2
       if(distance>=score)continue
       const event=roomPoint(x,y,rect)
       if(placement(selected,event,rect).error)continue
+      // The original composition layers the low table in front of the sofa.
+      const blocked=others.some(([key,[a,b]])=>{
+        const j=Number(key)
+        if(Math.abs(a-x)>=(widthFor(j)+widthFor(selected))/2+.5)return false
+        const front=y>b?selected:j
+        return Math.abs(b-y)<(front===1||front===5||front===13||front===18?14:25)
+      })
+      if(blocked)continue
       best=event;score=distance
     }
   }
-  if(!best){$('story').textContent='没找到无遮挡的空位，可以手动摆放或先收纳一件。';return}
+  if(!best){$('story').textContent='附近没有合适的空位，试试手动摆放。';return}
   placeAt(selected,best)
   focusPiece()
-  $('story').textContent=item.name+'已放好，可用箭头微调，满意后点「保存布置」。'
+  $('story').textContent=item.name+(score?'已放在原位附近':'已按原画摆放')+' · 满意后点「保存布置」'
+}
+
+// Each cell is a possible anchor. Use the same surface and collision rules as dragging.
+function drawPlacementGrid(){
+  room.querySelector('.room-grid')?.remove()
+  if(!draft)return
+  const i=selected??0,rect=room.getBoundingClientRect()
+  const grid=document.createElement('canvas')
+  grid.className='room-grid'
+  grid.setAttribute('aria-hidden','true')
+  grid.width=Math.ceil(rect.width);grid.height=Math.ceil(rect.height)
+  const g=grid.getContext('2d')
+  const mount=shopPiece(i).mount
+  const dx=rect.width/100,dy=rect.height/100
+  g.fillStyle='#72e1b42e';g.strokeStyle='#fff2bfa8';g.lineWidth=1
+  for(let x=2;x<100;x+=2){
+    for(let y=mount?4:60;y<=(mount?62:96);y+=4){
+      const point=placement(i,roomPoint(x,y,rect),rect)
+      if(point.error)continue
+      g.beginPath()
+      g.roundRect(dx*(x-1)+1,dy*(point.y-2)+1,dx*2-2,dy*4-2,4)
+      g.fill();g.stroke()
+      if(mount==='ceiling')break
+    }
+  }
+  room.prepend(grid)
 }
 // Preview and commit use the same anchor, surface and clearance checks.
 function placement(i,event,rect=room.getBoundingClientRect()){
@@ -6824,6 +6921,7 @@ function placement(i,event,rect=room.getBoundingClientRect()){
   return {x,y,error}
 }
 function previewPosition(i,event){
+  if(i==null)return
   const {x,y,error}=placement(i,event)
   let ghost=room.querySelector('.place-preview')
   if(!ghost||ghost.dataset.index!==String(i)){
@@ -6878,6 +6976,7 @@ room.onpointerdown=e=>{
   if(!b){previewPosition(selected,e);return;}
   clearPosition()
   const i=Number(b.dataset.piece);
+  if(i!==selected){selected=i;editMenu();drawPlacementGrid()}
   dragging={i,x:e.clientX,y:e.clientY,b,dx:b.offsetLeft+room.getBoundingClientRect().left-e.clientX,dy:b.offsetTop+room.getBoundingClientRect().top-e.clientY};b.setPointerCapture(e.pointerId);
 };
 room.onpointermove=e=>{
@@ -6907,7 +7006,12 @@ room.onpointerup=e=>{
     showRoom()
   }
 }
-room.onclick=e=>{if(draft&&e.target===room)placeAt(selected,e);};
+room.onclick=e=>{if(!draft||selected==null||e.target!==room)return
+  const rect=room.getBoundingClientRect()
+  const x=Math.round((e.clientX-rect.left)*50/rect.width)*2
+  const y=Math.round((e.clientY-rect.top)*25/rect.height)*4
+  const snap=roomPoint(x,y,rect)
+  placeAt(selected,placement(selected,snap,rect).error?e:snap)};
 $('collection').ontoggle=()=>{if(!$('collection').open&&$('nest').dataset.mode==='collection')lifeMenu()};
 
 // Stable placement keys preserve layouts from the original nine-piece atlas.
@@ -7037,6 +7141,7 @@ function restoreStage(){
 }
 function setHomeMode(mode){
   nest.dataset.mode=mode
+  if(mode!=='edit')$('fineMove').replaceChildren()
   $('roomGuide').textContent=''
   if(mode!=='action')delete $('activity').dataset.title
   $('activity').hidden=mode==='idle'||mode==='collection'
@@ -7084,6 +7189,7 @@ function lifeMenu(){
   for(const [i,b] of Array.from($('lifeNav').children).entries()){
     b.insertAdjacentHTML('afterbegin',ic(icons[i],'ic-sm'))
   }
+  if(keeper&&keeper.node.dataset.pose)walkHome(100*(pan.scrollLeft+pan.clientWidth/2)/room.offsetWidth,81)
   $('roomGuide').textContent=Object.keys(positions()).length?'左右拖动 · 点家具上的标记':S.decor.length?'点「布置」，把收藏的家具摆出来':'从家具店挑一件，开启家的第一件小事'
   $('story').replaceChildren()
   $('choices').replaceChildren()
@@ -7101,6 +7207,7 @@ function usePiece(button,item){
   room.querySelector('.active-piece')?.classList.remove('active-piece')
   room.classList.remove('zoomed','twinkle')
   button.classList.add('active-piece')
+  visitPiece(item.piece)
   setHomeMode('action')
   $('activity').dataset.title=item.name+' · '+verbFor(item)
   item.action()
@@ -7135,7 +7242,14 @@ function leaveAction(){
   }
 }
 $('leaveActivity').onclick=leaveAction
-pan.addEventListener('click',e=>{if(e.target===room)leaveAction()})
+pan.addEventListener('click',e=>{
+  if(e.target!==room)return
+  if(nest.dataset.mode==='action')return leaveAction()
+  if(nest.dataset.mode!=='idle')return
+  const r=room.getBoundingClientRect(),x=100*(e.clientX-r.left)/r.width
+  const y=100*(e.clientY-r.top)/r.height
+  if(y>=[66,60,60,60][visiting])walkHome(x,Math.min(91,y))
+})
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||!document.body.classList.contains('at-home')||$('furnitureStore').open)return
   if($('collection').open)$('collection').open=false
@@ -7143,6 +7257,169 @@ document.addEventListener('keydown',e=>{
   else if(draft||nest.dataset.mode==='tour')startLife()
   else $('btnHomeClose').click()
 })
+
+// The keeper is painted in local pixel coordinates. Legs, face, sleeves, cup and steam
+// have separate poses so sitting down and lifting the cup work at any camera scale.
+function drawKeeper(g,t,pose,face){
+  const ink='#401c1a',hair='#633222',shine='#925333',skin='#ffd5a0',coat='#39796b',gold='#ffbc48'
+  const sitting=['rest','sip','read','pet','sofaTea'].includes(pose)
+  const walk=pose==='walk',sip=pose==='sip'||pose==='sofaTea'
+  const step=walk?Math.sin(t*14):0,breath=Math.sin(2.4*t)
+  const lift=sip?(1-Math.cos(t*2))*.5:0
+  function fill(c,w=1.35){
+    g.fillStyle=c;g.fill()
+    if(w){g.lineWidth=w;g.strokeStyle=ink;g.stroke()}
+  }
+  function oval(x,y,w,h,c,l){
+    g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);fill(c,l)
+  }
+  function shape(d,c,w=1.35){
+    const path=new Path2D(d)
+    g.fillStyle=c;g.fill(path)
+    if(w){g.lineWidth=w;g.strokeStyle=ink;g.stroke(path)}
+  }
+  function line(d,c,w=1.4){
+    g.lineWidth=w;g.strokeStyle=c;g.stroke(new Path2D(d))
+  }
+  g.clearRect(0,0,88,114)
+  g.save();g.translate(44,110);g.scale(face,1)
+  g.lineCap='round';g.lineJoin='round'
+  oval(0,-2,21,3.3,'#41160c55',0)
+  g.translate(0,Math.round((sitting?10:0)-Math.abs(step)*3))
+  for(const side of [-1,1]){
+    g.save();g.translate(side*8,-22)
+    g.rotate(sitting?-side*.45:side*step*.65)
+    const leg=sitting?7:16
+    oval(0,leg/2,6.6,leg/2+4,'#423445')
+    oval(1,leg,7,5,'#9d4328')
+    line('M-4 '+(leg+2)+'h10','#f5af56',1.6)
+    g.restore()
+  }
+  g.translate(0,Math.round(breath*.75))
+  shape('M-13-46Q-21-36-19-20Q1-13 20-20Q21-38 13-46Z',coat)
+  shape('M-10-44L-14-19Q0-15 15-19L10-44Z','#e9a559')
+  shape('M-8-30H9V-22Q0-18-8-22Z','#ad4724',1)
+  line('M-5-28H5','#ffd48c')
+  g.save();g.translate(0,-46)
+  g.rotate(pose==='rest'?-.28+.035*breath:pose==='pet'?.17:lift*.06)
+  // Bun, tied kerchief and face.
+  oval(-10,-43,14,11,hair)
+  line('M-20-45Q-14-54-4-50',shine,2.5)
+  oval(0,-22,26,24,hair)
+  shape('M-24-32Q-4-49 23-34L25-28Q-3-39-25-26Z','#c24120')
+  line('M-20-32Q-3-42 19-34',gold,1.6)
+  shape('M-21-32Q-36-44-34-30L-24-28Q-39-27-31-20L-21-28Z','#e7582b')
+  oval(-23,-13,4,5,skin)
+  oval(2,-15,21.5,16.7,skin)
+  shape('M-22-23Q-21-37 1-35Q20-35 23-20Q12-21 6-30Q5-23-6-21L-4-27Q-11-18-17-18L-19-9Q-25-13-22-23Z',hair)
+  line('M-15-28l5-3m2 0 3-1M12-30l4 4',shine,2)
+  for(const x of [-6,12]){
+    oval(x+Math.sign(x)*4,-8,4.5,2.3,'#f58d65',0)
+    if(pose==='rest'||lift>.7||t%4.1<.15)line('M'+(x-3)+'-14q3 3 6 0',ink,1.7)
+    else{
+      oval(x,-14,2.7,4,ink,0);oval(x-.6,-15.8,1,1.2,'#fff8da',0)
+      oval(x+.5,-12.1,1,.75,'#b56837',0)
+    }
+  }
+  line('M1-8q2 2 5 0',ink,1.15)
+  shape('M-12 0Q2 4 14 0L12 6Q0 11-12 5Z','#cf4021')
+  line('M-8 4Q0 7 9 4',gold,1)
+  if(pose==='rest'){
+    g.font='bold 12px Georgia';g.fillStyle='#fff4c9';g.strokeStyle=ink
+    g.strokeText('z Z',12,-43+breath*3);g.fillText('z Z',12,-43+breath*3)
+  }
+  g.restore()
+  for(const side of [-1,1]){
+    g.save();g.translate(side*15,-37)
+    const angle=sip?side*(1.08+lift*.85):pose==='pet'&&side===1?-1.08+breath*.28:pose==='rest'?-side*.6:pose==='read'?side*.85:side*step*.5
+    g.rotate(angle)
+    oval(0,14,4,5,skin)
+    oval(0,6,6,9,coat)
+    line('M-4 11H4','#f7c881',2)
+    g.restore()
+  }
+  if(sip){
+    g.save();g.translate(1,-30-13*lift)
+    shape('M-8-3H8L6 5Q0 8-6 5Z','#fff2ce')
+    oval(0,-3,8,2.5,'#ab461d',1)
+    line('M-6 2H6',coat,1.6)
+    for(const j of [-3,3])line('M'+j+'-6q'+(3*breath)+'-3 0-7','#fff2d6b0',1.2)
+    g.restore()
+  }
+  g.restore()
+}
+let keeper=null
+// Keep the counter-height action marks visible when the keeper is at home.
+function standingSpot(x,y){
+  const floor=Object.entries(positions()).filter(([i])=>Number(i)!==4&&!shopPiece(Number(i))?.mount)
+  const radius=room.offsetHeight*7/room.offsetWidth
+  const reach=Math.max(0,pan.clientWidth*50/room.offsetWidth-radius-1)
+  let best=x,score=Infinity
+  for(let d=0;d<=reach;d++){
+    for(const a of [x-d,x+d]){
+      if(a<4||a>96)continue
+      let cost=d
+      for(const [i,[px,py]] of floor){
+        const delta=Math.abs(px-a)
+        if(delta<radius+1.7)cost+=30
+        if(delta<widthFor(Number(i))/2+radius&&y<py+5)cost+=8
+      }
+      if(cost<score){score=cost;best=a}
+    }
+  }
+  return best
+}
+function mountKeeper(){
+  const node=document.createElement('canvas')
+  node.width=88;node.height=114;node.className='keeper'
+  node.setAttribute('role','img')
+  const x=standingSpot(100*(S.life.camera[visiting]??[.5,.29,.4,.38][visiting]),81)
+  const actor={node,x,y:81,goalX:x,goalY:81,face:1,pose:'idle',level:81}
+  keeper=actor
+  room.append(node)
+  const ctx=node.getContext('2d')
+  let last=0
+  function frame(now){
+    if(keeper!==actor||!node.isConnected||!document.body.classList.contains('at-home'))return
+    requestAnimationFrame(frame)
+    if(now-last<44)return
+    const dt=Math.min(.08,(now-last)/1000);last=now
+    const calm=S.life.calm??matchMedia('(prefers-reduced-motion: reduce)').matches
+    const dx=actor.goalX-actor.x,dy=actor.goalY-actor.y
+    const dist=Math.hypot(dx*room.offsetWidth/room.offsetHeight,dy)
+    const f=calm||dist<.2?1:Math.min(1,dt*Math.max(55,dist*3)/dist)
+    actor.x+=dx*f;actor.y+=dy*f
+    const pose=f<1?'walk':actor.pose
+    node.style.left=actor.x+'%';node.style.top=actor.y+'%'
+    node.style.zIndex=f<1?112:actor.level
+    node.dataset.pose=pose
+    node.setAttribute('aria-label','摊主 · '+({idle:'在家',walk:'走动',sip:'喝茶',sofaTea:'坐在沙发上喝茶',rest:'休息',read:'看手账',pet:'陪猫'})[pose])
+    drawKeeper(ctx,calm?1:now/1000,pose,f<1?(dx<0?-1:1):actor.face)
+  }
+  frame(performance.now())
+}
+function walkHome(x,y,pose='idle',level=100,face=1){
+  if(!keeper||draft||visiting!==S.life.house)return
+  if(pose==='idle'&&level===100){x=standingSpot(x,y);level=Math.round(y)}
+  Object.assign(keeper,{goalX:Math.max(4,Math.min(96,x)),goalY:y,pose,level,face})
+}
+function visitPiece(i,drink=false){
+  const pos=positions()[i]
+  if(!pos||draft)return
+  const [x,y]=pos
+  const side=x>75?-1:1
+  if(i===0)walkHome(x,y-4,drink?'sofaTea':'rest',112)
+  else if(i===1){
+    const table=room.querySelector('[data-piece="1"]')
+    const edge=table.offsetHeight*.91-keeper.node.offsetHeight*.12
+    walkHome(x-1,y-100*edge/room.offsetHeight,drink?'sip':'read',Math.round(y)-1)
+  }
+  else if(i===5||i===20)walkHome(x-side*(widthFor(i)/2+3),y,'pet',112,side)
+  else walkHome(x-side*(widthFor(i)/2+3),shopPiece(i).mount?77:Math.min(y,86),drink?'sip':'idle',112,side)
+  const mid=(keeper.goalX+x)/2
+  pan.scrollLeft=room.offsetWidth*mid/100-pan.clientWidth/2
+  if(drink)$('activity').dataset.title=(i===1?'茶几旁':i===0?'沙发上':'水壶旁')+' · '+(S.life.tea||'喝茶')
+}
 
 // Dialogue has its own random stream so cosmetic choices never reroll food or rewards.
 const streetVoices=(()=>{
@@ -7509,6 +7786,18 @@ function shelf(){
  const jars=fm?['spicy','ketchup','teriyaki']:['spicy','ketchup']
  const count=cm?S.cakeInv:S.inv
  layer('supplyBox',300,445,()=>{
+ if(fm){
+   wood(240,410,120,70)
+   for(const [x,n,label,kind,buy] of [[270,count,'烤肠','','btnBuy'],[330,S.fishInv,'鱼丸','fish','btnBuyFish']]){
+     box(x-28,413,56,65,'#58261b',3,'#efa453')
+     for(let j=0;j<min(n,3);j++)food(x-16+j*16,435,.62,0,0,'',kind)
+     box(x-28,450,56,28,'#b3622d',2,ink)
+     line(x-26,452,x+26,452,'#ffc375',2)
+     if(!n)tag(label+' ¥'+$(buy).dataset.cost,x,433,53,20,dark,paper,11)
+     tag(n?label+' '+n:'补货',x,467,53,20,n?paper:teal,n?ink:paper,12)
+   }
+   return
+ }
  slice(240,409,120,72)
  wood(246,410,108,69)
  for(let j=0;j<min(6,count);j++)food(262+15*j,442,.61,0,0,'',cm?'cake':'')
@@ -7656,6 +7945,22 @@ function bottom(active){
    if((plate||discarding||S.condiment!=='none'||S.slots.some(s=>s.confirmBurn))&&!feedback)tag(hint,146,101-extra*.4,270,20,dark,gold)
  }
 }
+// The stall clock runs faster than wall time. These notices count playable seconds.
+function closingSign(left){
+ const lastTen=left<=10
+ const elapsed=(lastTen?10:30)-left
+ if(elapsed>2.3&&!lastTen)return
+ const y=57-extra
+ const pulse=reduced()?0:Math.pow(1-left%1,4)
+ group(117,y,1+pulse*.035,0,()=>{
+   box(-97,-17,194,34,'#431611',7,ink)
+   box(-96,-18,192,32,lastTen?'#aa2613':'#803817',6,gold,2)
+   dot(-86,-2,2,2,gold);dot(86,-2,2,2,gold)
+   txt('距离收摊',-42,-2,15,paper)
+   txt(Math.ceil(left)+' 秒',45,-2,21+pulse*2,gold)
+ })
+ if(lastTen)box(0,32-extra,360*left/10,3,gold)
+}
 function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.min(.08,(now-lastFrame)/1000)
@@ -7676,13 +7981,18 @@ function frame(now){
  layer('header',180,17-extra,()=>{box(0,-extra,360,34,dark)})
  layer('wallet',31,17-extra,()=>{ic('coin',15,17-extra,19)})
  layer('wallet',31,17-extra,()=>{txt(S.cash,44,17-extra,16,gold,42)})
- layer('time',106,17-extra,()=>{txt($('clock').textContent,106,17-extra,16,paper)})
+ const left=closingSeconds(),ending=S.open&&left>0&&left<=30
+ layer('time',106,17-extra,()=>{
+   if(ending)box(75,4-extra,62,25,left<=10?red:'#7e401a',5,gold,1)
+   txt(ending?'剩'+Math.ceil(left)+'秒':$('clock').textContent,106,17-extra,ending?13:16,ending?gold:paper)
+ })
  layer('reputation',175,17-extra,()=>{txt('信誉 '+S.rep,175,17-extra,12,mint,68)})
  layer('pressure',251,17-extra,()=>{txt('压力 '+S.stress+'/'+CFG.stressMax,251,17-extra,12,paper,79)})
  layer('night',325,17-extra,()=>{txt('第'+('一二三四五六'[S.day-1]||S.day)+'晚',325,17-extra,12,gold)})
  if($('evtCloud').classList.contains('on'))layer('evtCloud',259,50-extra,()=>{tag('事件',259,50-extra,48,21,dark,gold)})
  if(S.items.relax)layer('btnUseRelax',263,100-extra,()=>{tag('茶 '+S.items.relax,263,100-extra,53,23,teal,paper)})
  response()
+ if(ending&&!S.paused&&!drawerOpen())closingSign(left)
  if(S.paused)tag('已暂停 · 点菜单继续',180,235,199,35,ink,paper,15)
 }
 requestAnimationFrame(frame)
@@ -7738,7 +8048,7 @@ document.addEventListener('keydown',e=>{
    toggleTools(false);toggleStockPanel(false);hideEventBubble()
  }
 })
-$('supplyBox').onclick=()=>placeProduct(isCakeMode()?'ricecake':'sausage')
+$('supplyBox').onclick=e=>placeProduct(isFishMode()&&e.target.id==='supplyFish'?'fishball':isCakeMode()?'ricecake':'sausage')
 function syncOptions(){
  document.body.classList.toggle('calm',S.life.calm??matchMedia('(prefers-reduced-motion: reduce)').matches)
  $('speechToggle').textContent=S.life.noTalk?'对白 · 关':'对白 · 开'
