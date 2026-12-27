@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v68 · 小摊改造与镭射抽卡</title>
+<title>烤肠摊日记 · 富士山夜摊 v69 · 小动物增益卡</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3446,9 +3446,9 @@
   transition:transform .22s ease-out;
 }
 .bc-card.bc-tracking{transition:transform .07s linear}
-.bc-crit{--edge:#c34b41;--low:#b93830;--mid:#ff7976;--hi:#ffcbc0;--tint:#ff9286;--tone:#ffe0dc;--pos:0%}
-.bc-tip{--edge:#cc8014;--low:#c3670a;--mid:#ffb731;--hi:#fff493;--tint:#ffc453;--tone:#ffebbe;--pos:50%}
-.bc-speed{--edge:#589852;--low:#3f8445;--mid:#8fce7a;--hi:#e0ffac;--tint:#7be7b6;--tone:#f6f4be;--pos:100%}
+.bc-crit{--edge:#c34b41;--low:#b93830;--mid:#ff7976;--hi:#ffcbc0;--tint:#ff9286;--tone:#ffe0dc}
+.bc-tip{--edge:#cc8014;--low:#c3670a;--mid:#ffb731;--hi:#fff493;--tint:#ffc453;--tone:#ffebbe}
+.bc-speed{--edge:#589852;--low:#3f8445;--mid:#8fce7a;--hi:#e0ffac;--tint:#7be7b6;--tone:#f6f4be}
 .bc-shell,.bc-art,.bc-print,.bc-foil,.bc-sheen,.bc-shell:before,.bc-shell:after{position:absolute;pointer-events:none;display:block}
 .bc-shell{inset:3.25%;inset-block:1.975%;border-radius:10cqw;overflow:hidden;
   box-shadow:0 0 0 .8cqw #fff8d9,0 0 0 1.4cqw #fff9d577,0 0 2cqw 1cqw var(--low);background:var(--tone)}
@@ -3458,7 +3458,7 @@
 .bc-foil{inset:0 0 23%;background:
   radial-gradient(ellipse at var(--x) var(--y),#fff3,transparent 45%),
   linear-gradient(58deg,var(--spectrum));
-  background-size:100% 100%,139% 138%;background-position:center,var(--x) var(--y);
+  background-size:100% 100%,115% 115%;background-position:center,var(--x) var(--y);
   box-shadow:inset 0 2cqw 7cqw #392d722b}
 .bc-foil:before{content:"";position:absolute;inset:0}
 .bc-foil:before{
@@ -3466,14 +3466,14 @@
   background-size:152% 156%;background-position:var(--x) var(--y);
   mix-blend-mode:screen}
 .bc-stardust{position:absolute;inset:0;width:100%;height:100%;fill:white}
-.bc-art{top:15%;width:65%;left:17.5%;aspect-ratio:1;background:url(./assets/fuji/buff-icons.png) var(--pos) center/300% 100% no-repeat;
-  filter:drop-shadow(0 1.5cqw .35cqw #fff6d9) drop-shadow(0 3.1cqw 2.2cqw #8d462b70);
-  transform:translate(var(--dx),var(--dy))}
-.bc-tip .bc-art{width:66%;left:17%}
+.bc-art{width:94%;aspect-ratio:1;left:3%;bottom:34.2%;
+  filter:drop-shadow(0 1.1cqw .35cqw #fff2ce) drop-shadow(0 2cqw 2cqw #8e49253b);
+  transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.35))}
+.bc-print:before{content:"";position:absolute;inset:3% 3% -14%;border:.6cqw dashed #cb804f70;border-radius:50% 50% 0 0 / 13% 13% 0 0}
 .bc-print{
   inset:61.5% 0 0;background:linear-gradient(155deg,#fff6dc,#fff0da 50%,var(--tone));
-  border-radius:50% 50% 0 0 / 29% 29% 0 0;box-shadow:inset 0 1cqw 1cqw #fffdf2,0 -.55cqw 1cqw #89541d33;
-  padding-top:6.9cqw;text-shadow:0 .75cqw #fff;line-height:1.25}
+  border-radius:50% 50% 0 0 / 15% 15% 0 0;box-shadow:inset 0 1cqw 1cqw #fffdf2,0 -.55cqw 1cqw #89541d33;
+  font-size:0;padding-top:6.9cqw;text-shadow:0 .75cqw #fff;line-height:1.25}
 .bc-print strong,.bc-print span{display:block;white-space:nowrap}
 .bc-print strong{font-size:13.65cqw;letter-spacing:.034em;font-weight:700}
 .bc-print span{width:93%;margin:2cqw auto 0;padding-top:2.8cqw;font-size:10.85cqw;font-weight:600;color:#85411d;line-height:1.1;
@@ -3484,7 +3484,7 @@
 .bc-sheen{background:linear-gradient(58deg,transparent 32%,#fff4 38%,#ffffffbc 44%,#fff1 49%,transparent 53%),
  radial-gradient(ellipse at var(--x) var(--y),#fff9,transparent 23%);
  background-size:320% 240%,100% 100%;background-position:var(--x) var(--y),center;
- mix-blend-mode:screen;opacity:.45;mask-image:linear-gradient(#000 0 48%,#0002 69%,#0004)}
+ mix-blend-mode:screen;opacity:.21;mask-image:linear-gradient(#000 0 48%,#0002 69%,#0004)}
 .bc-tracking .bc-sheen{opacity:.9}
 .bc-shell:after{content:"";background:linear-gradient(58deg,transparent 35%,#fff8 49%,transparent 56%) -50% 0/300% 100%;
   mix-blend-mode:screen;animation:buffSweep 7s infinite;animation-delay:var(--lag);opacity:0}
@@ -3516,10 +3516,7 @@
  --spectrum:#8254c0,#ad8bea 20%,#d0b3fc 30%,#f1c7ec 42%,#ad8bea 57%,#d0b3fc 71%,#f1c7ec 81%,#894bc8}
 .bc-pay{--edge:#b33b74;--low:#a13e6d;--mid:#e970a8;--hi:#ffd2ed;--tone:#ffdfeb;
  --spectrum:#d95288,#e970a8 19%,#f799bf 30%,#e6b6dd 45%,#e970a8 60%,#f799bf 72%,#e6b6dd 81%,#d95789}
-.bc-card .bc-alt{background:none}
-.bc-alt .draw-icon,.bc-alt svg{width:100%;height:100%}
-.bc-alt .draw-icon{mask-image:radial-gradient(closest-side,#000 72%,transparent 95%)}
-.bc-label{position:absolute;top:3%;left:6%;border-radius:8cqw;padding:1cqw 5cqw;background:#fff9e6d9;color:#6b361c;font:700 9cqw/1.2 sans-serif}
+.bc-label{position:absolute;top:3%;left:6%;border-radius:8cqw;padding:1cqw 5cqw;z-index:1;background:#fff4daef;color:#6b361c;font:700 9cqw/1.2 sans-serif}
 .bc-card.bc-third .bc-shell:before{box-shadow:inset 0 0 0 1.7cqw #ffcb45,inset 0 0 0 2.3cqw #fff6bb}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
 </style>
@@ -3732,13 +3729,6 @@
         <path d="M37 179 Q74 159 90 134 H110 Q131 161 163 179 Q134 172 116 157 L116 164 L105 152 L100 161 L93 153 L79 166 L82 157 Q65 173 37 179Z"/>
         <path d="M44 186Q80 182 112 183L157 186L94 189Z M58 194Q107 191 141 194Q110 199 58 194 M76 203L123 202L100 207Z"/>
         <path d="M58 129L61 137L69 140L61 142L58 151L55 142L47 140L55 137ZM141 120L143 127L150 129L143 131L141 138L139 131L132 129L139 127Z"/>
-      </g>
-    </symbol>
-    <symbol id="buff-receipt" viewBox="0 0 100 100">
-      <g transform="rotate(12 50 50)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 7L27 12L37 6L47 12L58 6L68 12L78 7V91L68 85L58 91L47 85L37 91L27 85L19 91Z" fill="#fff1d7" stroke="#bc495b" stroke-width="4"/>
-        <path d="M34 25L48 42L62 25M48 42V61M34 42H62M34 51H62" fill="none" stroke="#ed655a" stroke-width="6"/>
-        <path d="M29 73H67" stroke="#c87946" stroke-width="4" stroke-dasharray="3 6"/>
       </g>
     </symbol>
   </defs>
@@ -7185,15 +7175,23 @@ const buffView=(()=>{
     return `<svg class="bc-stardust" aria-hidden="true" viewBox="0 0 100 130" preserveAspectRatio="none">${dots.join('')}</svg>`;
   });
 
+  // 每张图集按 3 × 3 排列，资源位置只跟卡牌 ID 绑定。
+  const portraits=new Map();
+  [
+    ['./assets/fuji/buff-pets-0.webp', ['crit', 'crit2', 'crit3', 'crit4', 'crit5', 'crit6', 'crit7', 'tip', 'tip2']],
+    ['./assets/fuji/buff-pets-1.webp', ['tip3', 'tip4', 'season', 'tipRate', 'pay20', 'tipKing', 'vipTip', 'seasonKing', 'seasonKingPlus']],
+    ['./assets/fuji/buff-pets-2.webp', ['speed', 'queue', 'flow', 'speed2', 'grillMaster', 'queueKing', 'flowKing', 'ready', 'patience']],
+    ['./assets/fuji/buff-pets-3.webp', ['ready2', 'patience2', 'calm', 'steady', 'relief', 'calm2', 'midGuard']],
+  ].forEach(([file,group])=>group.forEach((id,n)=>{
+    portraits.set(id, 'url('+file+') '+(n%3*50)+'% '+(Math.floor(n/3)*50)+'% / 300% 300% no-repeat');
+  }));
   function card(b,i){
     const type=themes[b.tag];
-    const icon=type==='pay'?'<svg viewBox="0 0 100 100"><use href="#buff-receipt"/></svg>':
-      type==='ready'?drawIcon('basket'):type==='calm'?drawIcon('shield'):'';
     const star='<svg viewBox="0 0 48 48"><use href="#rank"/></svg>';
     return `<span class="bc-card bc-${type} ${b.tier===3?'bc-third':''}" style="--lag:${i*.28}s">
       <span class="bc-shell">
         <span class="bc-foil">${stardust[i]}</span>
-        <span class="bc-art ${icon?'bc-alt':''}">${icon}</span>
+        <span class="bc-art" aria-hidden="true" style="background:${portraits.get(b.id)}"></span>
         <span class="bc-label">${b.tag}</span>
         <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${summary[b.id]}</span>${star.repeat(b.tier)}</span>
         <i class="bc-sheen"></i>
@@ -8068,7 +8066,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v68';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v69';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
