@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v66 · 四味炭烤</title>
+<title>烤肠摊日记 · 富士山夜摊 v68 · 小摊改造与镭射抽卡</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3307,13 +3307,221 @@
 #gearSummary{text-align:center;color:#964523;font-size:13px;margin-bottom:6px}
 #shopCards .shop-card .b-desc{white-space:normal;line-height:1.4;overflow:visible;display:block}
 #shopCards select{font:inherit;background:#fff5d8;border:1px solid #b78046;border-radius:8px;padding:4px}
-#stall #ringBell{position:absolute!important;left:108%;bottom:4px;z-index:12;width:72px;min-height:36px;font-size:12px;background:#ffeabd;color:#854621;border-radius:14px}
+/* 改造屋的标题与营业入口固定，货架单独滚动。 */
+#fuji #maskShop{padding:8px}
+#fuji #maskShop .modal{display:flex;flex-direction:column;max-height:96vh;max-height:96dvh;padding:14px 12px!important}
+#maskShop #shopCards{min-height:0;overflow-y:auto;padding:4px 5px 12px;overscroll-behavior:contain;scrollbar-width:thin}
+#maskShop #shopCards .shop-card{flex:none;padding:9px!important}
+#maskShop #btnShopSkip{flex:none;align-self:center;margin:6px 0 3px}
+#stall #ringBell{position:absolute!important;left:108%;bottom:7%;z-index:12;width:110%;height:82%;min-height:0!important;padding:0!important;
+  font-size:clamp(10px,3.2 * var(--u),16px);font-weight:bold;line-height:1.24;
+  background:linear-gradient(#ffed9f,#ffbe4c)!important;color:#783510!important;border:2px solid #fff2cc!important;
+  box-shadow:0 3px #a75419!important;text-shadow:none!important;border-radius:14px}
+#stall.has-bell #msg{left:43%!important;width:39%!important}
 #gearSwitch{display:flex;justify-content:center;gap:6px}
-#stall #gearSwitch button{background:white;color:#345776;padding:4px 9px;border-radius:10px;font-size:12px}
-#stall .cust.canSend{box-shadow:inset 0 0 0 3px #65c5ee;border-radius:15px}
-#stall .cust.firstWait{outline:2px solid #ff8b46;outline-offset:-3px;border-radius:15px}
+#stall #gearSwitch button{background:#effaff!important;color:#345776!important;text-shadow:none!important;padding:4px 7px!important;
+  border:1px solid #7db7df!important;border-radius:10px;box-shadow:0 2px #80ace2!important;font-size:12px;min-height:32px}
+#stall #gearSwitch button[aria-pressed=true]{background:#cbf7e1!important;color:#135b47!important}
+#stall #queue .cust.canSend,#stall #queue .cust.firstWait{border-radius:15px!important}
+#stall #queue .cust.canSend{box-shadow:inset 0 0 0 3px #67defe,inset 0 0 12px #9de6ff!important}
+#stall #queue .cust.firstWait{outline:3px solid #ff8b28!important;outline-offset:-3px}
+#stall #queue .cust.canSend.firstWait{box-shadow:inset 0 0 0 5px #67defe!important}
 #stall .slot.machine:before{content:'⚙ 自动';position:absolute;top:0;left:50%;transform:translateX(-50%);border-radius:8px;background:#ecf8ff;color:#245175;white-space:nowrap;font:bold 11px/1.7 sans-serif;padding:0 4px;z-index:7;pointer-events:none}
 
+</style>
+<style>
+/* Both storyboards share a 9:16 canvas. Keep hit areas in scene coordinates. */
+#fuji #maskLevel,#fuji #maskBuff{
+  padding:0!important;background:radial-gradient(#95432b,#361c24 70%,#20141a)!important;
+  align-items:center;justify-content:center;overflow:hidden;
+}
+.winter-scene{
+  position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);
+  aspect-ratio:9/16;container-type:inline-size;color:#713116;
+  box-shadow:0 0 50px #180604aa;text-align:center;font-weight:900;
+}
+.cover-scene{background:url(./assets/fuji/diary-cover.webp) center/100% 100%}
+.book-scene{background:url(./assets/fuji/diary-page.webp) center/100% 100%}
+#fuji #maskLevel .winter-scene button{
+  position:absolute;cursor:pointer;background:transparent!important;box-shadow:none!important;
+  border:none!important;border-radius:3cqw!important;margin:0!important;padding:0!important;
+  min-height:0!important;touch-action:manipulation;
+}
+#maskLevel button:focus-visible{outline:3px solid #ffae25}
+#maskLevel .winter-scene button:active{backdrop-filter:brightness(1.15)}
+#mainCoin,#buffSub{
+  position:absolute;display:grid;place-items:center;border-radius:4cqw;background:#ffebce;
+  left:14%;top:1.9%;width:14%;height:3.9%;font:900 5cqw/1 Arial;color:#873918;
+}
+#coverSettings{right:2%;top:0;width:15%;height:8%}
+#coverOptions{position:absolute;right:4%;top:8%;background:#fff0d3;padding:3cqw;border-radius:3cqw;
+  box-shadow:0 1cqw 3cqw #43170088;font-size:3.6cqw;z-index:1}
+#fuji #maskLevel #coverSound{position:static;width:100%;font:inherit;color:#a73617;margin-bottom:2cqw!important}
+#btnMainHome{left:2%;bottom:3%;width:26%;height:15%}
+#openDiary{left:28%;bottom:0;width:55%;height:21%}
+#openDiary::after{content:"出摊日记 ›";position:absolute;left:30%;bottom:12%;transform:rotate(-4deg);
+  font:bold 4cqw/1.4 sans-serif;background:#ffe0a0;color:#782707;padding:0 2cqw;border-radius:4cqw;box-shadow:0 .5cqw #973217}
+#closeDiary{top:10%;left:8%;width:14%;height:8%}
+#confirmDiary{left:18%;top:83.5%;width:63%;height:11%}
+#levelCards{
+  position:absolute;inset:20.5% 6% 23% 10%;display:grid;grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr);gap:5% 6%;padding:4% 3%;
+  background-color:#fff0da;background-image:linear-gradient(#efc69650 1px,transparent 1px),linear-gradient(90deg,#efc69650 1px,transparent 1px);
+  background-size:4cqw 4cqw;
+}
+#fuji #maskLevel #levelCards .diary-photo{
+  position:relative;width:100%;height:100%;transform:rotate(-2deg);font:900 5cqw/1.5 sans-serif;
+  color:#743016!important;text-shadow:none!important;background:#fff8ed!important;
+  box-shadow:0 .7cqw 1cqw #a3603655,0 0 0 1px #ebbb87!important;
+}
+#levelCards i{display:block;margin:0 auto 1%;width:92%;height:77%;background:center/cover;border-radius:1cqw}
+.diary-photo:nth-child(1) i{background-image:url(./assets/fuji/diary-bird.webp)!important}
+.diary-photo:nth-child(2) i{background-image:url(./assets/fuji/diary-bear.webp)!important}
+.diary-photo:nth-child(3) i{background-image:url(./assets/fuji/diary-frog.webp)!important}
+.diary-photo:nth-child(4) i{background-image:url(./assets/fuji/diary-rabbit.webp)!important}
+#fuji #maskLevel #levelCards .diary-photo:is(:nth-child(2),:nth-child(3)){transform:rotate(2deg);--tape:#ebad38}
+.diary-photo::before{content:"";position:absolute;left:31%;top:-4%;width:38%;height:11%;transform:rotate(-5deg);
+ background:radial-gradient(#fff9 20%,transparent 23%) 0 0/2cqw 2cqw,var(--tape,#f98770)}
+.diary-photo span{position:absolute;left:-1%;top:2%;transform:rotate(-9deg);background:#ffe8a7;border-radius:2cqw;padding:0 1.5cqw;box-shadow:0 2px 4px #843f2077}
+.diary-photo[aria-pressed=true]{outline:.67cqw dashed #e14c2d;outline-offset:1cqw}
+.diary-photo[aria-pressed=true]::after{content:"✓";position:absolute;right:1%;top:-2%;color:white;background:#e94421;border:2px solid #fff4d9;border-radius:50%;width:7cqw}
+#fuji #maskLevel #levelSub{display:grid!important;place-items:center;position:absolute;inset:76.5% 14% 16.5% 17%;background:#fff0daed;border-radius:4cqw;font:700 3.3cqw/1.4 sans-serif;color:#844322}
+/* Draw scene */
+.draw-scene{background:url(./assets/fuji/diary-sky.webp) top/100% auto no-repeat,url(./assets/fuji/wood.webp) center/cover}
+.draw-scene::before{content:"";position:absolute;inset:33% 1.7% 1.5%;background:#ffeed7;border-radius:0 0 9cqw 9cqw;
+ box-shadow:inset 0 -1cqw 2cqw #ce8a4777,0 .6cqw #b47440}
+.draw-scene::after{content:"";position:absolute;inset:0 0 63%;background:url(./assets/fuji/diary-sky.webp) top/100% auto no-repeat;pointer-events:none}
+#buffSub{z-index:1;left:77.8%;width:13.6%;height:3.1%;top:32.45%;font-size:3.6cqw}
+#fuji #maskBuff #packStage{position:absolute;inset:37.4% 4% auto;width:92%;height:40%;overflow:visible}
+#fuji #synergyBar{position:absolute;inset:84% 7% auto;display:flex;flex-wrap:nowrap;gap:0;border-block:1px solid #dda660;margin:0;padding:1.4cqw 0}
+#fuji #packStage.empty+#synergyBar{top:76%}
+#fuji #synergyBar .syn-chip{display:grid;justify-items:center;gap:0;flex:1;padding:0;border:0;border-radius:0;background:none!important;color:#793b18!important;border:none!important;font:800 3.3cqw/1.25 sans-serif;box-shadow:none}
+#fuji #synergyBar .syn-chip.on{color:#b63210!important;background:#ffda80!important;border-radius:2cqw}
+#fuji #synergyBar .syn-chip+.syn-chip{border-left:1px solid #e8bb87!important}
+#synergyBar .syn-chip .ic{width:7cqw!important;height:7cqw!important}
+#fuji #maskBuff #btnRepack{position:absolute;inset:88.5% 18% auto;width:64%;height:7%;min-height:0;margin:0;padding:0;
+ background:linear-gradient(#ffea91,#ffb128)!important;color:#773414!important;font:bold 4.7cqw sans-serif;
+ border:3px double #fff7d3!important;border-radius:8cqw!important;box-shadow:0 .8cqw #ba661d,0 1cqw 2cqw #a14e2955!important}
+#btnRepack:disabled{filter:grayscale(.65)}
+#buffSub #buffCoin{font:inherit;color:inherit;white-space:nowrap}
+#mainCoin,#buffSub{min-width:max-content;padding-inline:.6cqw}
+#buffSub{left:auto;right:8.6%}
+.draw-icon{
+  display:block;width:7.7cqw;aspect-ratio:1;
+  background:url(./assets/fuji/diary-icons.webp) no-repeat 0 0/500% 100%;
+  mask-image:radial-gradient(closest-side,#000 80%,transparent 105%);
+}
+#fuji #synergyBar .syn-chip{box-shadow:none!important}
+#buffSub{background:linear-gradient(#fff7e7,#ffe5c4);top:32.35%;height:3.45%;right:8.25%;width:14%;border-radius:0 5cqw 5cqw 0}
+#levelDiary #levelCards{border-radius:2cqw}
+#fuji #maskLevel .winter-scene button:focus-visible{outline:3px solid #ef6e11}
+/* 镭射增益卡，尺寸以每张牌的自身宽度为基准。 */
+#fuji #maskBuff :is(#cardPack,.bc-slot,#buffInfo){
+  padding:0!important;margin:0;min-height:0;background:transparent!important;border:0!important;
+  box-shadow:none!important;color:inherit;font:inherit;text-align:center;cursor:pointer}
+#maskBuff [hidden]{display:none!important}
+#buffCards{position:absolute;top:9%;width:100%;display:flex;gap:2.2%;justify-content:center;perspective:150cqw}
+#packStage.packed #buffCards{visibility:hidden}
+#drawHint{position:absolute;top:100%;width:100%;font-size:4cqw;pointer-events:none}
+#packStage.empty #drawHint{top:83%;left:5%;width:44%}
+#fuji #maskBuff #buffInfo{position:absolute;top:80%;height:14%;right:5%;width:43%;color:#97411a!important;text-shadow:none!important;font-size:3.8cqw;text-decoration:underline;text-underline-offset:.2em}
+#buffDetails{position:fixed;margin:auto;width:min(90vw,410px);max-height:85dvh;padding:18px;border:2px solid #e9a851;
+  background:#fff1d9;border-radius:22px;color:#703417;text-align:center;line-height:1.45;font-size:16px}
+#buffDetails::backdrop,#cardReveal{background:#27122bd1;backdrop-filter:blur(8px)}
+#buffEffects section{text-align:left;padding:8px 4px 12px;border-bottom:1px solid #edc491}
+#buffEffects strong{display:block;color:#893610;margin-bottom:4px}
+#buffEffects small{display:block;margin-top:4px;color:#895033}
+#buffDetails button{margin-top:14px;padding:8px 25px;border:1px solid #d58e30!important;border-radius:40px;background:#ffd065!important;color:#743511!important;box-shadow:0 3px #ad601d!important;text-shadow:none!important}
+#cardReveal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;color:#fff5d6;text-align:center}
+#revealCard{width:min(60vw,40vh,410px);container-type:inline-size}
+#revealTip{position:absolute;top:85%;width:min(92vw,490px);margin:0;font-size:clamp(14px,2.4vh,21px);font-weight:600}
+#revealCard .bc-card,#revealCard .bc-shell:after{animation:none;transition:none}
+.bc-slot{flex:0 0 31.8%;min-width:0;position:relative;transform-style:preserve-3d;container-type:inline-size;border-radius:14% / 8.5%;touch-action:manipulation}
+.bc-card{
+  --x:38%;--y:16%;--dx:0px;--dy:0px;
+  display:block;position:relative;aspect-ratio: .607;width:100%;isolation:isolate;border-radius:13cqw;
+  color:#733319;transform:perspective(300cqw) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  background:linear-gradient(145deg,var(--mid),#fffadd 15%,var(--hi) 18%,var(--mid) 30%,var(--low) 48%,var(--hi) 71%,#fffde6 75%,var(--mid) 82%,var(--low));
+  box-shadow:inset 0 0 0 .86cqw var(--edge),inset 0 1.4cqw 1.5cqw #fff,inset 0 -2cqw 1.4cqw var(--low),0 1.65cqw var(--low),0 2.6cqw 1cqw #a56a3633,0 6cqw 7cqw -3cqw #9e4d2b66;
+  transition:transform .22s ease-out;
+}
+.bc-card.bc-tracking{transition:transform .07s linear}
+.bc-crit{--edge:#c34b41;--low:#b93830;--mid:#ff7976;--hi:#ffcbc0;--tint:#ff9286;--tone:#ffe0dc;--pos:0%}
+.bc-tip{--edge:#cc8014;--low:#c3670a;--mid:#ffb731;--hi:#fff493;--tint:#ffc453;--tone:#ffebbe;--pos:50%}
+.bc-speed{--edge:#589852;--low:#3f8445;--mid:#8fce7a;--hi:#e0ffac;--tint:#7be7b6;--tone:#f6f4be;--pos:100%}
+.bc-shell,.bc-art,.bc-print,.bc-foil,.bc-sheen,.bc-shell:before,.bc-shell:after{position:absolute;pointer-events:none;display:block}
+.bc-shell{inset:3.25%;inset-block:1.975%;border-radius:10cqw;overflow:hidden;
+  box-shadow:0 0 0 .8cqw #fff8d9,0 0 0 1.4cqw #fff9d577,0 0 2cqw 1cqw var(--low);background:var(--tone)}
+.bc-crit{--spectrum:#df5266,#ff7974 17%,#ffac65 29%,#ffcb94 35%,#ffcbd0 46%,#ed758e 55%,#ffad82 68%,#ffbd72 74%,#ff7777 87%,#db5464}
+.bc-tip{--spectrum:#ee942d,#ffba41 18%,#ffdf80 30%,#ffac66 39%,#ffafbc 48%,#ffc5c8 53%,#ffcd55 65%,#ffec99 74%,#ffac49 88%,#ef9535}
+.bc-speed{--spectrum:#55b88c,#92dca0 17%,#f4ed89 29%,#caec9e 36%,#86daba 44%,#98dbf5 53%,#ade8dc 61%,#a7e69a 69%,#f4ed96 78%,#83d898 89%,#54b989}
+.bc-foil{inset:0 0 23%;background:
+  radial-gradient(ellipse at var(--x) var(--y),#fff3,transparent 45%),
+  linear-gradient(58deg,var(--spectrum));
+  background-size:100% 100%,139% 138%;background-position:center,var(--x) var(--y);
+  box-shadow:inset 0 2cqw 7cqw #392d722b}
+.bc-foil:before{content:"";position:absolute;inset:0}
+.bc-foil:before{
+  background:linear-gradient(58deg,transparent 17%,#ffffff42 24%,transparent 30% 69%,#ffffee70 76%,transparent 84%);
+  background-size:152% 156%;background-position:var(--x) var(--y);
+  mix-blend-mode:screen}
+.bc-stardust{position:absolute;inset:0;width:100%;height:100%;fill:white}
+.bc-art{top:15%;width:65%;left:17.5%;aspect-ratio:1;background:url(./assets/fuji/buff-icons.png) var(--pos) center/300% 100% no-repeat;
+  filter:drop-shadow(0 1.5cqw .35cqw #fff6d9) drop-shadow(0 3.1cqw 2.2cqw #8d462b70);
+  transform:translate(var(--dx),var(--dy))}
+.bc-tip .bc-art{width:66%;left:17%}
+.bc-print{
+  inset:61.5% 0 0;background:linear-gradient(155deg,#fff6dc,#fff0da 50%,var(--tone));
+  border-radius:50% 50% 0 0 / 29% 29% 0 0;box-shadow:inset 0 1cqw 1cqw #fffdf2,0 -.55cqw 1cqw #89541d33;
+  padding-top:6.9cqw;text-shadow:0 .75cqw #fff;line-height:1.25}
+.bc-print strong,.bc-print span{display:block;white-space:nowrap}
+.bc-print strong{font-size:13.65cqw;letter-spacing:.034em;font-weight:700}
+.bc-print span{width:93%;margin:2cqw auto 0;padding-top:2.8cqw;font-size:10.85cqw;font-weight:600;color:#85411d;line-height:1.1;
+  background:linear-gradient(90deg,transparent,#eeb067 15% 85%,transparent) top center/100% .8cqw no-repeat}
+.bc-print svg{display:inline-block;width:11.5cqw;margin:2.9cqw auto 0;filter:drop-shadow(0 1cqw .7cqw #b5622e40)}
+.bc-sheen,.bc-shell:after,.bc-shell:before{inset:0}
+.bc-shell:before{content:"";z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 .65cqw var(--mid),inset 0 0 4cqw #a1502655}
+.bc-sheen{background:linear-gradient(58deg,transparent 32%,#fff4 38%,#ffffffbc 44%,#fff1 49%,transparent 53%),
+ radial-gradient(ellipse at var(--x) var(--y),#fff9,transparent 23%);
+ background-size:320% 240%,100% 100%;background-position:var(--x) var(--y),center;
+ mix-blend-mode:screen;opacity:.45;mask-image:linear-gradient(#000 0 48%,#0002 69%,#0004)}
+.bc-tracking .bc-sheen{opacity:.9}
+.bc-shell:after{content:"";background:linear-gradient(58deg,transparent 35%,#fff8 49%,transparent 56%) -50% 0/300% 100%;
+  mix-blend-mode:screen;animation:buffSweep 7s infinite;animation-delay:var(--lag);opacity:0}
+@keyframes buffSweep{0%{opacity:0;background-position:110% 0}8%{opacity:.75}24%,100%{opacity:0;background-position:-10% 0}}
+.bc-slot{aspect-ratio:.607}
+#buffCards .bc-slot:disabled{opacity:1;filter:none;cursor:default}
+.bc-print strong.bc-long{font-size:12cqw;line-height:1.42}
+#fuji #maskBuff #btnRepack:disabled{opacity:.9;color:#744f36!important;background:#efdbb8!important}
+.bc-back{display:block;position:absolute;inset:0;border-radius:13cqw;
+  background:radial-gradient(ellipse at 50% 56%,#a65380,transparent 50%),
+    linear-gradient(55deg,#152957 2%,#515297 28%,#3e5d9b 39%,#28396f 50%,#735693 66%,#27396d 86%);
+  box-shadow:inset 0 0 0 .9cqw #91521c,inset 0 0 0 2.2cqw #ffdc90,0 1.45cqw #a36935,0 5cqw 6cqw -2cqw #a4684790;
+  overflow:hidden}
+.bc-back svg{width:100%;height:100%;display:block}
+.bc-back:after{content:"";position:absolute;inset:0;background:linear-gradient(60deg,transparent 50%,#ffe7f02e 60%,transparent 73%)}
+.bc-slot:not(.bc-down) .bc-back,.bc-slot.bc-down .bc-card{visibility:hidden}
+#cardPack{position:absolute;width:62%;aspect-ratio:388/455;left:21.4%;top:55%;translate:0 -50%;transition:none!important;touch-action:none!important;cursor:grab;overflow:visible;filter:drop-shadow(0 1.8cqw 1.5cqw #7e2b194d)}
+#packStage.packed #cardPack:active{transform:none!important}
+#cardPack::before{content:"";position:absolute;inset:-7% 0 0}
+#cardPack span{pointer-events:none}
+#cardPack canvas{position:absolute;top:-45.49%;left:-11.86%;width:154.64%;height:148.36%;pointer-events:none}
+#cardPack span{position:absolute;left:4%;top:7%;background:#fff7c4;color:#bc3118;border-radius:99px;font:bold max(17px,3cqw)/1.3 Arial;width:1.3em;box-shadow:0 2px 4px #8a35177a;animation:buffPull 1.25s infinite alternate}
+@keyframes buffPull{to{translate:55% 0}}
+.bc-confetti{position:fixed;pointer-events:none;inset:0;width:100%;height:100%;z-index:10000}
+
+.bc-ready{--edge:#3a72b5;--low:#4269a7;--mid:#80b6f6;--hi:#d5f6ff;--tone:#dcedff;
+ --spectrum:#478edf,#80b6f6 17%,#abdfff 30%,#c1caff 48%,#80b6f6 64%,#abdfff 78%,#5e96df}
+.bc-calm{--edge:#7749b4;--low:#754aa3;--mid:#ad8bea;--hi:#f4d6ff;--tone:#efe0ff;
+ --spectrum:#8254c0,#ad8bea 20%,#d0b3fc 30%,#f1c7ec 42%,#ad8bea 57%,#d0b3fc 71%,#f1c7ec 81%,#894bc8}
+.bc-pay{--edge:#b33b74;--low:#a13e6d;--mid:#e970a8;--hi:#ffd2ed;--tone:#ffdfeb;
+ --spectrum:#d95288,#e970a8 19%,#f799bf 30%,#e6b6dd 45%,#e970a8 60%,#f799bf 72%,#e6b6dd 81%,#d95789}
+.bc-card .bc-alt{background:none}
+.bc-alt .draw-icon,.bc-alt svg{width:100%;height:100%}
+.bc-alt .draw-icon{mask-image:radial-gradient(closest-side,#000 72%,transparent 95%)}
+.bc-label{position:absolute;top:3%;left:6%;border-radius:8cqw;padding:1cqw 5cqw;background:#fff9e6d9;color:#6b361c;font:700 9cqw/1.2 sans-serif}
+.bc-card.bc-third .bc-shell:before{box-shadow:inset 0 0 0 1.7cqw #ffcb45,inset 0 0 0 2.3cqw #fff6bb}
+@media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
 </style>
 </head>
 <body id="fuji">
@@ -3473,25 +3681,19 @@
 </div>
 
 <div class="mask main-mask" id="maskLevel">
-  <div class="main-book-wrap">
-  <div class="modal main-book">
-    <div class="main-coin"><img class="ic ic-sm" src="./assets/ico-coin.webp" alt=""></div>
-    <h2 class="main-title">烤肠摊日记</h2>
-    <p class="main-sub">富士山夜摊　·　选择难度出摊</p>
-    <div class="main-meta">
-      <div class="main-chip"><img class="ic ic-sm" src="./assets/ico-coin.webp" alt=""> 金币 <b id="mainCoin">0</b></div>
-      <div class="main-chip"><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 小窝布置 <b id="mainDecorCount">3/40</b></div>
-    </div>
-    <div class="main-frame">
-      <div class="main-frame-label">我的小窝</div>
-      <div class="main-decor" id="mainDecor"></div>
-    </div>
-    <p class="build-sub" id="levelSub">进阶难度开局 100 元 · 通关基础难度后解锁金币商店</p>
-    <div class="main-hint">通关基础难度后，可用金币布置小窝</div>
-    <div class="build-grid" id="levelCards"></div>
-    <button class="ghost" id="btnMainHome"><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 我的小窝  ·  成就与布置</button>
-  </div>
-  </div>
+  <section class="winter-scene cover-scene" id="diaryCover" aria-label="烤肠摊日记">
+    <b id="mainCoin"></b>
+    <button id="coverSettings" aria-label="设置" aria-expanded="false"></button>
+    <div id="coverOptions" hidden><button id="coverSound"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
+    <button id="btnMainHome" aria-label="我的小窝"></button>
+    <button id="openDiary" aria-label="打开出摊日记"></button>
+  </section>
+  <section class="winter-scene book-scene" id="levelDiary" aria-label="出摊日记" hidden>
+    <button id="closeDiary" aria-label="返回封面"></button>
+    <div id="levelCards"></div>
+    <div id="levelSub" aria-live="polite"></div>
+    <button id="confirmDiary" aria-label="开始出摊"></button>
+  </section>
 </div>
 
 <div class="mask" id="maskBuild">
@@ -3502,28 +3704,65 @@
   </div>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="honey" x2="0" y2="1">
+      <stop stop-color="#fff996"/><stop offset=".5" stop-color="#ffcc33"/><stop offset="1" stop-color="#ff8c0f"/>
+    </linearGradient>
+    <symbol viewBox="0 0 48 48" id="rank">
+      <path d="M20 7Q24 -1 28 7L32 15L41 16Q50 17 43 24L37 30L38 39Q39 47 32 43L24 39L16 43Q9 47 10 39L11 30L5 24Q-2 17 7 16L16 15Z" fill="url(#honey)" stroke="#cf630b" stroke-width="2.3"/>
+      <path d="M8 20L19 18L24 7L29 18L39 20" fill="none" stroke="#fff9be" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <ellipse cx="18" cy="24" rx="4" ry="2.4" transform="rotate(-35 18 24)" fill="white"/>
+    </symbol>
+    <linearGradient id="gilt" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffba55"/><stop offset=".25" stop-color="#fff9c6"/>
+      <stop offset=".57" stop-color="#ffc56e"/><stop offset=".79" stop-color="#fff6ce"/><stop offset="1" stop-color="#ed984c"/>
+    </linearGradient>
+    <symbol id="back-design" viewBox="0 0 200 330">
+      <g fill="none" stroke="url(#gilt)" stroke-width="2">
+        <rect x="9" y="9" width="182" height="312" rx="20"/>
+        <path d="M36 15H164Q164 36 185 36V294Q164 294 164 315H36Q36 294 15 294V36Q36 36 36 15Z"/>
+        <circle cx="100" cy="165" r="71"/><circle cx="100" cy="165" r="65" stroke-width="1"/>
+        <path d="M39 239Q100 278 161 239M39 91Q100 52 161 91"/>
+      </g>
+      <g fill="url(#gilt)">
+        <path d="M100 25L105 42L121 47L105 51L100 69L95 51L79 47L95 42Z M100 305L105 288L121 283L105 279L100 261L95 279L79 283L95 288Z"/>
+        <circle cx="63" cy="47" r="3"/><circle cx="137" cy="47" r="3"/><circle cx="63" cy="283" r="3"/><circle cx="137" cy="283" r="3"/>
+        <circle cx="100" cy="137" r="23" fill="#ff8f72"/>
+        <path d="M37 179 Q74 159 90 134 H110 Q131 161 163 179 Q134 172 116 157 L116 164 L105 152 L100 161 L93 153 L79 166 L82 157 Q65 173 37 179Z"/>
+        <path d="M44 186Q80 182 112 183L157 186L94 189Z M58 194Q107 191 141 194Q110 199 58 194 M76 203L123 202L100 207Z"/>
+        <path d="M58 129L61 137L69 140L61 142L58 151L55 142L47 140L55 137ZM141 120L143 127L150 129L143 131L141 138L139 131L132 129L139 127Z"/>
+      </g>
+    </symbol>
+    <symbol id="buff-receipt" viewBox="0 0 100 100">
+      <g transform="rotate(12 50 50)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7L27 12L37 6L47 12L58 6L68 12L78 7V91L68 85L58 91L47 85L37 91L27 85L19 91Z" fill="#fff1d7" stroke="#bc495b" stroke-width="4"/>
+        <path d="M34 25L48 42L62 25M48 42V61M34 42H62M34 51H62" fill="none" stroke="#ed655a" stroke-width="6"/>
+        <path d="M29 73H67" stroke="#c87946" stroke-width="4" stroke-dasharray="3 6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 <div class="mask" id="maskBuff">
-  <div class="modal">
-    <h2>撕卡包</h2>
-    <p class="build-sub" id="buffSub">金币 <b id="buffCoin">0</b> 元</p>
-    <div class="pack-stage" id="packStage">
-      <div class="card-pack" id="cardPack" role="button" aria-label="撕开卡包">
-        <div class="pack-tear" id="packTear"></div>
-        <div class="pack-body"><div class="pack-seal"><i></i></div>
-          <b>增益卡包</b><span>点一下，撕开看看</span></div>
-      </div>
-      <div class="ribbon-layer" id="ribbonLayer"></div>
-      <div class="poker-row" id="buffCards"></div>
+  <section class="winter-scene draw-scene" aria-label="抽卡">
+    <div id="buffSub"><b id="buffCoin"></b></div>
+    <div id="packStage">
+      <div id="buffCards"></div>
+      <button id="cardPack" aria-label="沿封口向右撕开，或轻点卡包"><canvas width="1200" height="1350"></canvas><span>»</span></button>
+      <div id="drawHint" aria-live="polite"></div>
+      <button id="buffInfo">查看完整效果</button>
     </div>
     <div class="synergy-bar" id="synergyBar"></div>
-    <button id="btnRepack" style="visibility:hidden">重新买一包 · ¥50</button>
+    <button id="btnRepack" style="visibility:hidden">换一包 · ¥50</button>
+  </section>
+  <dialog id="buffDetails" aria-label="本包效果">
+    <div id="buffEffects"></div>
+    <form method="dialog"><button>返回选卡</button></form>
+  </dialog>
+  <div id="cardReveal" hidden>
+    <div id="revealCard"></div>
+    <p id="revealTip"></p>
   </div>
-</div>
-
-<div class="card-reveal" id="cardReveal" aria-hidden="true">
-  <div class="reveal-glow"></div>
-  <div class="reveal-card poker-card" id="revealCard"></div>
-  <p class="reveal-tip" id="revealTip">点击任意处继续</p>
 </div>
 
 <div class="mask" id="maskGacha">
@@ -3979,7 +4218,7 @@ function earlySpice(){ return (S.level||1)===3; }   // 仅新 3 关：第 1 天�
 function coreInvTotal(){
   if(isCakeMode()) return S.cakeInv + S.zucchiniInv;
   if(hasZucchini()) return S.inv + S.zucchiniInv;
-  return S.inv;
+  return S.inv+(isFishMode()?S.fishInv:0);
 }
 /* v36 音游式卡点：第 i 拍在 lead + i*seg；判定外圈提前 cakeApproach 秒出现并向目标金圈收拢，
    合圈瞬间即判定点。命中窗 [T-cakeHit, T+cakeHit]，早按只提示不惩罚（符合常规操作习惯），
@@ -4002,8 +4241,8 @@ function freeHand(kind){
     : kind==='sausage' ? 'rare_free_sausage' : null;
   return (!!kind && S.gear.rotor===kind) || (!!id && owns(id));
 }
-function autoStockGrill(){ return !S.gear.foodOff&&owns('cold2')||S.shopOwned.includes('rare_auto_grill'); }
-function autoStockSpice(){ return !S.gear.spiceOff&&owns('spice2')||S.shopOwned.includes('rare_auto_spice'); }
+function autoStockGrill(){ return !S.gear.foodOff&&(owns('cold2')||owns('rare_auto_grill')); }
+function autoStockSpice(){ return !S.gear.spiceOff&&(owns('spice2')||owns('rare_auto_spice')); }
 function rubTarget(k){ return k==='zucchini'?(owns('turn2')?1:owns('turn1')?2:3):k==='ricecake'?(owns('turn2')?3:owns('turn1')?4:6):0; }
 function rubName(k){ return k==='zucchini'?'西葫芦':'年糕'; }
 function rubTotalTime(s,st=getStats()){ return rubWindow(s,st)[1]; }
@@ -4074,33 +4313,34 @@ const BUFFS = [
   // 暴击线：纯率 / 纯倍率 / 率+倍率重合；抽到基础暴击卡才解锁更好的
   { id:'crit',   icon:'target', tag:'暴击', tier:1, name:'暴击强化', desc:'暴击率 +10%，倍率 +0.2', mods:{ critRateBonus:0.10,critMultBonus:0.2 } },
   { id:'crit2',  icon:'boom', tag:'暴击', tier:1, name:'重击火候', desc:'暴击倍率 +0.3', mods:{ critMultBonus:0.3 } },
-  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', desc:'+15%', reqAny:['crit','crit4'], mods:{ critRateBonus:0.15 } },
+  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', desc:'暴击率 +15%', reqAny:['crit','crit4'], mods:{ critRateBonus:0.15 } },
   { id:'crit4',  icon:'boom', tag:'暴击', tier:2, name:'一击入魂', desc:'暴击率 +5%、倍率 +0.25', reqAny:['crit','crit2'], mods:{ critRateBonus:0.05, critMultBonus:0.25 } },
   { id:'crit5',  icon:'target', tag:'暴击', tier:2, name:'暴击连锁', desc:'暴击率 +10%、倍率 +0.5', reqAny:['crit3','crit4'], mods:{ critRateBonus:0.10, critMultBonus:0.5 } },
   { id:'crit6',  icon:'star', tag:'暴击', tier:3, name:'一击暴富', desc:'暴击倍率 +1.0', reqAny:['crit4','crit5'], foil:true, mods:{ critMultBonus:1.0 } },
   { id:'crit7',  icon:'crown', tag:'暴击', tier:3, name:'双暴共鸣', desc:'暴击率 +20%、倍率 +0.4', req:['crit5'], foil:true, mods:{ critRateBonus:0.20, critMultBonus:0.4 } },
-  // 小费 / 消费线：好评小费 +15% 是「消费 ×20%」的前置，两者不会同时进池
+  // 小费 / 消费线：好评小费 +15% 是「消费提升」的前置，两者不会同时进池
   { id:'tip',    icon:'coin', tag:'小费', tier:1, name:'慷慨客人', desc:'每单 +1 元', mods:{ priceBonus:1 } },
   { id:'tip2',   icon:'coin', tag:'小费', tier:1, name:'好评小费', desc:'每笔好评额外 +2 元', mods:{ tipBonus:2 } },
   { id:'tip3',   icon:'envelope', tag:'小费', tier:2, name:'熟客打赏', desc:'每笔好评额外 +2 元', reqAny:['tip2','tipRate'], mods:{ tipBonus:2 } },
   { id:'tip4',   icon:'run', tag:'小费', tier:2, name:'快手加赏', desc:'快速好评 +5，搭配提速再 +2', reqAny:['tip2','speed','flow','queue'], mods:{ quickService:1, quickTipBonus:5 } },
   { id:'season', icon:'salt', tag:'小费', tier:1, name:'调料溢价', desc:'每多 1 份调料，售价 +25%', mods:{ seasonPriceRate:CFG.seasonPriceRate } },
   { id:'tipRate',icon:'coin', tag:'小费', tier:2, name:'好评加赏', desc:'好评小费 +1 后提升 15%', reqAny:['tip','tip2','tip3'], mods:{ tipBonus:1,tipMul:1.15 } },
-  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'消费 ×20%', desc:'每单成交金额 ×1.2', req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
-  { id:'tipKing',icon:'crown', tag:'消费', tier:3, name:'丰厚打赏', desc:'好评小费 ×1.7', req:['pay20'], foil:true, mods:{ tipMul:1.7 } },
+  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'消费提升', desc:'整单成交额 +20%', req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
+  { id:'tipKing',icon:'crown', tag:'消费', tier:3, name:'丰厚打赏', desc:'好评基础小费 ×1.7', req:['pay20'], foil:true, mods:{ tipMul:1.7 } },
   { id:'vipTip', icon:'envelope', tag:'小费', tier:2, name:'贵客打赏', desc:'每笔好评额外 +3 元', reqAny:['tipRate','tip3'], mods:{ tipBonus:3 } },
-  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', desc:'每份调料售价 +30%', req:['season'], foil:true, mods:{ seasonPriceRate:0.30 } },
+  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', desc:'每份调料售价 +20%', req:['season'], foil:true, mods:{ seasonPriceRate:0.20 } },
+  { id:'seasonKingPlus',icon:'salt', tag:'消费', tier:3, name:'调料大师+', desc:'每份调料售价再 +40%', req:['seasonKing'], foil:true, mods:{ seasonPriceRate:0.40 } },
   // 提速线
-  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤速 +15%，变焦余量不变', mods:{ grillTimeMul:0.85 } },
-  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'+2 位，搭配客流络绎，4 人排队好评 +2', mods:{ maxCustBonus:2 } },
-  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'客人生成更快', mods:{ spawnGapMul:0.85 } },
-  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤速 +10%、备餐位 +1', reqAny:['speed'], mods:{ grillTimeMul:0.9, maxReadyBonus:1 } },
-  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤速 +25%、备餐位 +1', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75, maxReadyBonus:1 } },
-  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'排队 +3、来客更快', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
+  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤制用时 ×0.85，焦化余量不变', mods:{ grillTimeMul:0.85 } },
+  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'排队 +2 位，与客流络绎同持时，队列满 4 人好评 +2 元', mods:{ maxCustBonus:2 } },
+  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'来客间隔 ×0.85', mods:{ spawnGapMul:0.85 } },
+  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤制用时 ×0.9、备餐位 +1', reqAny:['speed'], mods:{ grillTimeMul:0.9, maxReadyBonus:1 } },
+  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤制用时 ×0.75、备餐位 +1', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75, maxReadyBonus:1 } },
+  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'排队 +3、来客间隔 ×0.9', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
   { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', desc:'来客间隔 ×0.7、排队 +2', reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
   // 容错线
   { id:'ready',  icon:'basket', tag:'容错', tier:1, name:'多一个备餐位', desc:'备货区 +1 格', mods:{ maxReadyBonus:1 } },
-  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'+15%，搭配提速快单窗口 +1.5 秒', mods:{ patienceMul:1.15 } },
+  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'耐心 +15%，有提速卡时快单窗口 +1.5 秒', mods:{ patienceMul:1.15 } },
   { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'备餐流水线', desc:'备餐位 +1、耐心 +8%', req:['ready'], mods:{ maxReadyBonus:1, patienceMul:1.08 } },
   { id:'patience2', icon:'tea', tag:'容错', tier:2, name:'慢工细活', desc:'客人耐心 +20%', reqAny:['patience','ready2'], mods:{ patienceMul:1.20 } },
   // 对冲线
@@ -4110,10 +4350,8 @@ const BUFFS = [
   { id:'calm2',  icon:'leaf', tag:'对冲', tier:2, name:'心平气和', desc:'差评/流失压力 ×0.8 / ×0.5', reqAny:['calm','steady'], mods:{ badStressMul:0.8, leaveStressMul:0.5 } },
   { id:'midGuard', icon:'shield', tag:'对冲', tier:2, name:'差评不痛', desc:'差评压力 ×0.3，每天首次中评减 1 压力', reqAny:['calm','calm2'], mods:{ badStressMul:0.3 } },
 ];
-/* 卡牌定价与抽取权重：tier 越高越贵也越难抽，金边镭射卡为 tier3 */
-const CARD_PRICE={1:25,2:40,3:60};
+/* 选卡免费，重购仅按当晚换包次数扣费。 */
 const CARD_W={1:60,2:30,3:10};
-function cardPrice(b){ return CARD_PRICE[b.tier||1]||25; }
 /* 解锁链：已拥有的卡不再进池；req 需全部已拥有，reqAny 需任一已拥有。
    因为「高阶卡的前置」必须是已拥有状态，前置与高阶永远不会出现在同一批 3 张里。 */
 function cardUnlocked(b){
@@ -4439,10 +4677,10 @@ const SHOP_ATTRS=[
 const SHOP=[
  ['turn','自动翻转夹',50,'每 2 份自动翻 1 份 · 瓜搓 2 次、年糕 4 次'],
  ['turn','智能翻转架',90,'每 3 份自动翻 2 份 · 瓜搓 1 次、年糕 3 次'],
- ['cold','扩容冷藏柜',50,'手动进货每批 20 份 · 单价不变'],
- ['cold','智能冷藏柜',90,'按订单自动补食材 · 原价，可关闭'],
- ['spice','大容量调料瓶',40,'手动进调料每批 20 份 · 单价不变'],
- ['spice','自动供料器',80,'按订单自动补调料 · 原价，可关闭'],
+ ['cold','扩容冷藏柜',50,'手动进货最多 20 份 · 不够两批时买 10 份'],
+ ['cold','智能冷藏柜',90,'按缺口补 10 份食材 · 留 40 元，可关闭'],
+ ['spice','大容量调料瓶',40,'手动进调料最多 20 份 · 不够两批时买 10 份'],
+ ['spice','自动供料器',80,'按缺口补 10 份调料 · 留 40 元，可关闭'],
  ['heat','翻烤计时器',50,'翻烤宽限 +1.2 秒 · 下级解锁控温器'],
  ['heat','控温器',90,'全炉防焦 · 仍会火大，只得中评'],
  ['tray','扩展备餐盘',50,'手动收餐 · 备餐位 +1',{maxReadyBonus:1}],
@@ -4454,7 +4692,7 @@ const RARE_SHOP=[
  ['rotor','全自动旋转烤架',180,'自选一种食材免翻或免搓 · 手动收取','refresh'],
  ['dose','定量调味机',120,'有双辣订单且无单辣时自动选双份 · 消耗两份','jar'],
  ['bell','应急服务铃',100,'每天可用 2 次 · 全场耐心暂停 4 秒','sign'],
- ['guard','急速降温装置',120,'每天前 2 次即将烤焦时延长 3 秒','thermo']
+ ['guard','急速降温装置',120,'即将烤焦时延长 3 秒 · 每份限 1 次，每天 2 次','thermo']
 ].map(([id,name,price,desc,icon])=>({id,name,price,desc,icon,rare:true,mods:{}}));
 const SHOP_ALL=[...SHOP,...RARE_SHOP];
 function owns(id){return S.shopOwned.includes(id)}
@@ -4695,7 +4933,7 @@ function saveGame(){
       customers:S.customers.filter(c=>!c.served&&!c.leaving).map(c=>({
         id:c.id, face:c.face, taste:c.taste, kind:c.kind||'sausage', patience:c.patience, max:c.max, quick:!!c.quick
       })),
-      slots:S.slots.map(s=>({late:s.late,auto:s.auto,extra:s.extra,state:s.state,progress:s.progress,taste:s.taste,
+      slots:S.slots.map(s=>({late:s.late,cooled:s.cooled,auto:s.auto,extra:s.extra,state:s.state,progress:s.progress,taste:s.taste,
         kind:s.kind||'sausage',flips:s.flips||0,rubs:s.rubs||0,heatVersion:2,queuedFlip:!!s.queuedFlip})),
       spawnTimer:spawnTimer,
     };
@@ -4772,7 +5010,7 @@ function restoreSession(){
   if(S._savedSlots){
     S._savedSlots.forEach((x,i)=>{ const s=S.slots[i]; if(s){ s.state=x.state; s.progress=x.progress; s.taste=x.taste;
       s.kind=x.kind||'sausage';
-      s.late=!!x.late;s.auto=!!x.auto;s.extra=x.extra||0;
+      s.late=!!x.late;s.auto=!!x.auto;s.extra=x.extra||0;s.cooled=!!(x.cooled||s.extra);
       /* v37b：拍点函数 cakeBeatTime 内部已自行钳制到 cakeFlips-1；这里上限用 cakeFlips，
          否则合法的两拍已成年糕(flips=2)会被错钳成 1，恢复后重新进入判定而烤糊。
          v36 三拍旧档 flips=3 仍会被钳到 2，不会越界。 */
@@ -5125,12 +5363,16 @@ const STOCK_DEFS=[
   {btn:'btnBuyTeriyaki', stock:'stockTeriyaki', name:'照烧',   key:'teriyakiInv', qty:CFG.teriyakiQty, cost:CFG.teriyakiCost},
 ];
 const STOCK_LOW=3;
+function stockEquipment(key){
+  return ['spicyInv','ketchupInv','teriyakiInv'].includes(key)?'spice':'cold';
+}
 function batch(d,m){
- const large=owns(d.cost===12?'spice1':'cold1')&&S.cash>=2*Math.round(d.cost*m);
+ const large=owns(stockEquipment(d.key)+'1')&&S.cash>=2*Math.round(d.cost*m);
  return large?2:1;
 }
 function gearControls(){
  const box=$('gearSwitch'),bell=$('ringBell');
+ $('stall').classList.toggle('has-bell',owns('bell'));
  bell.style.display=owns('bell')?'block':'none';
  bell.textContent='服务铃 ×'+S.gear.bells;
  const key=[owns('cold2'),owns('spice2'),S.gear.foodOff,S.gear.spiceOff].join('/');
@@ -5139,6 +5381,7 @@ function gearControls(){
  for(const [id,name,flag] of [['cold2','食材','foodOff'],['spice2','调料','spiceOff']]){
    if(!owns(id))continue;
    const b=document.createElement('button');
+   b.setAttribute('aria-pressed',String(!S.gear[flag]));
    b.textContent=name+'自动补货 '+(S.gear[flag]?'关':'开');
    b.onclick=()=>{S.gear[flag]=!S.gear[flag];gearControls();saveGame()};
    box.appendChild(b);
@@ -5217,13 +5460,6 @@ function buyStock(d){
 function renderMainMeta(){
   $('mainCoin').textContent=S.homeFund;
   $('mainDecorCount').textContent=S.decor.length+'/'+DECOS.length;
-  const box=$('mainDecor'); box.innerHTML='';
-  if(!S.decor.length){ box.innerHTML='<span class="none">还没布置 · 打烊后用金币添置</span>'; return; }
-  S.decor.forEach(id=>{
-    const d=DECOS.find(x=>x.id===id); if(!d) return;
-    const e=document.createElement('div'); e.className='dc'; e.title=d.name;
-    e.innerHTML=roomImg(d,'dc-img'); box.appendChild(e);
-  });
 }
 /* 乌云：单击展开，2.8 秒无停留自动淡出；悬停期间不淡出 */
 $('evtCloud').addEventListener('click',e=>{
@@ -5996,7 +6232,7 @@ function putOnGrill(i,k){
   if(cake) S.cakeInv--; else if(zuc) S.zucchiniInv--; else if(fish) S.fishInv--; else S.inv--;
   s.state='raw'; s.progress=0; s.taste='none';
   s.kind=cake?'ricecake':(zuc?'zucchini':(fish?'fishball':'sausage')); s.flips=0; s.rubs=0;
-  s.late=false; s.extra=0; s.auto=freeHand(s.kind);
+  s.late=false; s.extra=0; s.cooled=false; s.auto=freeHand(s.kind);
   if(!isRubKind(s.kind)&&!s.auto&&owns('turn1')){
     const n=++S.gear.count;
     s.auto=owns('turn2')?n%3!==1:n%2===0;
@@ -6019,8 +6255,8 @@ function protectHeat(s,st){
     }else{s.state='over';s.progress=st.overTime}
     return true;
   }
-  if(owns('guard')&&S.gear.guards>0&&!s.extra){
-    s.extra=3;S.gear.guards--;setMsg('急速降温 · 再延长 3 秒');return true;
+  if(owns('guard')&&S.gear.guards>0&&!s.cooled&&!s.extra){
+    s.cooled=true;s.extra=3;S.gear.guards--;setMsg('急速降温 · 再延长 3 秒');return true;
   }
   return false;
 }
@@ -6048,7 +6284,7 @@ function rubItem(i,src){
   root.classList.add(toRight?'rub-right':'rub-left', toRight?'cake-rub-r':'cake-rub-l');
   FX.sound('cakeflip');
   if(s.rubs>=need){
-    s.state=s.late?'over':'done'; s.progress=getStats().grillTime; FX.sound('ready');
+    s.state=s.late?'over':'done'; s.extra=0; s.progress=getStats().grillTime; FX.sound('ready');
 
     setMsg(s.late?'过火 · 只能得中评，点餐品收取':`${nm}翻好啦，点它放进出餐台`,'good');
   }
@@ -6252,7 +6488,7 @@ function deliver(c, sausage){
   const ratio=c.patience/c.max;
   const kindMatch=(sausage.kind||'sausage')===(c.kind||'sausage');
   const grade = match && sausage.state!=='over' ? 'good' : (kindMatch ? 'mid' : 'bad');
-  let pay=base, crit=false;
+  let pay=base, crit=false, repGain=0;
 
   if(grade==='good'){
     if(Math.random()<st.critRate){ crit=true; pay=Math.ceil(base*st.critMult); S.critCount++; }
@@ -6265,28 +6501,27 @@ function deliver(c, sausage){
     if(ownsCard('queue')&&ownsCard('flow')&&S.customers.filter(x=>x===c||(!x.served&&!x.leaving)).length>=4)pay+=2;
     S.bestCombo=Math.max(S.bestCombo,S.combo);
     const bonus=Math.floor(S.combo/CFG.comboRepBonusEvery);
-    const repGain=CFG.repGood+bonus;
+    repGain=CFG.repGood+bonus;
     addRep(repGain);
-
-    if(crit){
-      setMsg(`暴击好评（${tasteTxt}）+${pay} 元 · 连击 ×${S.combo} · 信誉 +${repGain}`, 'good');
-    }else{
-      setMsg(`好评（${tasteTxt}）+${pay} 元 · 连击 ×${S.combo} · 信誉 +${repGain}`, 'good');
-    }
-  }else if(grade==='mid'){
-    pay=base;
-    addRep(CFG.repMid);
-    if(ownsCard('midGuard')&&!S.gear.midUsed){S.gear.midUsed=true;S.stress=Math.max(0,S.stress-1)}
-    S.combo=0;
-    setMsg(sausage.state==='over'?`中评 · 火大了，+${Math.round(pay*st.payMul)} 元 · 信誉 +${CFG.repMid}`:`中评：口味不对，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 +${CFG.repMid}`, '');
   }else{
-    pay=base;
-    addRep(CFG.repBad);
-    S.combo=0;             // 差评断连击
-    addStress(Math.round(2*st.badStressMul));
-    setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${Math.round(2*st.badStressMul)}`, 'bad');
+    S.combo=0;
+    if(grade==='mid'){
+      addRep(CFG.repMid);
+      if(ownsCard('midGuard')&&!S.gear.midUsed){S.gear.midUsed=true;S.stress=Math.max(0,S.stress-1)}
+    }else{
+      addRep(CFG.repBad);
+      addStress(Math.round(2*st.badStressMul));
+    }
   }
-  pay=Math.round(pay*(st.payMul||1));   // 「消费 ×20%」等卡牌作用于整单成交金额
+  // 小费、连击和额外奖励都计入整单。提示和实际入账共用同一个取整结果。
+  pay=Math.round(pay*(st.payMul||1));
+  if(grade==='good'){
+    setMsg(`${crit?'暴击':''}好评（${tasteTxt}）+${pay} 元 · 连击 ×${S.combo} · 信誉 +${repGain}`,'good');
+  }else if(grade==='mid'){
+    setMsg(sausage.state==='over'?`中评 · 火大了，+${pay} 元 · 信誉 +${CFG.repMid}`:`中评：口味不对，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 +${CFG.repMid}`,'');
+  }else{
+    setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${Math.round(2*st.badStressMul)}`,'bad');
+  }
   S.cash+=pay; S.income+=pay; S.sold++;
   S.maxPay=Math.max(S.maxPay,pay);
   if(crit) S.totalCrit++;
@@ -6330,7 +6565,8 @@ function autoRestock(){
   const m=getStats().buyCostMul||1, done=[];
   let spent=0;
   for(const x of defs){
-    const modern=owns(x.cost===12?'spice2':'cold2');
+    const modern=owns(stockEquipment(x.inv)+'2');
+    if(S[x.inv]>=CFG.autoStockThreshold) continue;
     if(modern){
       const kind=({inv:'sausage',fishInv:'fishball',cakeInv:'ricecake',zucchiniInv:'zucchini'})[x.inv];
       const orders=S.customers.filter(o=>!o.served&&!o.leaving);
@@ -6343,7 +6579,6 @@ function autoRestock(){
         if(qty(orders)<=S[x.inv]+qty(S.ready))continue;
       }
     }
-    if(S[x.inv]>=CFG.autoStockThreshold) continue;
     const c=Math.round(x.cost*m);
     if(modern&&S.cash-c<40)continue;
     if(S.cash<c) continue;                 // 现金不够就不补，也不刷提示
@@ -6371,6 +6606,7 @@ function tick(now){
   FX.grillAudio(trading);
   if(trading){
     const st=getStats();
+    const guardsBefore=S.gear.guards,waitedBefore=S.gear.waited;
     S.dayElapsed+=dt;
     if((autoStockGrill()||autoStockSpice())&&S.dayElapsed>=(S.gear.check||0)){
       S.gear.check=S.dayElapsed+.2;autoRestock();
@@ -6392,14 +6628,16 @@ function tick(now){
       }
     }
 
+    // 只扣除本帧落在服务铃保护期外的时间。
+    const elapsed=Math.max(0,Math.min(dt,S.dayElapsed-S.gear.until));
     S.customers.forEach(c=>{
       if(!S.open||c.served||c.leaving) return;
-      if(S.dayElapsed>S.gear.until)c.patience-=dt;
+      c.patience-=elapsed;
       if(c.patience<=0&&owns('help2')&&!S.gear.waited){
         S.gear.waited=true;c.patience=5;setMsg('候餐提醒器 · 多等 5 秒');
       }
       if(c.patience<=0) leaveCustomer(c);
-      else if(c.patience<c.max*.2 && c.patience+dt>=c.max*.2) FX.sound('impatient');
+      else if(c.patience<c.max*.2 && c.patience+elapsed>=c.max*.2) FX.sound('impatient');
     });
     if(!S.open)return requestAnimationFrame(liveTick);
     updateQueuePatience();
@@ -6473,7 +6711,7 @@ function tick(now){
 
     // 盘中状态每 2 现实秒自动存档一次，刷新可续（顾客耐心/烤制进度/时钟）
     _saveTick+=dt;
-    if(_saveTick>=2){ _saveTick=0; saveGame(); }
+    if(_saveTick>=2||guardsBefore!==S.gear.guards||waitedBefore!==S.gear.waited){ _saveTick=0; saveGame(); }
   }
   requestAnimationFrame(liveTick);
 }
@@ -6895,11 +7133,18 @@ function openBuffPanel(){
   /* 必抽兜底：卡池被抽空（卡全已拥有）或剩余次数用完时直接推进，避免无牌可选的死局
      v39：卡包之后是「第二天到来 + 签当日契约」，不再直接进商店 */
   if(S.buffLeft<=0){ $('maskBuff').classList.remove('show'); enterNextDay(); return; }
-  if(!S.buffPool || !S.buffPool.length) S.buffPool=drawBuffPool();
+  const eligible=new Set(BUFFS.filter(cardUnlocked).map(b=>b.id));
+  S.buffPool=[...new Set(S.buffPool||[])].filter(id=>eligible.has(id)).slice(0,CFG.buffPick);
+  if(!S.buffPool.length) S.buffPool=drawBuffPool();
   if(!S.buffPool.length){ S.buffLeft=0; $('maskBuff').classList.remove('show'); enterNextDay(); return; }
-  renderBuffs();
+  buffView.render();
   $('maskBuff').classList.add('show');
   saveGame();
+}
+function drawIcon(icon,size){
+  const index=['target','coin','fire','basket','shield'].indexOf(icon);
+  if(index<0) return ic(icon,size);
+  return `<i class="draw-icon" style="background-position:${index*25}% center" aria-hidden="true"></i>`;
 }
 function renderSynergy(){
   const box=$('synergyBar'); box.innerHTML='';
@@ -6907,137 +7152,328 @@ function renderSynergy(){
     const d=document.createElement('div');
     const on=s.have>=s.need;
     d.className='syn-chip'+(on?' on':'');
-    d.innerHTML=`${ic(s.icon,'ic-xs')} ${s.tag} ${Math.min(s.have,s.need)}/${s.need}${on?' · '+s.name:''}`;
+    d.innerHTML=`${drawIcon(s.icon,'ic-xs')}<b>${s.tag}</b>${Math.min(s.have,s.need)}/${s.need}`;
     d.title=`${s.name}：集齐 ${s.need} 张「${s.tag}」卡 → ${s.desc}`;
     box.appendChild(d);
   });
 }
-/* v19 抽卡视觉层：只负责卡面、撕包与动效，不写玩法状态 */
-let packOpened=false, revealTimer=null, flipTimers=[];
-const PK_SUIT=['','♣','♦','♠'];
-function pokerCardHTML(b,mode){
-  const rank=(PK_SUIT[b.tier||1]||'♣')+(b.tier||1), reveal=(mode==='reveal');
-  return `<div class="pk-inner">
-    <span class="pk-corner top">${rank}<i>${b.tag}</i></span>
-    <span class="pk-corner bot">${rank}</span>
-    <div class="pk-art">${ic(b.icon,'ic-lg')}</div>
-    <div class="pk-name">${b.name}</div>
-    <div class="pk-desc">${b.desc}</div>
-    <div class="pk-foot"><span class="pk-tier">${'★'.repeat(b.tier||1)}</span></div>
-  </div>${reveal?'':'<div class="pk-back"></div>'}`;
-}
-function tiltCard(d){
-  const inner=d.querySelector('.pk-inner'); if(!inner) return;
-  d.addEventListener('pointermove',e=>{
-    const r=d.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    inner.style.transform=`rotateY(${(x*15).toFixed(1)}deg) rotateX(${(-y*13).toFixed(1)}deg)`;
-  });
-  d.addEventListener('pointerleave',()=>{ inner.style.transform=''; });
-}
-function resetPack(){
-  flipTimers.forEach(clearTimeout); flipTimers=[];
-  document.querySelectorAll('#buffCards .poker-card.flipped').forEach(c=>c.classList.remove('flipped'));
-  const oldFlash=$('packStage').querySelector('.pack-flash'); if(oldFlash) oldFlash.remove();
-  packOpened=false;
-  $('cardPack').classList.remove('torn');
-  $('packTear').classList.remove('off');
-  $('packStage').classList.remove('empty');
-  $('ribbonLayer').innerHTML='';
-  $('buffCards').classList.remove('dealt');
-}
-function updateRepackBtn(){
-  const b=$('btnRepack'); if(!b) return;
-  if(!packOpened){ b.style.visibility='hidden'; return; }
-  const price=repackPrice();
-  b.style.visibility='';
-  b.disabled=S.cash<price;
-  b.textContent=S.cash<price?`金币不足 · ¥${price}`:`重新买一包 · ¥${price}`;
-}
-function buyRepack(){
-  if(!packOpened) return;                    // 撕开后才知道要不要重买
-  const price=repackPrice();
-  if(S.cash<price){ setMsg(`金币不够（需 ${price} 元）`,'bad'); return; }
-  S.cash-=price;
-  S.gear.packs+=price;
-  S.repackCount=(S.repackCount||0)+1;
-  FX.spend(price,$('buffCoin'));            // -¥N 飘字 + 顶部金币跳变
-  S.buffPool=drawBuffPool();
-  renderHeader(); renderBuffs();            // 刷新金币数、换新一批牌、卡包复原
-  const coin=$('buffCoin');
-  if(coin){ coin.classList.remove('hit'); void coin.offsetWidth; coin.classList.add('hit'); }
-  setMsg(`重新买了一包（-${price} 元），再撕开看看～`,'good');
-  saveGame();
-}
-$('btnRepack').onclick=buyRepack;
-function tearPack(){
-  if(packOpened) return;
-  packOpened=true;
-  $('cardPack').classList.add('torn');
-  $('packTear').classList.add('off');
-  FX.sound('card');
-  const cols=['#F6C445','#F58A9E','#8FCDEB','#63B58C','#C9A6F5','#FFF0F5'];
-  const lay=$('ribbonLayer'); lay.innerHTML='';
-  for(let i=0;i<18;i++){
-    const r=document.createElement('i'); r.className='ribbon';
-    const a=Math.PI*2*i/18+(Math.random()-.5)*.35, dist=68+Math.random()*96;
-    r.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(0)+'px');
-    r.style.setProperty('--dy',(Math.sin(a)*dist-34).toFixed(0)+'px');
-    r.style.setProperty('--rot',(Math.random()*720-360).toFixed(0)+'deg');
-    r.style.background=cols[i%cols.length];
-    r.style.animationDelay=(Math.random()*.16).toFixed(2)+'s';
-    lay.appendChild(r);
-  }
-  const flash=document.createElement('div'); flash.className='pack-flash';
-  $('packStage').appendChild(flash);
-  setTimeout(()=>flash.remove(),760);
-  $('buffCards').classList.add('dealt');        // 牌此刻才进入画面
-  const cards=[...document.querySelectorAll('#buffCards .poker-card')];
-  flipTimers.forEach(clearTimeout); flipTimers=[];
-  cards.forEach((c,i)=>flipTimers.push(setTimeout(()=>c.classList.add('flipped'),1120+i*170)));
-  flipTimers.push(setTimeout(()=>{ $('packStage').classList.add('empty'); },620));
-  flipTimers.push(setTimeout(updateRepackBtn,1120+cards.length*170+330));
-}
-function showCardReveal(b,done){
-  const wrap=$('cardReveal'), card=$('revealCard');
-  card.className='reveal-card poker-card'+(b.foil?' foil':'');
-  card.innerHTML=pokerCardHTML(b,'reveal');
-  card.style.removeProperty('--i');
-  $('revealTip').textContent=`获得「${b.name}」 · 点击任意处继续`;
-  wrap.classList.add('show'); wrap.setAttribute('aria-hidden','false');
-  FX.sound(b.foil?'crit':'card');
-  if(revealTimer) clearTimeout(revealTimer);
-  const finish=()=>{
-    if(revealTimer){ clearTimeout(revealTimer); revealTimer=null; }
-    wrap.classList.remove('show'); wrap.setAttribute('aria-hidden','true');
-    wrap.onclick=null; if(done) done();
-  };
-  wrap.onclick=finish;
-  revealTimer=setTimeout(finish,1900);
-}
-bindTap($('cardPack'),tearPack);
-function renderBuffs(){
-  $('buffSub').innerHTML = `金币 <b id="buffCoin">${S.cash}</b> 元`;
-  if(!S.buffPool || !S.buffPool.length) S.buffPool=drawBuffPool();
-  const pool=S.buffPool.map(id=>BUFFS.find(b=>b.id===id)).filter(Boolean);
-  const box=$('buffCards'); box.innerHTML='';
-  pool.forEach((b,i)=>{
-    const d=document.createElement('div');
-    d.className='poker-card'+(b.foil?' foil':'');
-    d.dataset.buffId=b.id;
-    d.style.setProperty('--i',i);
-    d.style.setProperty('--from-x',((1-i)*109)+'px');
-    d.title=`${b.name} · ${b.desc}`;
-    d.innerHTML=pokerCardHTML(b);
-    d.onclick=()=>{ if(!packOpened || !d.classList.contains('flipped')) return; chooseBuff(b.id); };
-    box.appendChild(d);
-    tiltCard(d);
-  });
-  renderSynergy();
-  resetPack();
-  updateRepackBtn();
-}
 
+/* 卡面只突出一项数值，详情始终读取卡池的完整效果。 */
+const buffView=(()=>{
+  const themes={'暴击':'crit','小费':'tip','提速':'speed','容错':'ready','对冲':'calm','消费':'pay'};
+  const summary={
+    crit:'暴击率 +10%',crit2:'倍率 +0.3',crit3:'暴击率 +15%',crit4:'暴击率 +5%',crit5:'暴击率 +10%',crit6:'倍率 +1.0',crit7:'暴击率 +20%',
+    tip:'每单 +1元',tip2:'好评 +2元',tip3:'好评 +2元',tip4:'快单 +5元',season:'调料 +25%',tipRate:'小费 +15%',vipTip:'好评 +3元',
+    pay20:'成交额 +20%',tipKing:'小费 ×1.7',seasonKing:'调料 +20%',seasonKingPlus:'调料 +40%',
+    speed:'烤速 +15%',queue:'排队 +2位',flow:'来客间隔 ×0.85',speed2:'烤速 +10%',grillMaster:'烤速 +25%',queueKing:'排队 +3位',flowKing:'来客间隔 ×0.7',
+    ready:'备餐位 +1',patience:'耐心 +15%',ready2:'备餐位 +1',patience2:'耐心 +20%',
+    calm:'差评压力减半',steady:'免流失压力×3',relief:'压力 −6',calm2:'流失压力减半',midGuard:'差评压力 ×0.3'
+  };
+  const pack=$('cardPack'),stage=$('packStage'),row=$('buffCards'),hint=$('drawHint'),info=$('buffInfo'),repack=$('btnRepack');
+  const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)').matches||!pack.animate;
+  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+  let phase='idle',pull=0,grab=null,frame,slots=[],pool=[];
+  const canPick=()=>phase==='cards'&&S.buffLeft>0&&$('maskBuff').classList.contains('show')&&!$('buffDetails').open;
+  const stardust=Array.from({length:CFG.buffPick},(_,i)=>{
+    let seed=517+i*997;
+    const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+    const dots=Array.from({length:172},()=>{
+      const x=(rand()*100).toFixed(2),y=(rand()*130).toFixed(2);
+      const r=(.24+.39*rand()**2).toFixed(2);
+      return `<circle cx="${x}" cy="${y}" r="${r}" opacity="${(.65+.35*rand()).toFixed(2)}"/>`;
+    });
+    return `<svg class="bc-stardust" aria-hidden="true" viewBox="0 0 100 130" preserveAspectRatio="none">${dots.join('')}</svg>`;
+  });
+
+  function card(b,i){
+    const type=themes[b.tag];
+    const icon=type==='pay'?'<svg viewBox="0 0 100 100"><use href="#buff-receipt"/></svg>':
+      type==='ready'?drawIcon('basket'):type==='calm'?drawIcon('shield'):'';
+    const star='<svg viewBox="0 0 48 48"><use href="#rank"/></svg>';
+    return `<span class="bc-card bc-${type} ${b.tier===3?'bc-third':''}" style="--lag:${i*.28}s">
+      <span class="bc-shell">
+        <span class="bc-foil">${stardust[i]}</span>
+        <span class="bc-art ${icon?'bc-alt':''}">${icon}</span>
+        <span class="bc-label">${b.tag}</span>
+        <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${summary[b.id]}</span>${star.repeat(b.tier)}</span>
+        <i class="bc-sheen"></i>
+      </span></span>`;
+  }
+  function render(){
+    phase='pack';pull=0;grab=null;
+    $('buffCoin').textContent=S.cash+'元';
+    stage.classList.remove('empty');
+    stage.classList.add('packed');
+    info.hidden=true;
+    repack.style.visibility='hidden';
+    hint.textContent='向右撕开，或轻点卡包';
+    pack.hidden=false;
+    pack.querySelector('span').hidden=false;
+    draw(0);
+    row.innerHTML='';
+    pool=S.buffPool.map(id=>BUFFS.find(b=>b.id===id));
+    slots=pool.map((b,i)=>{
+      const el=document.createElement('button');
+      el.className='bc-slot bc-down';
+      el.dataset.buffId=b.id;
+      el.disabled=true;
+      el.setAttribute('aria-label',`${b.tag} · ${b.name} · ${b.tier}阶 · ${b.desc}`);
+      el.innerHTML=card(b,i)+'<span class="bc-back" aria-hidden="true"><svg viewBox="0 0 200 330"><use href="#back-design"/></svg></span>';
+      el.onclick=()=>{if(slots[i]===el)chooseBuff(b.id)};
+      tilt(el);
+      row.appendChild(el);
+      return el;
+    });
+    renderSynergy();
+  }
+  info.onclick=()=>{
+    if(!canPick())return;
+    const progress=synergyProgress();
+    $('buffEffects').innerHTML=pool.map(b=>{
+      const syn=progress.find(x=>x.tag===b.tag);
+      const link=syn?`${syn.name} ${Math.min(syn.have,syn.need)}/${syn.need} · ${syn.desc}`:'独立消费卡，不计入小费套装';
+      return `<section><strong>${b.name} · ${b.tag} ${b.tier}阶</strong>${b.desc}<small>${link}</small></section>`;
+    }).join('');
+    $('buffDetails').showModal();
+  };
+  function tilt(el){
+    function move(e){
+      if(reduced||phase!=='cards')return;
+      const r=el.getBoundingClientRect(), x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);
+      const face=el.firstElementChild;
+      face.classList.add('bc-tracking');
+      for(const [k,v] of Object.entries({x:x*100+'%',y:y*100+'%',rx:(.5-y)*29+'deg',ry:(x-.5)*36+'deg',dx:(x-.5)*5+'cqw',dy:(y-.5)*5+'cqw'}))
+        face.style.setProperty('--'+k,v);
+    }
+    function reset(){
+      const face=el.firstElementChild;
+      face.classList.remove('bc-tracking');
+      for(const k of ['x','y','rx','ry','dx','dy'])face.style.removeProperty('--'+k);
+    }
+    el.onpointermove=el.onpointerdown=move;
+    el.onpointerleave=el.onpointercancel=reset;
+    el.onpointerup=e=>{if(e.pointerType!=='mouse')reset()};
+  }
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function turnOver(hold){
+    phase='dealing';
+    await wait(reduced?200:hold);
+    await Promise.all(slots.map(async(el,i)=>{
+      if(!reduced){
+        await wait(80*i);
+        // Switch surfaces precisely when the card is edge-on.
+        await el.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'}],
+          {duration:130,easing:'ease-in'}).finished;
+      }
+      el.classList.remove('bc-down');
+      if(!reduced)await el.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],
+        {duration:170,easing:'ease-out'}).finished;
+    }));
+    ready();
+  }
+
+  async function reveal(b,done){
+    phase='picked';
+    const i=pool.indexOf(b);
+    const from=slots[i].getBoundingClientRect();
+    const focus=$('revealCard'),overlay=$('cardReveal');
+    focus.innerHTML=card(b,i);
+    $('revealTip').textContent=b.desc;
+    overlay.hidden=false;
+    row.inert=true;info.hidden=true;repack.style.visibility='hidden';
+    FX.sound(b.foil?'crit':'card');
+    const to=focus.getBoundingClientRect();
+    const dx=from.left+from.width/2-to.left-to.width/2;
+    const dy=from.top+from.height/2-to.top-to.height/2;
+    slots[i].style.visibility='hidden';
+    if(!reduced)await focus.animate([
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+from.width/to.width+')'},
+      {transform:'none'}],{duration:290,easing:'cubic-bezier(.18,.75,.24,1)'}).finished;
+    await wait(1360);
+
+    overlay.hidden=true;
+    phase='idle';
+    done();
+  }
+  const ctx=pack.querySelector('canvas').getContext?.('2d');
+  const texture=ctx?new Image():null;
+  if(texture){
+    texture.onload=()=>draw(pull);
+    texture.src='./assets/fuji/diary-pack.webp';
+  }
+  function draw(p,fly=0){
+    if(!ctx)return;
+    const c=ctx;
+    c.setTransform(2,0,0,2,36,350);
+    c.clearRect(-20,-175,620,690);
+    if(!texture.naturalWidth)return;
+    const split=54+306*p;
+    c.save();
+    c.beginPath();c.moveTo(54,68);
+    for(let x=54;x<=360;x+=3)c.lineTo(x,68+Math.sin(x*2)*1.1);
+    c.bezierCurveTo(349,190,364,361,372,430);
+    c.lineTo(372,447);
+    for(let x=372;x>=36;x-=8)c.lineTo(x,451+Math.sin(x*.4)*1.5);
+    c.lineTo(38,426);c.bezierCurveTo(55,352,63,134,54,68);
+    c.clip();
+    c.drawImage(texture,0,0);
+    const shine=c.createLinearGradient(split-85,68,split+66,93);
+    shine.addColorStop(0,'#fff0');shine.addColorStop(.52,'#fff4');shine.addColorStop(1,'#fff0');
+    c.fillStyle=shine;c.fillRect(30,68,345,388);c.restore();
+    c.save();
+    c.translate(fly*130,-fly*110);
+    // Narrow strips preserve the seal's gold crimp while lifting the freed end.
+    for(let x=53;x<364;x+=2){
+      const d=Math.max(0,split-x);
+      const lift=d*.22+Math.sin(d/34)*Math.min(8,d*.17);
+      const top=10+Math.sin(x*.39)*1.6;
+      const h=69-top+Math.sin(x*2);
+      const px=x+d*.11,py=top-lift+fly*(x-210)*.36;
+      c.drawImage(texture,x,top,2,h,px,py,2.45,h);
+      if(d>0){
+        c.fillStyle='rgba(255,254,215,'+(.23+.21*Math.cos(d/15))+')';
+        c.fillRect(px,py,2,h);
+      }
+    }
+    c.restore();
+    if(p>0&&p<1){
+      const glow=c.createRadialGradient(split,68,0,split,68,28);
+      glow.addColorStop(0,'#fff');glow.addColorStop(.32,'#fff593');glow.addColorStop(1,'#ffd22e00');
+      c.fillStyle=glow;c.fillRect(split-28,40,56,56);
+    }
+  }
+  function tween(ms,step,done){
+    cancelAnimationFrame(frame);
+    const start=performance.now();
+    function loop(t){
+      const k=reduced?1:clamp((t-start)/ms);
+      step(k);
+      if(k<1)frame=requestAnimationFrame(loop);
+      else if(done)done();
+    }
+    frame=requestAnimationFrame(loop);
+  }
+  function burst(){
+    const cv=document.createElement('canvas'), w=cv.width=innerWidth,h=cv.height=innerHeight;
+    cv.className='bc-confetti';document.body.append(cv);
+    const c=cv.getContext('2d'),a=pack.getBoundingClientRect(),unit=Math.min(w,h)/700;
+    const colors=['#ff7474','#ffd243','#64dabb','#ada0ff','#ffac5e','#fffbce'];
+    const bits=Array.from({length:105},(_,i)=>({
+      x:a.left+a.width*(.15+Math.random()*.7),y:a.top+a.height*.13,
+      vx:(Math.random()-.5)*1020*unit,vy:-(120+Math.random()*500)*unit,
+      spin:Math.random()*19+5,color:colors[i%colors.length],size:(4+Math.random()*7)*unit
+    }));
+    const start=performance.now();
+    function tick(now){
+      const t=(now-start)/1000;
+      c.clearRect(0,0,w,h);
+      c.globalAlpha=clamp((1.7-t)*1.8);
+      for(const b of bits){
+        c.save();
+        c.translate(b.x+b.vx*(1-Math.exp(-1.5*t))/1.5,b.y+b.vy*t+560*unit*t*t);
+        c.rotate(b.spin*t);c.scale(1,Math.cos(b.spin*.67*t));c.fillStyle=b.color;
+        c.fillRect(-b.size/2,-b.size*.3,b.size,b.size*.6);c.restore();
+      }
+      if(t<1.7)requestAnimationFrame(tick);else cv.remove();
+    }
+    requestAnimationFrame(tick);
+  }
+  async function deal(){
+    stage.classList.remove('packed');
+    if(reduced){
+      pack.hidden=true;
+      await turnOver(470);
+      return;
+    }
+    burst();
+    row.inert=true;
+    const fall=pack.animate([{transform:'none'},{transform:'translateY(32%) rotate(3deg)',opacity:1,offset:.45},{transform:'translateY(98%) rotate(9deg)',opacity:0}],{duration:495,easing:'ease-in',fill:'forwards'});
+    tween(275,k=>draw(1,k));
+    const deals=slots.map((el,i)=>{
+      const offset=((slots.length-1)/2-i)*107;
+      return el.animate([
+        {transform:`translate(${offset}%,5%) rotateY(-22deg) scale(.69)`,opacity:0},
+        {transform:`translate(${offset*.8}%,-29%) rotateZ(${(i-1)*10}deg) rotateY(-15deg) scale(.86)`,opacity:1,offset:.35},
+        {transform:'translateY(2%) rotateY(8deg) scale(1.035)',offset:.8},
+        {transform:'none'}
+      ],{duration:620,delay:i*95,fill:'backwards',easing:'cubic-bezier(.25,.64,.35,1)' }).finished;
+    });
+    await fall.finished;pack.hidden=true;fall.cancel();
+    await Promise.all(deals);await turnOver(470);
+  }
+  function openPack(){
+    if(phase!=='pack')return;
+    phase='dealing';grab=null;
+    pack.querySelector('span').hidden=true;
+    hint.textContent='';FX.sound('card');
+    if(reduced){deal();return}
+    const start=pull;
+    tween(450*(1-start)+50,t=>draw(start+(1-start)*t),deal);
+  }
+
+  function ready(){
+    phase='cards';row.inert=false;
+    for(const el of slots)el.disabled=false;
+    stage.classList.add('empty');
+    hint.textContent=S.buffLeft>1?'选一张 · 还有一轮':'任选一张';
+    info.hidden=false;
+    const price=repackPrice();
+    repack.style.visibility='';
+    repack.disabled=S.cash<price;
+    repack.textContent=(repack.disabled?'现金不足':'再拆一包')+' · ¥'+price;
+  }
+  function buyRepack(){
+    if(!canPick()) return;                    // 撕开后才知道要不要重买
+    const price=repackPrice();
+    if(S.cash<price){ setMsg(`金币不够（需 ${price} 元）`,'bad'); return; }
+    S.cash-=price;
+    S.gear.packs+=price;
+    S.repackCount=(S.repackCount||0)+1;
+    FX.spend(price,$('buffCoin'));            // -¥N 飘字 + 顶部金币跳变
+    S.buffPool=drawBuffPool();
+    renderHeader(); render();            // 刷新金币数、换新一批牌、卡包复原
+    const coin=$('buffCoin');
+    if(coin){ coin.classList.remove('hit'); void coin.offsetWidth; coin.classList.add('hit'); }
+    setMsg(`重新买了一包（-${price} 元），再撕开看看～`,'good');
+    saveGame();
+  }
+  // 部分触屏在拖撕后只派发指针事件。仅在按钮内按下并松开时购买。
+  let pressed=null;
+  repack.onpointerdown=e=>{
+    if(e.isPrimary&&e.button===0&&canPick())pressed=e.pointerId;
+  };
+  repack.onpointerleave=repack.onpointercancel=()=>{pressed=null};
+  repack.onpointerup=e=>{
+    if(pressed!==e.pointerId)return;
+    pressed=null;
+    const r=repack.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)buyRepack();
+  };
+  repack.onclick=e=>{if(!e.detail||!window.PointerEvent)buyRepack()};
+  pack.onpointerdown=e=>{
+    if(phase!=='pack'||!e.isPrimary||e.button!==0)return;
+    cancelAnimationFrame(frame);pack.setPointerCapture(e.pointerId);
+    grab={x:e.clientX,y:e.clientY,id:e.pointerId};
+    pack.querySelector('span').hidden=true;
+  };
+  pack.onpointermove=e=>{
+    if(!grab||grab.id!==e.pointerId)return;
+    pull=clamp((e.clientX-grab.x)/(pack.offsetWidth*.77));
+    draw(pull);
+    if(pull>=.97)openPack();
+  };
+  function stop(e){
+    if(!grab||grab.id!==e.pointerId)return;
+    const grabX=grab.x, tap=Math.hypot(e.clientX-grabX,e.clientY-grab.y)<7;
+    grab=null;
+    if(e.type==='pointerup'&&(tap||pull>.56||e.clientX-grabX>pack.offsetWidth*.77*.56)){openPack();return}
+    const start=pull;
+    tween(230,t=>{pull=start*(1-t)**2;draw(pull)},()=>pack.querySelector('span').hidden=false);
+  }
+  pack.onpointerup=pack.onpointercancel=pack.onlostpointercapture=stop;
+  pack.onclick=e=>{if(!e.detail)openPack()};
+  return {render,canPick,reveal};
+})();
 /* ================= 恶魔契约抽卡：第二天开业前签当日契约 =================
    v39 流程：打烊结算 → 撕增益卡包 → 第二天到来(随机事件) → 抽 3 张签 1 张 → 小摊商店 → 待营业
    效果与代价都写进 mods，由 getStats 统一派生，UI 与数值不互相持有状态 */
@@ -7190,6 +7626,7 @@ function rareApplicable(id){
  return true;
 }
 function rollShopPool(){
+ if(S.day<2)return [];
  const avail=shopCandidates(), pool=[];
  const add=x=>{if(x&&!pool.includes(x.id)&&pool.length<4)pool.push(x.id)};
  const pick=list=>list[Math.floor(Math.random()*list.length)];
@@ -7210,13 +7647,15 @@ function rollShopPool(){
 function rareCandidates(){return RARE_SHOP.filter(x=>!owns(x.id)&&rareApplicable(x.id)).map(x=>x.id)}
 
 function ensureShopPool(){
+  if(S.day<2){S.shopPool=[];return}
   const cand=shopCandidates().map(x=>x.id)
     .concat((S.day>=CFG.rareStartDay)?rareCandidates():[]);   // v55：第 1/2 天旧档残留的稀有卡也剔除
   /* 旧存档里可能残留同属性两个等级、已购 / 已满级道具，一律剔除后按需重抽 */
   /* 当天已购入的保留为「已购入」灰卡；普通 4 张 + 稀有 0/1 张；次日 advanceDay 清空重抽 */
-  S.shopPool=(S.shopPool||[]).filter(x=>cand.includes(x)||S.shopOwned.includes(x)).slice(0,CFG.shopPick+1);
+  S.shopPool=[...new Set(S.shopPool||[])].filter(x=>cand.includes(x)||(S.shopBought&&S.shopOwned.includes(x))).slice(0,CFG.shopPick+1);
   if(S.shopPool.length===0){
     S.shopPool=rollShopPool();
+    S.gear.next=null; // 次日优先仅生效一次，跳过不会锁住以后的货架
     saveGame();
   }
 }
@@ -7253,7 +7692,7 @@ function renderShop(){
         const opt=document.createElement('option');opt.value=kind;opt.textContent=({sausage:'烤肠',fishball:'鱼丸',ricecake:'年糕',zucchini:'西葫芦'})[kind];select.appendChild(opt)
       }
       d.querySelector('.b-main').appendChild(select);
-      select.onchange=()=>S.gear.choice=select.value;
+      select.onchange=()=>{S.gear.choice=select.value;saveGame()};
       select.value=activeKinds().includes(S.gear.choice)?S.gear.choice:activeKinds()[0];
     }
     const btn=d.querySelector('.shop-buy');
@@ -7263,9 +7702,9 @@ function renderShop(){
 }
 function buyShop(id){
   const it=SHOP_ALL.find(x=>x.id===id);
-  if(!it || !S.shopPool.includes(id) || S.shopOwned.includes(id) || S.shopBought>=CFG.shopLimit || S.cash<it.price) return;
-  if(it.rare && !rareApplicable(id)) return;   // 旧存档里残留的本关无效稀有项不可买
-  if(!it.rare && it.tier!==shopNextTier(it.attr)) return;   // 普通项只能是该属性当前解锁的下一级
+  if(S.day<2 || !it || !S.shopPool.includes(id) || S.shopOwned.includes(id) || S.shopBought>=CFG.shopLimit || S.cash<it.price) return;
+  if(it.rare && (S.day<CFG.rareStartDay||!rareApplicable(id))) return;   // 旧存档里残留的本关无效稀有项不可买
+  if(!it.rare && !shopCandidates().includes(it)) return;   // 普通项只能是该属性当前解锁的下一级
   S.cash-=it.price;
   S.gear.spent+=it.price; S.gear.next=it.tier===1?it.attr:null;
   if(id==='rotor')S.gear.rotor=activeKinds().includes(S.gear.choice)?S.gear.choice:activeKinds()[0];
@@ -7319,7 +7758,7 @@ function enterNextDay(){
 }
 function chooseBuff(id){
   const b=BUFFS.find(x=>x.id===id);
-  if(!b || S.buffs.includes(id) || !S.buffPool.includes(id)) return;
+  if(!buffView.canPick() || !b || !cardUnlocked(b) || !S.buffPool.includes(id)) return;
   // 选卡免费；费用只发生在「重新购买卡包」上
   const before=activeSynergies().map(s=>s.name);
   S.buffs.push(id);
@@ -7331,11 +7770,12 @@ function chooseBuff(id){
   else setMsg(`获得增益「${b.name}」`,'good');
   renderHeader(); renderReady();
   S.buffPool=[];
+  saveGame(); // 放大期间刷新时只续抽剩余次数
   const next=()=>{
     if(S.buffLeft>0){ openBuffPanel(); }
     else{ $('maskBuff').classList.remove('show'); enterNextDay(); }
   };
-  showCardReveal(b,next);
+  buffView.reveal(b,next);
 }
 bindTap($('btnStart'),()=>{
   if(!S.build){ openLevelPanel(); return; }
@@ -7450,22 +7890,38 @@ $('btnQuitOk').onclick=endRun;
 
 function renderLevels(){
   renderMainMeta();
-  const box=$('levelCards'); box.innerHTML='';
-  LEVELS.forEach(L=>{
-    const d=document.createElement('div');
-    d.className='build-card level-card'+(L.id===(S.level||1)?' current':'');
-    d.innerHTML=`<div class="b-icon"><img class="ic" src="${['./assets/icons/sg-done.webp','./assets/icons/fb3-done.webp','./assets/icons/zc-done.webp','./assets/icons/rc-done.webp'][L.id-1]}" alt=""></div>
-      <div><div class="b-name">${L.name}</div>
-      <div class="b-desc">${L.tag} · ${L.desc}</div></div>`;
-    d.tabIndex=0;d.setAttribute('role','button');
-    d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click()}};
-    d.onclick=()=>chooseLevel(L.id);
-    box.appendChild(d);
+  const box=$('levelCards');
+  box.innerHTML='';
+  let selected=LEVELS.find(l=>l.id===S.level)||LEVELS[0];
+  function select(l){
+    selected=l;
+    [...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',LEVELS[i]===l?'true':'false'));
+    $('levelSub').textContent=l.tag+' · '+l.desc;
+  }
+  LEVELS.forEach(l=>{
+    const b=document.createElement('button');
+    b.className='diary-photo';
+    b.innerHTML=`<span>0${l.id}</span><i></i>${l.name}`;
+    b.onclick=()=>select(l);
+    box.appendChild(b);
   });
-  $('levelSub').textContent=(S.shopUnlocked
-    ? '基础难度已通关 · 金币商店已解锁 · 进阶难度开局 100 元'
-    : '进阶难度开局 100 元 · 通关基础难度后解锁金币商店')
-    + ' · 难度 3 双料烤场（第 1 天起孜然/双辣）· 难度 4 年糕夜市：↔️ 搓动年糕 6 次 / 西葫芦 3 次';
+  select(selected);
+  function settings(open){
+    $('coverOptions').hidden=!open;
+    $('coverSettings').setAttribute('aria-expanded',String(open));
+    $('coverSound').textContent=S.fxOn?'音效 · 开':'音效 · 关';
+  }
+  function showBook(open){
+    settings(false);
+    $('diaryCover').hidden=open;
+    $('levelDiary').hidden=!open;
+  }
+  showBook(false);
+  $('coverSettings').onclick=()=>settings($('coverOptions').hidden);
+  $('coverSound').onclick=()=>{ $('btnSound').click(); settings(true); };
+  $('openDiary').onclick=()=>showBook(true);
+  $('closeDiary').onclick=()=>showBook(false);
+  $('confirmDiary').onclick=()=>chooseLevel(selected.id);
 }
 function chooseLevel(id){
   S.level=id;
@@ -7525,7 +7981,7 @@ function resetDay(){
   S.paused=false;
   // S.build 一局固定：跨天不再清空，仅整局重开（restartRun）时重置
   // S.buffs 跨天叠加保留，不在此清空
-  S.buffLeft=0;
+  S.buffLeft=0; S.buffPool=[]; S.repackCount=0;
   S.shopBought=0;  // 商店限购计数跨天重置
   Object.assign(S.gear,{count:0,check:0,hintAt:0,bells:2,until:0,guards:2,loss:0,midUsed:false,waited:false});
   S.shopPool=[];     // 每日重新随机 4 种，ensureShopPool() 在开商店时惰性生成
@@ -7558,6 +8014,7 @@ function resetDay(){
   saveGame();
 }
 $('btnCloseModal').onclick=()=>{
+  if(!$('mask').classList.contains('show'))return;
   $('mask').classList.remove('show');
   if(S.day>=cycleDays()){
     checkAchievements(true); renderFinalReport();
@@ -7611,12 +8068,11 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v66';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v68';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
 }
-
 /* ================= 成就 / 六日手账 / 家园小窝 ================= */
 function checkAchievements(quiet){
   const got=[];
