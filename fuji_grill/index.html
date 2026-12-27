@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v69 · 小动物增益卡</title>
+<title>烤肠摊日记 · 富士山夜摊 v70 · 小摊自动化</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3228,10 +3228,10 @@
   height:clamp(26px,calc(7 * var(--u)),32px); position:relative;
 }
 #stockPanel .stock-flake {
-  color:#4483bd; font:700 19px/1 system-ui; margin-left:4px; text-shadow:0 1px white;
+  color:#285b89; font:700 12px/1 system-ui; margin-left:4px; text-shadow:0 1px white;
 }
 #stockPanel .stock-canopy::before {
-  content:""; width:34%; height:4px; position:absolute; left:33%; border-radius:8px;
+  content:""; width:24%; height:4px; position:absolute; left:40%; border-radius:8px;
   background:#fff; box-shadow:inset 0 1px 1px #99c3ec,0 1px 4px #a3dcff;
 }
 #stall #stockClose {
@@ -3612,7 +3612,7 @@
       </footer>
       <div class="stock-panel" id="stockPanel" role="region" aria-label="补货冰箱">
         <div class="stock-canopy">
-          <span class="stock-flake" aria-hidden="true">❄︎</span>
+          <span class="stock-flake" id="stockLimit">25</span>
           <span id="stockReceipt" role="status" aria-live="polite"></span>
           <button type="button" id="stockClose" aria-label="关闭冰箱">×</button>
         </div>
@@ -3792,7 +3792,7 @@
 <div class="mask" id="maskShop">
   <div class="modal">
     <h2><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 小摊改造屋</h2>
-    <p class="build-sub">每日限购 1 件 · 本局有效 · 成品手动收取 ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
+    <p class="build-sub">每日限购 1 件 · 本局有效 ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
 <div id="gearSummary"></div>
     <div class="build-grid" id="shopCards"></div>
     <button id="btnShopSkip">跳过，准备出摊</button>
@@ -4179,7 +4179,7 @@ const CFG = {
   rareStartDay: 3,     // v55：第 2 天营业结束后（第 3 天起）才进卡池
 
 
-  autoStockThreshold: 2, // 自动补货：库存低于 2 才补一批
+  stockBase: 25, stockExpanded: 50, autoStockThreshold: 3,
   gachaRerollCost: 20, // 换一批卡的首次费用（用当日收益/现金支付）
   gachaRerollStep: 8,  // 当日每多重抽一次，费用 +8 元（低价无限刷传说的对冲）
   gachaPick: 3,        // 每次抽几张供选
@@ -4229,10 +4229,10 @@ function freeHand(kind){
   const id = kind==='fishball' ? 'rare_free_fish'
     : kind==='zucchini' ? 'rare_free_zucchini'
     : kind==='sausage' ? 'rare_free_sausage' : null;
-  return (!!kind && S.gear.rotor===kind) || (!!id && owns(id));
+  return (kind && !isRubKind(kind) && owns('autoFlip')) || (!!kind && S.gear.rotor===kind) || (!!id && owns(id));
 }
-function autoStockGrill(){ return !S.gear.foodOff&&(owns('cold2')||owns('rare_auto_grill')); }
-function autoStockSpice(){ return !S.gear.spiceOff&&(owns('spice2')||owns('rare_auto_spice')); }
+function autoStockGrill(){ return !S.gear.foodOff&&(owns('supply1')||owns('cold2')||owns('rare_auto_grill')); }
+function autoStockSpice(){ return !S.gear.spiceOff&&(owns('supply1')||owns('spice2')||owns('rare_auto_spice')); }
 function rubTarget(k){ return k==='zucchini'?(owns('turn2')?1:owns('turn1')?2:3):k==='ricecake'?(owns('turn2')?3:owns('turn1')?4:6):0; }
 function rubName(k){ return k==='zucchini'?'西葫芦':'年糕'; }
 function rubTotalTime(s,st=getStats()){ return rubWindow(s,st)[1]; }
@@ -4660,29 +4660,31 @@ const OLD_RARE = [
   {id:'rare_auto_spice',   name:'自动补货（调料）',  desc:'调料库存 <2 自动补一批，扣原成本',price:266, icon:'jar',     rare:true, mods:{}},
 ];
 const SHOP_ATTRS=[
- {id:'turn',name:'翻烤',icon:'refresh'}, {id:'cold',name:'食材',icon:'ice'},
- {id:'spice',name:'调料',icon:'jar'}, {id:'heat',name:'火候',icon:'thermo'},
- {id:'tray',name:'备餐',icon:'plate'}, {id:'help',name:'接单',icon:'sign'}
+ {id:'cold',name:'库存',icon:'ice'}, {id:'saveFood',name:'食材',icon:'basket'},
+ {id:'saveTaste',name:'调料',icon:'jar'}, {id:'supply',name:'进货',icon:'ice'},
+ {id:'heat',name:'火候',icon:'thermo'}, {id:'tray',name:'备餐',icon:'plate'},
+ {id:'help',name:'接单',icon:'sign'}
 ];
 const SHOP=[
- ['turn','自动翻转夹',50,'每 2 份自动翻 1 份 · 瓜搓 2 次、年糕 4 次'],
- ['turn','智能翻转架',90,'每 3 份自动翻 2 份 · 瓜搓 1 次、年糕 3 次'],
- ['cold','扩容冷藏柜',50,'手动进货最多 20 份 · 不够两批时买 10 份'],
- ['cold','智能冷藏柜',90,'按缺口补 10 份食材 · 留 40 元，可关闭'],
- ['spice','大容量调料瓶',40,'手动进调料最多 20 份 · 不够两批时买 10 份'],
- ['spice','自动供料器',80,'按缺口补 10 份调料 · 留 40 元，可关闭'],
- ['heat','翻烤计时器',50,'翻烤宽限 +1.2 秒 · 下级解锁控温器'],
- ['heat','控温器',90,'全炉防焦 · 仍会火大，只得中评'],
- ['tray','扩展备餐盘',50,'手动收餐 · 备餐位 +1',{maxReadyBonus:1}],
- ['tray','双层备餐盘',80,'再加 1 个备餐位 · 最多 7 格',{maxReadyBonus:1}],
- ['help','订单提示牌',40,'高亮能立即交付的订单'],
- ['help','候餐提醒器',80,'最急客人亮橙框 · 每日首位将离店的客人多等 5 秒']
-].map(([attr,name,price,desc,mods={}],i)=>({attr,name,price,desc,mods,tier:1+i%2,id:attr+(1+i%2),icon:SHOP_ATTRS[i>>1].icon}));
+ ['cold',1,'扩容冷藏柜',40,'每种货品上限升至 50 份'],
+ ['saveTaste',1,'节省调料',50,'每次调味有 40% 概率不消耗调料'],
+ ['saveFood',1,'节省生串',70,'每次取串有 30% 概率不消耗生串'],
+ ['supply',1,'自动补货',90,'低于 3 份按原价补 10 份'],
+ ['heat',1,'翻烤计时器',30,'翻烤宽限 +1.2 秒 · 下级解锁控温器'],
+ ['heat',2,'控温器',100,'全炉防焦 · 仍会火大，只得中评'],
+ ['tray',1,'扩展备餐盘',50,'备餐位 +1',{maxReadyBonus:1}],
+ ['tray',2,'双层备餐盘',60,'再加 1 个备餐位 · 最多 7 格',{maxReadyBonus:1}],
+ ['help',1,'订单提示牌',20,'高亮能立即交付的订单'],
+ ['help',2,'候餐提醒器',40,'最急客人亮橙框 · 每日首位将离店的客人多等 5 秒']
+].map(([attr,tier,name,price,desc,mods={}])=>({
+ attr,tier,name,price,desc,mods,id:attr+tier,icon:SHOP_ATTRS.find(a=>a.id===attr).icon
+}));
 const RARE_SHOP=[
- ['rotor','全自动旋转烤架',180,'自选一种食材免翻或免搓 · 手动收取','refresh'],
- ['dose','定量调味机',120,'有双辣订单且无单辣时自动选双份 · 消耗两份','jar'],
- ['bell','应急服务铃',100,'每天可用 2 次 · 全场耐心暂停 4 秒','sign'],
- ['guard','急速降温装置',120,'即将烤焦时延长 3 秒 · 每份限 1 次，每天 2 次','thermo']
+ ['guard','急速降温装置',60,'即将烤焦时延长 3 秒 · 每串限 1 次，每天 2 次','thermo'],
+ ['bell','应急服务铃',80,'每天可用 2 次 · 全场耐心暂停 4 秒','sign'],
+ ['rotor','全自动旋转烤架',110,'自选一种食材免翻或免搓','refresh'],
+ ['autoFlip','自动翻烤架',150,'全炉自动翻面 · 不代替搓动','refresh'],
+ ['collect','自动收串',180,'成熟自动入盘 · 盘满后等待空位，仍会过火','plate']
 ].map(([id,name,price,desc,icon])=>({id,name,price,desc,icon,rare:true,mods:{}}));
 const SHOP_ALL=[...SHOP,...RARE_SHOP];
 function owns(id){return S.shopOwned.includes(id)}
@@ -4798,20 +4800,20 @@ const S = {
   level: 1, maxLevel: 1,   // 当前难度 / 已解锁最高难度（两个难度均可直接选择）
   shopUnlocked: false,     // 基础难度通关后解锁：用金币购置小窝布置与道具（跨周期保留）
   items: {relax:0},        // 已购道具：减压道具，使用一次 −5 压力（跨周期保留）
-  inv: 3, sold: 0,
+  inv: CFG.stockBase, sold: 0,
   income: 0, cost: 6, repDelta: 0,
   open: false,
   dayElapsed: 0,      // 本局已营业现实秒数
   condiment: 'none',   // none | spicy | ketchup 当前选中小料
   condDose: 1,          // 辣椒份数：点两次辣椒按钮 = 2（中辣）
   paused: false,         // 暂停：主循环与玩法操作一并冻结
-  ketchupInv: 5,      // 孜然份数（需进货补充）
-  fishInv: 3,          // 鱼丸库存（进阶难度起用）
-  cakeInv: 5,          // 年糕库存（年糕难度起用）
-  zucchiniInv: 5,      // v46e 烤西葫芦库存（年糕夜市起用）
-  teriyakiInv: 5,      // 照烧酱份数
+  ketchupInv: CFG.stockBase,      // 孜然份数（需进货补充）
+  fishInv: CFG.stockBase,          // 鱼丸库存（进阶难度起用）
+  cakeInv: CFG.stockBase,          // 年糕库存（年糕难度起用）
+  zucchiniInv: CFG.stockBase,      // v46e 烤西葫芦库存（年糕夜市起用）
+  teriyakiInv: CFG.stockBase,      // 照烧酱份数
   tool: 'sausage',     // 空烤位放置的产品线：sausage | fishball
-  spicyInv: 5,        // 辣椒份数（单椒用 1、双椒用 2，需进货补充）
+  spicyInv: CFG.stockBase,        // 辣椒份数（单椒用 1、双椒用 2，需进货补充）
   build: null,         // 本局选中的 Roguelike 流派 id（一局固定，跨天保留）
   buffs: [],           // 已抽取的增益卡 id（跨天叠加保留）
   failReason: 'stress',// 失败原因：stress | bankrupt（存档恢复弹窗用）
@@ -4906,7 +4908,7 @@ function saveGame(){
       nextId:S.nextId, failReason:S.failReason||'stress',
       open:S.open, dayElapsed:S.dayElapsed,
       condiment:S.condiment, condDose:S.condDose||1, paused:!!S.paused,
-      ready:S.ready.map(r=>({taste:r.taste,kind:r.kind||'sausage',state:r.state||'done'})),
+      ready:S.ready.map(r=>({paid:r.paid,taste:r.taste,kind:r.kind||'sausage',state:r.state||'done'})),
       shopPool:S.shopPool.slice(), doseHintShown:!!S.doseHintShown,
       combo:S.combo, sold:S.sold, income:S.income, cost:S.cost, repDelta:S.repDelta,
       critCount:S.critCount, buffLeft:S.buffLeft, buffPool:(S.buffPool||[]).slice(), repackCount:S.repackCount||0, shopBought:S.shopBought,
@@ -4923,7 +4925,7 @@ function saveGame(){
       customers:S.customers.filter(c=>!c.served&&!c.leaving).map(c=>({
         id:c.id, face:c.face, taste:c.taste, kind:c.kind||'sausage', patience:c.patience, max:c.max, quick:!!c.quick
       })),
-      slots:S.slots.map(s=>({late:s.late,cooled:s.cooled,auto:s.auto,extra:s.extra,state:s.state,progress:s.progress,taste:s.taste,
+      slots:S.slots.map(s=>({readyAt:s.readyAt,late:s.late,cooled:s.cooled,auto:s.auto,extra:s.extra,state:s.state,progress:s.progress,taste:s.taste,
         kind:s.kind||'sausage',flips:s.flips||0,rubs:s.rubs||0,heatVersion:2,queuedFlip:!!s.queuedFlip})),
       spawnTimer:spawnTimer,
     };
@@ -4952,13 +4954,15 @@ function loadGame(){
   /* v38：旧档的 trashing 丢弃模式字段一律忽略，不会再进入「点正常肠即丢弃」的状态 */
   S.condiment=d.condiment||'none'; S.condDose=(d.condDose===2?2:1);
   S.paused=false;   // 暂停是瞬态 UI 状态，不跨刷新保留，避免恢复营业后主循环冻结
-  S.ready=(d.ready||[]).map(r=>({taste:r.taste,kind:r.kind||'sausage',state:r.state||'done'}));
+  S.ready=(d.ready||[]).map(r=>({paid:r.paid,taste:r.taste,kind:r.kind||'sausage',state:r.state||'done'}));
   S.combo=d.combo||0; S.sold=d.sold||0; S.income=d.income||0;
   S.cost=(d.cost!==undefined?d.cost:6); S.repDelta=d.repDelta||0;
   S.critCount=d.critCount||0; S.buffLeft=d.buffLeft||0; S.shopBought=d.shopBought||0;
   S.repackCount=d.repackCount||0;
   S.buffPool=Array.isArray(d.buffPool)?d.buffPool.filter(x=>BUFFS.some(b=>b.id===x)).slice(0,CFG.buffPick):[];
   S.shopPool=Array.isArray(d.shopPool)?d.shopPool.filter(x=>SHOP_ALL.some(y=>y.id===x)).slice(0,CFG.shopPick+1):[];
+  // 旧货架若含下架设备，未购买时重新生成整架，避免只剩一两件。
+  if(!S.shopBought&&Array.isArray(d.shopPool)&&S.shopPool.length<d.shopPool.length) S.shopPool=[];
   S.doseHintShown=!!d.doseHintShown;  // 兼容旧存档：未看过则为 false
   S.contractPool=Array.isArray(d.contractPool)?d.contractPool.filter(x=>CONTRACTS.some(c=>c.id===x)):[];
   S.gachaRerolls=(typeof d.gachaRerolls==='number' && d.gachaRerolls>=0)?d.gachaRerolls:0;  // 兼容旧存档
@@ -5000,7 +5004,7 @@ function restoreSession(){
   if(S._savedSlots){
     S._savedSlots.forEach((x,i)=>{ const s=S.slots[i]; if(s){ s.state=x.state; s.progress=x.progress; s.taste=x.taste;
       s.kind=x.kind||'sausage';
-      s.late=!!x.late;s.auto=!!x.auto;s.extra=x.extra||0;s.cooled=!!(x.cooled||s.extra);
+      s.readyAt=x.readyAt??null;s.late=!!x.late;s.auto=!!x.auto;s.extra=x.extra||0;s.cooled=!!(x.cooled||s.extra);
       /* v37b：拍点函数 cakeBeatTime 内部已自行钳制到 cakeFlips-1；这里上限用 cakeFlips，
          否则合法的两拍已成年糕(flips=2)会被错钳成 1，恢复后重新进入判定而烤糊。
          v36 三拍旧档 flips=3 仍会被钳到 2，不会越界。 */
@@ -5356,20 +5360,22 @@ const STOCK_LOW=3;
 function stockEquipment(key){
   return ['spicyInv','ketchupInv','teriyakiInv'].includes(key)?'spice':'cold';
 }
-function batch(d,m){
- const large=owns(stockEquipment(d.key)+'1')&&S.cash>=2*Math.round(d.cost*m);
- return large?2:1;
+function stockCapacity(){return owns('cold1')?CFG.stockExpanded:CFG.stockBase}
+function stockOffer(d,m){
+  const qty=Math.max(0,Math.min(d.qty,stockCapacity()-S[d.key]));
+  return {qty,cost:Math.ceil(Math.round(d.cost*m)*qty/d.qty)};
 }
 function gearControls(){
  const box=$('gearSwitch'),bell=$('ringBell');
  $('stall').classList.toggle('has-bell',owns('bell'));
  bell.style.display=owns('bell')?'block':'none';
  bell.textContent='服务铃 ×'+S.gear.bells;
- const key=[owns('cold2'),owns('spice2'),S.gear.foodOff,S.gear.spiceOff].join('/');
+ $('stockLimit').textContent='每种上限 '+stockCapacity();
+ const key=[owns('supply1'),owns('cold2'),owns('spice2'),S.gear.foodOff,S.gear.spiceOff].join('/');
  if(box.dataset.key===key)return;
  box.dataset.key=key;box.innerHTML='';
  for(const [id,name,flag] of [['cold2','食材','foodOff'],['spice2','调料','spiceOff']]){
-   if(!owns(id))continue;
+   if(!owns(id)&&!owns('supply1'))continue;
    const b=document.createElement('button');
    b.setAttribute('aria-pressed',String(!S.gear[flag]));
    b.textContent=name+'自动补货 '+(S.gear[flag]?'关':'开');
@@ -5396,8 +5402,8 @@ function renderStock(multiplier=getStats().buyCostMul||1){
     button.classList.toggle('sv-low',n>0 && n<=STOCK_LOW);
     button.classList.toggle('priority',urgent);
     button.classList.toggle('many',n>=100);
-    const cost=batch(d,multiplier)*Math.round(d.cost*multiplier);
-    const label=`${d.name}，库存 ${n}${urgent?'，优先补货':''}，¥${cost} 补 ${d.qty*batch(d,multiplier)}`;
+    const {qty,cost}=stockOffer(d,multiplier);
+    const label=d.name+'，库存 '+n+'/'+stockCapacity()+(urgent?'，优先补货':'')+(qty?'，¥'+cost+' 补 '+qty:'，已满');
     if(button.title!==label){
       button.title=label;
       button.setAttribute('aria-label',label);
@@ -5436,16 +5442,17 @@ function renderPurchase(multiplier){
 function buyStock(d){
   if(frozen() || $(d.btn).style.display==='none') return;
   const multiplier=getStats().buyCostMul||1;
-  const packs=batch(d,multiplier),cost=packs*Math.round(d.cost*multiplier);
+  const {qty,cost}=stockOffer(d,multiplier);
+  if(!qty){stockReceipt(d.name+'库存已满',true);return}
   if(S.cash<cost){
     stockReceipt(`还差 ¥${cost-S.cash}`,true);
     return;
   }
   S.cash-=cost;
   S.cost+=cost;
-  S[d.key]+=d.qty*packs;
+  S[d.key]+=qty;
   renderPurchase(multiplier);
-  stockReceipt(`${d.name} +${d.qty*packs}　−¥${cost}`);
+  stockReceipt(`${d.name} +${qty}　−¥${cost}`);
 }
 function renderMainMeta(){
   $('mainCoin').textContent=S.homeFund;
@@ -6219,7 +6226,9 @@ function putOnGrill(i,k){
         zuc=(k||'sausage')==='zucchini' && hasZucchini();
   if(cake||zuc ? (cake?S.cakeInv:S.zucchiniInv)<=0 : (fish ? S.fishInv<=0 : S.inv<=0)){
     setMsg(cake?'年糕没库存了，先补年糕～':(zuc?'西葫芦没库存了，先补西葫芦～':(fish?'鱼丸没库存了，先补鱼丸～':'没库存了，先补货～')),'bad'); return false; }
-  if(cake) S.cakeInv--; else if(zuc) S.zucchiniInv--; else if(fish) S.fishInv--; else S.inv--;
+  const saved=owns('saveFood1')&&Math.random()<.30;
+  if(!saved) S[cake?'cakeInv':zuc?'zucchiniInv':fish?'fishInv':'inv']--;
+  s.readyAt=null;
   s.state='raw'; s.progress=0; s.taste='none';
   s.kind=cake?'ricecake':(zuc?'zucchini':(fish?'fishball':'sausage')); s.flips=0; s.rubs=0;
   s.late=false; s.extra=0; s.cooled=false; s.auto=freeHand(s.kind);
@@ -6231,7 +6240,8 @@ function putOnGrill(i,k){
   clearTimeout(s.flipTimer);s.el.root.classList.remove('flip-confirm');
   updateSlot(i); renderProductBar(); renderStock();
   $('stockWarn').style.display=coreInvTotal()<=0?'block':'none';
-  setMsg(s.auto?'自动翻烤 · 熟后请手动端走':isRubKind(s.kind)?'箭头亮起后搓 '+rubTarget(s.kind)+' 次，熟后手动收取':'等金色提示翻面 · 火大只能得中评');
+  const hint=s.auto?'自动翻烤':isRubKind(s.kind)?'箭头亮起后搓 '+rubTarget(s.kind)+' 次':'等金色提示翻面';
+  setMsg((saved?'节省生串 · ':'')+hint+(owns('collect')?' · 熟后自动收串':' · 熟后手动收取'));
   return true;
 }
 /* v37 音游式蓄力点击：判定环提前收拢，卡点点击；早按只提示、漏拍才 MISS，
@@ -6276,6 +6286,8 @@ function rubItem(i,src){
   if(s.rubs>=need){
     s.state=s.late?'over':'done'; s.extra=0; s.progress=getStats().grillTime; FX.sound('ready');
 
+    s.readyAt=S.dayElapsed;
+    if(owns('collect')){updateSlot(i);collectReady(getStats());return true}
     setMsg(s.late?'过火 · 只能得中评，点餐品收取':`${nm}翻好啦，点它放进出餐台`,'good');
   }
   updateSlot(i);
@@ -6305,6 +6317,28 @@ function completeFlip(i,st,manual=true){
   }
   updateSlot(i,st);
 }
+function collectReady(st){
+  const pending=[];
+  S.slots.forEach((s,i)=>{
+    if(s.state!=='done'&&s.state!=='over')return;
+    s.readyAt??=S.dayElapsed;
+    pending.push(i);
+  });
+  if(!pending.length)return;
+  pending.sort((a,b)=>S.slots[a].readyAt-S.slots[b].readyAt||a-b);
+  let count=0;
+  for(const i of pending){
+    if(S.ready.length>=st.maxReady)break;
+    const s=S.slots[i];
+    S.ready.push({taste:s.taste,kind:s.kind,state:s.state});
+    s.state='empty';s.progress=0;s.readyAt=null;
+    updateSlot(i,st);
+    count++;
+  }
+  if(count){FX.sound('dish');renderReady();setMsg('自动收串 · 已入盘 '+count+' 串','good')}
+  if(count<pending.length&&!S.gear.trayBlocked)setMsg('备餐盘已满 · 腾出空位后自动收串','bad');
+  S.gear.trayBlocked=count<pending.length;
+}
 function onSlotClick(i){
   if(frozen()) return;
   if(!S.open){ setMsg('先点「开始营业」','bad'); return; }
@@ -6315,7 +6349,7 @@ function onSlotClick(i){
     return;
   }
   else if(s.state==='raw'){
-    if((s.auto||freeHand(s.kind))){ setMsg('已开启「解放双手」，这份会自动烤熟，熟了记得点它端走～',''); return; }
+    if((s.auto||freeHand(s.kind))){ setMsg('这份正在自动翻烤～',''); return; }
     if(isRubKind(s.kind)){ hintRub(i); return; }
     const st=getStats();
     if(s.progress<st.flipStart){
@@ -6393,10 +6427,13 @@ function seasonReady(idx){
   const room = want==='spicy' ? CFG.maxSpicyDose : 1;
   const cur=parseTaste(r.taste);
   const have=cur.filter(x=>x===want).length;
+  const key=want+'Inv';
+  // 每份记录实际扣量，撤销免费调味时不能额外返还。
+  const paid=(r.paid??={})[want]??=Array(have).fill(1);
   if(have>=room){
     /* v53：撤回也是「把口味调对」，完成即按同一规则尝试自动送出 */
     // 已到上限，再点同料 → 撤回一份，返还对应份数，不让补货变成惩罚
-    if(want==='spicy') S.spicyInv+=spiceCost(); else if(want==='teriyaki') S.teriyakiInv++; else S.ketchupInv++;
+    if(paid.pop()&&S[key]<stockCapacity()) S[key]++;
     cur.splice(cur.indexOf(want),1);
     r.taste=tasteName(cur);
     releaseSpiceTool();                // v48：撤回同样是「料理已改完」，立刻退出持料
@@ -6413,7 +6450,9 @@ function seasonReady(idx){
   if(S.spicyInv<needSpicy){ renderHeader(); setMsg('辣椒用完了，点补辣椒按钮','bad'); return; }
   if(S.ketchupInv<needKetchup){ renderHeader(); setMsg('孜然用完了，快补孜然','bad'); return; }
   if(S.teriyakiInv<needTeriyaki){ renderHeader(); setMsg('照烧酱用完了，快补照烧','bad'); return; }
-  S.spicyInv-=needSpicy; S.ketchupInv-=needKetchup; S.teriyakiInv-=needTeriyaki;
+  const saved=owns('saveTaste1')&&Math.random()<.40;
+  if(!saved) S[key]-=needSpicy+needKetchup+needTeriyaki;
+  for(let k=0;k<add;k++) paid.push(saved?0:1);
   for(let k=0;k<add;k++) cur.push(want);
   r.taste=tasteName(cur);
   /* v48：撒料一次即释放工具，界面立刻回到普通备餐态，不再滞留撒料界面 */
@@ -6555,9 +6594,10 @@ function autoRestock(){
   const m=getStats().buyCostMul||1, done=[];
   let spent=0;
   for(const x of defs){
-    const modern=owns(stockEquipment(x.inv)+'2');
-    if(S[x.inv]>=CFG.autoStockThreshold) continue;
-    if(modern){
+    // 旧档保留原设备的按需采购和现金保障。
+    const legacy=!owns('supply1')&&owns(stockEquipment(x.inv)+'2');
+    if(S[x.inv]>=(legacy?2:CFG.autoStockThreshold)) continue;
+    if(legacy){
       const kind=({inv:'sausage',fishInv:'fishball',cakeInv:'ricecake',zucchiniInv:'zucchini'})[x.inv];
       const orders=S.customers.filter(o=>!o.served&&!o.leaving);
       const food=[...S.ready,...S.slots.filter(s=>s.state!=='empty'&&s.state!=='burnt')];
@@ -6570,7 +6610,7 @@ function autoRestock(){
       }
     }
     const c=Math.round(x.cost*m);
-    if(modern&&S.cash-c<40)continue;
+    if(legacy&&S.cash-c<40)continue;
     if(S.cash<c) continue;                 // 现金不够就不补，也不刷提示
     S.cash-=c; S.cost+=c; S[x.inv]+=x.qty;
     spent+=c;
@@ -6654,7 +6694,7 @@ function tick(now){
       }
       if(s.state==='raw'){
         /* v49 解放双手：只免去手动翻面 / 搓动，熟度时间轴与总烤时完全不变；
-           到 done 仍需玩家自己点击端进备餐区。 */
+           成熟后统一按顺序收串。 */
         if((s.auto||freeHand(s.kind))){
           if(isRubKind(s.kind)){
             if(s.progress>=rubWindow(s,st)[0]+Math.max(1,st.grillTime-st.flipStart)){s.state='done';s.progress=st.grillTime}
@@ -6690,7 +6730,7 @@ function tick(now){
       if(s.state==='over' && _before!=='over') FX.sound('hot');
 
       if(_before!=='over' && s.state==='over'){
-        setMsg('火大了 · 只能得中评，请手动收取','');
+        setMsg('火大了 · 只能得中评，请及时收取','');
       }
       /* v40：烤糊时明确告知「按住甩出」；年糕 MISS 已自带音效与文案，不重复覆盖 */
       if(_before!=='burnt' && s.state==='burnt' && !(_before==='raw' && isRubKind(s.kind))){
@@ -6699,6 +6739,7 @@ function tick(now){
       updateSlot(i,st);
     });
 
+    if(owns('collect'))collectReady(st);
     // 盘中状态每 2 现实秒自动存档一次，刷新可续（顾客耐心/烤制进度/时钟）
     _saveTick+=dt;
     if(_saveTick>=2||guardsBefore!==S.gear.guards||waitedBefore!==S.gear.waited){ _saveTick=0; saveGame(); }
@@ -7094,7 +7135,8 @@ function startShop(){
   _lastClockTxt='';
   syncStartBtn();
   syncLastCall();   // v38：开张撤掉上一局遗留的停止营业牌，状态文字回到「营业中」
-  setMsg(isCakeMode()?'营业开始！按箭头提示搓动 · 熟后手动收取，火大只能得中评'
+  if(owns('collect'))setMsg('营业开始！熟串自动入盘，记得留空位～');
+  else setMsg(isCakeMode()?'营业开始！按箭头提示搓动 · 熟后手动收取，火大只能得中评'
     :(hasZucchini()?'营业开始！按炉上提示翻烤 · 熟后手动收取，火大只能得中评'
       :'营业开始！按提示翻面 · 熟后手动收取，火大只能得中评'));
   saveGame();
@@ -7617,23 +7659,21 @@ function shopCandidates(){
 }
 
 function rareRate(){return [0,0,0,.4,.65,.8,1][S.day]||0}
+function rotorChoices(){return activeKinds().filter(k=>!freeHand(k))}
 function rareApplicable(id){
- if(id==='rotor')return S.day>=4&&owns('turn1');
+ if(id==='rotor')return rotorChoices().length>0;
+ if(id==='autoFlip')return rotorChoices().some(k=>!isRubKind(k));
  if(id==='guard')return !owns('heat2');
- if(id==='dose')return earlySpice()||S.day>=midUnlockDay();
- return true;
+ return RARE_SHOP.some(item=>item.id===id);
 }
 function rollShopPool(){
  if(S.day<2)return [];
  const avail=shopCandidates(), pool=[];
  const add=x=>{if(x&&!pool.includes(x.id)&&pool.length<4)pool.push(x.id)};
  const pick=list=>list[Math.floor(Math.random()*list.length)];
- const candidates=attrs=>avail.filter(x=>attrs.includes(x.attr)&&!pool.includes(x.id));
- if(S.day===2){add(avail.find(x=>x.attr==='turn'));add(avail.find(x=>x.attr==='cold'));add(avail.find(x=>x.attr==='heat'))}
+ if(S.day===2){add(avail.find(x=>x.attr==='cold'));add(avail.find(x=>x.attr==='heat'))}
  add(avail.find(x=>x.tier===2&&x.attr===S.gear.next));
- for(const group of [['turn','heat'],['cold','spice'],['tray','help']]){
-   if(!avail.some(x=>group.includes(x.attr)&&pool.includes(x.id)))add(pick(candidates(group)));
- }
+ avail.filter(x=>x.tier===2).forEach(add);
  const rest=avail.filter(x=>!pool.includes(x.id));
  while(pool.length<4&&rest.length)add(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);
  const rc=rareCandidates();
@@ -7646,6 +7686,7 @@ function rareCandidates(){return RARE_SHOP.filter(x=>!owns(x.id)&&rareApplicable
 
 function ensureShopPool(){
   if(S.day<2){S.shopPool=[];return}
+  if(!S.shopBought&&S.shopPool?.some(id=>!SHOP_ALL.some(x=>x.id===id))) S.shopPool=[];
   const cand=shopCandidates().map(x=>x.id)
     .concat((S.day>=CFG.rareStartDay)?rareCandidates():[]);   // v55：第 1/2 天旧档残留的稀有卡也剔除
   /* 旧存档里可能残留同属性两个等级、已购 / 已满级道具，一律剔除后按需重抽 */
@@ -7673,25 +7714,20 @@ function renderShop(){
     d.className='build-card shop-card'+(owned?' owned':'')+(it.rare?' rare':'');
     const a=SHOP_ATTRS.find(x=>x.id===it.attr)||{name:'',icon:it.icon};
     const attrName=it.rare ? ('特色设备') : a.name;
-    const badge=it.rare?'<span class="rare-tag">★ 特色</span>':`<span class="shop-tier t${it.tier}">Lv.${it.tier}</span>`;
-    let desc=it.desc;
-    if(it.attr==='turn'){
-      const second=it.tier===2;
-      desc=[!isCakeMode()?(second?'每 3 份自动翻 2 份':'每 2 份自动翻 1 份'):'',
-        isCakeMode()?'年糕搓 '+(second?3:4)+' 次':'',hasZucchini()?'西葫芦搓 '+(second?1:2)+' 次':''].filter(Boolean).join(' · ');
-    }
+    const badge=it.rare?'<span class="rare-tag">★ 特色</span>':!SHOP.some(x=>x.attr===it.attr&&x.tier===2)?'':`<span class="shop-tier t${it.tier}">Lv.${it.tier}</span>`;
+    const desc=it.desc;
     d.innerHTML=`<div class="b-main"><div class="b-icon">${ic(it.rare?it.icon:a.icon,'ic-b')} <span class="b-name">${it.name}</span>${badge}</div>
       <div class="b-desc"><span class="shop-attr">${attrName}</span> · ${desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
       <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'本局唯一':`${it.price} 元`}</span></button>`;
     if(it.id==='rotor'&&!owned){
       const select=document.createElement('select');
       select.setAttribute('aria-label','选择自动翻烤食材');
-      for(const kind of activeKinds()){
+      for(const kind of rotorChoices()){
         const opt=document.createElement('option');opt.value=kind;opt.textContent=({sausage:'烤肠',fishball:'鱼丸',ricecake:'年糕',zucchini:'西葫芦'})[kind];select.appendChild(opt)
       }
       d.querySelector('.b-main').appendChild(select);
       select.onchange=()=>{S.gear.choice=select.value;saveGame()};
-      select.value=activeKinds().includes(S.gear.choice)?S.gear.choice:activeKinds()[0];
+      select.value=rotorChoices().includes(S.gear.choice)?S.gear.choice:rotorChoices()[0];
     }
     const btn=d.querySelector('.shop-buy');
     if(afford) btn.onclick=()=>buyShop(it.id);
@@ -7705,7 +7741,7 @@ function buyShop(id){
   if(!it.rare && !shopCandidates().includes(it)) return;   // 普通项只能是该属性当前解锁的下一级
   S.cash-=it.price;
   S.gear.spent+=it.price; S.gear.next=it.tier===1?it.attr:null;
-  if(id==='rotor')S.gear.rotor=activeKinds().includes(S.gear.choice)?S.gear.choice:activeKinds()[0];
+  if(id==='rotor')S.gear.rotor=rotorChoices().includes(S.gear.choice)?S.gear.choice:rotorChoices()[0];
   S.shopBought++;
   S.shopOwned.push(id);
   S.buffs.push(id);  // 与增益卡同源，跨天叠加
@@ -7841,8 +7877,9 @@ function failShop(reason='stress'){
 /* 回到第一天：清空天数、信誉、现金、增益、流派、压力，整局重开 */
 function restartRun(keepMeta){
   clearSave();
-  S.day=1; S.rep=0; S.cash=50; S.buffs=[]; S.inv=3; S.ketchupInv=5; S.spicyInv=5;
-  S.fishInv=3; S.teriyakiInv=5; S.cakeInv=5; S.zucchiniInv=5; S.tool='sausage';
+  S.day=1; S.rep=0; S.cash=50; S.buffs=[];
+  for(const d of STOCK_DEFS) S[d.key]=CFG.stockBase;
+  S.tool='sausage';
   S.stress=0; S.bestCombo=0; S.build=null; S.failReason='stress'; S.contractPool=[];
   S.gear=newGear();
   S.contractCurses=[]; S.dailyContract=null; S.dayEvents=[]; S.shopOwned=[]; S.dayLog=[];
@@ -7926,8 +7963,8 @@ function chooseLevel(id){
   warmStall();
   S.homeOpen=false;   // v51：选定难度开下一个周期，重新上锁
   S.cash = id===4 ? CFG.level3Cash : (id===3 ? CFG.levelZucchiniCash : (id>=2 ? CFG.level2Cash : 50));
-  if(id===4){ S.cakeInv=5; S.zucchiniInv=5; S.tool='ricecake'; S.condiment='none'; S.condDose=1; }
-  if(id===3){ S.zucchiniInv=5; S.tool='sausage'; S.condiment='none'; S.condDose=1; }
+  if(id===4){ S.tool='ricecake'; S.condiment='none'; S.condDose=1; }
+  if(id===3){ S.tool='sausage'; S.condiment='none'; S.condDose=1; }
   // 跨难度不继承暂停态 / 当日事件 / 契约代价，避免新周期主循环或数值异常
   S.paused=false; syncPause(); spawnTimer=0;
   S.dayEvents=[]; S.contractCurses=[]; S.dailyContract=null;
@@ -7981,7 +8018,7 @@ function resetDay(){
   // S.buffs 跨天叠加保留，不在此清空
   S.buffLeft=0; S.buffPool=[]; S.repackCount=0;
   S.shopBought=0;  // 商店限购计数跨天重置
-  Object.assign(S.gear,{count:0,check:0,hintAt:0,bells:2,until:0,guards:2,loss:0,midUsed:false,waited:false});
+  Object.assign(S.gear,{trayBlocked:false,count:0,check:0,hintAt:0,bells:2,until:0,guards:2,loss:0,midUsed:false,waited:false});
   S.shopPool=[];     // 每日重新随机 4 种，ensureShopPool() 在开商店时惰性生成
   S.contractPool=[]; // 契约卡池每天重抽
   S.gachaRerolls=0; // 重抽价每天回到首次价
@@ -8066,7 +8103,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v69';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v70';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
