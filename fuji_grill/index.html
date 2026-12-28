@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v83 · 招牌西葫芦</title>
+<title>烤肠摊日记 · 富士山夜摊 v84 · 收摊前的最后一单</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -2942,8 +2942,8 @@
 #stall .cust .face-badge{bottom:7% !important;left:-2% !important}
 #stall .cust .patience{position:absolute !important;left:16% !important;bottom:2.5% !important;height:9.2% !important;min-height:0 !important;width:68% !important;border:2px solid #fff6de !important;box-shadow:0 1px 3px #7e452ace,inset 0 1px 2px #9f694455 !important;background:#e8cfaa !important;overflow:hidden !important;border-radius:80px !important}
 #stall .cust .patience i{background:linear-gradient(#a7cc76,#80b763) !important;border-radius:60px !important}
-#stall #closedSign{top:-18% !important;right:30% !important;border-color:#ad6638 !important;color:#813817 !important}
-#stall #moreOrders{position:absolute !important;right:-3% !important;top:-16% !important;border-radius:99px !important;background:#fff4dd !important;border:1px solid #ca8948 !important;padding:3px 9px !important;color:#814628 !important;font-weight:bold !important;z-index:5 !important}
+#stall #closedSign{top:auto !important;bottom:107% !important;right:30% !important;border-color:#ad6638 !important;color:#813817 !important}
+#stall #moreOrders{position:absolute !important;right:-3% !important;top:auto !important;bottom:105% !important;border-radius:99px !important;background:#fff4dd !important;border:1px solid #ca8948 !important;padding:3px 9px !important;color:#814628 !important;font-weight:bold !important;z-index:5 !important}
 #stall .grill-row{display:contents !important}
 #stall .grill{position:absolute !important;top:42.25% !important;height:19.8% !important;left:.45% !important;width:99.1% !important;display:block !important;background:url(./assets/grill.webp) 50% 50%/100% 100% no-repeat !important;filter:drop-shadow(0 4px 3px #5a230d8c) !important;border-radius:0 !important;z-index:5 !important}
 #stall .grill #slots{position:absolute !important;top:5.6% !important;height:78% !important;width:83.2% !important;left:8.4% !important;display:grid !important;grid-template-rows:100% !important;gap:0 !important}
@@ -4724,9 +4724,9 @@ const CFG = {
   fishQty: 10, fishCost: 25,       // 鱼丸一次补 10 颗（2.5 元/颗）
   teriyakiQty: 10, teriyakiCost: 12,// 照烧酱一次补 10 份
   fishPriceBonus: 2.5,             // 鱼丸售价 = 烤肠初始售价 + 2.5 元
-  thirdFishRate: 0.40,             // 三味烤场：剩余四成为烤肠
-  thirdZucchiniRate: 0.20,
-  thirdZucchiniBonus: 6,           // 第三关招牌价，比烤肠多 6 元
+  thirdFishRate: 0.325,            // 三味烤场：另有 32.5% 烤肠
+  thirdZucchiniRate: 0.35,
+  thirdZucchiniBonus: 8,           // 第三关招牌价，比烤肠多 8 元
   fishCustomerRate: 0.42,          // 进阶难度鱼丸顾客占比
   maxSameKindStreak: 3,           // v54：连续生成同一品类客人的上限（仅双/多产品线关卡）
   trafficMul: 0.9,                 // 整体客流 −10%（来客间隔 ×1/0.9）
@@ -4762,6 +4762,9 @@ const CFG = {
   overGraceMin: 2.3,  // 过火抢救时间
   minArrivalGap: 1.25,
   minPatience: 12,
+  zucchiniPatience: 0.85, cakePatience: 1.10,
+  patiencePerSpice: 0.03,
+  closingStress: 1,     // 挂牌后未被免除的流失额外加压
   flipDeadlineMul: 0.8,// 进度超 80% 仍未翻面 → 烤糊（余量按基准，不被快火压缩）
   burntMul: 1.5,       // 「火大了」起点（原变焦截止，基准时间，快火提速不缩短余量）
   overExtraMul: 0.22,  // v46：火大了 → 烤焦 的新增容错段 = 基准烤时 × 0.22 ≈ 1.58s
@@ -5342,9 +5345,9 @@ const LEVEL_SCALE=[null,
   {flow:1,   patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[]},
   {flowByDay:[1,1.05,1.10,1.15,1.20,1.25],   // 第 1 天与基础难度一致，逐日 +5%，第 6 天 +25%
    patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[2,5]},
-  /* 第三关：三种食材与首日多口味增加操作量，基础客流比进阶多 8%，耐心 +8% */
+  /* 第三关：三种食材与首日多口味增加操作量，基础客流比进阶多 8%，耐心 +5% */
   {flow:1.08, flowByDay:[1,1.05,1.10,1.15,1.20,1.25],
-   patience:1.08, maxCust:0, stress:1, midUnlockDay:1, eventDays:[]},
+   patience:1.05, maxCust:0, stress:1, midUnlockDay:1, eventDays:[]},
   /* 年糕夜市（原第 3 关整体平移）：难度来自 ↔️ 搓动，客流略缓、耐心多 15% */
   {flowByDay:[1,1.04,1.08,1.12,1.16,1.20],
    patience:1.15, maxCust:0, stress:1, midUnlockDay:4, eventDays:[]}
@@ -5431,6 +5434,7 @@ const S = {
   inv: CFG.stockBase, sold: 0,
   income: 0, cost: 6, repDelta: 0,
   open: false,
+  closingEarly: false, // 手动打烊停止接单，保留服务铃等计时
   dayElapsed: 0,      // 本局已营业现实秒数
   condiment: 'none',   // none | spicy | ketchup 当前选中小料
   condDose: 1,          // 辣椒份数：点两次辣椒按钮 = 2（中辣）
@@ -5537,7 +5541,7 @@ function saveGame(){
       tool:S.tool||'sausage',
       build:S.build, buffs:S.buffs.slice(), stress:S.stress, bestCombo:S.bestCombo,
       nextId:S.nextId, failReason:S.failReason||'stress',
-      open:S.open, dayElapsed:S.dayElapsed,
+      open:S.open, dayElapsed:S.dayElapsed, closingEarly:S.closingEarly,
       condiment:S.condiment, condDose:S.condDose||1, paused:!!S.paused,
       ready:S.ready.map(r=>({paid:r.paid,taste:r.taste,kind:r.kind||'sausage',state:r.state||'done'})),
       shopPool:S.shopPool.slice(), doseHintShown:!!S.doseHintShown,
@@ -5583,7 +5587,7 @@ function loadGame(){
   S.build=d.build||null; S.buffs=Array.isArray(d.buffs)?d.buffs.slice():[];
   S.stress=d.stress||0; S.bestCombo=d.bestCombo||0; S.nextId=d.nextId||1;
   S.failReason=d.failReason||'stress';
-  S.open=!!d.open; S.dayElapsed=d.dayElapsed||0;
+  S.open=!!d.open; S.dayElapsed=d.dayElapsed||0; S.closingEarly=!!d.closingEarly;
   /* v38：旧档的 trashing 丢弃模式字段一律忽略，不会再进入「点正常肠即丢弃」的状态 */
   S.condiment=d.condiment||'none'; S.condDose=(d.condDose===2?2:1);
   S.paused=false;   // 暂停是瞬态 UI 状态，不跨刷新保留，避免恢复营业后主循环冻结
@@ -5884,17 +5888,20 @@ function updateAllSlots(){
 let _lastClockTxt='';
 function updateClock(){
   // 游戏内剩余时间（倒计时一直流动，与是否操作无关）；仅在显示变化时写 DOM
-  const remainGame=Math.max(0, CFG.dayLength - S.dayElapsed*CFG.timeScale);
+  const remainGame=S.closingEarly?0:Math.max(0, CFG.dayLength - S.dayElapsed*CFG.timeScale);
   const mm=Math.floor(remainGame/60), ss=Math.floor(remainGame%60);
   const txt=`${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
   if(txt!==_lastClockTxt){ $('clock').textContent=txt; _lastClockTxt=txt; }
 }
 /* ===== v38：最后 1 分钟「停止营业」=====
    口径：顶部倒计时走到 01:00（游戏内剩 60 秒 = 现实 5 秒）时挂牌，此后不再有新客流；
-   已排队顾客照常等待 / 服务 / 流失，烤架与出餐台操作不变，直到 00:00 打烊。
-   状态由 dayElapsed 直接派生，不新增存档字段；刷新续档后牌子状态自然还原。 */
+   归零后时钟停在 00:00，营业计时继续推进，直到整条队伍没有待交付订单。 */
 function lastCallAt(){ return (CFG.dayLength-CFG.lastCallGameSec)/CFG.timeScale; }
-function lastCallActive(){ return !!S.open && S.dayElapsed>=lastCallAt(); }
+function lastCallActive(){ return S.open && (S.closingEarly || S.dayElapsed>=lastCallAt()); }
+function closingTime(){ return S.closingEarly || S.dayElapsed>=CFG.dayLength/CFG.timeScale; }
+function pendingOrders(){
+  return S.customers.reduce((n,c)=>n+(!c.served&&!c.leaving?1:0),0);
+}
 function syncDayTag(){
   if(!S.open) return;
   const t=S.paused?'⏸ 暂停中':(lastCallActive()?'停止营业':'营业中');
@@ -5906,7 +5913,12 @@ function syncLastCall(){
   const sign=$('closedSign');
   if(sign.classList.contains('show')!==on) sign.classList.toggle('show',on);
   syncDayTag();
-  if(on && !_lastCallOn) setMsg('已挂出「停止营业」牌，不再来新客，先送走排队的客人～','bad');
+  if(on){
+    const label=sign.querySelector('span');
+    const text='停止营业 · 剩 '+pendingOrders()+' 单';
+    if(label.textContent!==text){label.textContent=text;sign.setAttribute('aria-label',text)}
+    if(!_lastCallOn)setMsg(`不再接单，队伍清空后结算。顾客流失额外加 ${CFG.closingStress} 点压力`,'bad');
+  }
   _lastCallOn=on;
 }
 /* 开始营业：只在待营业、且无任何弹窗时出现；营业后彻底隐藏 */
@@ -6870,6 +6882,11 @@ function pickCustomerKind(){
   S.kindStreak={kind:pick,count:1};
   return pick;
 }
+function orderPatience(kind,taste,st){
+  const timing=kind==='zucchini'?CFG.zucchiniPatience:kind==='ricecake'?CFG.cakePatience:1;
+  const seasoning=1+parseTaste(taste).length*CFG.patiencePerSpice;
+  return Math.max(CFG.minPatience,st.patience*timing*seasoning);
+}
 function addCustomer(){
   if(lastCallActive()) return;   // v38：停止营业后不再有新客（主循环之外的硬拦截）
   const st=getStats();
@@ -6896,11 +6913,12 @@ function addCustomer(){
     else if(r<p6) taste = midUnlocked ? 'spicy+spicy+ketchup' : 'none';
     else taste='none';
   }
+  const patience=orderPatience(kind,taste,st);
   S.customers.push({
     id:S.nextId++,
     face:faces[Math.floor(Math.random()*faces.length)],
     kind, taste: kind==='fishball'?fishTaste(taste):taste,
-    patience:st.patience, max:st.patience,
+    patience, max:patience,
     served:false, leaving:false,
     el:null,
   });
@@ -7251,7 +7269,8 @@ function leaveCustomer(c){
   S.combo=0;  // 耐心耗尽没收到肠，连击断开
   addRep(CFG.repPerLeave);
   const st=getStats();
-  const leaveStress=++S.gear.loss<=st.lossShield?0:Math.round(st.leaveStressMul);
+  const baseStress=++S.gear.loss<=st.lossShield?0:Math.round(st.leaveStressMul);
+  const leaveStress=baseStress+(baseStress>0 && lastCallActive()?CFG.closingStress:0);
   if(leaveStress>0) addStress(leaveStress);  // 对冲卡可让流失不加压力
   setMsg(`客人等不及走了… 连击断开、口碑下降${leaveStress>0?`、压力 +${leaveStress}`:''}`, 'bad');
   setTimeout(()=>{ S.customers=S.customers.filter(x=>x.id!==c.id); renderQueue(); },600);
@@ -7315,7 +7334,6 @@ function tick(now){
   const dt=Math.max(0,(now-last)/1000); last=now;
   if(document.hidden)return requestAnimationFrame(liveTick);
   syncStartBtn();
-  syncLastCall();   // v38：每帧同步吊牌与营业状态，打烊 / 跨天 / 暂停都不会留下牌子
 
   const trading=S.open && !S.paused && !tutActive && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
   FX.grillAudio(trading);
@@ -7323,12 +7341,15 @@ function tick(now){
     const st=getStats();
     const guardsBefore=S.gear.guards,waitedBefore=S.gear.waited;
     S.dayElapsed+=dt;
+    syncLastCall();
+    updateClock();
+    // 已完成最后一单时先结算，避免自动补货再扣一笔钱。
+    if(closingTime()&&!pendingOrders()){
+      closeShop();FX.grillAudio(false);return requestAnimationFrame(liveTick);
+    }
     if((autoStockGrill()||autoStockSpice())&&S.dayElapsed>=(S.gear.check||0)){
       S.gear.check=S.dayElapsed+.2;autoRestock();
     }          // v49：补完即超过阈值，低频触发；放在破产判定之前避免误判
-    updateClock();
-    const realLimit=CFG.dayLength/CFG.timeScale;
-    if(S.dayElapsed>=realLimit){ closeShop(); FX.grillAudio(false);return requestAnimationFrame(liveTick); }
 
     // 现金耗尽且无货可卖 → 破产
     const coreInv = coreInvTotal();
@@ -7355,6 +7376,9 @@ function tick(now){
       else if(c.patience<c.max*.2 && c.patience+elapsed>=c.max*.2) FX.sound('impatient');
     });
     if(!S.open)return requestAnimationFrame(liveTick);
+    if(closingTime()&&!pendingOrders()){
+      closeShop();FX.grillAudio(false);return requestAnimationFrame(liveTick);
+    }
     updateQueuePatience();
     if(owns('help1')&&S.dayElapsed>=(S.gear.hintAt||0)){
       S.gear.hintAt=S.dayElapsed+.2;
@@ -8608,6 +8632,12 @@ function fillSettlement(){
   $('maskTitle').textContent = `难度 ${S.level||1} · 第 ${S.day} / ${cycleDays()} 天 · 今日打烊结算`;
 }
 function closeShop(){
+  if(S.open && pendingOrders()){
+    // 工具栏提前打烊与自然到点共用同一条清队规则，不能跳过后排。
+    S.closingEarly=true;
+    toggleTools(false);syncLastCall();updateClock();saveGame();
+    return;
+  }
   S.open=false;
   clearFling();     // v40：打烊时收掉未完成的抓起态
   syncLastCall();   // v38：打烊后撤牌
@@ -8623,7 +8653,7 @@ function closeShop(){
   $('mask').classList.add('show');
   saveGame();
 }
-$('btnNextDay').onclick=closeShop;
+$('btnNextDay').onclick=()=>{if(S.open)closeShop()};
 
 function showFailModal(reason){
   if(reason==='bankrupt'){
@@ -8639,7 +8669,7 @@ function showFailModal(reason){
   $('maskFail').classList.add('show');
 }
 function failShop(reason='stress'){
-  S.open=false;clearFling();
+  S.open=false;clearFling();syncLastCall();
   S.failReason=reason;
   S.homeOpen=true;   // v51 出口 3：经营失败（压力满 / 破产）
   showFailModal(reason);
@@ -8749,7 +8779,7 @@ function chooseLevel(id){
   $('maskLevel').classList.remove('show');
   renderHeader();
   setMsg(id===4 ? '难度 4 · 年糕夜市：↔️ 年糕搓 6 次，西葫芦搓 3 次熟得更快～'
-    : (id===3 ? '难度 3 · 三味烤场：客流 +8%，招牌西葫芦每串比烤肠多卖 6 元。'
+    : (id===3 ? '难度 3 · 三味烤场：客流 +8%，招牌西葫芦比烤肠贵 8 元，点它的客人耐心更短。'
       : `难度 ${id} · ${LEVELS.find(x=>x.id===id).name}，准备出摊`),'good');
   saveGame();
   applyDefaultBuild();
@@ -8802,7 +8832,7 @@ function resetDay(){
   if(S.dailyContract && S.day>(S.dailyContract.day===undefined?S.day:S.dailyContract.day)) S.dailyContract=null;
   renderEventBadge();
   // S.stress 跨天累积，不清零；S.ketchupInv 物料跨天保留
-  S.dayElapsed=0;
+  S.dayElapsed=0; S.closingEarly=false;
   const _newEvent=ensureDayEvent();
   S.income=0; S.cost=0; S.repDelta=0; S.sold=0; spawnTimer=0;
   S.open=false; syncStartBtn();
@@ -9013,7 +9043,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v83';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v84';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
