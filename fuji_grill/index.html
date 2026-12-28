@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v86 · 窗台抽卡</title>
+<title>烤肠摊日记 · 富士山夜摊 v87 · 模式切换</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3597,6 +3597,16 @@
 .bc-card.bc-tracking .bc-spot{opacity:1}
 .bc-tracking .bc-flecks{opacity:1}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
+#fuji #maskLevel #coverMode{
+  top:1.5%;right:17%;height:4.9%;padding:0 3cqw!important;
+  background:linear-gradient(#fff8de,#ffdfa1)!important;
+  border:1.5px solid #ae592a!important;border-radius:6cqw!important;
+  color:#783410;font:900 3.55cqw/1 system-ui;box-shadow:0 .6cqw #894523!important;
+}
+#toolsDrawer{max-height:calc(var(--app-h,100vh) - 136px - env(safe-area-inset-top,0px));overflow-y:auto}
+#toolsDrawer .mode-row{display:grid;text-align:center;gap:5px;color:#834325}
+#modeStatus{font-size:12px;font-weight:800}
+#toolsDrawer #switchMode{background:#ffdc91!important;color:#6d310d!important;min-height:36px;font-weight:900}
 #practiceBar[hidden]{display:none}
 #practiceBar{
   position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;
@@ -3611,7 +3621,10 @@
 }
 #fuji #practiceBar select{background:#59394a!important;color:white!important;text-align:center}
 #fuji #practiceBar #practiceDraw{background:#ffc44b!important}
-#fuji #practiceBar a{background:transparent!important;color:#ffd9b0!important}
+#fuji #practiceBar a{background:#754450!important;color:#fff1ce!important}
+@media(max-width:360px){
+  #fuji #practiceBar :is(select,button,a){padding:0 2px!important;font-size:11px}
+}
 #fuji #practiceBar button:active{transform:translateY(1px);filter:brightness(.91)}
 #homeScene .scene-foot{max-width:540px;width:100%;align-self:center;gap:5px}
 #homeScene .scene-foot button{flex:1;min-width:0;padding:7px 3px!important;font-size:12px!important}
@@ -3777,6 +3790,10 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
       <span id="audioStatus" role="status">音效试听</span>
       <button id="tryGrill">滋滋声</button><button id="tryGood">好评</button><button id="tryCrit">暴击</button>
     </div>
+    <div class="mode-row">
+      <small id="modeStatus"></small>
+      <button type="button" id="switchMode"></button>
+    </div>
     <button class="weak-btn" id="btnNextDay">打烊</button>
     <button class="weak-btn" id="btnEndRun">结束营业</button>
   </div>
@@ -3887,7 +3904,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=86" aria-label="退出测试，返回正式存档">退出</a>
+  <a id="returnPlayer" href="?v=87" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -3913,6 +3930,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 <div class="mask main-mask" id="maskLevel">
   <section class="winter-scene cover-scene" id="diaryCover" aria-label="烤肠摊日记">
     <b id="mainCoin"></b>
+    <button id="coverMode" type="button"></button>
     <button id="coverSettings" aria-label="设置" aria-expanded="false"></button>
     <div id="coverOptions" hidden><button id="coverSound"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
     <button id="btnMainHome" aria-label="我的小窝"></button>
@@ -5586,7 +5604,8 @@ function saveGame(){
       spawnTimer:spawnTimer,
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-  }catch(e){}
+    return true;
+  }catch(e){return false}
 }
 function loadGame(){
   if(practiceMode)return false;
@@ -8985,6 +9004,28 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
+const MODE_VERSION='87';
+function modeURL(test,level){
+  return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
+}
+function bindModeSwitch(){
+  const target=practiceMode?'玩家模式':'测试模式';
+  const current=practiceMode?'测试模式':'玩家模式';
+  const switchMode=()=>{
+    // 离开玩家模式前落盘，包括刚补货的库存。测试模式从不写入玩家进度。
+    if(!practiceMode&&!saveGame()){
+      window.alert('未能保存当前进度，请检查浏览器存储空间后再切换。');
+      return;
+    }
+    location.replace(modeURL(!practiceMode,S.build?S.level:2));
+  };
+  $('modeStatus').textContent='v'+MODE_VERSION+' · '+current;
+  $('switchMode').textContent='切换到'+target;
+  $('coverMode').textContent='v'+MODE_VERSION+'  ·  '+target+' ⇄';
+  $('coverMode').setAttribute('aria-label','当前为'+current+'，切换到'+target);
+  $('switchMode').onclick=$('coverMode').onclick=switchMode;
+  $('returnPlayer').onclick=e=>{e.preventDefault();switchMode()};
+}
 let practiceDrawActive=false;
 function finishPracticeDraw(){
   practiceDrawActive=false;
@@ -9044,7 +9085,7 @@ function startPractice(){
   },true);
   document.body.classList.add('practice-mode');
   $('practiceBar').hidden=false;
-  $('practiceLevel').onchange=e=>location.replace('?test=1&level='+e.target.value);
+  $('practiceLevel').onchange=e=>location.replace(modeURL(true,e.target.value));
   $('practiceDraw').onclick=()=>practiceAction('draw');
   $('practiceGear').onclick=()=>practiceAction('gear');
   $('practiceSkip').onclick=()=>practiceAction('skip');
@@ -9067,7 +9108,7 @@ if(auditionOnly){
 }else{
   openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
 }
-if(!auditionOnly)requestAnimationFrame(liveTick);
+if(!auditionOnly){bindModeSwitch();requestAnimationFrame(liveTick)}
 
 /* 顶部工具：数值模拟器 / 清档重开 */
 $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
@@ -9094,7 +9135,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v86';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v87';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
