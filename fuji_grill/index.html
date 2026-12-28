@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v80 · 三味烤场</title>
+<title>烤肠摊日记 · 富士山夜摊 v82 · 烤架触控修复</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -2874,6 +2874,11 @@
 /* Fuji • compare against the 941 × 1672 portrait canvas. */
 #fuji{background:#20253d !important;justify-content:center !important;align-items:center !important;overflow:hidden !important;font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif !important}
 #fuji .art-bg{opacity:.33 !important;filter:blur(30px) saturate(.76) !important;z-index:0 !important;transform:scale(1.2) !important}
+/* 禁止长按选取游戏文字或拖走图片，保留订单滚动、原生关卡选单。 */
+#stall,#stall *,#practiceBar,#practiceBar *{
+  -webkit-user-select:none!important;user-select:none!important;
+  -webkit-touch-callout:none;-webkit-user-drag:none;
+}
 #stall{width:var(--stall-w) !important;max-width:none !important;height:var(--stall-h) !important;position:relative !important;display:block !important;margin:0 !important;flex:none !important;overflow:hidden !important;isolation:isolate !important;background:#98522e !important;box-shadow:0 0 58px #0d101e91 !important;user-select:none !important;--u:var(--unit) !important;--coffee:#6a351b !important;--paper:linear-gradient(#fff9ee,#ffe6d0) !important;--low:0 2px 3px #58230f66 !important}
 #stall .scene,#worktop.board{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;display:block !important;background:none !important;box-shadow:none !important;border:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;overflow:visible !important;outline:0 !important}
 #stall .board::before,#stall .board::after,#stall header::before,#stall header::after,#stall .day-tag,#stall .stress-label,#stall .item-bar-label,#stall .jar-tag,#stall #condHint,#stall .slot .label,#stall #btnStart::before,#stall #btnStart::after{display:none !important}
@@ -3201,7 +3206,7 @@
 @keyframes fujiFlip{0%{transform:scaleX(1)}35%{transform:scaleX(.12) translateY(-6%)}65%{transform:scaleX(-1.05) translateY(-3%)}100%{transform:scaleX(1)}}
 #stall #slots .slot.flip-confirm::after{content:'✓';position:absolute;top:2%;left:33%;color:#fff;background:#679f58;border-radius:50%;width:33%;aspect-ratio:1;display:grid;place-items:center;font-weight:900;z-index:10}
 #stall #slots .slot.can-discard{animation:none!important}
-#stall #slots .slot .burnt-clear{position:absolute;left:0;right:0;bottom:0;z-index:10;height:24%;min-height:25px;border:1px solid #ffcf9d;background:#96442d;color:#fff0d6;font-weight:800;font-size:clamp(10px,calc(var(--u)*2.9),15px);border-radius:7px;touch-action:none;pointer-events:none}
+#stall #slots .slot .burnt-clear{position:absolute;left:0;right:0;bottom:0;z-index:10;height:24%;min-height:25px;border:1px solid #ffcf9d;background:#96442d;color:#fff0d6;font-weight:800;font-size:clamp(10px,calc(var(--u)*2.9),15px);border-radius:7px;touch-action:none;pointer-events:auto;cursor:pointer}
 #fxLayer .fast-toss{position:fixed;pointer-events:none;z-index:99;background-position:center;background-size:contain;background-repeat:no-repeat;will-change:transform,opacity;transform-origin:center;contain:layout paint style}
 #fxLayer .fast-toss .skewer-art{filter:none!important}
 #fxLayer .fast-toss .skewer-art::before{display:none!important}
@@ -3578,16 +3583,7 @@
 .bc-card.bc-tracking .bc-spot{opacity:1}
 .bc-tracking .bc-flecks{opacity:1}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
-#fuji .practice-link{
-  display:block;text-align:center;text-decoration:none;background:#fff0cf;color:#743a24;
-  border:1px solid #d69758;border-radius:14px;padding:8px;font-size:14px;font-weight:800;
-  box-shadow:0 2px 0 #7b331e38;
-}
-#diaryCover .practice-link{
-  position:absolute;right:17%;top:1.5%;padding:1.5cqw 3cqw;
-  font-size:3.4cqw;border-radius:5cqw;
-}
-#fuji.practice-mode .practice-link,#practiceBar[hidden]{display:none}
+#practiceBar[hidden]{display:none}
 #practiceBar{
   position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;
   width:min(100vw,440px);padding:5px 5px max(5px,env(safe-area-inset-bottom));
@@ -3767,7 +3763,6 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
       <span id="audioStatus" role="status">音效试听</span>
       <button id="tryGrill">滋滋声</button><button id="tryGood">好评</button><button id="tryCrit">暴击</button>
     </div>
-    <a class="practice-link" href="?test=1">抽卡与设备测试</a>
     <button class="weak-btn" id="btnNextDay">打烊</button>
     <button class="weak-btn" id="btnEndRun">结束营业</button>
   </div>
@@ -3878,7 +3873,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=78" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=82" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -3904,7 +3899,6 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 <div class="mask main-mask" id="maskLevel">
   <section class="winter-scene cover-scene" id="diaryCover" aria-label="烤肠摊日记">
     <b id="mainCoin"></b>
-    <a class="practice-link" href="?test=1">测试模式</a>
     <button id="coverSettings" aria-label="设置" aria-expanded="false"></button>
     <div id="coverOptions" hidden><button id="coverSound"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
     <button id="btnMainHome" aria-label="我的小窝"></button>
@@ -5771,6 +5765,11 @@ function initSlots(preserve=false){
       beatCore: root.querySelector('.beat-core'),
       label: root.querySelector('.label'),
     };
+    // 按钮独立于烤串拖动手势，键盘及触屏点击都只清理一次。
+    s.el.clear.onclick=e=>{
+      e.stopPropagation();
+      if(currentPhase()==='open')discardSlot(i);
+    };
     bindHoldFling(root,'slot',i,()=>onSlotClick(i));
     slotsEl.appendChild(root);
   });
@@ -6343,6 +6342,36 @@ function cancelFling(f,silent){
 function clearFling(){
   cancelFling(rubGesture,true);cancelFling(activeGesture||fling,true);removeToss();
 }
+// iOS 长按、系统弹窗或移出捕获区可能吞掉松手。新主指开始时，旧触点已结束。
+// 第二根手指不是主指，不能取消仍在搓动的第一指。
+function recoverGesture(e){
+  for(const g of [rubGesture,activeGesture]){
+    if(g && (g.id===e.pointerId || (e.isPrimary && g.pointerType===e.pointerType)))cancelFling(g,true);
+  }
+}
+if(window.PointerEvent){
+  document.addEventListener('pointerdown',recoverGesture,true);
+  // 捕获失败时松手可能落在另一个格子，正常松手已由格子先处理。
+  const cancelOutside=e=>{
+    for(const g of [rubGesture,activeGesture]){
+      if(g && g.id===e.pointerId)cancelFling(g,true);
+    }
+  };
+  document.addEventListener('pointerup',cancelOutside);
+  document.addEventListener('pointercancel',cancelOutside);
+}else{
+  document.addEventListener('touchstart',e=>{if(e.touches.length===1)clearFling()},{capture:true,passive:true});
+}
+window.addEventListener('blur',clearFling);
+window.addEventListener('pagehide',clearFling);
+for(const type of ['selectstart','contextmenu','dragstart']){
+  document.addEventListener(type,e=>{
+    if(e.target.closest?.('#stall,#practiceBar')&&!e.target.closest('input,textarea,select,option')){
+      e.preventDefault();
+      if(type==='contextmenu')clearFling();
+    }
+  },true);
+}
 function beginFling(f){
   const p=flingPayload(f.kind,f.idx);
   if(!p||f.p&&p.item!==f.p.item||frozen()||!S.open){cancelFling(f,true);return}
@@ -6408,10 +6437,11 @@ function bindHoldFling(el,kind,idx,onTap){
   const belongs=e=>f&&(f.id===undefined||e.pointerId===undefined||e.pointerId===f.id);
   const down=e=>{
     if(f?.aborted)f=null;
+    if(kind==='slot'&&e.target===S.slots[idx]?.el?.clear)return;
     if(f||activeGesture||(rubGesture&&(kind!=='ready'||e.pointerId===undefined))||e.pointerType==='mouse'&&e.button!==0||frozen()||!S.open||document.querySelector('.mask.show'))return;
     const p=xy(e),payload=flingPayload(kind,idx);
     if(!payload)return;
-    f={kind,idx,root:el,p:payload,id:e.pointerId,x0:p.x,y0:p.y,x:p.x,y:p.y,t0:performance.now(),active:false,aborted:false,initial:payload.item.state};
+    f={kind,idx,root:el,p:payload,id:e.pointerId,pointerType:e.pointerType,x0:p.x,y0:p.y,x:p.x,y:p.y,t0:performance.now(),active:false,aborted:false,initial:payload.item.state};
     const cs=kind==='slot'?payload.item:null;
     f.rub=!!(cs&&isRubKind(cs.kind)&&!freeHand(cs.kind)&&cs.state==='raw');
     // 搓动独占烤位，另一指仍可操作餐盘。旧触摸事件没有独立指针捕获。
@@ -6472,7 +6502,6 @@ function bindHoldFling(el,kind,idx,onTap){
     el.addEventListener('mousedown',down);el.addEventListener('mousemove',move);el.addEventListener('mouseup',up);el.addEventListener('mouseleave',cancel);
   }
   el.addEventListener('click',e=>{if(e.detail===0&&performance.now()>=suppressClickUntil)onTap()});
-  el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
 /* ================= 赚钱反馈特效 FX =================
@@ -7032,8 +7061,6 @@ function onSlotClick(i){
     }
   }
   else if(s.state==='burnt'){
-    /* v40：丢弃统一交给「按住 + 甩出」手势层；轻点这里只给一句明确提示，
-       不写任何玩法状态，生 / 半熟 / 熟的翻面、收进出餐台等交互逐字不变。 */
     discardSlot(i);
   }
 }
@@ -7690,7 +7717,7 @@ const TUT_STEPS=[
 const CAKE_TUT_TEXT={btnStart:'点这里开张',productBar:'点年糕上烤架',btnSpicy:'撒料加味',
   readySlots:'点成品，按订单自动送出',btnStockEntry:'点冰箱补货'};
 let tutTimers=[], tutBound=[], tutStep=-1, tutActive=false, tutRetry=0;
-function tutMarkDone(){ try{localStorage.setItem(TUT_KEY,'1');}catch(e){} }
+function tutMarkDone(){ if(practiceMode)return; try{localStorage.setItem(TUT_KEY,'1');}catch(e){} }
 function tutClear(){
   tutTimers.forEach(clearTimeout); tutTimers=[];
   tutBound.forEach(x=>x.el.removeEventListener('pointerdown',x.fn,true)); tutBound=[];
@@ -8256,7 +8283,7 @@ function renderGacha(){
         <div class="c-price">${c.scope==='today'?'今日生效 · 隔天重置':'永久叠加 · 本周期有效'}</div>
         <div class="c-bad c-unknown">${ic('angry','ic-xs')} 代价同期限 · 签后揭晓</div></div>
       <div class="ct-seal"><div class="ct-wax">?</div><small>契 约 未 启</small></div>`;
-    if(canSign) bindTap(d,()=>chooseContract(c.id));
+    if(canSign) d.onclick=()=>chooseContract(c.id);
     box.appendChild(d);
   });
   $('btnGachaReroll').disabled = rerollLeft()<=0;
@@ -8293,7 +8320,7 @@ function showContractReveal(c,db,done){
   crTimers.push(setTimeout(()=>w.classList.add('balance'),1580));
   crTimers.push(setTimeout(crClose,3900));
 }
-bindTap($('contractReveal'),()=>{ if(crFinish) crClose(); });
+$('contractReveal').onclick=()=>{ if(crFinish) crClose(); };
 function chooseContract(id){
   const c=CONTRACTS.find(x=>x.id===id);
   if(!c || !S.contractPool.includes(id)) return;
@@ -8342,7 +8369,7 @@ function shopWeights(){
 function shopOfferCount(){return CFG.shopPick+S.perks.shelf}
 function shopCandidates(){
   return SHOP_ALL.filter(it=>{
-    if(owns(it.id)||(!practiceMode&&!shopWeights()[it.rank-1]))return false;
+    if(owns(it.id)||(!manualGearTest&&!shopWeights()[it.rank-1]))return false;
     if(it.requires&&!owns(it.requires))return false;
     if(it.mods.maxReadyBonus)return getStats().maxReady<CFG.maxReadyCap;
     if(it.id==='autoFlip')return activeKinds().some(k=>!isRubKind(k)&&!freeHand(k));
@@ -8381,7 +8408,7 @@ function rollShopPool(){
 }
 function ensureShopPool(){
   const candidates=shopCandidates().map(x=>x.id);
-  if(practiceMode){S.shopPool=candidates;return}
+  if(manualGearTest){S.shopPool=candidates;return}
   if(S.day<2){S.shopPool=[];return}
   if(S.shopBought)return;
   const shelf=[...new Set(S.shopPool||[])].filter(id=>candidates.includes(id));
@@ -8393,7 +8420,7 @@ function ensureShopPool(){
   }
 }
 function refreshOffers(){
-  if(practiceMode||currentPhase()!=='shop'||S.shopBought||S.offerRefreshes>=S.perks.refresh)return;
+  if(manualGearTest||currentPhase()!=='shop'||S.shopBought||S.offerRefreshes>=S.perks.refresh)return;
   const previous=new Set(S.shopPool);
   const fresh=shopCandidates().filter(x=>!previous.has(x.id));
   if(!fresh.length)return;
@@ -8412,29 +8439,35 @@ function refreshOffers(){
   saveGame();
 }
 $('btnOfferRefresh').onclick=refreshOffers;
-function openShop(){ ensureShopPool(); renderShop(); $('maskShop').classList.add('show'); saveGame(); }
+// 仅测试工具栏手动打开全量设备，签约后的货架始终遵守当日规则。
+let manualGearTest=false;
+let savedDailyShelf=null;
+function openShop(manual=false){
+  manualGearTest=practiceMode && manual===true;
+  if(manualGearTest)savedDailyShelf=S.shopPool;
+  renderShop(); $('maskShop').classList.add('show'); saveGame(); }
 function renderShop(){
   ensureShopPool();
-  const soldOut=!practiceMode && S.shopBought>=CFG.shopLimit;
+  const soldOut=!manualGearTest && S.shopBought>=CFG.shopLimit;
   $('shopDay').textContent=S.day;
   $('shopCash').textContent=S.cash;
   $('shopScene').classList.toggle('gs-done',soldOut);
-  $('shopRule').textContent=practiceMode?'测试 · 可连续升级 · 已购 '+S.shopOwned.length+' 件':
+  $('shopRule').textContent=manualGearTest?'测试 · 可连续升级 · 已购 '+S.shopOwned.length+' 件':
     soldOut?'今日已购 '+S.shopBought+'/'+CFG.shopLimit+' · 本局生效':
     '每日限购 '+CFG.shopLimit+' 件 · 已购 '+S.shopBought+'/'+CFG.shopLimit;
-  $('shopSkipLabel').textContent=practiceMode?'返回测试':soldOut?'准备出摊':'跳过，准备出摊';
+  $('shopSkipLabel').textContent=manualGearTest?'返回测试':soldOut?'准备出摊':'跳过，准备出摊';
   const refresh=$('btnOfferRefresh');
   const left=S.perks.refresh-S.offerRefreshes;
-  refresh.hidden=practiceMode||!S.perks.refresh||soldOut;
+  refresh.hidden=manualGearTest||!S.perks.refresh||soldOut;
   refresh.disabled=soldOut||left<=0||shopCandidates().length<=S.shopPool.length;
   $('refreshLabel').textContent='免费重抽 ×'+left;
   const box=$('shopCards');
-  const scroll=practiceMode?box.scrollTop:0;
+  const scroll=manualGearTest?box.scrollTop:0;
   box.innerHTML='';
-  box.classList.toggle('gs-long',S.shopPool.length>=5&&!practiceMode);
-  box.classList.toggle('gs-four',S.shopPool.length===4&&!practiceMode);
-  box.classList.toggle('gs-test',practiceMode);
-  if(!S.shopPool.length)box.textContent=practiceMode?'本关可用设备均已购入':'今日暂无可购设备';
+  box.classList.toggle('gs-long',S.shopPool.length>=5&&!manualGearTest);
+  box.classList.toggle('gs-four',S.shopPool.length===4&&!manualGearTest);
+  box.classList.toggle('gs-test',manualGearTest);
+  if(!S.shopPool.length)box.textContent=manualGearTest?'本关可用设备均已购入':'今日暂无可购设备';
   S.shopPool.map(id=>SHOP_ALL.find(x=>x.id===id)).filter(Boolean).forEach(it=>{
     const owned=S.shopOwned.includes(it.id);
     const afford=!owned && !soldOut && S.cash>=it.price;
@@ -8457,11 +8490,11 @@ function renderShop(){
 function buyShop(id){
   const it=SHOP_ALL.find(x=>x.id===id);
   if(!it || !S.shopPool.includes(id) || owns(id) || S.cash<it.price) return;
-  if(!practiceMode&&(S.day<2||S.shopBought>=CFG.shopLimit))return;
+  if(!manualGearTest&&(S.day<2||S.shopBought>=CFG.shopLimit))return;
   if(!shopCandidates().includes(it))return;
   S.cash-=it.price;
   S.gear.spent+=it.price;
-  S.shopBought++;
+  if(!manualGearTest)S.shopBought++;
   S.shopOwned.push(id);
   S.buffs.push(id);  // 与增益卡同源，跨天叠加
   if(id==='grillPlus')initSlots(true);
@@ -8474,6 +8507,11 @@ function buyShop(id){
 /* v39：商店是次日流程的最后一站，关掉后直接进入「待营业」，由玩家点开始营业 */
 function closeShopPanel(){
   $('maskShop').classList.remove('show');
+  if(manualGearTest){
+    S.shopPool=savedDailyShelf;
+    savedDailyShelf=null;
+    manualGearTest=false;
+  }
   syncStartBtn();
   setMsg(practiceMode?'设备已生效 · 测试不保存':'准备出摊，点「开始营业」～');
   saveGame();
@@ -8781,11 +8819,12 @@ $('btnCloseModal').onclick=()=>{
     $('maskFinal').classList.add('show'); saveGame();
   }else{
     // v39：结算之后先撕增益卡包（张数由信誉决定），再进入次日 / 契约 / 商店
-    S.buffLeft=Math.max(practiceMode?1:0,repCardCount(S.rep)); S.repackCount=0;
+    S.buffLeft=repCardCount(S.rep); S.repackCount=0;
     openBuffPanel();
   }
 };
-bindTap($('btnShopSkip'),closeShopPanel);
+// WebKit 会将按下时移除弹窗后的合成点击送给下层控件。等完整点击再关闭。
+$('btnShopSkip').onclick=closeShopPanel;
 $('btnRetry').onclick=()=>{ openLevelPanel(); };
 
 const HOME_PERKS=[
@@ -8874,7 +8913,7 @@ function practiceAction(action){
   S.cash=Math.max(5000,S.cash);
   renderHeader();
   if(action==='gear'){
-    openShop();
+    openShop(true);
   }else{
     if(!BUFFS.some(cardUnlocked)){
       setMsg('已集齐可抽卡牌，刷新测试页即可重置');
@@ -8891,6 +8930,24 @@ function practiceAction(action){
 function startPractice(){
   const params=new URLSearchParams(location.search);
   const level=Number(params.get('level'));
+  // 弹窗消失后 WebKit 可能把 click 送到底栏。只接收从本控件开始的点击。
+  let pressed=null;
+  const record=e=>{pressed=e.target.closest?.('#practiceBar button,#practiceBar a')};
+  if(window.PointerEvent){
+    document.addEventListener('pointerdown',record,true);
+    document.addEventListener('pointercancel',()=>{pressed=null},true);
+  }else{
+    document.addEventListener('touchstart',record,{capture:true,passive:true});
+    document.addEventListener('mousedown',record,true);
+  }
+  $('practiceBar').addEventListener('click',e=>{
+    const target=e.target.closest('button,a');
+    if(e.detail&&target&&target!==pressed){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    pressed=null;
+  },true);
   document.body.classList.add('practice-mode');
   $('practiceBar').hidden=false;
   $('practiceLevel').onchange=e=>location.replace('?test=1&level='+e.target.value);
@@ -8943,7 +9000,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v80';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v82';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
