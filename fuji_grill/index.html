@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v87 · 模式切换</title>
+<title>烤肠摊日记 · 富士山夜摊 v90 · 小摊改造屋</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
 <link rel="preload" as="image" href="./assets/tray.webp">
 <link rel="preload" as="image" href="./assets/fuji/diary-sky.webp">
+<link rel="prefetch" href="./assets/fuji/workshop.png">
 <link rel="icon" href="../shanque-128.png">
 <link rel="apple-touch-icon" href="../shanque_emo.png">
 <meta name="description" content="在富士山下为小动物烤串，搭配增益卡，经营你的湖边小摊。">
@@ -1690,16 +1691,18 @@
     drop-shadow(0 2px 3px rgba(26,34,72,.22)) saturate(1.06) contrast(1.03) !important;}
   /* ===== v18：可翻面提示不再缩放烤架上的肠，消除「不断闪烁大小变化」 ===== */
   .slot.ready-flip .sausage{animation:none !important;}
-  /* ===== v18：契约代价提示卡停留 4.2s，玩家来得及看清 ===== */
-  .fx-curse{position:fixed;left:50%;top:34%;transform:translate(-50%,0);
-    width:min(78vw,300px);box-sizing:border-box;text-align:center;
-    background-color:#FFF0F5 !important;border:2.5px solid #C86A8C !important;
-    border-radius:16px !important;padding:10px 12px;
-    box-shadow:0 5px 0 rgba(168,58,99,.32),0 0 0 6px rgba(255,255,255,.55) !important;
-    animation:fxCurse 4.2s ease-in-out forwards;}
-  .fx-curse b{display:block;font-size:13px;color:#B13A6B;font-weight:900;letter-spacing:1px;}
-  .fx-curse span{display:block;margin-top:4px;font-size:13px;line-height:1.45;
-    color:#4A2F4C;font-weight:800;}
+  /* 签约后将代价留在窗景上沿，避开改造屋。 */
+  .fx-curse{
+    position:fixed;left:50%;top:calc(50% - var(--practice-h,0px)*.5 - var(--stall-h)*.403);
+    display:flex;align-items:center;justify-content:center;gap:.55em;
+    width:max-content;max-width:calc(var(--stall-w)*.94);padding:.32em .9em .32em .34em;
+    font-size:calc(var(--stall-w)*.032);line-height:1.24;text-align:center;
+    background:#fff5dc;border:1px solid #ab5a36;border-radius:1.55em;
+    box-shadow:0 .18em .4em #47251248,inset 0 0 0 1px white;
+    animation:fxCurse 4.2s ease-in-out forwards
+  }
+  .fx-curse b{flex:none;padding:.32em .66em;border-radius:1em;background:#934461;color:#fff7de}
+  .fx-curse span{color:#743319;font-weight:800;text-wrap:balance}
   @keyframes fxCurse{0%{opacity:0;transform:translate(-50%,8px) scale(.96)}
     3%{opacity:1;transform:translate(-50%,0) scale(1)}
     84%{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -3389,12 +3392,12 @@
 .diary-photo[aria-pressed=true]::after{content:"✓";position:absolute;right:1%;top:-2%;color:white;background:#e94421;border:2px solid #fff4d9;border-radius:50%;width:7cqw}
 #fuji #maskLevel #levelSub{display:grid!important;place-items:center;position:absolute;inset:76.5% 14% 16.5% 17%;background:#fff0daed;border-radius:4cqw;font:700 3.3cqw/1.4 sans-serif;color:#844322}
 /* 透明模态层仍拦截触控，纸板与原操作台共用尺寸和窗台基线。 */
-#fuji #maskBuff{
+#fuji #maskBuff,#fuji #maskShop{
   background:transparent!important;box-sizing:border-box;overflow:hidden;
   padding:0 0 var(--practice-h,0px)!important;align-items:center;justify-content:center;
 }
-#fuji:has(#maskBuff.show) #stall :is(.queue-wrap,#btnPause,#btnStart){visibility:hidden}
-.draw-scene{
+#fuji:has(#maskBuff.show,#maskShop.show) #stall :is(.queue-wrap,#btnPause,#btnStart){visibility:hidden}
+.draw-scene,#shopScene{
   position:relative;flex:none;width:var(--stall-w);height:var(--stall-h);overflow:hidden;
   container-type:size;color:#713116;text-align:center;font-weight:900;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
@@ -3670,64 +3673,66 @@
   .perk-info p{font-size:11px}
 }
 @media(max-width:350px){.perk-art{display:none}}
-/* 小摊改造屋 · 9:16 独立场景 */
-#fuji #maskShop{padding:0!important;background:radial-gradient(#95432b,#361c24 70%,#20141a)!important;overflow:hidden;align-items:center;justify-content:center}
+/* 小摊改造屋与抽卡共用摊位坐标和透明遮罩。 */
 #shopScene{color:#61290f;font:700 4cqw/1.25 "Microsoft YaHei",sans-serif;text-align:center}
 #fuji #maskShop button{font:inherit;padding:0;margin:0;min-height:0;cursor:pointer;touch-action:manipulation;transition:translate .1s}
 #fuji #maskShop button:disabled{cursor:default}
-#fuji #maskShop button:not(:disabled):active{translate:0 .5cqw}
-#fuji #maskShop #shopScene{width:min(100vw,56.25dvh);container-type:inline-size;aspect-ratio:9/16;isolation:isolate;overflow:hidden;position:relative;background:#91421c url("./assets/fuji/wood.webp") center/cover;box-shadow:0 1vh 4vh #14030388;user-select:none}
+#fuji #maskShop .gs-action:not(:disabled):active{translate:0 .5cqw}
 #fuji #maskShop #shopScene svg{display:block;overflow:visible}
-#fuji #maskShop .gs-sky{position:absolute;inset:0 0 auto;height:56.28cqw;background:url("./assets/fuji/workshop.png") center/cover no-repeat;box-shadow:0 .35cqw .4cqw #72351450;border-bottom:.5cqw solid #ad5f2a}
-#fuji #maskShop .gs-leather{position:absolute;inset:52.8cqw 1.05cqw 1.35cqw;border-radius:8cqw 8cqw 6cqw 6cqw;border:.42cqw solid #812718;background:linear-gradient(115deg,#b7271b,#fc7353 30%,#bd3721 57%,#f65537 80%);box-shadow:inset 0 0 0 .52cqw #ffb27e,0 1cqw .8cqw #59200d}
+#fuji #maskShop .gs-team{position:absolute;left:5%;width:90%;bottom:63.6%;height:auto;pointer-events:none;
+  filter:drop-shadow(0 .4cqw .36cqw #66250e38)}
+#fuji #maskShop .gs-leather{position:absolute;inset:36.2% 1.05cqw 1.35cqw;border-radius:8cqw 8cqw 6cqw 6cqw;border:.42cqw solid #ac582d;background:linear-gradient(115deg,#d4814d,#ffbc79 30%,#dc8050 57%,#f6a360 80%);box-shadow:inset 0 0 0 .52cqw #ffb27e,0 1cqw .8cqw #59200d}
 #fuji #maskShop .gs-leather:after{content:"";position:absolute;inset:.7cqw;border-radius:inherit;border:.38cqw dashed #ffe4aeaa}
-#fuji #maskShop .gs-paper{position:absolute;inset:53.5cqw 3cqw 3.4cqw;background-color:#fff2db;background-image:linear-gradient(#eed2a53b .15cqw,transparent .15cqw),linear-gradient(90deg,#eed2a53b .15cqw,transparent .15cqw),radial-gradient(ellipse,#fff9ed,#fff1d8);background-size:3.4cqw 3.4cqw,3.4cqw 3.4cqw,100% 100%;border-radius:7cqw 7cqw 5cqw 5cqw;box-shadow:0 .65cqw #edae71,0 1cqw #974823,inset 0 0 3cqw #ffbe6c66;border:.3cqw solid #d89862}
-#fuji #maskShop .gs-day,#fuji #maskShop .gs-cash{position:absolute;top:2.6cqw;display:flex;align-items:center;justify-content:center;background:linear-gradient(#fffef1,#ffe3ad);border:.52cqw solid #8c421f;box-shadow:0 0 0 .43cqw #fff1d6,inset 0 0 0 .48cqw #fffcde,0 .9cqw .7cqw #56241280;border-radius:6cqw;line-height:1;height:9cqw;text-shadow:0 .38cqw white;color:#7b3214}
-#fuji #maskShop .gs-day{left:4.2cqw;rotate:-5deg;font-size:4.05cqw;min-width:24cqw;border-radius:2.4cqw;gap:1cqw;padding:0 2.2cqw}
-#fuji #maskShop .gs-day b{font-size:5.3cqw}
-#fuji #maskShop .gs-day:before,#fuji #maskShop .gs-day:after{content:"";position:absolute;top:-2.05cqw;width:1.35cqw;height:3cqw;background:#ffca59;border:.45cqw solid #913917;border-radius:2cqw;box-shadow:inset .32cqw 0 #fffadc}
-#fuji #maskShop .gs-day:before{left:3cqw}
-#fuji #maskShop .gs-day:after{right:3cqw}
-#fuji #maskShop .gs-cash{right:4.2cqw;min-width:26cqw;padding:.6cqw 2.6cqw .6cqw .6cqw;font-size:4cqw;gap:.8cqw}
-#fuji #maskShop .gs-cash b{font-size:5.4cqw;font-weight:900}
-#fuji #maskShop .gs-cash .gs-coin{width:7cqw}
-#fuji #maskShop .gs-brand{position:absolute;top:55.9cqw;left:0;width:100%;height:14cqw;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg);filter:drop-shadow(0 .55cqw .25cqw #ba623861)}
-#fuji #maskShop .gs-brand .gs-shoplogo{width:14.2cqw;transform:rotate(-6deg);margin-right:1.3cqw;filter:url(#gs-sticker)}
-#fuji #maskShop .gs-logotype{width:51cqw;height:13.1cqw;font-family:"Microsoft YaHei",sans-serif;font-size:35px;font-weight:900;letter-spacing:3.2px;filter:drop-shadow(0 .4cqw 0 #953919)}
-#fuji #maskShop .gs-burst{height:5cqw;width:1.65cqw;background:#ffb920;box-shadow:0 0 0 .48cqw white;border-radius:3cqw;transform:rotate(22deg) translateY(-4.7cqw);margin-left:3cqw}
-#fuji #maskShop .gs-burst:before,#fuji #maskShop .gs-burst:after{content:"";position:absolute;width:1.6cqw;height:3.9cqw;left:3.1cqw;top:1.9cqw;transform:rotate(37deg);border-radius:3cqw;box-shadow:inherit;background:inherit}
-#fuji #maskShop .gs-burst:after{left:4.3cqw;top:5.5cqw;height:3.3cqw;transform:rotate(75deg)}
-#fuji #maskShop .gs-tape{position:absolute;top:56.5cqw;left:-2cqw;width:17.5cqw;height:5.6cqw;background-color:#ffc7a7;background-image:repeating-linear-gradient(90deg,#e74f424f 0 2cqw,transparent 2cqw 4cqw),repeating-linear-gradient(#e74f424f 0 2cqw,transparent 2cqw 4cqw);box-shadow:0 .5cqw .5cqw #aa4c2180;rotate:-39deg;border-radius:.3cqw}
-#fuji #maskShop .gs-tape.gs-right{left:auto;right:-2cqw;rotate:39deg}
-#fuji #maskShop .gs-ribbon{position:absolute;top:70.7cqw;left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:2.5cqw}
-#fuji #maskShop .gs-ribbon svg{width:8.4cqw;height:6.5cqw}
+#fuji #maskShop .gs-paper{position:absolute;inset:calc(36.2% + 1.1cqw) 3cqw 3.4cqw;background-color:#fff2db;background-image:linear-gradient(#eed2a53b .15cqw,transparent .15cqw),linear-gradient(90deg,#eed2a53b .15cqw,transparent .15cqw),radial-gradient(ellipse,#fff9ed,#fff1d8);background-size:3.4cqw 3.4cqw,3.4cqw 3.4cqw,100% 100%;border-radius:7cqw 7cqw 5cqw 5cqw;box-shadow:0 .65cqw #edae71,0 1cqw #974823,inset 0 0 3cqw #ffbe6c66;border:.3cqw solid #d89862}
+#fuji #maskShop .gs-brand{position:absolute;top:37.2%;left:0;width:100%;height:7.35%;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg);filter:drop-shadow(0 .55cqw .25cqw #ba623861)}
+#fuji #maskShop .gs-brand .gs-shoplogo{width:11.6cqw;transform:rotate(-6deg);margin-right:1.3cqw;filter:url(#gs-sticker)}
+#fuji #maskShop .gs-logotype{width:45cqw;height:11.6cqw;font-family:"Microsoft YaHei",sans-serif;font-size:35px;font-weight:900;letter-spacing:3.2px;filter:drop-shadow(0 .4cqw 0 #953919)}
+#fuji #maskShop .gs-ribbon{position:absolute;inset:44.7% 0 auto;height:5.25%;display:flex;justify-content:center;align-items:center;gap:2.6cqw}
+#fuji #maskShop .gs-ribbon svg{width:6.7cqw;height:5cqw}
 #fuji #maskShop .gs-ribbon svg:first-child{scale:-1 1}
-#fuji #maskShop .gs-rule{color:#fffce9;background:linear-gradient(#f96647,#da3827);padding:1.28cqw 5cqw;border-radius:6cqw;font-size:3.92cqw;letter-spacing:.2cqw;border:.32cqw solid #ab371c;box-shadow:0 .55cqw #ab381d,inset 0 .35cqw #ffb67d;text-shadow:0 .32cqw #ac3917;position:relative}
-#fuji #maskShop .gs-rule:after{content:"";position:absolute;inset:.55cqw;border:.22cqw dashed #ffdd9eaa;border-radius:inherit}
-#fuji #maskShop .gs-done .gs-rule{background:linear-gradient(#72bc86,#359161);border-color:#407846;box-shadow:0 .5cqw #39723c,inset 0 .35cqw #c2e89f;text-shadow:0 .35cqw #3b6e37}
-#fuji #maskShop .gs-shelf{position:absolute;top:81.8cqw;left:5.5cqw;right:5.5cqw;height:73cqw;display:flex;flex-direction:column;gap:1.8cqw;overflow-y:auto;padding:0 .75cqw 1cqw;scrollbar-width:none}
+#fuji #maskShop .gs-rule{color:#8b4a27;font-size:3.65cqw;font-weight:600;letter-spacing:.1cqw}
+#fuji #maskShop .gs-done .gs-rule{color:#31704a}
+#fuji #maskShop .gs-shelf{position:absolute;top:50.6%;left:5.5cqw;right:5.5cqw;bottom:11.1%;display:flex;flex-direction:column;gap:1.8cqw;overflow-y:auto;padding:0 .75cqw 1cqw;scrollbar-width:none}
 #fuji #maskShop .gs-shelf::-webkit-scrollbar{display:none}
-#fuji #maskShop .gs-row{position:relative;display:flex;align-items:center;flex:none;height:22.5cqw;gap:1cqw;padding:0 1.65cqw 0 .7cqw;--rim:#d39359;--ink:#864728;--panel:#fff6df;--accent:#f9ce91;--wash:#ffebc9;border-radius:4.5cqw;
+#fuji #maskShop .gs-row{position:relative;display:flex;align-items:center;flex:1;min-height:0;gap:2.25cqw;padding:0 1.65cqw 0 2cqw;--rim:#d39359;--ink:#864728;--panel:#fff6df;--accent:#f9ce91;--wash:#ffebc9;border-radius:4.5cqw;
 background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.44cqw solid var(--rim);box-shadow:inset 0 0 0 .55cqw #fffef1,0 .67cqw var(--accent),0 1cqw 1.3cqw #7e351530}
 #fuji #maskShop .gs-rank2{--rim:#85b172;--ink:#316436;--panel:#ffffef;--accent:#a2bf7a;--wash:#d8f0c0}
 #fuji #maskShop .gs-rank3{--rim:#b093cc;--ink:#78429b;--panel:#fff6f4;--accent:#c8a4dc;--wash:#f1dbff}
 #fuji #maskShop .gs-rank4{--rim:#ed8b10;--ink:#993514;--panel:#fff2b2;--accent:#ed9d28;--wash:#ffde66;background:linear-gradient(120deg,#ffcf53,#fff2af 28%,#ffeda0 60%,#ffdf79 90%);box-shadow:inset 0 0 0 .6cqw #fffbd1,0 .68cqw #d57a1a,0 1.5cqw 2.5cqw #de7f1f47}
 #fuji #maskShop .gs-rank4:before{content:"";position:absolute;inset:1.05cqw;border:.3cqw dashed #e49030a6;border-radius:3.45cqw;pointer-events:none}
-#fuji #maskShop .gs-art{width:20.5cqw;flex:none;position:relative;filter:url(#gs-sticker);transform:rotate(-4deg)}
+#fuji #maskShop .gs-art{width:min(16.4cqw,8.85cqh);flex:none;position:relative;filter:url(#gs-sticker);transform:rotate(-4deg)}
 #fuji #maskShop .gs-rank4 .gs-art{transform:rotate(-5deg) scale(.98)}
 #fuji #maskShop .gs-copy{flex:1;min-width:0;position:relative;margin-left:.4cqw;text-align:left}
-#fuji #maskShop .gs-name{display:flex;align-items:center;font-size:4.55cqw;letter-spacing:0;gap:1.2cqw;color:#63270f;text-shadow:0 .3cqw #fff9da;line-height:1.2;white-space:nowrap;-webkit-text-stroke:.09cqw}
-#fuji #maskShop .gs-quality{letter-spacing:0;font-size:3.06cqw;color:var(--ink);font-weight:700;padding:.35cqw 1.25cqw .44cqw;background:var(--wash);border:.27cqw solid var(--rim);border-radius:2cqw;text-shadow:none;-webkit-text-stroke:0}
+#fuji #maskShop .gs-name{display:flex;align-items:center;font-size:4.05cqw;font-weight:700;letter-spacing:0;gap:1.2cqw;color:#63270f;text-shadow:0 .3cqw #fff9da;line-height:1.2;white-space:nowrap;-webkit-text-stroke:0}
+#fuji #maskShop .gs-quality{letter-spacing:0;font-size:2.95cqw;color:var(--ink);font-weight:700;padding:.35cqw 1.25cqw .44cqw;background:var(--wash);border:.27cqw solid var(--rim);border-radius:2cqw;text-shadow:none;-webkit-text-stroke:0}
 #fuji #maskShop .gs-rank4 .gs-quality{background:linear-gradient(#ff8d37,#ed4a1b);color:#fff9d9;border-color:#d94712}
-#fuji #maskShop .gs-desc{text-wrap:balance;font-size:3.53cqw;margin-top:1.08cqw;line-height:1.38;color:#814323;font-weight:600;letter-spacing:0}
-#fuji #maskShop .gs-desc strong{color:#c34813;font-weight:900}
-#fuji #maskShop .gs-buy,#fuji #maskShop .gs-action{position:relative;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(#fff49f,#ffca35 60%,#ffb122)!important;border:.36cqw solid #b3610b!important;box-shadow:inset 0 0 0 .53cqw #fff7be,0 .84cqw #b56218,0 1.4cqw 1.1cqw #92461a53!important;color:#782e09!important;text-shadow:0 .27cqw #fff5a5!important;border-radius:8cqw}
-#fuji #maskShop .gs-buy{height:10.6cqw;width:18.5cqw;gap:.35cqw;font-size:4.4cqw;font-weight:900;letter-spacing:-.1cqw}
-#fuji #maskShop .gs-buy .gs-coin{width:5cqw;filter:drop-shadow(0 .25cqw .15cqw #99400e66)}
-#fuji #maskShop .gs-rank4 .gs-buy{background:linear-gradient(#ff9161,#ff5c30 50%,#f04120)!important;border-color:#ae3615!important;color:#fffbed!important;text-shadow:0 .3cqw #c74019!important;box-shadow:inset 0 0 0 .53cqw #ffe49c,0 .85cqw #ac3618,0 1.3cqw 1cqw #a04b2855!important}
-#fuji #maskShop .gs-buy:before,#fuji #maskShop .gs-action:before{content:"";position:absolute;inset:.85cqw 16% auto;height:.72cqw;border-radius:100%;background:#fff9!important}
-#fuji #maskShop .gs-actions{position:absolute;inset:auto 6.2cqw 7.35cqw;display:flex;gap:3cqw;justify-content:center}
-#fuji #maskShop .gs-action{height:12.1cqw;font-size:4.1cqw;padding:0 4cqw;font-weight:900;gap:1cqw;white-space:nowrap}
+#fuji #maskShop .gs-desc{text-wrap:balance;font-size:3.28cqw;margin-top:1cqw;line-height:1.36;color:#814323;font-weight:500;letter-spacing:0}
+#fuji #maskShop .gs-desc strong{color:#c34813;font-weight:700}
+#fuji #maskShop .gs-action{position:relative;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(#fff49f,#ffca35 60%,#ffb122)!important;border:.36cqw solid #b3610b!important;box-shadow:inset 0 0 0 .53cqw #fff7be,0 .84cqw #b56218,0 1.4cqw 1.1cqw #92461a53!important;color:#782e09!important;text-shadow:0 .27cqw #fff5a5!important;border-radius:8cqw}
+/* 价格外观与触控范围分开，保留原来的按钮尺寸。 */
+#fuji #maskShop .gs-buy{
+  display:grid;place-items:center;flex:none;width:18.5cqw;height:10.6cqw;
+  background:none!important;border:0!important;box-shadow:none!important
+}
+#fuji #maskShop .gs-buy:active{transform:none!important;translate:none!important}
+#fuji #maskShop .gs-buy:enabled:active .gs-price{translate:0 .36cqw}
+#fuji #maskShop .gs-price{
+  transition:translate .08s;
+  --edge:#b76b17;--shine:#fff6c7;--base:#bd711c;
+  display:flex;align-items:center;justify-content:center;gap:.52cqw;
+  width:16.6cqw;height:7.8cqw;border-radius:6cqw;pointer-events:none;
+  background:linear-gradient(#fff099,#ffbe26);border:.32cqw solid var(--edge);
+  box-shadow:inset 0 0 0 .43cqw var(--shine),0 .48cqw var(--base),0 .84cqw .72cqw #92461a3d;
+  color:#742e09;text-shadow:0 .18cqw #fff5a5;font-size:4cqw;font-weight:800;line-height:1
+}
+#fuji #maskShop .gs-price .gs-coin{width:4.35cqw;height:4.35cqw}
+#fuji #maskShop .gs-rank4 .gs-price{
+  --edge:#ae3615;--shine:#ffe49c;--base:#ac3618;
+  background:linear-gradient(#ff9254,#f44021);color:#fffbed;text-shadow:0 .18cqw #bc3c15
+}
+#fuji #maskShop .gs-action:before{content:"";position:absolute;inset:.85cqw 16% auto;height:.72cqw;border-radius:100%;background:#fff9!important}
+#fuji #maskShop .gs-actions{position:absolute;inset:auto 6.2cqw 3.8%;display:flex;gap:3cqw;justify-content:center}
+#fuji #maskShop .gs-action{height:min(12.1cqw,6.4cqh);font-size:4.1cqw;padding:0 4cqw;font-weight:900;gap:1cqw;white-space:nowrap}
 #fuji #maskShop .gs-next{min-width:48cqw}
 #fuji #maskShop .gs-refresh[hidden]+.gs-next{min-width:61cqw}
 #fuji #maskShop .gs-refresh{background:linear-gradient(#fffdf4,#ffe0b1)!important;border-color:#b97542!important;box-shadow:inset 0 0 0 .53cqw #fffcda,0 .84cqw #a96024,0 1.25cqw .8cqw #92461a40!important;text-shadow:0 .3cqw white!important;flex:1;font-size:3.64cqw;padding:0}
@@ -3736,25 +3741,131 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 #fuji #maskShop .gs-row.gs-lock{filter:grayscale(.78);opacity:.71}
 #fuji #maskShop .gs-sold{background:transparent!important;height:8.9cqw;width:18.8cqw;border:.65cqw solid #448256!important;color:#448256!important;font-weight:900;font-size:3.56cqw;border-radius:2cqw;transform:rotate(-10deg);box-shadow:inset 0 0 0 .55cqw #faffd7!important;letter-spacing:-.15cqw}
 #fuji #maskShop .gs-refresh:disabled{filter:grayscale(1);opacity:.6}
-#fuji #maskShop .gs-long{height:75.1cqw;gap:1.12cqw;top:80.6cqw}
-#fuji #maskShop .gs-long .gs-row{height:13.69cqw;border-radius:3cqw;gap:1.5cqw;padding-left:1.2cqw}
+#fuji #maskShop .gs-long{gap:.95cqw}
+#fuji #maskShop .gs-long .gs-row{border-radius:3cqw;gap:1.5cqw;padding-left:1.2cqw}
 #fuji #maskShop .gs-long .gs-row:before{inset:.65cqw;border-radius:2.15cqw}
-#fuji #maskShop .gs-long .gs-art{width:13.6cqw;height:12cqw;transform:none}
-#fuji #maskShop .gs-long .gs-name{font-size:4.1cqw}
+#fuji #maskShop .gs-long .gs-art{width:12cqw;height:min(10.6cqw,5.9cqh);transform:none}
+#fuji #maskShop .gs-long .gs-name{font-size:3.7cqw;line-height:1.08}
 #fuji #maskShop .gs-long .gs-buy{width:17.5cqw;height:9.3cqw}
+#fuji #maskShop .gs-long .gs-price{width:15.9cqw;height:7cqw;font-size:3.85cqw}
+#fuji #maskShop .gs-long .gs-coin{width:4.15cqw;height:4.15cqw}
 #fuji #maskShop .gs-long .gs-copy{margin-left:0}
-#fuji #maskShop .gs-long .gs-quality{font-size:2.78cqw;padding:.18cqw 1.1cqw}
+#fuji #maskShop .gs-long .gs-quality{font-size:2.78cqw;padding:.08cqw 1.1cqw}
 #fuji #maskShop [hidden]{display:none!important}
 #fuji #maskShop .gs-shelf{overscroll-behavior:contain;font-size:4cqw}
 #fuji #maskShop .gs-buy:disabled{filter:grayscale(.9);opacity:.7}
 #fuji #maskShop .gs-sold{opacity:1;filter:none}
 #fuji #maskShop .gs-desc strong{white-space:nowrap}
 #fuji #maskShop .gs-four{gap:1.4cqw}
-#fuji #maskShop .gs-four .gs-row{height:16.65cqw}
-#fuji #maskShop .gs-four .gs-art{width:15cqw}
-#fuji #maskShop .gs-four .gs-desc{font-size:3.3cqw;line-height:1.21;margin-top:.5cqw}
-#fuji #maskShop .gs-long .gs-desc{font-size:3.1cqw;line-height:1.14;margin-top:.26cqw}
-#fuji #maskShop .gs-test{height:74cqw;scrollbar-width:thin;scrollbar-color:#dda86a #ffefda}
+#fuji #maskShop .gs-four .gs-art{width:min(13cqw,7.2cqh)}
+#fuji #maskShop .gs-four .gs-desc{font-size:3.16cqw;line-height:1.21;margin-top:.5cqw}
+#fuji #maskShop .gs-long .gs-desc{font-size:3.05cqw;line-height:1.05;margin-top:.1cqw}
+#fuji #maskShop .gs-test{scrollbar-width:thin;scrollbar-color:#dda86a #ffefda}
+#fuji #maskShop .gs-test .gs-row{flex:none;height:22.5cqw}
+/* 打烊手账。弹窗尺寸由摊位的可用宽、高共同限制。 */
+#fuji #mask{
+  background:linear-gradient(#271b3b4d,#2d1624a6)!important;
+  padding:0 0 var(--practice-h,0px)!important;overflow:hidden;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
+}
+.ledger{
+  container-type:inline-size;position:relative;isolation:isolate;
+  width:min(calc(var(--stall-w)*.92),calc(var(--stall-h)*.556),480px);
+  aspect-ratio:100/149;color:#723819;text-align:center;
+  font:700 16px/1.2 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none
+}
+.ledger-cover{
+  position:absolute;inset:16cqw 0 0;border-radius:8cqw;border:.54cqw solid #773017;
+  background:linear-gradient(120deg,#b62f21,#fb6942 32%,#d64124 65%,#ac241d);
+  box-shadow:inset 0 0 0 .64cqw #ffb374,inset 0 1.6cqw 1.5cqw #ffb95b77,
+    0 1.25cqw #833511,0 3cqw 5cqw #35141d73
+}
+.ledger-cover:before{content:"";position:absolute;inset:1.6cqw;border:.38cqw dashed #ffd599bd;border-radius:6cqw}
+.ledger-cat{
+  position:absolute;width:31cqw;aspect-ratio:192/168;top:-3cqw;left:34.5cqw;
+  background:url(./assets/face-winter-cat.webp) 0 100%/200% 200% no-repeat;
+  filter:drop-shadow(0 .8cqw .45cqw #54250559)
+}
+[data-result=great] .ledger-cat{background-position:100% 100%}
+[data-result=loss] .ledger-cat{background-position:100% 0}
+.ledger-date{
+  position:absolute;top:21cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;
+  align-items:center;font-size:3.8cqw;letter-spacing:.06em;color:#fff0bf;text-shadow:0 .32cqw #9e301c
+}
+.ledger-date span{min-width:22cqw}
+.ledger-date b{font-size:4.45cqw}
+#maskTitle{
+  position:absolute;top:24.4cqw;width:100%;display:flex;align-items:center;justify-content:center;
+  gap:3cqw;margin:0;color:#fff3ca;font-size:8.2cqw;font-weight:900;line-height:1.25;
+  letter-spacing:.11em;text-indent:.11em;text-shadow:0 .75cqw #a33119;
+  -webkit-text-stroke:.17cqw #ffefbd
+}
+#maskTitle:before,#maskTitle:after{
+  content:"";width:11cqw;height:3cqw;background:linear-gradient(#ffe690,#ffe690) center/100% .45cqw no-repeat;
+  border-radius:50%;transform:rotate(6deg)
+}
+#maskTitle:after{transform:rotate(-6deg)}
+.ledger-page{
+  position:absolute;inset:37.2cqw 3.65cqw 3.55cqw;background:linear-gradient(#fff9e9,#fff2d7);
+  border:.38cqw solid #bc5728;border-radius:4cqw 4cqw 5.5cqw 5.5cqw;
+  box-shadow:inset 0 0 0 .55cqw white,inset 0 0 3.5cqw #ffbb6596,0 .8cqw #eda968,0 1.2cqw #89351d;
+  font-size:4.2cqw
+}
+.ledger-total{
+  position:relative;display:grid;justify-items:center;align-content:center;gap:.5cqw;
+  height:31.2cqw;background:radial-gradient(ellipse at 50% 58%,#ffde7891,transparent 69%);
+  color:#904319;letter-spacing:.06em
+}
+.ledger-total strong{
+  display:flex;align-items:baseline;justify-content:center;gap:.8cqw;line-height:1.05;
+  font-size:12cqw;font-weight:900;letter-spacing:-.04em;color:#c44817;
+  text-shadow:0 .55cqw white,0 .85cqw #ecac5c77
+}
+.ledger-total strong.wide{font-size:9cqw}
+.ledger-total small{font-size:6.4cqw}
+#mComment{position:relative;font-size:3.7cqw;letter-spacing:0;color:#8f491f}
+.ledger-coins{position:absolute;left:5cqw;top:9cqw;width:15cqw;height:12cqw;filter:drop-shadow(0 .6cqw .32cqw #aa622555)}
+.ledger-coins.right{left:auto;right:5cqw;transform:scaleX(-1)}
+.ledger-coins i{position:absolute;bottom:0;left:0;width:10.7cqw;height:10.7cqw;background:url(./assets/ico-coin.webp) center/contain no-repeat;transform:rotate(-20deg)}
+.ledger-coins i:nth-child(2){width:7.4cqw;height:7.4cqw;bottom:-1.6cqw;left:6cqw;transform:rotate(18deg)}
+.ledger-coins i:last-child{width:3.7cqw;height:3.7cqw;left:11cqw;bottom:8cqw;transform:none;
+  background:#ffb117;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.ledger-math{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  margin:0 5cqw;height:17.2cqw;border-radius:3cqw;
+  background:#ffe8bd;border:.32cqw solid #edbc7b;box-shadow:inset 0 .65cqw 1cqw #df994038,0 .48cqw white;
+  font-size:3.8cqw;color:#87461d
+}
+.ledger-math div+div{border-left:.32cqw solid #d8a56c}
+.ledger-math strong{display:block;font-size:5.9cqw;color:#743813;margin-top:.48cqw}
+.ledger-math div+div strong{color:#238355}
+[data-result=loss] .ledger-math div+div strong{color:#bd3c22}
+.ledger-list{margin:2.1cqw 7cqw 0}
+.ledger-list>div{height:9.35cqw;display:flex;align-items:center;gap:2cqw}
+.ledger-list>div+div{border-top:.32cqw dashed #e1b880}
+.ledger-list b{margin-left:auto;font-size:4.85cqw;color:#6b3017}
+.ledger-list svg{width:6.3cqw;height:6.3cqw;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .36cqw #fff)}
+#mRep{color:#28734a;background:#e1efc4;border:.27cqw solid #a4c07c;padding:.28cqw 1.35cqw;border-radius:3cqw;font:inherit;font-size:3.5cqw;line-height:1.15}
+#mRep.negative{color:#ab3419;background:#ffdfca;border-color:#e89c79}
+#fuji #mask #btnCloseModal{
+  position:absolute;inset:auto 9cqw 3.7cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;
+  width:auto;height:13.2cqw;padding:0;margin:0;min-height:0;
+  background:linear-gradient(#fff39c,#ffcc3b 60%,#ffaa1d)!important;
+  border:.48cqw solid #b35b0e!important;border-radius:9cqw;color:#78300e!important;
+  font-size:5cqw;font-weight:900;line-height:1;
+  box-shadow:inset 0 0 0 .65cqw #fff5bd,0 1.04cqw #b66017,0 1.9cqw 1.4cqw #a84e224f!important;
+  text-shadow:0 .32cqw #fff3a9!important;touch-action:manipulation
+}
+#btnCloseModal:after{content:"";width:2cqw;height:2cqw;border:solid currentColor;border-width:.85cqw .85cqw 0 0;rotate:45deg}
+#btnCloseModal:active{translate:0 .6cqw}
+@media(prefers-reduced-motion:no-preference){
+  #mask.show .ledger{animation:ledgerIn .32s cubic-bezier(.2,.82,.28,1) backwards}
+  #mask.show .ledger-cat{animation:ledgerPeek .39s .07s cubic-bezier(.24,.86,.35,1.23) backwards}
+}
+@keyframes ledgerIn{from{opacity:0;transform:translateY(7%) scale(.96)}}
+@keyframes ledgerPeek{from{opacity:0;transform:translateY(28%) scale(.84)}}
 </style>
 </head>
 <body id="fuji">
@@ -3904,27 +4015,35 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=87" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=90" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
-  <div class="modal">
-    <h2 id="maskTitle">今日打烊结算</h2>
-    <div class="day-report">
-      <div class="report-label">今日营收</div>
-      <div class="report-income" id="mIncome">0</div>
-      <div class="report-comment" id="mComment">今天生意不错！</div>
+  <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
+    <div class="ledger-cover"></div>
+    <div class="ledger-cat" aria-hidden="true"></div>
+    <div class="ledger-date"><span>难度 <b id="mLevel"></b></span><span id="mDate"></span></div>
+    <h2 id="maskTitle">打烊结算</h2>
+    <div class="ledger-page">
+      <div class="ledger-total">
+        <span>今日营收</span>
+        <strong><small>¥</small><b id="mIncome">0</b></strong>
+        <div id="mComment"></div>
+        <div class="ledger-coins" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ledger-coins right" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="ledger-math">
+        <div>原料成本<strong>¥<b id="mCost">0</b></strong></div>
+        <div>当日利润<strong>¥<b id="mProfit">0</b></strong></div>
+      </div>
+      <div class="ledger-list">
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcb31" stroke="#cd6919" d="M14 4Q16 0 18 4L21 10L28 11Q32 12 29 15L24 20L25 27Q25 30 22 29L16 26L9 29Q6 30 7 26L8 20L3 15Q0 12 4 11L11 10Z"/><path d="M6 14L13 13L16 6" stroke="#fff7aa"/></svg>信誉度 <em id="mRep" aria-label="口碑变动"></em><b id="mRepTotal"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff8543" stroke="#bc4923" d="M16 30C3 30 1 18 9 10L10 16Q18 9 14 2Q23 4 22 15L26 11C32 22 26 30 16 30Z"/><path fill="#ffed70" stroke="#ffbe33" d="M16 29Q8 27 14 21L16 24L19 17Q26 27 16 29Z"/></svg>最高连击<b id="mCombo"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="13" fill="#ff7164" stroke="#b73327"/><circle cx="15" cy="17" r="8" stroke="#fff1cf" stroke-width="4"/><path d="M15 17L28 4" stroke="#752d17" stroke-width="4"/><path d="M16 16L26 6" stroke="#ffc338"/><path d="M21 10L22 5L27 1V5L31 6L26 11Z" stroke="#ac431c" fill="#ffc431"/></svg>暴击次数<b id="mCrit"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#bcb2d5" stroke="#776291" d="M7 25C0 24 0 14 6 13C6 3 21 1 24 12C33 12 32 24 25 25Z"/><path d="M9 15L12 17M22 15L19 17M13 22Q16 19 18 22" stroke="#55435d"/></svg>当前压力<b id="mStress"></b></div>
+      </div>
+      <button id="btnCloseModal">进入下一天</button>
     </div>
-    <div class="lines">
-      <div><span>当日利润</span><b id="mProfit">0</b></div>
-      <div><span>信誉度</span><b id="mRepTotal">0</b></div>
-      <div><span>最高连击</span><b id="mCombo">0</b></div>
-      <div><span>暴击次数</span><b id="mCrit">0</b></div>
-      <div><span>压力剩余</span><b id="mStress">0/20</b></div>
-      <div><span>原料成本</span><b id="mCost">0</b></div>
-      <div><span>口碑变动</span><b id="mRep">0</b></div>
-    </div>
-    <button id="btnCloseModal">进入下一天</button>
-  </div>
+  </section>
 </div>
 
 <div class="mask main-mask" id="maskLevel">
@@ -4431,10 +4550,24 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
    <path d="M31 46H39L44 38L51 51L57 42H68" fill="none" stroke="#a1ffc3"/><circle cx="33" cy="70" r="8" fill="url(#gs-apple)"/><circle cx="60" cy="70" r="8" fill="url(#gs-honey)"/></g>
   <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-collect"><use href="#gs-plated" y="10"/><path d="M38 9H61V27H73L50 50L27 27H38Z" fill="url(#gs-honey)"/><use href="#gs-star" transform="translate(79 23) scale(.76)"/></g>
 </defs></svg>
-<div id="shopScene">
- <div class="gs-leather"></div><div class="gs-paper"></div><div class="gs-sky"></div>
- <div class="gs-day">第 <b id="shopDay"></b> 天</div><div class="gs-cash"><svg class="gs-coin" viewBox="0 0 32 32"><use href="#gs-money"/></svg><b id="shopCash"></b>元</div>
- <div class="gs-tape"></div><div class="gs-tape gs-right"></div>
+<div id="shopScene" role="dialog" aria-modal="true" aria-label="小摊改造屋">
+ <svg class="gs-team" viewBox="0 170 1000 362" aria-hidden="true">
+  <defs>
+   <!-- 沿工具和动物的轮廓展示原插画，窗景留给营业场景。 -->
+   <clipPath id="gs-team-clip">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="
+     M65 532 Q68 485 110 456 Q91 437 91 411 Q77 385 97 369 L76 334
+     C46 379 1 330 34 301 C48 275 104 245 144 286 Q149 290 141 301 Q116 298 107 307 L106 316 L120 351 Q128 330 144 322 Q153 303 170 290 Q163 280 172 271 Q173 255 194 252 Q206 243 220 254 Q238 252 240 278 Q259 282 276 298 C308 280 337 315 317 351 Q331 356 332 369 L338 347 Q301 285 319 244 Q326 215 412 261 Q428 253 448 251 C500 151 533 165 557 250 L559 280 L574 294 L588 252 C551 211 601 172 624 187 L608 215 Q612 230 632 231 L647 203 C660 208 671 260 626 266 L613 304 Q637 321 618 351 Q615 401 573 444 L592 463 Q607 447 626 441 Q623 433 630 427 Q626 416 637 409 C593 260 829 200 864 354 L882 323 Q879 312 897 306 L917 271 L914 258 L931 236 L944 240 L944 266 L934 277 L916 315 Q928 326 919 334 L906 366 Q931 376 903 430 L942 435 Q955 437 961 461 L948 502 L940 509 L939 532 Z
+     M320 354 L322 335 L336 349 L332 361 Z
+     M337 407 L347 412 Q340 421 347 430 L353 458 L335 472 L328 439 Q340 430 337 407 Z
+     M304 495 L313 522 L329 481 Q319 496 304 495 Z
+     M597 486 L626 529 L629 518 L612 507 Z"/>
+    <path d="M110 245L122 233L137 259L134 262Z M134 222L148 218L152 254L146 254Z M398 222L405 210L428 227L425 232Z M415 190L429 183L441 216L435 218Z M449 182L463 182L459 210L452 210Z M844 287L850 276L873 288L872 292Z M853 260L863 250L881 278L877 281Z M880 245L891 243L892 271L887 271Z"/>
+   </clipPath>
+  </defs>
+  <image href="./assets/fuji/workshop.png" width="1000" height="563" clip-path="url(#gs-team-clip)"/>
+ </svg>
+ <div class="gs-leather"></div><div class="gs-paper"></div>
  <div class="gs-brand"><svg class="gs-shoplogo" viewBox="0 0 100 100"><use href="#gs-shop"/></svg>
 <svg class="gs-logotype" role="img" aria-label="小摊改造屋" viewBox="0 0 201 54">
 <defs><text id="gs-word" x="100.5" y="40.5" text-anchor="middle">小摊改造屋</text></defs>
@@ -4443,7 +4576,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 <use href="#gs-word" stroke="#893615" stroke-width="10.6"/>
 <use href="#gs-word" stroke="#763114" stroke-width="8.5" y="1.2"/>
 <text x="100.5" y="40.5" text-anchor="middle" fill="#fff7d7" stroke="#fff7d7" stroke-width="1.24"><tspan fill="#ffda53" stroke="#ffda53">小摊</tspan>改造屋</text>
-</g></svg><div class="gs-burst"></div></div>
+</g></svg></div>
  <div class="gs-ribbon"><svg viewBox="-3 -26 42 34"><use href="#gs-sprig"/></svg><div id="shopRule" aria-live="polite" class="gs-rule"></div><svg viewBox="-3 -26 42 34"><use href="#gs-sprig"/></svg></div>
  <div id="shopCards" class="gs-shelf"></div>
  <div class="gs-actions">
@@ -7914,6 +8047,36 @@ function repCardCount(rep){
   for(let i=0;i<CFG.repTier.length;i++){ if(rep>=CFG.repTier[i]) n=i; }
   return Math.min(n, CFG.repTier.length-1);
 }
+function enterStallPanel(panel,sheet,fromSettlement=false){
+  if(!panel.animate||window.matchMedia?.('(prefers-reduced-motion:reduce)').matches)return;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  // 结算已退出游戏状态，淡入期间只保留画面，避免闪回烤架。
+  const report=fromSettlement?$('mask'):null;
+  if(report){
+    report.inert=true;
+    report.style.display='flex';
+  }
+  // 首次绘制插画可能耗时较长，单帧最多推进 40ms。独立计时，不占用拖撕动画。
+  let elapsed=0,last;
+  function step(now){
+    elapsed+=Math.min(40,now-(last??now));
+    last=now;
+    const riseTime=elapsed-(report?90:0);
+    const t=clamp(riseTime/360);
+    if(t<1 && panel.classList.contains('show')){
+      // 保持窗框、山景、工作台在原位。只让小动物和面板整体升起。
+      if(report)report.style.opacity=1-clamp(elapsed/120);
+      panel.style.opacity=clamp(riseTime/155);
+      sheet.style.transform='translateY('+20*(1-t)**3+'%)';
+      requestAnimationFrame(step);
+      return;
+    }
+    panel.style.opacity=sheet.style.transform='';
+    if(report){report.style.display=report.style.opacity='';report.inert=false}
+  }
+  panel.style.opacity='0';
+  requestAnimationFrame(step);
+}
 function openBuffPanel(fromSettlement=false){
   /* 必抽兜底：卡池被抽空（卡全已拥有）或剩余次数用完时直接推进，避免无牌可选的死局
      v39：卡包之后是「第二天到来 + 签当日契约」，不再直接进商店 */
@@ -7926,7 +8089,7 @@ function openBuffPanel(fromSettlement=false){
   const panel=$('maskBuff');
   if(!panel.classList.contains('show')){
     panel.classList.add('show');
-    buffView.enter(panel,fromSettlement);
+    enterStallPanel(panel,panel.querySelector('.draw-scene'),fromSettlement);
   }
   saveGame();
 }
@@ -8032,36 +8195,6 @@ const buffView=(()=>{
         ${b.tier===1?'':'<i class="bc-sheen"></i>'}
         ${trim}
       </span></span>`;
-  }
-  function enter(panel,fromSettlement){
-    if(reduced)return;
-    // 结算已退出游戏状态，淡入期间只保留画面，避免闪回烤架。
-    const report=fromSettlement?$('mask'):null;
-    if(report){
-      report.inert=true;
-      report.style.display='flex';
-    }
-    // 首次绘制卡包可能耗时较长，单帧最多推进 40ms。独立计时，不占用拖撕动画。
-    const sheet=panel.querySelector('.draw-scene');
-    let elapsed=0,last;
-    function step(now){
-      elapsed+=Math.min(40,now-(last??now));
-      last=now;
-      const riseTime=elapsed-(report?90:0);
-      const t=clamp(riseTime/360);
-      if(t<1 && panel.classList.contains('show')){
-        // 保持窗框、山景、工作台在原位。只让小动物和抽卡纸板整体升起。
-        if(report)report.style.opacity=1-clamp(elapsed/120);
-        panel.style.opacity=clamp(riseTime/155);
-        sheet.style.transform='translateY('+20*(1-t)**3+'%)';
-        requestAnimationFrame(step);
-        return;
-      }
-      panel.style.opacity=sheet.style.transform='';
-      if(report){report.style.display=report.style.opacity='';report.inert=false}
-    }
-    panel.style.opacity='0';
-    requestAnimationFrame(step);
   }
   function render(){
     phase='pack';pull=0;grab=null;
@@ -8333,7 +8466,7 @@ const buffView=(()=>{
   }
   pack.onpointerup=pack.onpointercancel=pack.onlostpointercapture=stop;
   pack.onclick=e=>{if(!e.detail)openPack()};
-  return {render,canPick,reveal,enter};
+  return {render,canPick,reveal};
 })();
 /* ================= 恶魔契约抽卡：第二天开业前签当日契约 =================
    v39 流程：打烊结算 → 撕增益卡包 → 第二天到来(随机事件) → 抽 3 张签 1 张 → 小摊商店 → 待营业
@@ -8552,12 +8685,17 @@ let savedDailyShelf=null;
 function openShop(manual=false){
   manualGearTest=practiceMode && manual===true;
   if(manualGearTest)savedDailyShelf=S.shopPool;
-  renderShop(); $('maskShop').classList.add('show'); saveGame(); }
+  renderShop();
+  const panel=$('maskShop');
+  if(!panel.classList.contains('show')){
+    panel.classList.add('show');
+    enterStallPanel(panel,$('shopScene'));
+  }
+  saveGame();
+}
 function renderShop(){
   ensureShopPool();
   const soldOut=!manualGearTest && S.shopBought>=CFG.shopLimit;
-  $('shopDay').textContent=S.day;
-  $('shopCash').textContent=S.cash;
   $('shopScene').classList.toggle('gs-done',soldOut);
   $('shopRule').textContent=manualGearTest?'测试 · 可连续升级 · 已购 '+S.shopOwned.length+' 件':
     soldOut?'今日已购 '+S.shopBought+'/'+CFG.shopLimit+' · 本局生效':
@@ -8585,7 +8723,7 @@ function renderShop(){
       <div class="gs-copy"><div class="gs-name">${it.name}<span class="gs-quality">${GEAR_RANKS[it.rank]}</span></div>
         <div class="gs-desc">${desc}</div></div>
       <button class="shop-buy ${owned?'gs-sold':'gs-buy'}" ${afford?'':'disabled'}>
-        ${owned?'✓ 已购入':'<svg class="gs-coin" aria-hidden="true" viewBox="0 0 32 32"><use href="#gs-money"/></svg>'+it.price}
+        ${owned?'✓ 已购入':'<span class="gs-price"><svg class="gs-coin" aria-hidden="true" viewBox="0 0 32 32"><use href="#gs-money"/></svg>'+it.price+'</span>'}
       </button>`;
     const btn=d.querySelector('.shop-buy');
     btn.setAttribute('aria-label',owned?it.name+'已购入':'购买'+it.name+'，'+it.price+' 元'+(S.cash<it.price?'，余额不足':''));
@@ -8605,7 +8743,7 @@ function buyShop(id){
   S.shopOwned.push(id);
   S.buffs.push(id);  // 与增益卡同源，跨天叠加
   if(id==='grillPlus')initSlots(true);
-  FX.spend(it.price,$('shopCash'));
+  FX.spend(it.price);
   renderHeader(); renderShop();
   renderReady();
   setMsg(`购入「${it.name}」`, 'good');
@@ -8614,6 +8752,7 @@ function buyShop(id){
 /* v39：商店是次日流程的最后一站，关掉后直接进入「待营业」，由玩家点开始营业 */
 function closeShopPanel(){
   $('maskShop').classList.remove('show');
+  $('fxLayer').querySelectorAll('.fx-curse').forEach(note=>note.remove());
   if(manualGearTest){
     S.shopPool=savedDailyShelf;
     savedDailyShelf=null;
@@ -8685,6 +8824,7 @@ bindTap($('btnStart'),()=>{
 function fillSettlement(){
   const profit=S.income-S.cost;
   $('mIncome').textContent=S.income;
+  $('mIncome').parentElement.classList.toggle('wide',String(S.income).length>6);
   $('mCost').textContent=S.cost;
   $('mRep').textContent=(S.repDelta>=0?'+':'')+S.repDelta;
   $('mRepTotal').textContent=S.rep;
@@ -8698,8 +8838,13 @@ function fillSettlement(){
   else if(profit>=0) comment='平稳收摊，明天再加把劲～';
   else comment='略有亏损，调整下节奏再来';
   $('mComment').textContent=comment;
-  $('btnCloseModal').textContent = S.day>=cycleDays() ? `查看 ${cycleDaysCN()}日最终结算` : '撕增益卡包';
-  $('maskTitle').textContent = `难度 ${S.level||1} · 第 ${S.day} / ${cycleDays()} 天 · 今日打烊结算`;
+  $('mLevel').textContent=S.level||1;
+  $('mDate').textContent=`第 ${S.day} / ${cycleDays()} 天`;
+  $('mask').dataset.result=profit<0?'loss':profit>=80?'great':'normal';
+  $('mRep').classList.toggle('negative',S.repDelta<0);
+  const canDraw=repCardCount(S.rep)>0 && BUFFS.some(cardUnlocked);
+  $('btnCloseModal').textContent=S.day>=cycleDays() ? `查看${cycleDaysCN()}日总账` :
+    canDraw?'撕增益卡包':'进入下一天';
 }
 function closeShop(){
   if(S.open && pendingOrders()){
@@ -9004,7 +9149,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='87';
+const MODE_VERSION='90';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9135,7 +9280,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v87';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v90';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
