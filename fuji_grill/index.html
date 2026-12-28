@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v82 · 烤架触控修复</title>
+<title>烤肠摊日记 · 富士山夜摊 v83 · 招牌西葫芦</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -2920,6 +2920,11 @@
 #queue::-webkit-scrollbar{display:none !important}
 #stall #queue .cust{flex:0 0 25% !important;width:25% !important;height:100% !important;display:block !important;position:relative !important;scroll-snap-align:start !important;border-radius:0 !important}
 #stall .cust .want-icon{position:absolute !important;top:2.7% !important;height:39.5% !important;min-height:0 !important;width:81% !important;left:9.5% !important;background:url(./assets/fuji/bubble.webp) center/100% 100% no-repeat !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-flow:row nowrap !important;gap:3% !important;padding:1% 6% 8% !important;border:0 !important;filter:drop-shadow(0 1px 1px #67442538) !important;box-shadow:none !important}
+#stall .cust .signature-tag{
+  position:absolute;right:-4%;top:-5%;padding:2% 7%;border:1px solid #ffeb9f;border-radius:1em;
+  background:linear-gradient(#ffdc70,#ffb338);box-shadow:0 1px 2px #67321080;color:#713004;
+  font:900 clamp(9px,calc(var(--u)*2.65),14px)/1.1 system-ui;white-space:nowrap;pointer-events:none
+}
 #stall .cust .want-icon .mini-sausage{display:block !important;flex:0 0 36% !important;height:82% !important;width:36% !important;max-width:none !important;min-width:0 !important;border:0 !important;border-radius:0 !important;filter:none !important;transform:none !important;background:none center/contain no-repeat !important}
 
 #stall .cust .mini-sausage.cake{transform:rotate(20deg) !important}
@@ -4719,8 +4724,9 @@ const CFG = {
   fishQty: 10, fishCost: 25,       // 鱼丸一次补 10 颗（2.5 元/颗）
   teriyakiQty: 10, teriyakiCost: 12,// 照烧酱一次补 10 份
   fishPriceBonus: 2.5,             // 鱼丸售价 = 烤肠初始售价 + 2.5 元
-  thirdFishRate: 0.30,             // 三味烤场：鱼丸、西葫芦各三成，其余为烤肠
-  thirdZucchiniRate: 0.30,
+  thirdFishRate: 0.40,             // 三味烤场：剩余四成为烤肠
+  thirdZucchiniRate: 0.20,
+  thirdZucchiniBonus: 6,           // 第三关招牌价，比烤肠多 6 元
   fishCustomerRate: 0.42,          // 进阶难度鱼丸顾客占比
   maxSameKindStreak: 3,           // v54：连续生成同一品类客人的上限（仅双/多产品线关卡）
   trafficMul: 0.9,                 // 整体客流 −10%（来客间隔 ×1/0.9）
@@ -5328,7 +5334,7 @@ const LEVELS=[
   {id:2,name:'进阶难度',tag:'6 天 · 100 元',icon:'fire',
    desc:'烤肠与鱼丸同烤，随机事件'},
   {id:3,name:'三味烤场',tag:'6 天 · 110 元',icon:'leaf',
-   desc:'烤肠、鱼丸、西葫芦，备餐 5 格'},
+   desc:'烤肠、鱼丸、招牌西葫芦'},
   {id:4,name:'年糕夜市',tag:'6 天 · 120 元',icon:'cake',
    desc:'年糕搓 6 次，西葫芦搓 3 次'}
 ];
@@ -5336,8 +5342,8 @@ const LEVEL_SCALE=[null,
   {flow:1,   patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[]},
   {flowByDay:[1,1.05,1.10,1.15,1.20,1.25],   // 第 1 天与基础难度一致，逐日 +5%，第 6 天 +25%
    patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[2,5]},
-  /* 第三关：三种食材与首日多口味增加操作量，客流同比进阶，耐心 +8% */
-  {flowByDay:[1,1.05,1.10,1.15,1.20,1.25],
+  /* 第三关：三种食材与首日多口味增加操作量，基础客流比进阶多 8%，耐心 +8% */
+  {flow:1.08, flowByDay:[1,1.05,1.10,1.15,1.20,1.25],
    patience:1.08, maxCust:0, stress:1, midUnlockDay:1, eventDays:[]},
   /* 年糕夜市（原第 3 关整体平移）：难度来自 ↔️ 搓动，客流略缓、耐心多 15% */
   {flowByDay:[1,1.04,1.08,1.12,1.16,1.20],
@@ -5349,8 +5355,8 @@ function cycleDays(){ return (S.level||1)===1 ? 5 : CFG.cycleDays; }
 function cycleDaysCN(){ return cycleDays()===5?'五':'六'; }
 function levelFlow(){
   const lv=levelScale();
-  if(!lv.flowByDay) return lv.flow||1;
-  return lv.flowByDay[Math.max(0,Math.min(cycleDays()-1,S.day-1))];
+  const day=Math.max(0,Math.min(cycleDays()-1,S.day-1));
+  return (lv.flow||1)*(lv.flowByDay?.[day]||1);
 }
 function midUnlockDay(){ return levelScale().midUnlockDay; }
 function eventDays(){ return levelScale().eventDays||[]; }
@@ -5368,6 +5374,9 @@ function heatStats(speed,risk){
           grillTime,overTime:grillTime+ready,burntTime:grillTime+ready+rescue};
 }
 /* 依据当前流派 + 已选增益卡 + 时间梯度派生本局实际数值 */
+function zucchiniPrice(unit){
+  return unit+(S.level===3?CFG.thirdZucchiniBonus:CFG.zucchiniPriceBonus);
+}
 function getStats(){
   const b=BUILDS.find(x=>x.id===S.build)||{mods:{}};
   const mods=[b.mods||{}, ...S.buffs.map(id=>(ITEMS.find(x=>x.id===id)||{}).mods||{}),
@@ -5392,7 +5401,7 @@ function getStats(){
     price: unit, spicyPrice: unit, ketchupPrice: unit, spicy2Price: unit,
     fishPrice: unit+CFG.fishPriceBonus,
     cakePrice: unit+CFG.cakePriceBonus, cakeTime: cakeTotalTime(),
-    zucchiniPrice: unit+CFG.zucchiniPriceBonus,
+    zucchiniPrice: zucchiniPrice(unit),
     seasonPriceRate: sum('seasonPriceRate'),
     ...heat,
     spawnGap: Math.max(CFG.minArrivalGap,gapBase*mul('spawnGapMul')*dayFlow/(levelFlow()*CFG.trafficMul)),
@@ -6177,7 +6186,8 @@ function renderQueue(){
   const keep=new Set(S.customers.map(c=>c.el?.root));
   for(const child of Array.from(queueEl.children)) if(!keep.has(child)) child.remove();
   S.customers.forEach(c=>{
-    const key=[c.kind,c.taste,c.face,c.quick,c.leaving,c.result].join('|');
+    const signature=S.level===3 && c.kind==='zucchini' && !c.served && !c.leaving;
+    const key=[signature,c.kind,c.taste,c.face,c.quick,c.leaving,c.result].join('|');
     if(c.el?.key===key && c.el.root.parentElement===queueEl && c.el.barI?.isConnected) return;
     const d=c.el?.root || document.createElement('div');
     const cls=c.leaving?'cust leave':'cust';
@@ -6191,7 +6201,7 @@ function renderQueue(){
     const badge=faceIcon ? `<div class="face-badge">${faceIcon}</div>` : '';
     const reaction=happy
       ? `<div class="joy" aria-hidden="true">${crit ? jackpotArt : '<i class="joy-heart"></i>'}</div>`
-      : `<div class="want-icon">${wantIcon}</div>`;
+      : `<div class="want-icon">${wantIcon}${signature?'<span class="signature-tag">招牌</span>':''}</div>`;
     d.innerHTML=`${reaction}
       <div class="face-wrap"><div class="face">${faceImg(c.face)}</div>${badge}</div>
       <div class="patience"><i style="width:100%;transform-origin:left"></i></div>`;
@@ -6773,11 +6783,11 @@ const FX = (()=>{
     }
   }
   /* 交付赚钱统一入口：grade = good | crit | mid | bad */
-  function earn(amount,grade,streak){
+  function earn(amount,grade,streak,signature=false){
     const crit=grade==='crit', row=$('salePay');
     if(row.children.length>=2) row.firstChild.remove();
     const good=grade==='good';
-    salePop(row,crit?'critical':good?'income praise':'income',crit?'暴击':good?'好评':'','+¥'+amount,crit?6.65:5.4);
+    salePop(row,crit?'critical':good?'income praise':'income',crit?'暴击':good?(signature?'招牌':'好评'):'','+¥'+amount,crit?6.65:5.4);
     combo(streak);
     if(crit){
       if(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
@@ -7230,7 +7240,7 @@ function deliver(c, sausage){
   S.maxPay=Math.max(S.maxPay,pay);
   if(crit) S.totalCrit++;
   c.result = crit ? 'crit' : grade;  // good | crit | mid | bad
-  FX.earn(pay,c.result,grade==='good'?S.combo:0);
+  FX.earn(pay,c.result,grade==='good'?S.combo:0,S.level===3 && sausage.kind==='zucchini');
   renderHeader(); renderQueue(); renderReady();
   setTimeout(()=>{ S.customers=S.customers.filter(x=>x.id!==c.id); renderQueue(); }, 1200);
   checkAchievements();
@@ -7647,7 +7657,7 @@ function statsFor(buildId){
   const unit = CFG.price+sum('priceBonus')+sum('spicyPriceBonus');
   return {
     price: unit, spicyPrice: unit, ketchupPrice: unit, spicy2Price: unit,
-    fishPrice: unit+CFG.fishPriceBonus,
+    fishPrice: unit+CFG.fishPriceBonus, zucchiniPrice:zucchiniPrice(unit),
     ...heatStats(mul('grillTimeMul'),mul('burntTimeMul')),
     spawnGapMul: mul('spawnGapMul')/(levelFlow()*CFG.trafficMul),
     critRate: Math.min(0.95, CFG.critRate+sum('critRateBonus')),
@@ -7662,43 +7672,46 @@ function statsFor(buildId){
   };
 }
 function simulateOnce(st, useCap){
-  let income=0, guests=0, crits=0;
+  let income=0, guests=0, crits=0, cost=0;
   const segSec=CFG.flowStageMin*60/CFG.timeScale;           // 每档现实秒
   const totalStages=Math.ceil(CFG.dayLength/60/CFG.flowStageMin);
   for(let s=0;s<totalStages;s++){
-    const gap=Math.max(CFG.minArrivalGap,Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*s)*st.spawnGapMul);
+    const gap=Math.max(CFG.minArrivalGap,Math.max(CFG.gapMin, CFG.spawnGap-CFG.gapDecayPerStage*s)*st.spawnGapMul*CFG.dayFlowMul[S.day-1]);
     const demand=1/gap;
     const capacity=grillSlotCount()/st.grillTime;
     const rate=useCap?Math.min(demand,capacity):demand;
     const n=Math.round(rate*segSec);
     for(let i=0;i<n;i++){
-      const r=Math.random();
-      const base = st.price;   // 所有口味统一价
+      const kind=rawKindPick();
+      const base=kind==='fishball'?st.fishPrice:kind==='zucchini'?st.zucchiniPrice:
+        kind==='ricecake'?st.price+CFG.cakePriceBonus:st.price;
+      cost+=kind==='fishball'?CFG.fishCost/CFG.fishQty:kind==='zucchini'?CFG.zucchiniCost/CFG.zucchiniQty:
+        kind==='ricecake'?CFG.cakeCost/CFG.cakeQty:CFG.buyCost/CFG.buyQty;
       let pay=base;
       if(Math.random()<st.critRate){ pay=Math.ceil(base*st.critMult); crits++; }
-      income+=pay; guests++;
+      income+=Math.round(pay); guests++;
     }
   }
-  return {income,guests,crits};
+  return {income,guests,crits,cost};
 }
 function runSimulator(){
   const runs=parseInt($('simRuns').value,10)||20;
   const useCap=$('simCap').checked;
   const rows=BUILDS.map(b=>{
     const st=statsFor(b.id);
-    let inc=0,gu=0,cr=0;
-    for(let k=0;k<runs;k++){ const r=simulateOnce(st,useCap); inc+=r.income; gu+=r.guests; cr+=r.crits; }
+    let inc=0,gu=0,cr=0,cost=0;
+    for(let k=0;k<runs;k++){ const r=simulateOnce(st,useCap); inc+=r.income; gu+=r.guests; cr+=r.crits; cost+=r.cost; }
     const n=runs;
     const avgInc=inc/n, avgGu=gu/n, avgCr=cr/n;
-    const profit=avgInc-CFG.cost*avgGu;
+    const profit=avgInc-cost/n;
     return {name:b.name, icon:b.icon, avgGu, avgCr, avgInc, profit};
   });
   rows.sort((a,b)=>b.profit-a.profit);
-  let html='<table class="sim-table"><tr><th>流派</th><th>接待</th><th>暴击</th><th>营收</th><th>净利</th></tr>';
+  let html='<table class="sim-table"><tr><th>流派</th><th>接待</th><th>暴击</th><th>营收</th><th>食材毛利</th></tr>';
   rows.forEach(r=>{
     html+=`<tr><td>${ic(r.icon,'ic-xs')} ${r.name}</td><td>${r.avgGu.toFixed(0)}</td><td>${r.avgCr.toFixed(1)}</td><td><b>${r.avgInc.toFixed(0)}</b></td><td><b>${r.profit.toFixed(0)}</b></td></tr>`;
   });
-  html+='</table><div class="sim-note" style="margin-top:8px;">净利=营收−每根成本 '+CFG.cost+' 元；已按开局无增益卡、100% 好评估算，结果随暴击/口味随机小幅浮动。</div>';
+  html+='</table><div class="sim-note" style="margin-top:8px;">按各食材基础订单比例、无增益卡、全部好评估算。食材毛利只扣食材进价，未扣调料及其他费用。</div>';
   $('simResult').innerHTML=html;
 }
 $('simRun').onclick=runSimulator;
@@ -8736,7 +8749,7 @@ function chooseLevel(id){
   $('maskLevel').classList.remove('show');
   renderHeader();
   setMsg(id===4 ? '难度 4 · 年糕夜市：↔️ 年糕搓 6 次，西葫芦搓 3 次熟得更快～'
-    : (id===3 ? '难度 3 · 三味烤场：烤肠、鱼丸翻面，西葫芦左右滑。照烧只刷鱼丸，备餐台 5 格。'
+    : (id===3 ? '难度 3 · 三味烤场：客流 +8%，招牌西葫芦每串比烤肠多卖 6 元。'
       : `难度 ${id} · ${LEVELS.find(x=>x.id===id).name}，准备出摊`),'good');
   saveGame();
   applyDefaultBuild();
@@ -9000,7 +9013,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v82';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v83';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
