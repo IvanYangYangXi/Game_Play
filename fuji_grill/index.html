@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v71 · 抽卡与设备测试</title>
+<title>烤肠摊日记 · 富士山夜摊 v73 · 小摊设备分级</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3328,6 +3328,22 @@
 #stall #queue .cust.canSend.firstWait{box-shadow:inset 0 0 0 5px #67defe!important}
 #stall .slot.machine:before{content:'⚙ 自动';position:absolute;top:0;left:50%;transform:translateX(-50%);border-radius:8px;background:#ecf8ff;color:#245175;white-space:nowrap;font:bold 11px/1.7 sans-serif;padding:0 4px;z-index:7;pointer-events:none}
 
+
+/* 改造屋按开放日区分设备品质。 */
+#shopCards .rank-1{--edge:#c89b6c;--tint:#fff6e6;--text:#75431d}
+#shopCards .rank-2{--edge:#66ae87;--tint:#e3f7e8;--text:#175d42}
+#shopCards .rank-3{--edge:#689bd8;--tint:#e1f0ff;--text:#214d8b}
+#shopCards .rank-4{--edge:#db9423;--tint:#ffebaa;--text:#82420c}
+#fuji #maskShop #shopCards .shop-card{
+  background:linear-gradient(110deg,#fffef8 22%,var(--tint))!important;
+  border-color:var(--edge)!important;box-shadow:0 3px 0 #68331422!important
+}
+#fuji #shopCards .shop-card .shop-tier{
+  color:var(--text)!important;background:var(--tint)!important;border:1px solid var(--edge)!important;
+  font:800 11px/1.35 system-ui;white-space:nowrap;border-radius:10px;padding:2px 6px;margin:0;
+}
+#shopCards .shop-card .b-icon{flex-wrap:wrap;row-gap:4px}
+#fuji #shopCards .shop-card .b-desc{color:#654231!important}
 </style>
 <style>
 /* Both storyboards share a 9:16 canvas. Keep hit areas in scene coordinates. */
@@ -3441,8 +3457,6 @@
   --x:38%;--y:16%;--dx:0px;--dy:0px;
   display:block;position:relative;aspect-ratio: .607;width:100%;isolation:isolate;border-radius:13cqw;
   color:#733319;transform:perspective(300cqw) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  background:linear-gradient(145deg,var(--mid),#fffadd 15%,var(--hi) 18%,var(--mid) 30%,var(--low) 48%,var(--hi) 71%,#fffde6 75%,var(--mid) 82%,var(--low));
-  box-shadow:inset 0 0 0 .86cqw var(--edge),inset 0 1.4cqw 1.5cqw #fff,inset 0 -2cqw 1.4cqw var(--low),0 1.65cqw var(--low),0 2.6cqw 1cqw #a56a3633,0 6cqw 7cqw -3cqw #9e4d2b66;
   transition:transform .22s ease-out;
 }
 .bc-card.bc-tracking{transition:transform .07s linear}
@@ -3451,7 +3465,7 @@
 .bc-speed{--edge:#589852;--low:#3f8445;--mid:#8fce7a;--hi:#e0ffac;--tint:#7be7b6;--tone:#f6f4be}
 .bc-shell,.bc-art,.bc-print,.bc-foil,.bc-sheen,.bc-shell:before,.bc-shell:after{position:absolute;pointer-events:none;display:block}
 .bc-shell{inset:3.25%;inset-block:1.975%;border-radius:10cqw;overflow:hidden;
-  box-shadow:0 0 0 .8cqw #fff8d9,0 0 0 1.4cqw #fff9d577,0 0 2cqw 1cqw var(--low);background:var(--tone)}
+  background:var(--tone)}
 .bc-crit{--spectrum:#df5266,#ff7974 17%,#ffac65 29%,#ffcb94 35%,#ffcbd0 46%,#ed758e 55%,#ffad82 68%,#ffbd72 74%,#ff7777 87%,#db5464}
 .bc-tip{--spectrum:#ee942d,#ffba41 18%,#ffdf80 30%,#ffac66 39%,#ffafbc 48%,#ffc5c8 53%,#ffcd55 65%,#ffec99 74%,#ffac49 88%,#ef9535}
 .bc-speed{--spectrum:#55b88c,#92dca0 17%,#f4ed89 29%,#caec9e 36%,#86daba 44%,#98dbf5 53%,#ade8dc 61%,#a7e69a 69%,#f4ed96 78%,#83d898 89%,#54b989}
@@ -3517,7 +3531,52 @@
 .bc-pay{--edge:#b33b74;--low:#a13e6d;--mid:#e970a8;--hi:#ffd2ed;--tone:#ffdfeb;
  --spectrum:#d95288,#e970a8 19%,#f799bf 30%,#e6b6dd 45%,#e970a8 60%,#f799bf 72%,#e6b6dd 81%,#d95789}
 .bc-label{position:absolute;top:3%;left:6%;border-radius:8cqw;padding:1cqw 5cqw;z-index:1;background:#fff4daef;color:#6b361c;font:700 9cqw/1.2 sans-serif}
-.bc-card.bc-third .bc-shell:before{box-shadow:inset 0 0 0 1.7cqw #ffcb45,inset 0 0 0 2.3cqw #fff6bb}
+/* 阶级决定纸面与金属工艺，底色、宝石仍取自流派。 */
+.bc-trim{position:absolute;bottom:0;left:0;width:100%;height:auto;overflow:visible;pointer-events:none;
+  color:var(--edge);filter:drop-shadow(0 .6cqw .4cqw #5b290959);z-index:3}
+/* 一阶 · 哑光纸卡 */
+.bc-card[data-tier="1"]{
+  background:var(--mid);
+  box-shadow:inset 0 0 0 .9cqw var(--edge),0 1.3cqw var(--edge),0 4cqw 5cqw -2cqw #994c273d}
+.bc-card[data-tier="1"] .bc-shell{box-shadow:0 0 0 .85cqw #fff9e6}
+.bc-card[data-tier="1"] .bc-foil{
+  background:linear-gradient(160deg,var(--tone),color-mix(in srgb,var(--mid) 44%,white));box-shadow:none}
+.bc-card[data-tier="1"] :is(.bc-shell,.bc-foil,.bc-print):before,
+.bc-card[data-tier="1"] .bc-shell:after{content:none}
+.bc-card[data-tier="1"] .bc-art{width:85%;left:7.5%;bottom:34.5%;filter:drop-shadow(0 1.1cqw .2cqw #fff4d9)}
+.bc-card[data-tier="1"] .bc-print{background:#fff6e6;box-shadow:none;text-shadow:none}
+.bc-card[data-tier="1"] .bc-print span{background:none}
+/* 二阶 · 珠光银边 */
+.bc-card[data-tier="2"]{
+  background:linear-gradient(134deg,#b2bbdb 2%,white 15%,#9bb2d6 24%,#edfaff 37%,#acb4dd 52%,#fff 73%,#899bc3 85%,#f3feff);
+  box-shadow:inset 0 0 0 .8cqw #7884a6,inset 0 1.3cqw 1.3cqw white,0 1.6cqw #818db1,0 6cqw 7cqw -3cqw #9e4d2b66}
+.bc-card[data-tier="2"] .bc-shell{inset:2.55% 4.2%;box-shadow:0 0 0 .85cqw #fff,0 0 0 1.5cqw #67799d77}
+.bc-card[data-tier="2"] .bc-shell:before{box-shadow:inset 0 0 0 1.5cqw var(--edge),inset 0 0 0 2cqw #fffb}
+.bc-card[data-tier="2"] .bc-label{box-shadow:0 0 0 .6cqw #fffffa}
+.bc-card[data-tier="2"] .bc-foil:before{background-image:linear-gradient(58deg,transparent 23%,#fff5 28%,transparent 31% 58%,#fff9 66%,transparent 69% 71%,#fff6 72%,transparent 74%)}
+/* 三阶 · 烫金冠饰、流派色放射箔与深色铭牌 */
+.bc-card[data-tier="3"]{
+  background:linear-gradient(128deg,#ec8315,#fff28f 12%,#ffb223 27%,#fffac2 43%,#ea8720 58%,#fff6a0 76%,#ffb722 88%,#ffa01a);
+  box-shadow:inset 0 0 0 .95cqw #a04d10,inset 0 0 0 1.7cqw #ffeb7a,0 1.9cqw #ac5815,0 5cqw 9cqw -2cqw #cc671378,0 0 6cqw #ffc44d8c}
+.bc-card[data-tier="3"] .bc-shell{inset:2.7% 4.45%;box-shadow:0 0 0 .7cqw #87400c,0 0 0 1.35cqw #fff2a4}
+.bc-card[data-tier="3"] .bc-shell:before{box-shadow:inset 0 0 0 .9cqw #ffe689,inset 0 0 3cqw #60154c75}
+.bc-card[data-tier="3"] .bc-foil{
+  background:
+    radial-gradient(circle at 50% 51%,#fffee0 10%,#fff5af87 32%,transparent 62%),
+    repeating-conic-gradient(from -4deg at 50% 51%,#fff9c852 0deg,transparent 9deg 15deg),
+    linear-gradient(58deg,var(--low),var(--mid) 28%,var(--hi) 42%,var(--mid) 62%,var(--low) 87%);
+  box-shadow:inset 0 0 12cqw #5a0b4266}
+.bc-card[data-tier="3"] .bc-label{
+  top:5%;left:6.5%;background:#54213b;color:#ffe697;box-shadow:0 0 0 .9cqw #ffdf76,0 1.4cqw 1.5cqw #65132466}
+.bc-card[data-tier="3"] .bc-print{
+  background:linear-gradient(150deg,#713441,#4d1f35 44%,#391832 72%,#642f3c);
+  color:#ffdf83;text-shadow:0 .8cqw #301125;
+  box-shadow:0 -1.5cqw #ffe27e,0 -2.1cqw #a85113,inset 0 1cqw 4cqw #1f0c2599}
+.bc-card[data-tier="3"] .bc-print:before{border:.6cqw solid #fabd5d88}
+.bc-card[data-tier="3"] .bc-print span{color:#fff4d7;background-image:linear-gradient(90deg,transparent,#e8a746 22%,#fff3a1,#e8a746 78%,transparent)}
+.bc-card[data-tier="3"] .bc-print svg{filter:drop-shadow(0 0 1.6cqw #ffad2699)}
+.bc-card[data-tier="3"] .bc-print svg:nth-of-type(2){transform:translateY(-1cqw) scale(1.2)}
+.bc-card[data-tier="3"] .bc-shell:after{animation-duration:4.8s}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
 #fuji .practice-link{
   display:block;text-align:center;text-decoration:none;background:#fff0cf;color:#743a24;
@@ -3690,7 +3749,7 @@
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=71" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=73" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -3752,6 +3811,65 @@
       <stop stop-color="#ffba55"/><stop offset=".25" stop-color="#fff9c6"/>
       <stop offset=".57" stop-color="#ffc56e"/><stop offset=".79" stop-color="#fff6ce"/><stop offset="1" stop-color="#ed984c"/>
     </linearGradient>
+    <!-- 避免每张卡重复创建渐变和金属饰件。坐标按 200 × 330 的卡框绘制。 -->
+    <linearGradient id="bc-gold" x1=".12" y1="0" x2=".38" y2="1">
+      <stop stop-color="#ffc638"/><stop offset=".2" stop-color="#fffabe"/>
+      <stop offset=".5" stop-color="#ffba21"/><stop offset=".77" stop-color="#f39212"/>
+      <stop offset=".95" stop-color="#ffdf65"/><stop offset="1" stop-color="#ffc33b"/>
+    </linearGradient>
+    <linearGradient id="bc-silver" x1=".2" y1="0" x2=".55" y2="1">
+      <stop stop-color="#fff"/><stop offset=".33" stop-color="#dbfaff"/>
+      <stop offset=".58" stop-color="#99adce"/><stop offset=".78" stop-color="#fff"/>
+      <stop offset="1" stop-color="#bbcced"/>
+    </linearGradient>
+    <g id="bc-crystal">
+      <path fill="currentColor" d="M0 -10L8 0L0 10L-8 0Z"/>
+      <path fill="#fff" opacity=".8" d="M0 -10L0 0L-8 0Z"/>
+      <path fill="#fff" opacity=".35" d="M0 -10L8 0L0 0Z"/>
+      <path fill="#380846" opacity=".45" d="M8 0L0 10L0 0Z"/>
+    </g>
+    <g id="bc-leaf" fill="url(#bc-gold)" stroke="#a25210" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M4 71V25Q4 4 25 4H62L49 11H27Q13 11 11 27L10 57Z"/>
+      <path d="M5 47Q3 20 22 13Q25 31 5 47Z M15 16Q24 3 46 6Q32 19 15 16Z"/>
+      <path fill="#ffef88" d="M5 6Q15 7 18 18Q8 18 5 6Z"/>
+      <circle cx="7" cy="55" r="3"/>
+    </g>
+    <g id="bc-crown-half" fill="url(#bc-gold)" stroke="#ab520e" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M91 4C69 5 58 -10 39 -5Q47 0 48 2Q46 9 61 12Q63 19 88 14Z"/>
+      <path fill="none" stroke="#fff3ae" stroke-width="2.5" d="M45 -4Q57 -3 73 6M52 4L72 10M65 13L76 13"/>
+    </g>
+    <symbol id="bc-regalia" viewBox="0 -30 200 360" overflow="visible">
+      <use href="#bc-leaf"/><use href="#bc-leaf" transform="translate(200) scale(-1 1)"/>
+      <use href="#bc-leaf" transform="translate(0 330) scale(1 -1)"/>
+      <use href="#bc-leaf" transform="translate(200 330) scale(-1 -1)"/>
+      <use href="#bc-crown-half"/><use href="#bc-crown-half" transform="translate(200) scale(-1 1)"/>
+      <g fill="url(#bc-gold)" stroke="#a94c0c" stroke-width="2" stroke-linejoin="round">
+        <path d="M77 11L69 -14Q89 3 100 -23Q111 3 131 -14L123 11Z"/>
+        <path d="M78 7Q100 2 122 7C128 8 128 16 122 16Q100 12 78 16C72 16 72 8 78 7Z"/>
+        <circle cx="100" cy="-23" r="5"/><circle cx="69" cy="-14" r="4"/><circle cx="131" cy="-14" r="4"/>
+      </g>
+      <path d="M77 10Q100 5 123 10M73 -8Q90 5 99 -17" fill="none" stroke="#fffbb3" stroke-width="2.5"/>
+      <path fill="#fff0a6" stroke="#c06b0a" stroke-width="1.6" d="M100 -10L111 3L100 17L89 3Z"/>
+      <use href="#bc-crystal" transform="translate(100 3)"/>
+      <g fill="url(#bc-gold)" stroke="#aa5616" stroke-width="1.4">
+        <path d="M4 177L17 204L5 229L-2 204Z M196 177L183 204L195 229L202 204Z"/>
+      </g>
+      <use href="#bc-crystal" transform="translate(6 204) scale(.83 1.5)"/>
+      <use href="#bc-crystal" transform="translate(194 204) scale(.83 1.5)"/>
+      <path stroke="url(#gilt)" stroke-width="3" fill="none" d="M36 301Q43 309 57 309M164 301Q157 309 143 309"/>
+      <path fill="#ffda70" d="M31 295L37 299L36 306L30 302Z M169 295L163 299L164 306L170 302Z"/>
+    </symbol>
+    <symbol id="bc-pearl" viewBox="0 0 200 330">
+      <g stroke="#7c82a1" stroke-width="1.4" fill="url(#bc-silver)">
+        <path d="M144 4H175Q196 4 196 26V59L186 43Q177 23 157 16Z"/>
+        <path d="M178 9L190 24L178 39L166 24Z"/>
+        <path d="M156 5L164 15L156 25L148 15Z"/>
+      </g>
+      <use href="#bc-crystal" transform="translate(178 24)"/>
+      <use href="#bc-crystal" transform="translate(156 15) scale(.62)"/>
+      <path d="M43 299H71V302H43Z M157 299H129V302H157Z" fill="url(#bc-silver)"/>
+      <path fill="currentColor" d="M43 295L48 300L43 305L38 300Z M157 295L152 300L157 305L162 300Z"/>
+    </symbol>
     <symbol id="back-design" viewBox="0 0 200 330">
       <g fill="none" stroke="url(#gilt)" stroke-width="2">
         <rect x="9" y="9" width="182" height="312" rx="20"/>
@@ -4190,7 +4308,7 @@ const CFG = {
   dayCustStep: 1,       // 每过一天，同时排队上限 +1
   grillSlots: 5,
   maxReady: 4,
-  maxReadyCap: 7,     // 备餐位上限：增益卡与商店三级叠加时不把格子压到不可读
+  maxReadyCap: 7,     // 备餐位上限：设备与契约叠加时不把格子压到不可读
   plainRate: 0.34,      // 原味客人比例
   spicyRate: 0.24,      // 要辣（单椒）的客人比例
   ketchupRate: 0.18,    // 要孜然的客人比例
@@ -4213,7 +4331,6 @@ const CFG = {
   shopPick: 4,         // 每天从「各属性当前可买的下一级」里随机出现 4 件（同属性不撞款）
 
 
-  rareStartDay: 3,     // v55：第 2 天营业结束后（第 3 天起）才进卡池
 
 
   stockBase: 25, stockExpanded: 50, autoStockThreshold: 3,
@@ -4270,7 +4387,9 @@ function freeHand(kind){
 }
 function autoStockGrill(){ return !S.gear.foodOff&&(owns('supply1')||owns('cold2')||owns('rare_auto_grill')); }
 function autoStockSpice(){ return !S.gear.spiceOff&&(owns('supply1')||owns('spice2')||owns('rare_auto_spice')); }
-function rubTarget(k){ return k==='zucchini'?(owns('turn2')?1:owns('turn1')?2:3):k==='ricecake'?(owns('turn2')?3:owns('turn1')?4:6):0; }
+function rubTarget(k){
+  if(isRubKind(k)&&owns('roller'))return 1;
+  return k==='zucchini'?(owns('turn2')?1:owns('turn1')?2:3):k==='ricecake'?(owns('turn2')?3:owns('turn1')?4:6):0; }
 function rubName(k){ return k==='zucchini'?'西葫芦':'年糕'; }
 function rubTotalTime(s,st=getStats()){ return rubWindow(s,st)[1]; }
 function rubWindow(s,st=getStats()){
@@ -4285,7 +4404,7 @@ function cakeApproachRatio(s){
   return d>CFG.cakeApproach ? -1 : (d<0 ? 0 : d/CFG.cakeApproach);
 }
 /* 进阶难度扩容：烤架 +1 格、备餐台 +1 格（应对鱼丸与烤肠同时烤） */
-function grillSlotCount(){ return CFG.grillSlots + (isFishMode()?1:0); }
+function grillSlotCount(){ return CFG.grillSlots + (isFishMode()?1:0) + (owns('grillPlus')?2:0); }
 function readySlotCount(){ return CFG.maxReady + (isFishMode()?1:0); }
 /* 鱼丸只有原味 / 辣椒 / 照烧：任何含孜然的口味都不该出现在鱼丸订单上 */
 function fishTaste(t){
@@ -4361,14 +4480,13 @@ const BUFFS = [
   { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤制用时 ×0.85，焦化余量不变', mods:{ grillTimeMul:0.85 } },
   { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'排队 +2 位，与客流络绎同持时，队列满 4 人好评 +2 元', mods:{ maxCustBonus:2 } },
   { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'来客间隔 ×0.85', mods:{ spawnGapMul:0.85 } },
-  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤制用时 ×0.9、备餐位 +1', reqAny:['speed'], mods:{ grillTimeMul:0.9, maxReadyBonus:1 } },
-  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤制用时 ×0.75、备餐位 +1', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75, maxReadyBonus:1 } },
+  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤制用时 ×0.9', reqAny:['speed'], mods:{ grillTimeMul:0.9 } },
+  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤制用时 ×0.75', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75 } },
   { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'排队 +3、来客间隔 ×0.9', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
   { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', desc:'来客间隔 ×0.7、排队 +2', reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
   // 容错线
-  { id:'ready',  icon:'basket', tag:'容错', tier:1, name:'多一个备餐位', desc:'备货区 +1 格', mods:{ maxReadyBonus:1 } },
   { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'耐心 +15%，有提速卡时快单窗口 +1.5 秒', mods:{ patienceMul:1.15 } },
-  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'备餐流水线', desc:'备餐位 +1、耐心 +8%', req:['ready'], mods:{ maxReadyBonus:1, patienceMul:1.08 } },
+  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'安心等候', desc:'客人耐心 +8%', req:['patience'], mods:{ patienceMul:1.08 } },
   { id:'patience2', icon:'tea', tag:'容错', tier:2, name:'慢工细活', desc:'客人耐心 +20%', reqAny:['patience','ready2'], mods:{ patienceMul:1.20 } },
   // 对冲线
   { id:'calm',   icon:'zen', tag:'对冲', tier:1, name:'稳住心态', desc:'差评压力减半，每天首次流失免压力', mods:{ badStressMul:0.5,lossShield:1 } },
@@ -4406,11 +4524,12 @@ const SYNERGIES = [
   { tag:'暴击', need:3, icon:'target', name:'暴击三件套', desc:'暴击倍率 +0.3', mods:{ critMultBonus:0.3 } },
   { tag:'小费', need:3, icon:'coin', name:'小费联盟',   desc:'每单售价 +1 元', mods:{ priceBonus:1 } },
   { tag:'提速', need:3, icon:'fire', name:'流水线摊王', desc:'烤时和来客间隔 ×0.9，每连 4 单 +8', mods:{ streakPay:8, grillTimeMul:0.9, spawnGapMul:0.9 } },
-  { tag:'容错', need:3, icon:'basket', name:'从容出餐',   desc:'耐心 +15%、备餐位 +1', mods:{ patienceMul:1.15, maxReadyBonus:1 } },
+  { tag:'容错', need:3, icon:'basket', name:'从容出餐',   desc:'耐心 +15%', mods:{ patienceMul:1.15 } },
   { tag:'对冲', need:3, icon:'shield', name:'稳如老狗',   desc:'差评/流失压力 ×0.6', mods:{ badStressMul:0.6, leaveStressMul:0.6 } },
 ];
 function synergyProgress(){
   return SYNERGIES.map(s=>({...s, have:S.buffs.filter(id=>{
+    if(id==='ready')return s.tag==='容错'; // 旧档卡仍计入联动
     const b=BUFFS.find(x=>x.id===id); return b && b.tag===s.tag;
   }).length}));
 }
@@ -4696,34 +4815,28 @@ const OLD_RARE = [
   {id:'rare_auto_grill',   name:'自动补货（烤物）',  desc:'烤物库存 <2 自动补一批，扣原成本',price:294, icon:'plate',   rare:true, mods:{}},
   {id:'rare_auto_spice',   name:'自动补货（调料）',  desc:'调料库存 <2 自动补一批，扣原成本',price:266, icon:'jar',     rare:true, mods:{}},
 ];
-const SHOP_ATTRS=[
- {id:'cold',name:'库存',icon:'ice'}, {id:'saveFood',name:'食材',icon:'basket'},
- {id:'saveTaste',name:'调料',icon:'jar'}, {id:'supply',name:'进货',icon:'ice'},
- {id:'heat',name:'火候',icon:'thermo'}, {id:'tray',name:'备餐',icon:'plate'},
- {id:'help',name:'接单',icon:'sign'}
-];
-const SHOP=[
- ['cold',1,'扩容冷藏柜',40,'每种货品上限升至 50 份'],
- ['saveTaste',1,'节省调料',50,'每次调味有 40% 概率不消耗调料'],
- ['saveFood',1,'节省生串',70,'每次取串有 30% 概率不消耗生串'],
- ['supply',1,'自动补货',90,'低于 3 份按原价补 10 份'],
- ['heat',1,'翻烤计时器',30,'翻烤宽限 +1.2 秒 · 下级解锁控温器'],
- ['heat',2,'控温器',100,'全炉防焦 · 仍会火大，只得中评'],
- ['tray',1,'扩展备餐盘',50,'备餐位 +1',{maxReadyBonus:1}],
- ['tray',2,'双层备餐盘',60,'再加 1 个备餐位 · 最多 7 格',{maxReadyBonus:1}],
- ['help',1,'订单提示牌',20,'高亮能立即交付的订单'],
- ['help',2,'候餐提醒器',40,'最急客人亮橙框 · 每日首位将离店的客人多等 5 秒']
-].map(([attr,tier,name,price,desc,mods={}])=>({
- attr,tier,name,price,desc,mods,id:attr+tier,icon:SHOP_ATTRS.find(a=>a.id===attr).icon
-}));
-const RARE_SHOP=[
- ['guard','急速降温装置',60,'即将烤焦时延长 3 秒 · 每串限 1 次，每天 2 次','thermo'],
- ['bell','应急服务铃',80,'每天可用 2 次 · 全场耐心暂停 4 秒','sign'],
- ['rotor','全自动旋转烤架',110,'自选一种食材免翻或免搓','refresh'],
- ['autoFlip','自动翻烤架',150,'全炉自动翻面 · 不代替搓动','refresh'],
- ['collect','自动收串',180,'成熟自动入盘 · 盘满后等待空位，仍会过火','plate']
-].map(([id,name,price,desc,icon])=>({id,name,price,desc,icon,rare:true,mods:{}}));
-const SHOP_ALL=[...SHOP,...RARE_SHOP];
+// 品质决定最早营业日，前置设备单独判定。
+const GEAR_RANKS=['','普通','优良','稀有','传说'];
+const SHOP_ALL=[
+  ['help1',1,'订单提示牌',20,'高亮能立即交付的订单','sign'],
+  ['heat1',1,'翻烤计时器',30,'翻面和搓动宽限 +1.2 秒','thermo'],
+  ['cold1',1,'扩容冷藏柜',30,'每种货品上限升至 50 份','ice'],
+  ['tray1',1,'扩展备餐盘',40,'备餐位 +1，最多 7 格','plate',{maxReadyBonus:1}],
+  ['help2',2,'候餐提醒器',50,'最急客人亮橙框，每天首位将离店的客人多等 5 秒','sign',{},'help1'],
+  ['saveTaste1',2,'节省调料',50,'每次调味有 40% 概率不消耗调料','jar'],
+  ['tray2',2,'双层备餐盘',60,'备餐位再加 1，最多 7 格','plate',{maxReadyBonus:1},'tray1'],
+  ['guard',2,'急速降温装置',60,'即将烤焦时延长 3 秒，每串限 1 次，每天 2 次','thermo'],
+  ['wholesale',2,'批发采购证',65,'所有食材和调料进货价降低 20%，含自动补货','basket',{buyCostMul:.8}],
+  ['saveFood1',2,'节省生串',70,'每次取串有 30% 概率不消耗生串','basket'],
+  ['bell',2,'应急服务铃',80,'每天可用 2 次，全场耐心暂停 4 秒','sign'],
+  ['supply1',3,'自动补货',90,'低于 3 份时按进货价补 10 份','ice'],
+  ['tray3',3,'三层备餐盘',90,'备餐位再加 1，最多 7 格','plate',{maxReadyBonus:1},'tray2'],
+  ['roller',3,'电动滚串器',110,'年糕、西葫芦只需搓动 1 次','refresh'],
+  ['heat2',3,'控温器',120,'全炉防焦，火大仍只得中评','thermo',{},'heat1'],
+  ['grillPlus',3,'扩展烤炉',130,'本局增加 2 个烤位','fire'],
+  ['autoFlip',4,'自动翻烤架',150,'全炉自动翻面，不代替搓动','refresh'],
+  ['collect',4,'自动收串',180,'成熟自动入盘，盘满后等待空位，仍会过火','plate']
+].map(([id,rank,name,price,desc,icon,mods={},requires])=>({id,rank,name,price,desc,icon,mods,requires}));
 function owns(id){return S.shopOwned.includes(id)}
 function newGear(){return {spent:0,packs:0,history:[],count:0,bells:2,until:0,guards:2,loss:0}}
 
@@ -4815,7 +4928,7 @@ function getStats(){
     ...heat,
     spawnGap: Math.max(CFG.minArrivalGap,gapBase*mul('spawnGapMul')*dayFlow/(levelFlow()*CFG.trafficMul)),
     maxCust: Math.min(dayCap+4,custBase+sum('maxCustBonus')+lv.maxCust),
-    maxReady: Math.min(CFG.maxReadyCap, readySlotCount()+sum('maxReadyBonus')),
+    maxReady: Math.min(CFG.maxReadyCap, readySlotCount()+sum('maxReadyBonus')+(S.gear.legacyTrays||0)),
     patience: Math.max(CFG.minPatience,CFG.patience*mul('patienceMul')*lv.patience),
     critRate: Math.max(0,Math.min(0.95,CFG.critRate+sum('critRateBonus'))),
     critMult: CFG.critMult+Math.min(3,critBonus)+Math.max(0,critBonus-3)*.5,
@@ -4954,7 +5067,7 @@ function saveGame(){
       dailyContract:S.dailyContract?{...S.dailyContract}:null, contractsSigned:S.contractsSigned||0,
       contractCurses:S.contractCurses.map(x=>({day:x.day,debuffId:x.debuffId,name:x.name,desc:x.desc,mods:x.mods})),
       dayEvents:(S.dayEvents||[]).map(e=>({id:e.id,day:e.day,name:e.name,desc:e.desc,mods:e.mods})),
-      gear:S.gear,shopOwned:S.shopOwned.slice(), dayLog:S.dayLog.slice(), achievements:S.achievements.slice(),
+      gearVersion:73,gear:S.gear,shopOwned:S.shopOwned.slice(), dayLog:S.dayLog.slice(), achievements:S.achievements.slice(),
       decor:S.decor.slice(), homeFund:S.homeFund, homeOpen:!!S.homeOpen,
       totalIncome:S.totalIncome, totalProfit:S.totalProfit, tipTotal:S.tipTotal,
       maxPay:S.maxPay, totalCrit:S.totalCrit, bestSeasonChain:S.bestSeasonChain,
@@ -4999,7 +5112,7 @@ function loadGame(){
   S.critCount=d.critCount||0; S.buffLeft=d.buffLeft||0; S.shopBought=d.shopBought||0;
   S.repackCount=d.repackCount||0;
   S.buffPool=Array.isArray(d.buffPool)?d.buffPool.filter(x=>BUFFS.some(b=>b.id===x)).slice(0,CFG.buffPick):[];
-  S.shopPool=Array.isArray(d.shopPool)?d.shopPool.filter(x=>SHOP_ALL.some(y=>y.id===x)).slice(0,CFG.shopPick+1):[];
+  S.shopPool=Array.isArray(d.shopPool)?d.shopPool.filter(x=>SHOP_ALL.some(y=>y.id===x)).slice(0,CFG.shopPick):[];
   // 旧货架若含下架设备，未购买时重新生成整架，避免只剩一两件。
   if(!S.shopBought&&Array.isArray(d.shopPool)&&S.shopPool.length<d.shopPool.length) S.shopPool=[];
   S.doseHintShown=!!d.doseHintShown;  // 兼容旧存档：未看过则为 false
@@ -5015,6 +5128,12 @@ function loadGame(){
   S.dayEvents=Array.isArray(d.dayEvents)?d.dayEvents.filter(x=>DAY_EVENTS.some(y=>y.id===x.id)).map(x=>({...x})):[];
   S.shopOwned=Array.isArray(d.shopOwned)?d.shopOwned.slice():[];
   S.gear={...newGear(),...d.gear};
+  if(!d.gearVersion){
+    // 已经获得的备餐位保留到本周期结束。仅首次升级时换算。
+    S.gear.legacyTrays=S.buffs.filter(id=>['ready','ready2','speed2','grillMaster'].includes(id)).length
+      +Number(activeSynergies().some(s=>s.tag==='容错'));
+    if(!S.shopBought)S.shopPool=[];
+  }
   S.dayLog=Array.isArray(d.dayLog)?d.dayLog.slice():[];
   S.achievements=Array.isArray(d.achievements)?d.achievements.slice():[];
   S.decor=Array.isArray(d.decor)?d.decor.slice():[];
@@ -5133,9 +5252,10 @@ function heatFrame(s,st){
     ((s.rubs||0)>0 || s.progress>=rubWindow(s,st)[0]);
   return dishFrame(s.kind,warming?'half':s.state);
 }
-function initSlots(){
+function initSlots(preserve=false){
+  const existing=preserve?S.slots:[];
   slotsEl.innerHTML='';
-  S.slots = Array.from({length:grillSlotCount()},()=>({state:'empty',progress:0,taste:'none',kind:'sausage',flips:0,el:null}));
+  S.slots = Array.from({length:grillSlotCount()},(_,i)=>existing[i]||({state:'empty',progress:0,taste:'none',kind:'sausage',flips:0,el:null}));
   slotsEl.style.gridTemplateColumns=`repeat(${S.slots.length},1fr)`;
   slotsEl.style.gap = S.slots.length>5 ? '6px' : '';
   S.slots.forEach((s,i)=>{
@@ -7239,7 +7359,7 @@ const buffView=(()=>{
     tip:'每单 +1元',tip2:'好评 +2元',tip3:'好评 +2元',tip4:'快单 +5元',season:'调料 +25%',tipRate:'小费 +15%',vipTip:'好评 +3元',
     pay20:'成交额 +20%',tipKing:'小费 ×1.7',seasonKing:'调料 +20%',seasonKingPlus:'调料 +40%',
     speed:'烤速 +15%',queue:'排队 +2位',flow:'来客间隔 ×0.85',speed2:'烤速 +10%',grillMaster:'烤速 +25%',queueKing:'排队 +3位',flowKing:'来客间隔 ×0.7',
-    ready:'备餐位 +1',patience:'耐心 +15%',ready2:'备餐位 +1',patience2:'耐心 +20%',
+    patience:'耐心 +15%',ready2:'耐心 +8%',patience2:'耐心 +20%',
     calm:'差评压力减半',steady:'免流失压力×3',relief:'压力 −6',calm2:'流失压力减半',midGuard:'差评压力 ×0.3'
   };
   const pack=$('cardPack'),stage=$('packStage'),row=$('buffCards'),hint=$('drawHint'),info=$('buffInfo'),repack=$('btnRepack');
@@ -7271,14 +7391,15 @@ const buffView=(()=>{
   function card(b,i){
     const type=themes[b.tag];
     const star='<svg viewBox="0 0 48 48"><use href="#rank"/></svg>';
-    return `<span class="bc-card bc-${type} ${b.tier===3?'bc-third':''}" style="--lag:${i*.28}s">
+    const trim=b.tier===1?'':`<svg class="bc-trim" aria-hidden="true" viewBox="0 0 200 ${b.tier===3?360:330}"><use href="#${b.tier===3?'bc-regalia':'bc-pearl'}"/></svg>`;
+    return `<span class="bc-card bc-${type}" data-tier="${b.tier}" style="--lag:${i*.28}s">
       <span class="bc-shell">
-        <span class="bc-foil">${stardust[i]}</span>
+        <span class="bc-foil">${b.tier===1?'':stardust[i]}</span>
         <span class="bc-art" aria-hidden="true" style="background:${portraits.get(b.id)}"></span>
         <span class="bc-label">${b.tag}</span>
         <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${summary[b.id]}</span>${star.repeat(b.tier)}</span>
-        <i class="bc-sheen"></i>
-      </span></span>`;
+        ${b.tier===1?'':'<i class="bc-sheen"></i>'}
+      </span>${trim}</span>`;
   }
   function render(){
     phase='pack';pull=0;grab=null;
@@ -7686,60 +7807,52 @@ function rerollGacha(){
 }
 $('btnGachaReroll').onclick=rerollGacha;
 
-/* ================= 商店：现金购买跨天永久道具 ================= */
-/* 每条属性只暴露「已拥有最高级的下一级」：同批互斥、买低级才解锁高级；
-   每日惰性生成一批并存档固定，刷新不换货。 */
-function shopNextTier(attr){
-  const mx=SHOP.filter(x=>x.attr===attr && S.shopOwned.includes(x.id))
-    .reduce((a,x)=>Math.max(a,x.tier),0);
-  return mx+1;                       // >3 表示该属性已满级，不再进池
-}
+// 第 2～6 天各品质的抽取权重。先选品质，再从该品质中均匀抽取。
+const SHOP_WEIGHTS=[null,null,[100,0,0,0],[50,50,0,0],[20,45,35,0],[10,20,45,25],[5,15,40,40]];
 function shopCandidates(){
-  return SHOP_ATTRS.map(a=>SHOP.find(x=>x.attr===a.id && x.tier===shopNextTier(a.id)))
-    .filter(x=>x&&(x.attr!=='tray'||getStats().maxReady<CFG.maxReadyCap));
-}
-
-function rareRate(){return [0,0,0,.4,.65,.8,1][S.day]||0}
-function rotorChoices(){return activeKinds().filter(k=>!freeHand(k))}
-function rareApplicable(id){
- if(id==='rotor')return rotorChoices().length>0;
- if(id==='autoFlip')return rotorChoices().some(k=>!isRubKind(k));
- if(id==='guard')return !owns('heat2');
- return RARE_SHOP.some(item=>item.id===id);
+  return SHOP_ALL.filter(it=>{
+    if(owns(it.id)||(!practiceMode&&S.day<=it.rank))return false;
+    if(it.requires&&!owns(it.requires))return false;
+    if(it.mods.maxReadyBonus)return getStats().maxReady<CFG.maxReadyCap;
+    if(it.id==='autoFlip')return activeKinds().some(k=>!isRubKind(k)&&!freeHand(k));
+    if(it.id==='roller')return activeKinds().some(k=>isRubKind(k)&&!freeHand(k)&&rubTarget(k)>1);
+    if(it.id==='guard')return !owns('heat2');
+    return true;
+  });
 }
 function rollShopPool(){
- if(S.day<2)return [];
- const avail=shopCandidates(), pool=[];
- const add=x=>{if(x&&!pool.includes(x.id)&&pool.length<4)pool.push(x.id)};
- const pick=list=>list[Math.floor(Math.random()*list.length)];
- if(S.day===2){add(avail.find(x=>x.attr==='cold'));add(avail.find(x=>x.attr==='heat'))}
- add(avail.find(x=>x.tier===2&&x.attr===S.gear.next));
- avail.filter(x=>x.tier===2).forEach(add);
- const rest=avail.filter(x=>!pool.includes(x.id));
- while(pool.length<4&&rest.length)add(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);
- const rc=rareCandidates();
- if(rc.length&&(Math.random()<rareRate()||S.day===cycleDays()&&!S.gear.seen)){
-   pool.push(pick(rc)); S.gear.seen=true;
- }
- return pool;
-}
-function rareCandidates(){return RARE_SHOP.filter(x=>!owns(x.id)&&rareApplicable(x.id)).map(x=>x.id)}
-
-function ensureShopPool(){
-  if(practiceMode){
-    S.shopPool=[...shopCandidates().map(x=>x.id),...rareCandidates()];
-    return;
+  if(S.day<2)return [];
+  const available=shopCandidates(),pool=[];
+  const weights=SHOP_WEIGHTS[S.day];
+  const pick=items=>items[Math.floor(Math.random()*items.length)];
+  function add(item){
+    if(!item||pool.length>=CFG.shopPick||pool.includes(item.id))return;
+    pool.push(item.id);
+    available.splice(available.indexOf(item),1);
   }
+  const highest=Math.min(4,S.day-1);
+  for(let i=0;i<(S.day===6?2:1);i++)add(pick(available.filter(x=>x.rank===highest)));
+  // 优先展示可接续的升级，仍须满足天数和容量要求。
+  available.filter(x=>x.requires).forEach(add);
+  while(available.length&&pool.length<CFG.shopPick){
+    const groups=weights.map((weight,i)=>({weight,items:available.filter(x=>x.rank===i+1)}))
+      .filter(g=>g.weight&&g.items.length);
+    let n=Math.random()*groups.reduce((sum,g)=>sum+g.weight,0);
+    const group=groups.find(g=>(n-=g.weight)<0);
+    add(pick(group.items));
+  }
+  return pool;
+}
+function ensureShopPool(){
+  const candidates=shopCandidates().map(x=>x.id);
+  if(practiceMode){S.shopPool=candidates;return}
   if(S.day<2){S.shopPool=[];return}
-  if(!S.shopBought&&S.shopPool?.some(id=>!SHOP_ALL.some(x=>x.id===id))) S.shopPool=[];
-  const cand=shopCandidates().map(x=>x.id)
-    .concat((S.day>=CFG.rareStartDay)?rareCandidates():[]);   // v55：第 1/2 天旧档残留的稀有卡也剔除
-  /* 旧存档里可能残留同属性两个等级、已购 / 已满级道具，一律剔除后按需重抽 */
-  /* 当天已购入的保留为「已购入」灰卡；普通 4 张 + 稀有 0/1 张；次日 advanceDay 清空重抽 */
-  S.shopPool=[...new Set(S.shopPool||[])].filter(x=>cand.includes(x)||(S.shopBought&&S.shopOwned.includes(x))).slice(0,CFG.shopPick+1);
-  if(S.shopPool.length===0){
+  if(S.shopBought)return;
+  const shelf=[...new Set(S.shopPool||[])].filter(id=>candidates.includes(id));
+  if(shelf.length===Math.min(CFG.shopPick,candidates.length)){
+    S.shopPool=shelf;
+  }else{
     S.shopPool=rollShopPool();
-    S.gear.next=null; // 次日优先仅生效一次，跳过不会锁住以后的货架
     saveGame();
   }
 }
@@ -7749,7 +7862,7 @@ function renderShop(){
   $('shopCash').textContent=S.cash;
   if(practiceMode)$('shopRule').textContent='测试 · 可连续升级';
   $('shopBought').textContent=practiceMode?S.shopOwned.length:`${S.shopBought}/${CFG.shopLimit}`;
-  $('gearSummary').textContent=owns('heat2')?'控温器工作中 · 火大仍为中评':'火大只能得中评 · 及时端走';
+  $('gearSummary').textContent=practiceMode?'全部等级开放 · 购买后解锁下一级':'第 '+S.day+' 天 · 已开放至 Lv.'+Math.min(4,S.day-1)+' '+GEAR_RANKS[Math.min(4,S.day-1)];
   ensureShopPool();
   const box=$('shopCards'); box.innerHTML='';
   const soldOut=!practiceMode&&S.shopBought>=CFG.shopLimit;
@@ -7758,24 +7871,12 @@ function renderShop(){
     const owned=S.shopOwned.includes(it.id);
     const afford=!owned && !soldOut && S.cash>=it.price;
     const d=document.createElement('div');
-    d.className='build-card shop-card'+(owned?' owned':'')+(it.rare?' rare':'');
-    const a=SHOP_ATTRS.find(x=>x.id===it.attr)||{name:'',icon:it.icon};
-    const attrName=it.rare ? ('特色设备') : a.name;
-    const badge=it.rare?'<span class="rare-tag">★ 特色</span>':!SHOP.some(x=>x.attr===it.attr&&x.tier===2)?'':`<span class="shop-tier t${it.tier}">Lv.${it.tier}</span>`;
+    d.className='build-card shop-card rank-'+it.rank+(owned?' owned':'')+(it.rank===4?' rare':'');
+    const badge='<span class="shop-tier">Lv.'+it.rank+' '+GEAR_RANKS[it.rank]+'</span>';
     const desc=it.desc;
-    d.innerHTML=`<div class="b-main"><div class="b-icon">${ic(it.rare?it.icon:a.icon,'ic-b')} <span class="b-name">${it.name}</span>${badge}</div>
-      <div class="b-desc"><span class="shop-attr">${attrName}</span> · ${desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
+    d.innerHTML=`<div class="b-main"><div class="b-icon">${ic(it.icon,'ic-b')} <span class="b-name">${it.name}</span>${badge}</div>
+      <div class="b-desc">${desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
       <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'本局唯一':`${it.price} 元`}</span></button>`;
-    if(it.id==='rotor'&&!owned){
-      const select=document.createElement('select');
-      select.setAttribute('aria-label','选择自动翻烤食材');
-      for(const kind of rotorChoices()){
-        const opt=document.createElement('option');opt.value=kind;opt.textContent=({sausage:'烤肠',fishball:'鱼丸',ricecake:'年糕',zucchini:'西葫芦'})[kind];select.appendChild(opt)
-      }
-      d.querySelector('.b-main').appendChild(select);
-      select.onchange=()=>{S.gear.choice=select.value;saveGame()};
-      select.value=rotorChoices().includes(S.gear.choice)?S.gear.choice:rotorChoices()[0];
-    }
     const btn=d.querySelector('.shop-buy');
     if(afford) btn.onclick=()=>buyShop(it.id);
     box.appendChild(d);
@@ -7785,14 +7886,13 @@ function buyShop(id){
   const it=SHOP_ALL.find(x=>x.id===id);
   if(!it || !S.shopPool.includes(id) || owns(id) || S.cash<it.price) return;
   if(!practiceMode&&(S.day<2||S.shopBought>=CFG.shopLimit))return;
-  if(it.rare && ((!practiceMode&&S.day<CFG.rareStartDay)||!rareApplicable(id))) return;   // 旧存档里残留的本关无效稀有项不可买
-  if(!it.rare && !shopCandidates().includes(it)) return;   // 普通项只能是该属性当前解锁的下一级
+  if(!shopCandidates().includes(it))return;
   S.cash-=it.price;
-  S.gear.spent+=it.price; S.gear.next=it.tier===1?it.attr:null;
-  if(id==='rotor')S.gear.rotor=rotorChoices().includes(S.gear.choice)?S.gear.choice:rotorChoices()[0];
+  S.gear.spent+=it.price;
   S.shopBought++;
   S.shopOwned.push(id);
   S.buffs.push(id);  // 与增益卡同源，跨天叠加
+  if(id==='grillPlus')initSlots(true);
   FX.spend(it.price);
   renderHeader(); renderShop();
   renderReady();
@@ -7934,6 +8034,7 @@ function restartRun(keepMeta){
   S.contractCurses=[]; S.dailyContract=null; S.dayEvents=[]; S.shopOwned=[]; S.dayLog=[];
   if(!keepMeta){ S.achievements=[]; S.decor=[]; S.homeFund=0; S.homeOpen=false;
     S.shopUnlocked=false; S.items={relax:0}; }
+  if(S.slots.length!==grillSlotCount())initSlots();
   S.totalIncome=0; S.totalProfit=0; S.tipTotal=0; S.maxPay=0;
   S.totalCrit=0; S.seasonChain=0; S.bestSeasonChain=0; S._lastSeasonAt=0; S.gachaRerolls=0;
   S.paused=false; S.condDose=1; S.shopPool=[]; S.doseHintShown=false;
@@ -8206,7 +8307,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v71';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v73';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
