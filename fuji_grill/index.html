@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v75 · 每日设备三选一</title>
+<title>烤肠摊日记 · 富士山夜摊 v76 · 小窝经营升级</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3600,6 +3600,53 @@
 #fuji #practiceBar #practiceDraw{background:#ffc44b!important}
 #fuji #practiceBar a{background:transparent!important;color:#ffd9b0!important}
 #fuji #practiceBar button:active{transform:translateY(1px);filter:brightness(.91)}
+#homeScene .scene-foot{max-width:540px;width:100%;align-self:center;gap:5px}
+#homeScene .scene-foot button{flex:1;min-width:0;padding:7px 3px!important;font-size:12px!important}
+#homeScene .scene-foot #btnHomeClose{flex:1.3}
+#fuji #btnPerks,#fuji #btnOfferRefresh{
+  background:linear-gradient(#b9f1e1,#7ad6be)!important;border:2px solid #f9fff4!important;
+  box-shadow:0 3px #458d79!important;color:#184a40!important;text-shadow:none!important
+}
+#perkPanel{
+  width:min(94vw,420px);max-height:94dvh;margin:auto;padding:18px 14px 15px;
+  background:#fff8e8;color:#62371f;border:3px solid #deb281;border-radius:24px;
+  box-shadow:0 7px 0 #7b402d,0 12px 45px #29161a77;overflow:auto;overscroll-behavior:contain
+}
+#perkPanel::backdrop{background:#2f1a2eb0;backdrop-filter:blur(3px)}
+.perk-head{display:flex;align-items:center;justify-content:space-between}
+#perkPanel h2{font-size:21px;color:#643324;margin:0}
+#perkCoins{color:#784121;background:#ffe5a0;border-radius:16px;padding:6px 12px;font-size:14px}
+.perk-note,#perkStatus{font-size:12px;line-height:1.55;margin:10px 1px;color:#805139}
+#perkList{display:grid;gap:10px}
+.perk-row{
+  display:flex;gap:8px;align-items:center;padding:14px 9px;border:1px solid #e6bf91;
+  border-radius:15px;background:#fffefa;box-shadow:0 3px #e7bd853b
+}
+.perk-art{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#ffecd0}
+.perk-refresh .perk-art{background:#dcf6e9}
+.perk-luck .perk-art{background:#ffedac}
+.perk-art img{width:32px!important;height:32px!important;object-fit:contain}
+.perk-info{flex:1;font-size:15px}
+.perk-info small{font-size:11px;margin-left:5px;color:#a85b21;font-weight:800}
+.perk-info p{font-size:12px;line-height:1.45;margin:3px 0 0}
+.perk-next{color:#147259;font-weight:700}
+#fuji #perkPanel .perk-row button{
+  flex:none;min-width:72px;padding:7px 6px!important;min-height:48px;line-height:1.3;
+  font-size:12px!important;border-radius:13px!important;margin:0!important
+}
+#perkPanel button span{display:block;font-size:11px}
+#fuji #perkPanel button:disabled{opacity:1!important;background:#f3eadd!important;color:#806451!important;box-shadow:none!important;border:1px solid #e0d0ba!important}
+#closePerks{display:block;margin:8px auto 0;min-width:130px}
+#maskShop .offer-actions{flex:none;display:flex;align-items:center;justify-content:center;gap:8px}
+#fuji #maskShop #btnOfferRefresh[hidden]{display:none!important}
+#fuji #maskShop .offer-actions button{min-height:39px;font-size:13px!important;padding:7px 10px!important;margin:6px 0!important}
+@media(max-width:385px){
+  #perkPanel{padding:14px 9px}
+  .perk-art{width:30px;height:34px}
+  .perk-row{gap:5px;padding:12px 6px}
+  .perk-info p{font-size:11px}
+}
+@media(max-width:350px){.perk-art{display:none}}
 </style>
 </head>
 <body id="fuji">
@@ -3746,7 +3793,7 @@
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=75" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=76" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -3981,7 +4028,10 @@
     <p class="build-sub"><span id="shopRule">每日限购 1 件</span> ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
 <div id="gearSummary"></div>
     <div class="build-grid" id="shopCards"></div>
-    <button id="btnShopSkip">跳过，准备出摊</button>
+    <div class="offer-actions">
+      <button id="btnOfferRefresh" hidden>免费重抽</button>
+      <button id="btnShopSkip">跳过，准备出摊</button>
+    </div>
   </div>
 </div>
 
@@ -4050,6 +4100,7 @@
   </div>
   <div class="scene-foot">
     <button class="ghost weak-btn" id="btnBadgeOpen"><img class="ic ic-sm" src="./assets/ico-medal.png" alt=""> 成就勋章</button>
+    <button id="btnPerks">经营升级</button>
     <button id="btnHomeClose">回到主界面</button>
   </div>
   <!-- v52：购置家具从侧面按键折叠展开 -->
@@ -4064,6 +4115,17 @@
     <div class="item-shop" id="itemShop"></div>
   </aside>
 </div>
+
+<dialog id="perkPanel" aria-labelledby="perkTitle">
+  <div class="perk-head">
+    <h2 id="perkTitle">经营升级</h2>
+    <b id="perkCoins"></b>
+  </div>
+  <p class="perk-note">使用小窝金币升级，跨周期保留。每天仍限购 1 件设备。</p>
+  <div id="perkList"></div>
+  <p id="perkStatus" role="status"></p>
+  <button id="closePerks">返回小窝</button>
+</dialog>
 
 <!-- ===== v52：纯成就墙弹窗（场景页的次要入口） ===== -->
 <div class="mask" id="maskHome">
@@ -5025,6 +5087,8 @@ const S = {
   dayLog: [],          // 整周期日历手账：每日结算数据
   achievements: [],    // 已解锁勋章 id
   decor: ['rm01','rm22','rm04'],  // v52：开局免费三件（单人床 / 藤篮 / 台灯）
+  perks:{shelf:0,refresh:0,luck:0},
+  offerRefreshes:0,
   homeFund: 0,         // 家园装修基金（每日利润累积，入账规则不变）
   homeOpen: false,     // v51：当前营业周期是否已结束/失败（解锁回小窝买家具）
   totalIncome: 0, totalProfit: 0, tipTotal: 0, maxPay: 0, totalCrit: 0,
@@ -5099,6 +5163,7 @@ function saveGame(){
       contractCurses:S.contractCurses.map(x=>({day:x.day,debuffId:x.debuffId,name:x.name,desc:x.desc,mods:x.mods})),
       dayEvents:(S.dayEvents||[]).map(e=>({id:e.id,day:e.day,name:e.name,desc:e.desc,mods:e.mods})),
       gearVersion:75,gear:S.gear,shopOwned:S.shopOwned.slice(), dayLog:S.dayLog.slice(), achievements:S.achievements.slice(),
+      perks:S.perks,offerRefreshes:S.offerRefreshes,
       decor:S.decor.slice(), homeFund:S.homeFund, homeOpen:!!S.homeOpen,
       totalIncome:S.totalIncome, totalProfit:S.totalProfit, tipTotal:S.tipTotal,
       maxPay:S.maxPay, totalCrit:S.totalCrit, bestSeasonChain:S.bestSeasonChain,
@@ -5169,6 +5234,8 @@ function loadGame(){
   S.dayLog=Array.isArray(d.dayLog)?d.dayLog.slice():[];
   S.achievements=Array.isArray(d.achievements)?d.achievements.slice():[];
   S.decor=Array.isArray(d.decor)?d.decor.slice():[];
+  S.perks=readPerks(d.perks);
+  S.offerRefreshes=Number.isInteger(d.offerRefreshes)?Math.max(0,Math.min(S.perks.refresh,d.offerRefreshes)):0;
   S.homeFund=d.homeFund||0; S.homeOpen=!!d.homeOpen;
   S.totalIncome=d.totalIncome||0; S.totalProfit=d.totalProfit||0;
   S.tipTotal=d.tipTotal||0; S.maxPay=d.maxPay||0; S.totalCrit=d.totalCrit||0;
@@ -7843,8 +7910,12 @@ $('btnGachaReroll').onclick=rerollGacha;
 
 // 普通、优良、稀有、传说。权重为 0 的品质本日不能购买。
 const SHOP_WEIGHTS=[null,null,[2,1,0,0],[35,45,20,0],[20,40,35,5],[10,20,35,35],[5,10,35,50]];
-function shopWeights(){return SHOP_WEIGHTS[S.day]||[0,0,0,0]}
-function shopOfferCount(){return CFG.shopPick}
+function shopWeights(){
+  const weights=SHOP_WEIGHTS[S.day]||[0,0,0,0];
+  if(!S.perks.luck)return weights;
+  return weights.map((w,i)=>i<2?w:w*(1+S.perks.luck*.25));
+}
+function shopOfferCount(){return CFG.shopPick+S.perks.shelf}
 function shopCandidates(){
   return SHOP_ALL.filter(it=>{
     if(owns(it.id)||(!practiceMode&&!shopWeights()[it.rank-1]))return false;
@@ -7897,6 +7968,26 @@ function ensureShopPool(){
     saveGame();
   }
 }
+function refreshOffers(){
+  if(practiceMode||currentPhase()!=='shop'||S.shopBought||S.offerRefreshes>=S.perks.refresh)return;
+  const previous=new Set(S.shopPool);
+  const fresh=shopCandidates().filter(x=>!previous.has(x.id));
+  if(!fresh.length)return;
+  const pool=rollShopPool();
+  // 如果随机结果相同，优先同品质替换一件，避免白白消耗次数。
+  if(pool.every(id=>previous.has(id))){
+    const same=fresh.filter(x=>SHOP_ALL.some(y=>previous.has(y.id)&&y.rank===x.rank));
+    const options=same.length?same:fresh;
+    const item=options[Math.floor(Math.random()*options.length)];
+    const index=pool.findIndex(id=>SHOP_ALL.find(x=>x.id===id).rank===item.rank);
+    pool[Math.max(0,index)]=item.id;
+  }
+  S.shopPool=pool;
+  S.offerRefreshes++;
+  renderShop();
+  saveGame();
+}
+$('btnOfferRefresh').onclick=refreshOffers;
 function openShop(){ ensureShopPool(); renderShop(); $('maskShop').classList.add('show'); saveGame(); }
 function renderShop(){
   $('btnShopSkip').textContent=practiceMode?'返回测试':S.shopBought?'准备出摊':'跳过，准备出摊';
@@ -7910,7 +8001,13 @@ function renderShop(){
     return n?name+' ×'+n:'';
   }).filter(Boolean);
   $('gearSummary').textContent=practiceMode?'全部等级开放 · 购买后解锁下一级':'第 '+S.day+' 天 · '+amounts.join(' / ');
+  const refresh=$('btnOfferRefresh');
+  const left=S.perks.refresh-S.offerRefreshes;
+  refresh.hidden=practiceMode||!S.perks.refresh;
+  refresh.disabled=!!S.shopBought||left<=0||shopCandidates().length<=S.shopPool.length;
+  refresh.textContent='免费重抽 ×'+left;
   const box=$('shopCards'); box.innerHTML='';
+  box.scrollTop=0;
   const soldOut=!practiceMode&&S.shopBought>=CFG.shopLimit;
   if(practiceMode&&!S.shopPool.length)box.textContent='本关可用设备均已购入';
   S.shopPool.map(id=>SHOP_ALL.find(x=>x.id===id)).filter(Boolean).forEach(it=>{
@@ -8078,7 +8175,7 @@ function restartRun(keepMeta){
   S.stress=0; S.bestCombo=0; S.build=null; S.failReason='stress'; S.contractPool=[];
   S.gear=newGear();
   S.contractCurses=[]; S.dailyContract=null; S.dayEvents=[]; S.shopOwned=[]; S.dayLog=[];
-  if(!keepMeta){ S.achievements=[]; S.decor=[]; S.homeFund=0; S.homeOpen=false;
+  if(!keepMeta){ S.achievements=[]; S.decor=[]; S.perks=readPerks(); S.homeFund=0; S.homeOpen=false;
     S.shopUnlocked=false; S.items={relax:0}; }
   if(S.slots.length!==grillSlotCount())initSlots();
   S.totalIncome=0; S.totalProfit=0; S.tipTotal=0; S.maxPay=0;
@@ -8215,6 +8312,7 @@ function resetDay(){
   // S.build 一局固定：跨天不再清空，仅整局重开（restartRun）时重置
   // S.buffs 跨天叠加保留，不在此清空
   S.buffLeft=0; S.buffPool=[]; S.repackCount=0;
+  S.offerRefreshes=0;
   S.shopBought=0;  // 商店限购计数跨天重置
   Object.assign(S.gear,{trayBlocked:false,count:0,check:0,hintAt:0,bells:2,until:0,guards:2,loss:0,midUsed:false,waited:false});
   S.shopPool=[];     // 每日重新抽取设备，ensureShopPool() 在开商店时惰性生成
@@ -8261,6 +8359,69 @@ $('btnCloseModal').onclick=()=>{
 bindTap($('btnShopSkip'),closeShopPanel);
 $('btnRetry').onclick=()=>{ openLevelPanel(); };
 
+const HOME_PERKS=[
+  {id:'shelf',name:'货架扩建',icon:'basket',prices:[300,600],
+    effect:n=>'每天展示 '+(CFG.shopPick+n)+' 件设备'},
+  {id:'refresh',name:'设备重抽',icon:'refresh',prices:[200,400],
+    effect:n=>'每天免费重抽 '+n+' 次'},
+  {id:'luck',name:'幸运加成',icon:'star',prices:[400,800],
+    effect:n=>'稀有和传说权重 +'+(25*n)+'%'}
+];
+function readPerks(data){
+  const levels={};
+  for(const p of HOME_PERKS){
+    const n=data?.[p.id];
+    levels[p.id]=Number.isInteger(n)?Math.max(0,Math.min(n,p.prices.length)):0;
+  }
+  return levels;
+}
+function buyPerk(id,level){
+  const perk=HOME_PERKS.find(x=>x.id===id);
+  if(!perk||!$('perkPanel').open||!$('homeScene').classList.contains('show')||
+     !homeDecorUnlocked()||practiceMode||S.perks[id]!==level)return;
+  const price=perk.prices[level];
+  if(price===undefined||S.homeFund<price)return;
+  S.homeFund-=price;
+  S.perks[id]++;
+  renderHomeScene();
+  renderMainMeta();
+  saveGame();
+  renderPerks(perk.name+'已升至 '+S.perks[id]+' 级，花费 '+price+' 金币');
+}
+function renderPerks(message){
+  const list=$('perkList');
+  list.innerHTML='';
+  $('perkCoins').textContent=S.homeFund+' 金币';
+  const unlocked=homeDecorUnlocked()&&!practiceMode;
+  for(const perk of HOME_PERKS){
+    const level=S.perks[perk.id],price=perk.prices[level];
+    const full=price===undefined;
+    const row=document.createElement('section');
+    row.className='perk-row perk-'+perk.id;
+    row.innerHTML='<div class="perk-art">'+ic(perk.icon,'ic-lg')+'</div>'+
+      '<div class="perk-info"><b>'+perk.name+'</b><small>Lv.'+level+'</small>'+
+      '<p>'+perk.effect(level)+'</p>'+
+      (full?'':'<p class="perk-next">升级后 · '+perk.effect(level+1)+'</p>')+'</div>';
+    const btn=document.createElement('button');
+    btn.disabled=full||!unlocked||S.homeFund<price;
+    btn.textContent=full?'已满级':price+' 金币';
+    btn.setAttribute('aria-label',perk.name+' '+btn.textContent);
+    if(!full){
+      const action=document.createElement('span');
+      action.textContent=!unlocked?'未解锁':S.homeFund<price?'还差 '+(price-S.homeFund):'升级';
+      btn.appendChild(action);
+      btn.onclick=()=>buyPerk(perk.id,level);
+    }
+    row.appendChild(btn);
+    list.appendChild(row);
+  }
+  $('perkStatus').textContent=message||(unlocked?'幸运加成只作用于当天已开放的品质。':'结束一个营业周期后，可用盈利积攒的金币升级。');
+}
+$('btnPerks').onclick=()=>{
+  renderPerks();
+  $('perkPanel').showModal();
+};
+$('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
 let practiceDrawActive=false;
 function finishPracticeDraw(){
@@ -8353,7 +8514,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v75';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v76';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -8433,11 +8594,13 @@ function renderFinalReport(){
    homeMode 声明必须早于启动序列 restoreSession()，否则 phase=home 续档会命中 TDZ 中断启动 */
 function openHome(mode){
   homeMode=mode||'normal';
+  $('homeScene').setAttribute('aria-hidden','false');
   $('roomShop').classList.remove('open');   // 每次进小窝先收起购置抽屉
   renderHomeScene(); $('homeScene').classList.add('show'); saveGame();
 }
 function closeHomeScene(){
   $('homeScene').classList.remove('show');
+  $('homeScene').setAttribute('aria-hidden','true');
   $('roomShop').classList.remove('open');
   $('maskHome').classList.remove('show');
   homeMode='normal'; saveGame();
