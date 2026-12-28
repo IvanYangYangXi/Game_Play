@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v77 · 六色流派卡纹</title>
+<title>烤肠摊日记 · 富士山夜摊 v78 · 小摊改造屋</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3304,15 +3304,6 @@
   #stockPanel .stock-item .s-stock {font-size:14px}
 }
 
-#gearSummary{text-align:center;color:#964523;font-size:13px;margin-bottom:6px}
-#shopCards .shop-card .b-desc{white-space:normal;line-height:1.4;overflow:visible;display:block}
-#shopCards select{font:inherit;background:#fff5d8;border:1px solid #b78046;border-radius:8px;padding:4px}
-/* 改造屋的标题与营业入口固定，货架单独滚动。 */
-#fuji #maskShop{padding:8px}
-#fuji #maskShop .modal{display:flex;flex-direction:column;max-height:96vh;max-height:96dvh;padding:14px 12px!important}
-#maskShop #shopCards{min-height:0;overflow-y:auto;padding:4px 5px 12px;overscroll-behavior:contain;scrollbar-width:thin}
-#maskShop #shopCards .shop-card{flex:none;padding:9px!important}
-#maskShop #btnShopSkip{flex:none;align-self:center;margin:6px 0 3px}
 #stall #ringBell{position:absolute!important;left:108%;bottom:7%;z-index:12;width:110%;height:82%;min-height:0!important;padding:0!important;
   font-size:clamp(10px,3.2 * var(--u),16px);font-weight:bold;line-height:1.24;
   background:linear-gradient(#ffed9f,#ffbe4c)!important;color:#783510!important;border:2px solid #fff2cc!important;
@@ -3327,23 +3318,6 @@
 #stall #queue .cust.firstWait{outline:3px solid #ff8b28!important;outline-offset:-3px}
 #stall #queue .cust.canSend.firstWait{box-shadow:inset 0 0 0 5px #67defe!important}
 #stall .slot.machine:before{content:'⚙ 自动';position:absolute;top:0;left:50%;transform:translateX(-50%);border-radius:8px;background:#ecf8ff;color:#245175;white-space:nowrap;font:bold 11px/1.7 sans-serif;padding:0 4px;z-index:7;pointer-events:none}
-
-
-/* 改造屋按开放日区分设备品质。 */
-#shopCards .rank-1{--edge:#c89b6c;--tint:#fff6e6;--text:#75431d}
-#shopCards .rank-2{--edge:#66ae87;--tint:#e3f7e8;--text:#175d42}
-#shopCards .rank-3{--edge:#689bd8;--tint:#e1f0ff;--text:#214d8b}
-#shopCards .rank-4{--edge:#db9423;--tint:#ffebaa;--text:#82420c}
-#fuji #maskShop #shopCards .shop-card{
-  background:linear-gradient(110deg,#fffef8 22%,var(--tint))!important;
-  border-color:var(--edge)!important;box-shadow:0 3px 0 #68331422!important
-}
-#fuji #shopCards .shop-card .shop-tier{
-  color:var(--text)!important;background:var(--tint)!important;border:1px solid var(--edge)!important;
-  font:800 11px/1.35 system-ui;white-space:nowrap;border-radius:10px;padding:2px 6px;margin:0;
-}
-#shopCards .shop-card .b-icon{flex-wrap:wrap;row-gap:4px}
-#fuji #shopCards .shop-card .b-desc{color:#654231!important}
 </style>
 <style>
 /* Both storyboards share a 9:16 canvas. Keep hit areas in scene coordinates. */
@@ -3624,7 +3598,7 @@
 #homeScene .scene-foot{max-width:540px;width:100%;align-self:center;gap:5px}
 #homeScene .scene-foot button{flex:1;min-width:0;padding:7px 3px!important;font-size:12px!important}
 #homeScene .scene-foot #btnHomeClose{flex:1.3}
-#fuji #btnPerks,#fuji #btnOfferRefresh{
+#fuji #btnPerks{
   background:linear-gradient(#b9f1e1,#7ad6be)!important;border:2px solid #f9fff4!important;
   box-shadow:0 3px #458d79!important;color:#184a40!important;text-shadow:none!important
 }
@@ -3658,9 +3632,6 @@
 #perkPanel button span{display:block;font-size:11px}
 #fuji #perkPanel button:disabled{opacity:1!important;background:#f3eadd!important;color:#806451!important;box-shadow:none!important;border:1px solid #e0d0ba!important}
 #closePerks{display:block;margin:8px auto 0;min-width:130px}
-#maskShop .offer-actions{flex:none;display:flex;align-items:center;justify-content:center;gap:8px}
-#fuji #maskShop #btnOfferRefresh[hidden]{display:none!important}
-#fuji #maskShop .offer-actions button{min-height:39px;font-size:13px!important;padding:7px 10px!important;margin:6px 0!important}
 @media(max-width:385px){
   #perkPanel{padding:14px 9px}
   .perk-art{width:30px;height:34px}
@@ -3668,6 +3639,91 @@
   .perk-info p{font-size:11px}
 }
 @media(max-width:350px){.perk-art{display:none}}
+/* 小摊改造屋 · 9:16 独立场景 */
+#fuji #maskShop{padding:0!important;background:radial-gradient(#95432b,#361c24 70%,#20141a)!important;overflow:hidden;align-items:center;justify-content:center}
+#shopScene{color:#61290f;font:700 4cqw/1.25 "Microsoft YaHei",sans-serif;text-align:center}
+#fuji #maskShop button{font:inherit;padding:0;margin:0;min-height:0;cursor:pointer;touch-action:manipulation;transition:translate .1s}
+#fuji #maskShop button:disabled{cursor:default}
+#fuji #maskShop button:not(:disabled):active{translate:0 .5cqw}
+#fuji #maskShop #shopScene{width:min(100vw,56.25dvh);container-type:inline-size;aspect-ratio:9/16;isolation:isolate;overflow:hidden;position:relative;background:#91421c url("./assets/fuji/wood.webp") center/cover;box-shadow:0 1vh 4vh #14030388;user-select:none}
+#fuji #maskShop #shopScene svg{display:block;overflow:visible}
+#fuji #maskShop .gs-sky{position:absolute;inset:0 0 auto;height:56.28cqw;background:url("./assets/fuji/workshop.png") center/cover no-repeat;box-shadow:0 .35cqw .4cqw #72351450;border-bottom:.5cqw solid #ad5f2a}
+#fuji #maskShop .gs-leather{position:absolute;inset:52.8cqw 1.05cqw 1.35cqw;border-radius:8cqw 8cqw 6cqw 6cqw;border:.42cqw solid #812718;background:linear-gradient(115deg,#b7271b,#fc7353 30%,#bd3721 57%,#f65537 80%);box-shadow:inset 0 0 0 .52cqw #ffb27e,0 1cqw .8cqw #59200d}
+#fuji #maskShop .gs-leather:after{content:"";position:absolute;inset:.7cqw;border-radius:inherit;border:.38cqw dashed #ffe4aeaa}
+#fuji #maskShop .gs-paper{position:absolute;inset:53.5cqw 3cqw 3.4cqw;background-color:#fff2db;background-image:linear-gradient(#eed2a53b .15cqw,transparent .15cqw),linear-gradient(90deg,#eed2a53b .15cqw,transparent .15cqw),radial-gradient(ellipse,#fff9ed,#fff1d8);background-size:3.4cqw 3.4cqw,3.4cqw 3.4cqw,100% 100%;border-radius:7cqw 7cqw 5cqw 5cqw;box-shadow:0 .65cqw #edae71,0 1cqw #974823,inset 0 0 3cqw #ffbe6c66;border:.3cqw solid #d89862}
+#fuji #maskShop .gs-day,#fuji #maskShop .gs-cash{position:absolute;top:2.6cqw;display:flex;align-items:center;justify-content:center;background:linear-gradient(#fffef1,#ffe3ad);border:.52cqw solid #8c421f;box-shadow:0 0 0 .43cqw #fff1d6,inset 0 0 0 .48cqw #fffcde,0 .9cqw .7cqw #56241280;border-radius:6cqw;line-height:1;height:9cqw;text-shadow:0 .38cqw white;color:#7b3214}
+#fuji #maskShop .gs-day{left:4.2cqw;rotate:-5deg;font-size:4.05cqw;min-width:24cqw;border-radius:2.4cqw;gap:1cqw;padding:0 2.2cqw}
+#fuji #maskShop .gs-day b{font-size:5.3cqw}
+#fuji #maskShop .gs-day:before,#fuji #maskShop .gs-day:after{content:"";position:absolute;top:-2.05cqw;width:1.35cqw;height:3cqw;background:#ffca59;border:.45cqw solid #913917;border-radius:2cqw;box-shadow:inset .32cqw 0 #fffadc}
+#fuji #maskShop .gs-day:before{left:3cqw}
+#fuji #maskShop .gs-day:after{right:3cqw}
+#fuji #maskShop .gs-cash{right:4.2cqw;min-width:26cqw;padding:.6cqw 2.6cqw .6cqw .6cqw;font-size:4cqw;gap:.8cqw}
+#fuji #maskShop .gs-cash b{font-size:5.4cqw;font-weight:900}
+#fuji #maskShop .gs-cash .gs-coin{width:7cqw}
+#fuji #maskShop .gs-brand{position:absolute;top:55.9cqw;left:0;width:100%;height:14cqw;display:flex;align-items:center;justify-content:center;transform:rotate(-2deg);filter:drop-shadow(0 .55cqw .25cqw #ba623861)}
+#fuji #maskShop .gs-brand .gs-shoplogo{width:14.2cqw;transform:rotate(-6deg);margin-right:1.3cqw;filter:url(#gs-sticker)}
+#fuji #maskShop .gs-logotype{width:51cqw;height:13.1cqw;font-family:"Microsoft YaHei",sans-serif;font-size:35px;font-weight:900;letter-spacing:3.2px;filter:drop-shadow(0 .4cqw 0 #953919)}
+#fuji #maskShop .gs-burst{height:5cqw;width:1.65cqw;background:#ffb920;box-shadow:0 0 0 .48cqw white;border-radius:3cqw;transform:rotate(22deg) translateY(-4.7cqw);margin-left:3cqw}
+#fuji #maskShop .gs-burst:before,#fuji #maskShop .gs-burst:after{content:"";position:absolute;width:1.6cqw;height:3.9cqw;left:3.1cqw;top:1.9cqw;transform:rotate(37deg);border-radius:3cqw;box-shadow:inherit;background:inherit}
+#fuji #maskShop .gs-burst:after{left:4.3cqw;top:5.5cqw;height:3.3cqw;transform:rotate(75deg)}
+#fuji #maskShop .gs-tape{position:absolute;top:56.5cqw;left:-2cqw;width:17.5cqw;height:5.6cqw;background-color:#ffc7a7;background-image:repeating-linear-gradient(90deg,#e74f424f 0 2cqw,transparent 2cqw 4cqw),repeating-linear-gradient(#e74f424f 0 2cqw,transparent 2cqw 4cqw);box-shadow:0 .5cqw .5cqw #aa4c2180;rotate:-39deg;border-radius:.3cqw}
+#fuji #maskShop .gs-tape.gs-right{left:auto;right:-2cqw;rotate:39deg}
+#fuji #maskShop .gs-ribbon{position:absolute;top:70.7cqw;left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:2.5cqw}
+#fuji #maskShop .gs-ribbon svg{width:8.4cqw;height:6.5cqw}
+#fuji #maskShop .gs-ribbon svg:first-child{scale:-1 1}
+#fuji #maskShop .gs-rule{color:#fffce9;background:linear-gradient(#f96647,#da3827);padding:1.28cqw 5cqw;border-radius:6cqw;font-size:3.92cqw;letter-spacing:.2cqw;border:.32cqw solid #ab371c;box-shadow:0 .55cqw #ab381d,inset 0 .35cqw #ffb67d;text-shadow:0 .32cqw #ac3917;position:relative}
+#fuji #maskShop .gs-rule:after{content:"";position:absolute;inset:.55cqw;border:.22cqw dashed #ffdd9eaa;border-radius:inherit}
+#fuji #maskShop .gs-done .gs-rule{background:linear-gradient(#72bc86,#359161);border-color:#407846;box-shadow:0 .5cqw #39723c,inset 0 .35cqw #c2e89f;text-shadow:0 .35cqw #3b6e37}
+#fuji #maskShop .gs-shelf{position:absolute;top:81.8cqw;left:5.5cqw;right:5.5cqw;height:73cqw;display:flex;flex-direction:column;gap:1.8cqw;overflow-y:auto;padding:0 .75cqw 1cqw;scrollbar-width:none}
+#fuji #maskShop .gs-shelf::-webkit-scrollbar{display:none}
+#fuji #maskShop .gs-row{position:relative;display:flex;align-items:center;flex:none;height:22.5cqw;gap:1cqw;padding:0 1.65cqw 0 .7cqw;--rim:#d39359;--ink:#864728;--panel:#fff6df;--accent:#f9ce91;--wash:#ffebc9;border-radius:4.5cqw;
+background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.44cqw solid var(--rim);box-shadow:inset 0 0 0 .55cqw #fffef1,0 .67cqw var(--accent),0 1cqw 1.3cqw #7e351530}
+#fuji #maskShop .gs-rank2{--rim:#85b172;--ink:#316436;--panel:#ffffef;--accent:#a2bf7a;--wash:#d8f0c0}
+#fuji #maskShop .gs-rank3{--rim:#b093cc;--ink:#78429b;--panel:#fff6f4;--accent:#c8a4dc;--wash:#f1dbff}
+#fuji #maskShop .gs-rank4{--rim:#ed8b10;--ink:#993514;--panel:#fff2b2;--accent:#ed9d28;--wash:#ffde66;background:linear-gradient(120deg,#ffcf53,#fff2af 28%,#ffeda0 60%,#ffdf79 90%);box-shadow:inset 0 0 0 .6cqw #fffbd1,0 .68cqw #d57a1a,0 1.5cqw 2.5cqw #de7f1f47}
+#fuji #maskShop .gs-rank4:before{content:"";position:absolute;inset:1.05cqw;border:.3cqw dashed #e49030a6;border-radius:3.45cqw;pointer-events:none}
+#fuji #maskShop .gs-art{width:20.5cqw;flex:none;position:relative;filter:url(#gs-sticker);transform:rotate(-4deg)}
+#fuji #maskShop .gs-rank4 .gs-art{transform:rotate(-5deg) scale(.98)}
+#fuji #maskShop .gs-copy{flex:1;min-width:0;position:relative;margin-left:.4cqw;text-align:left}
+#fuji #maskShop .gs-name{display:flex;align-items:center;font-size:4.55cqw;letter-spacing:0;gap:1.2cqw;color:#63270f;text-shadow:0 .3cqw #fff9da;line-height:1.2;white-space:nowrap;-webkit-text-stroke:.09cqw}
+#fuji #maskShop .gs-quality{letter-spacing:0;font-size:3.06cqw;color:var(--ink);font-weight:700;padding:.35cqw 1.25cqw .44cqw;background:var(--wash);border:.27cqw solid var(--rim);border-radius:2cqw;text-shadow:none;-webkit-text-stroke:0}
+#fuji #maskShop .gs-rank4 .gs-quality{background:linear-gradient(#ff8d37,#ed4a1b);color:#fff9d9;border-color:#d94712}
+#fuji #maskShop .gs-desc{text-wrap:balance;font-size:3.53cqw;margin-top:1.08cqw;line-height:1.38;color:#814323;font-weight:600;letter-spacing:0}
+#fuji #maskShop .gs-desc strong{color:#c34813;font-weight:900}
+#fuji #maskShop .gs-buy,#fuji #maskShop .gs-action{position:relative;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(#fff49f,#ffca35 60%,#ffb122)!important;border:.36cqw solid #b3610b!important;box-shadow:inset 0 0 0 .53cqw #fff7be,0 .84cqw #b56218,0 1.4cqw 1.1cqw #92461a53!important;color:#782e09!important;text-shadow:0 .27cqw #fff5a5!important;border-radius:8cqw}
+#fuji #maskShop .gs-buy{height:10.6cqw;width:18.5cqw;gap:.35cqw;font-size:4.4cqw;font-weight:900;letter-spacing:-.1cqw}
+#fuji #maskShop .gs-buy .gs-coin{width:5cqw;filter:drop-shadow(0 .25cqw .15cqw #99400e66)}
+#fuji #maskShop .gs-rank4 .gs-buy{background:linear-gradient(#ff9161,#ff5c30 50%,#f04120)!important;border-color:#ae3615!important;color:#fffbed!important;text-shadow:0 .3cqw #c74019!important;box-shadow:inset 0 0 0 .53cqw #ffe49c,0 .85cqw #ac3618,0 1.3cqw 1cqw #a04b2855!important}
+#fuji #maskShop .gs-buy:before,#fuji #maskShop .gs-action:before{content:"";position:absolute;inset:.85cqw 16% auto;height:.72cqw;border-radius:100%;background:#fff9!important}
+#fuji #maskShop .gs-actions{position:absolute;inset:auto 6.2cqw 7.35cqw;display:flex;gap:3cqw;justify-content:center}
+#fuji #maskShop .gs-action{height:12.1cqw;font-size:4.1cqw;padding:0 4cqw;font-weight:900;gap:1cqw;white-space:nowrap}
+#fuji #maskShop .gs-next{min-width:48cqw}
+#fuji #maskShop .gs-refresh[hidden]+.gs-next{min-width:61cqw}
+#fuji #maskShop .gs-refresh{background:linear-gradient(#fffdf4,#ffe0b1)!important;border-color:#b97542!important;box-shadow:inset 0 0 0 .53cqw #fffcda,0 .84cqw #a96024,0 1.25cqw .8cqw #92461a40!important;text-shadow:0 .3cqw white!important;flex:1;font-size:3.64cqw;padding:0}
+#fuji #maskShop .gs-refresh svg{width:4.55cqw}
+#fuji #maskShop .gs-next svg{width:3.6cqw}
+#fuji #maskShop .gs-row.gs-lock{filter:grayscale(.78);opacity:.71}
+#fuji #maskShop .gs-sold{background:transparent!important;height:8.9cqw;width:18.8cqw;border:.65cqw solid #448256!important;color:#448256!important;font-weight:900;font-size:3.56cqw;border-radius:2cqw;transform:rotate(-10deg);box-shadow:inset 0 0 0 .55cqw #faffd7!important;letter-spacing:-.15cqw}
+#fuji #maskShop .gs-refresh:disabled{filter:grayscale(1);opacity:.6}
+#fuji #maskShop .gs-long{height:75.1cqw;gap:1.12cqw;top:80.6cqw}
+#fuji #maskShop .gs-long .gs-row{height:13.69cqw;border-radius:3cqw;gap:1.5cqw;padding-left:1.2cqw}
+#fuji #maskShop .gs-long .gs-row:before{inset:.65cqw;border-radius:2.15cqw}
+#fuji #maskShop .gs-long .gs-art{width:13.6cqw;height:12cqw;transform:none}
+#fuji #maskShop .gs-long .gs-name{font-size:4.1cqw}
+#fuji #maskShop .gs-long .gs-buy{width:17.5cqw;height:9.3cqw}
+#fuji #maskShop .gs-long .gs-copy{margin-left:0}
+#fuji #maskShop .gs-long .gs-quality{font-size:2.78cqw;padding:.18cqw 1.1cqw}
+#fuji #maskShop [hidden]{display:none!important}
+#fuji #maskShop .gs-shelf{overscroll-behavior:contain;font-size:4cqw}
+#fuji #maskShop .gs-buy:disabled{filter:grayscale(.9);opacity:.7}
+#fuji #maskShop .gs-sold{opacity:1;filter:none}
+#fuji #maskShop .gs-desc strong{white-space:nowrap}
+#fuji #maskShop .gs-four{gap:1.4cqw}
+#fuji #maskShop .gs-four .gs-row{height:16.65cqw}
+#fuji #maskShop .gs-four .gs-art{width:15cqw}
+#fuji #maskShop .gs-four .gs-desc{font-size:3.3cqw;line-height:1.21;margin-top:.5cqw}
+#fuji #maskShop .gs-long .gs-desc{font-size:3.1cqw;line-height:1.14;margin-top:.26cqw}
+#fuji #maskShop .gs-test{height:74cqw;scrollbar-width:thin;scrollbar-color:#dda86a #ffefda}
 </style>
 </head>
 <body id="fuji">
@@ -3814,7 +3870,7 @@
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=77" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=78" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -4168,16 +4224,188 @@
 </div>
 
 <div class="mask" id="maskShop">
-  <div class="modal">
-    <h2><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 小摊改造屋</h2>
-    <p class="build-sub"><span id="shopRule">每日限购 1 件</span> ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
-<div id="gearSummary"></div>
-    <div class="build-grid" id="shopCards"></div>
-    <div class="offer-actions">
-      <button id="btnOfferRefresh" hidden>免费重抽</button>
-      <button id="btnShopSkip">跳过，准备出摊</button>
-    </div>
-  </div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gs-honey" x2="0" y2="1"><stop stop-color="#fff697"/><stop offset=".45" stop-color="#ffcf37"/><stop offset="1" stop-color="#ed7c0b"/></linearGradient>
+ <linearGradient id="gs-apple" x2=".3" y2="1"><stop stop-color="#ff9362"/><stop offset=".43" stop-color="#ff5841"/><stop offset=".95" stop-color="#ce291e"/></linearGradient>
+ <linearGradient id="gs-toast" x2="0" y2="1"><stop stop-color="#ffcc81"/><stop offset="1" stop-color="#bd6227"/></linearGradient>
+ <linearGradient id="gs-lime" x2=".1" y2="1"><stop stop-color="#ddf693"/><stop offset="1" stop-color="#569f42"/></linearGradient>
+ <linearGradient id="gs-metal" x2=".22" y2="1"><stop stop-color="#fff9eb"/><stop offset=".52" stop-color="#c5dbe2"/><stop offset="1" stop-color="#788baa"/></linearGradient>
+ <linearGradient id="gs-mint" x2=".22" y2="1"><stop stop-color="#eaffec"/><stop offset=".5" stop-color="#9de5d8"/><stop offset="1" stop-color="#44bda9"/></linearGradient>
+ <linearGradient id="gs-sausage" x1=".1" y1="0" x2=".4" y2="1"><stop stop-color="#ffca64"/><stop offset=".46" stop-color="#ff7326"/><stop offset=".9" stop-color="#ce3014"/></linearGradient>
+ <filter id="gs-sticker" x="-20%" y="-20%" width="140%" height="145%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="rim"/><feFlood flood-color="#fffcf0"/><feComposite in2="rim" operator="in" result="white"/>
+  <feDropShadow in="white" dx="0" dy="3.2" stdDeviation="1.65" flood-color="#8c3d0c" flood-opacity=".41" result="drop"/>
+  <feMerge><feMergeNode in="drop"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <g id="gs-money">
+  <circle cx="16" cy="16" r="14.85" fill="url(#gs-honey)" stroke="#b4590d" stroke-width="1.9"/>
+  <circle cx="16" cy="15.3" r="13.45" stroke="#fff8b0" fill="none" stroke-width="1.6"/>
+  <circle cx="16" cy="16" r="11" fill="#ffcf42" stroke="#ec9014" stroke-width="1.25"/>
+  <use href="#gs-paw" transform="translate(16 17) scale(.79)" color="#fff1a5"/>
+  <use href="#gs-paw" transform="translate(16 15.75) scale(.79)" color="#ec7811"/>
+  <path d="M6 9Q8 5 13 4" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+ </g>
+ <g id="gs-star" fill="#ffcc2a" stroke="#ee8c21" stroke-width="1.3"><path d="M0 -10Q2 -2 8 0Q2 2 0 10Q-2 2 -8 0Q-2 -2 0 -10Z"/></g>
+ <g id="gs-paw" stroke="none" fill="currentColor"><ellipse rx="3.1" ry="4.2" cx="-8" cy="-3" transform="rotate(-25 -8 -3)"/><ellipse cy="-7" rx="3.3" ry="4.3"/><ellipse rx="3.1" ry="4.2" cx="8" cy="-3" transform="rotate(25 8 -3)"/><path d="M-8 6Q0 -7 8 6C12 14 2 9 0 10C-3 9 -12 14 -8 6"/></g>
+ <g id="gs-bow" stroke="#762a16" stroke-width="2.7" fill="url(#gs-apple)">
+  <path d="M-2 0Q-24 -20 -22 -1Q-24 15 -2 5M2 0Q24 -20 22 -1Q24 15 2 5"/><path d="M-12 -2L-3 2L-12 4M12 -2L3 2L12 4" fill="none" stroke="#b52612" stroke-width="2"/><rect x="-5.5" y="-5" width="11" height="13" rx="4"/><path d="M-17 -5L-14 -4M16 -5L13 -4M-2 -1L0 -2" stroke="#ffebc7" stroke-width="2.5"/>
+ </g>
+ <g id="gs-bell" stroke="#6e3018" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10 79Q10 68 50 68Q90 68 90 79V84Q88 94 50 94T10 84Z" fill="#9d4020"/>
+  <ellipse cx="50" cy="78" rx="40" ry="9" fill="url(#gs-toast)"/>
+  <path d="M45 20H56V37H45Z" fill="#ffad18"/>
+  <rect x="37" y="13" width="27" height="11" rx="5.5" fill="url(#gs-honey)"/>
+  <path d="M15 69C13 19 86 15 85 69Q50 81 15 69Z" fill="url(#gs-honey)"/>
+  <path d="M24 56Q27 45 38 41M44 39L46 39" fill="none" stroke="#fffde9" stroke-width="5.4"/>
+  <path d="M41 16H54" stroke="#fff6bc" stroke-width="2"/>
+  <path d="M14 65Q50 73 86 65C93 63 93 73 87 75Q50 83 13 75C7 73 7 63 14 65Z" fill="url(#gs-honey)"/>
+  <path d="M16 68L33 71" stroke="#fff7b4" stroke-width="2"/>
+  <use href="#gs-bow" transform="translate(52 75) rotate(-5) scale(.85)"/>
+  <g stroke="#ed8211" stroke-width="4.8"><path d="M74 24L80 13M82 31L94 26M22 24L16 17"/></g>
+ </g>
+ <g id="gs-veg" stroke="#6e3018" stroke-width="2.6">
+  <path fill="url(#gs-lime)" d="M19 54C2 35 18 27 23 35C23 16 39 25 35 41C49 22 52 41 38 55Z"/>
+  <path d="M27 36L31 55M19 42L31 52" fill="none" stroke="#f6f5aa" stroke-width="2.4"/>
+  <g transform="rotate(-13 45 45)"><rect x="38" y="24" width="18" height="41" rx="8" fill="url(#gs-sausage)"/><path d="M43 33L50 38M43 42L50 47" stroke="#ffe2a6" stroke-width="3"/></g>
+  <g transform="rotate(14 68 42)"><rect x="59" y="23" width="21" height="40" rx="5" fill="#fff3d0"/><rect x="58" y="19" width="23" height="8" rx="3" fill="#5ebaae"/><path d="M60 36H78V52H60Z" fill="#ed5b37" stroke-width="1.7"/><circle cx="69" cy="43" r="4" fill="#ffe5ac" stroke="none"/></g>
+ </g>
+ <g id="gs-supply1" stroke="#68301b" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#gs-veg" transform="translate(-2 1) rotate(3 50 45)"/>
+  <path d="M12 52L85 51L81 83Q80 90 74 90H24Q17 90 16 83Z" fill="url(#gs-toast)"/>
+  <path d="M12 52L78 52L74 82Q73 86 68 86H18Z" fill="#ffcf7c" stroke-width="2.4"/>
+  <path d="M12 46H84Q91 46 90 51L88 58H10L8 51Q7 46 12 46Z" fill="url(#gs-toast)"/>
+  <path d="M14 50H60M21 63L22 78" stroke="#ffebbc" stroke-width="3"/>
+  <path d="M31 61V83M58 61V83M68 62L66 78" stroke="#d48a48" stroke-width="1.8"/>
+  <path d="M24 72H65" stroke="#cb8147" stroke-width="1.8"/>
+  <circle cx="44" cy="73" r="14" fill="#fffae6" stroke-width="2.3"/><use href="#gs-paw" transform="translate(44 73) scale(.82)" color="#e76e27"/>
+  <g transform="translate(76 30) rotate(-12)">
+   <circle r="20" fill="url(#gs-mint)" stroke="#235749"/><circle r="16.5" fill="#37b191" stroke="#aeffdd" stroke-width="2"/>
+   <path d="M-10 -2A10 10 0 0 1 8 -6M10 2A10 10 0 0 1 -8 6" fill="none" stroke="#fffcd7" stroke-width="3.4"/>
+   <path d="M2 -3L11 -2L11 -11M-2 3L-11 2V11" fill="#fffcd7" stroke="#fffcd7" stroke-width="1.4"/>
+  </g>
+ </g>
+ <g id="gs-frank" stroke="#702710" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M21 53L31 32Q34 26 42 28Q51 30 47 39L37 59Q35 65 27 63Q17 60 21 53Z" fill="url(#gs-sausage)" stroke-width="2.8"/>
+  <path d="M31 39L40 43M28 45L36 50M25 51L33 56" stroke="#aa3313" stroke-width="3.2"/>
+  <path d="M31 37L39 41M28 43L36 48M25 49L33 54" stroke="#ffd180" stroke-width="2.1"/>
+  <path d="M35 33L39 32" stroke="#ffecaa" stroke-width="3"/>
+ </g>
+ <g id="gs-rotisserie" stroke="#632916" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="15" y="68" width="12" height="18" rx="3" fill="#98532e"/><rect x="72" y="68" width="12" height="18" rx="3" fill="#98532e"/>
+  <path d="M10 54L25 31Q28 26 33 26H86Q91 26 91 35V65L81 78H11Z" fill="url(#gs-metal)"/>
+  <path d="M15 55L32 32H87L75 60Z" fill="#773932"/>
+  <path d="M19 58L32 34M37 58L50 33M55 59L68 34M73 59L86 33" stroke="#c2d9e7" stroke-width="5"/>
+  <path d="M19 58L32 34M37 58L50 33M55 59L68 34M73 59L86 33" stroke="#fff2ce" stroke-width="1.6"/>
+  <use href="#gs-frank"/><use href="#gs-frank" x="18"/><use href="#gs-frank" x="36"/>
+  <path d="M8 60Q8 57 12 57H76Q80 57 80 61V77Q80 81 76 81H12Q8 81 8 77Z" fill="url(#gs-apple)"/>
+  <path d="M14 61H71" stroke="#ffc78c" stroke-width="2.6"/>
+  <circle cx="21" cy="70" r="5.8" fill="url(#gs-honey)"/><path d="M21 70L23 67" stroke-width="1.7"/>
+  <circle cx="66" cy="70" r="5.8" fill="url(#gs-metal)"/><path d="M66 70L68 67" stroke-width="1.7"/>
+  <path d="M36 70H52" stroke="#692c1c" stroke-width="6"/><path d="M36 70H48" stroke="#ffde58" stroke-width="2"/>
+ </g>
+ <g id="gs-autoFlip" stroke-linecap="round">
+  <use href="#gs-rotisserie" transform="translate(-2 6)"/>
+  <g transform="rotate(-8 50 30)"><path d="M27 26Q48 4 72 22" fill="none" stroke="#833c19" stroke-width="9"/>
+  <path d="M68 10L80 29L58 27Z" fill="#ffbe16" stroke="#833c19" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M27 26Q48 4 72 22" fill="none" stroke="#ffce21" stroke-width="4.5"/>
+  <path d="M68 10L80 29L58 27Z" fill="#ffce21"/></g>
+  <use href="#gs-star" transform="translate(12 38) scale(.78)"/><use href="#gs-star" transform="translate(89 19) scale(.55)"/>
+ </g>
+ <g id="gs-grillPlus"><use href="#gs-rotisserie"/><circle cx="77" cy="26" r="17" fill="#48bb8a" stroke="#3f5034" stroke-width="3"/><path d="M77 16V36M67 26H87" stroke="#fffdcc" stroke-linecap="round" stroke-width="6"/></g>
+<g id="gs-heat1" stroke="#693116" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+   <path d="M41 18H59V32H41Z" fill="#ad7340"/>
+   <rect x="37" y="9" width="26" height="12" rx="4" fill="url(#gs-honey)"/>
+   <rect x="67" y="22" width="14" height="12" rx="3" fill="url(#gs-metal)" transform="rotate(35 74 28)"/>
+   <circle cx="50" cy="57" r="35" fill="url(#gs-apple)"/><circle cx="50" cy="57" r="28" fill="#fff9d7"/>
+   <path d="M50 32V57L68 42Q62 32 50 32Z" fill="#ffd262" stroke="none"/>
+   <path d="M50 34V38M27 57H31M69 57H73M50 76V80M34 41L36 43M65 72L67 74M34 73L36 71" stroke-width="3.5"/>
+   <path d="M41 52L50 57L64 45" fill="none" stroke-width="4"/><circle cx="50" cy="57" r="4.3" fill="#ff8c34"/>
+   <path d="M12 26L20 34M10 42L15 44" stroke="#f89f20" stroke-width="5"/>
+ </g>
+ <g id="gs-cold1" stroke="#503829" stroke-width="3" stroke-linejoin="round">
+  <path fill="#458c90" d="M36 12H76Q86 12 86 23V79Q86 87 79 87L62 91Z"/>
+  <rect x="16" y="10" width="61" height="81" rx="10" fill="url(#gs-mint)"/><path d="M17 45H76" stroke-width="4"/>
+  <path d="M23 32V22Q23 16 31 16H50" fill="none" stroke="#f6ffec" stroke-width="4" stroke-linecap="round"/>
+  <rect x="26" y="29" width="17" height="6" rx="3" fill="#fff4c8"/><rect x="25" y="54" width="6" height="20" rx="3" fill="#fff4c8"/>
+  <circle cx="62" cy="65" r="20" fill="url(#gs-metal)" stroke="#517695"/>
+  <path id="gs-flake" d="M62 50V80M56 54L62 59L68 54M56 76L62 71L68 76" stroke="white" fill="none" stroke-linecap="round"/>
+  <use href="#gs-flake" transform="rotate(60 62 65)"/><use href="#gs-flake" transform="rotate(120 62 65)"/>
+ </g>
+ <g id="gs-saveTaste1" stroke="#753a19" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 50 50)">
+  <path d="M32 25L68 25L70 35Q80 41 80 50V77Q80 90 68 90H32Q20 90 20 77V50Q20 41 30 35Z" fill="#fff6d8"/>
+  <rect x="25" y="46" width="50" height="39" rx="7" fill="url(#gs-honey)" stroke="#e57828" stroke-width="1.5"/>
+  <rect x="27" y="11" width="46" height="20" rx="6" fill="url(#gs-apple)"/>
+  <path d="M35 18V23M43 18V23M51 18V23M59 18V23M67 18V23" stroke="#b32e12"/>
+  <path d="M28 51V64M32 42L36 40" stroke="#fffdf5" stroke-width="4"/>
+  <circle cx="53" cy="65" r="15" fill="#ffffdf" stroke-width="2.6"/><use href="#gs-paw" transform="translate(53 65) scale(.92)" color="#ff8254"/>
+  <use href="#gs-star" transform="translate(84 31) scale(.8)"/><use href="#gs-star" transform="translate(14 43) scale(.56)"/>
+ </g>
+ <g id="gs-shop" stroke="#703018" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+  <rect x="13" y="30" width="75" height="54" rx="5" fill="url(#gs-toast)"/><path d="M23 35H78V64H23Z" fill="#703018"/>
+  <path d="M10 61H90V72H10Z" fill="#ffe6a3"/><path d="M19 77H76" stroke="#d97130"/>
+  <path d="M7 35L19 12H81L93 35Z" fill="#fff6ce"/>
+  <path d="M7 35L19 12H31L24 35H7M43 35L45 12H55L59 35M76 35L69 12H81L93 35Z" fill="#fa523b" stroke="none"/>
+  <path d="M7 35V42Q15 56 24 42Q33 56 41 42Q50 56 59 42Q68 56 76 42Q85 56 93 42V35Z" fill="#fff9db"/>
+  <path d="M9 35V41Q15 53 23 41V35M43 35V41Q50 53 57 41V35M78 35V41Q85 53 91 41V35" fill="#f94b38" stroke="none"/>
+  <path d="M16 27L22 16H77" fill="none" stroke="#ffdca6" stroke-width="3"/>
+  <circle cx="25" cy="85" r="8" fill="#b85f30"/><circle cx="75" cy="85" r="8" fill="#b85f30"/>
+ </g>
+ <g id="gs-sprig" fill="#79ad4d" stroke="#6e632a" stroke-linecap="round" stroke-width="1.8">
+  <path d="M0 0Q18 -4 30 -19" fill="none" stroke-width="3"/>
+  <path d="M10 -4C-10 -33 15 -33 10 -4ZM17 -6C34 -14 42 6 17 -6Z"/>
+  <circle cx="31" cy="-19" r="5.5" fill="url(#gs-apple)" stroke="#95271d"/><circle cx="29" cy="-21" r="1.5" fill="white" stroke="none"/>
+ </g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-board">
+   <path fill="url(#gs-toast)" d="M24 48H36L29 90H15ZM63 48H75L87 90H73Z"/>
+   <rect x="9" y="16" width="82" height="62" rx="9" fill="url(#gs-toast)"/>
+   <rect x="16" y="22" width="68" height="48" rx="6" fill="#30665c"/>
+   <path d="M25 36H59M25 48H47M25 59H40" stroke="#ffeeba" stroke-width="5"/>
+  </g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-check"><circle r="18" fill="#61b774"/><path d="M-9 0L-2 7L10 -7" stroke="#fffcd7" stroke-width="6" fill="none"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-help1"><use href="#gs-board"/><use href="#gs-check" transform="translate(70 57)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-help2"><use href="#gs-board"/><use href="#gs-bell" transform="translate(40 26) scale(.60)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-dish">
+   <path d="M8 56Q14 80 50 80T92 56" fill="url(#gs-metal)"/>
+   <ellipse cx="50" cy="55" rx="42" ry="15" fill="#fff8d5"/>
+   <ellipse cx="50" cy="55" rx="33" ry="10" fill="#fffbed" stroke="#da6947"/>
+  </g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-plated"><use href="#gs-dish"/><use href="#gs-frank" transform="translate(-10 20) rotate(43 50 40)"/><use href="#gs-frank" transform="translate(16 8) rotate(42 50 40)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-tray1"><use href="#gs-plated"/><use href="#gs-star" transform="translate(75 25)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-tray2"><use href="#gs-dish" y="8"/><use href="#gs-plated" y="-10"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-tray3"><use href="#gs-dish" y="12"/><use href="#gs-dish" y="-3"/><use href="#gs-plated" y="-19"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-guard"><use href="#gs-heat1" transform="translate(-3 0) scale(.92)"/><circle cx="72" cy="69" r="21" fill="url(#gs-mint)"/><g transform="translate(10 4)"><use href="#gs-flake"/><use href="#gs-flake" transform="rotate(60 62 65)"/><use href="#gs-flake" transform="rotate(120 62 65)"/></g></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-wholesale" transform="rotate(-10 50 50)">
+   <rect x="8" y="18" width="82" height="62" rx="10" fill="url(#gs-honey)"/><rect x="14" y="24" width="70" height="50" rx="6" fill="#fff4c8"/>
+   <path d="M25 35H64M25 47H48M25 59H42" stroke="#bd6c36" stroke-width="5"/>
+   <circle cx="70" cy="66" r="19" fill="url(#gs-apple)"/><use href="#gs-paw" transform="translate(70 66)" color="#fff5c7"/>
+  </g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-saveFood1"><use href="#gs-frank" transform="translate(-8 -14) scale(1.45)"/><use href="#gs-frank" transform="translate(18 -14) scale(1.45)"/><use href="#gs-check" transform="translate(70 70)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-roller"><use href="#gs-rotisserie"/><circle cx="73" cy="29" r="19" fill="url(#gs-honey)"/><path d="M75 13L62 31H72L70 44L85 25H74Z" fill="#fff6bc" stroke-width="2"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-heat2"><rect x="15" y="23" width="70" height="62" rx="11" fill="url(#gs-metal)"/><rect x="24" y="31" width="52" height="26" rx="6" fill="#405452"/>
+   <path d="M31 46H39L44 38L51 51L57 42H68" fill="none" stroke="#a1ffc3"/><circle cx="33" cy="70" r="8" fill="url(#gs-apple)"/><circle cx="60" cy="70" r="8" fill="url(#gs-honey)"/></g>
+  <g stroke="#683019" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" id="gs-collect"><use href="#gs-plated" y="10"/><path d="M38 9H61V27H73L50 50L27 27H38Z" fill="url(#gs-honey)"/><use href="#gs-star" transform="translate(79 23) scale(.76)"/></g>
+</defs></svg>
+<div id="shopScene">
+ <div class="gs-leather"></div><div class="gs-paper"></div><div class="gs-sky"></div>
+ <div class="gs-day">第 <b id="shopDay"></b> 天</div><div class="gs-cash"><svg class="gs-coin" viewBox="0 0 32 32"><use href="#gs-money"/></svg><b id="shopCash"></b>元</div>
+ <div class="gs-tape"></div><div class="gs-tape gs-right"></div>
+ <div class="gs-brand"><svg class="gs-shoplogo" viewBox="0 0 100 100"><use href="#gs-shop"/></svg>
+<svg class="gs-logotype" role="img" aria-label="小摊改造屋" viewBox="0 0 201 54">
+<defs><text id="gs-word" x="100.5" y="40.5" text-anchor="middle">小摊改造屋</text></defs>
+<g stroke-linejoin="round" stroke-linecap="round" fill="#773016">
+<use href="#gs-word" stroke="#fffdf1" stroke-width="15"/>
+<use href="#gs-word" stroke="#893615" stroke-width="10.6"/>
+<use href="#gs-word" stroke="#763114" stroke-width="8.5" y="1.2"/>
+<text x="100.5" y="40.5" text-anchor="middle" fill="#fff7d7" stroke="#fff7d7" stroke-width="1.24"><tspan fill="#ffda53" stroke="#ffda53">小摊</tspan>改造屋</text>
+</g></svg><div class="gs-burst"></div></div>
+ <div class="gs-ribbon"><svg viewBox="-3 -26 42 34"><use href="#gs-sprig"/></svg><div id="shopRule" aria-live="polite" class="gs-rule"></div><svg viewBox="-3 -26 42 34"><use href="#gs-sprig"/></svg></div>
+ <div id="shopCards" class="gs-shelf"></div>
+ <div class="gs-actions">
+ <button id="btnOfferRefresh" hidden class="gs-action gs-refresh"><svg viewBox="0 0 24 24"><path d="M20 10A9 9 0 1 0 19 18M14 10H21V3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1"/></svg><span id="refreshLabel"></span></button>
+ <button id="btnShopSkip" class="gs-action gs-next"><span id="shopSkipLabel"></span><svg viewBox="0 0 16 19"><path d="M4 3L11 9.5L4 16" stroke="currentColor" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+</div>
 </div>
 
 <div class="mask" id="maskDose">
@@ -8169,40 +8397,45 @@ function refreshOffers(){
 $('btnOfferRefresh').onclick=refreshOffers;
 function openShop(){ ensureShopPool(); renderShop(); $('maskShop').classList.add('show'); saveGame(); }
 function renderShop(){
-  $('btnShopSkip').textContent=practiceMode?'返回测试':S.shopBought?'准备出摊':'跳过，准备出摊';
-  $('shopCash').textContent=S.cash;
-  if(practiceMode)$('shopRule').textContent='测试 · 可连续升级';
-  $('shopBought').textContent=practiceMode?S.shopOwned.length:`${S.shopBought}/${CFG.shopLimit}`;
   ensureShopPool();
-  const ranks=S.shopPool.map(id=>SHOP_ALL.find(it=>it.id===id)?.rank);
-  const amounts=GEAR_RANKS.map((name,i)=>{
-    const n=ranks.filter(rank=>rank===i).length;
-    return n?name+' ×'+n:'';
-  }).filter(Boolean);
-  $('gearSummary').textContent=practiceMode?'全部等级开放 · 购买后解锁下一级':'第 '+S.day+' 天 · '+amounts.join(' / ');
+  const soldOut=!practiceMode && S.shopBought>=CFG.shopLimit;
+  $('shopDay').textContent=S.day;
+  $('shopCash').textContent=S.cash;
+  $('shopScene').classList.toggle('gs-done',soldOut);
+  $('shopRule').textContent=practiceMode?'测试 · 可连续升级 · 已购 '+S.shopOwned.length+' 件':
+    soldOut?'今日已购 '+S.shopBought+'/'+CFG.shopLimit+' · 本局生效':
+    '每日限购 '+CFG.shopLimit+' 件 · 已购 '+S.shopBought+'/'+CFG.shopLimit;
+  $('shopSkipLabel').textContent=practiceMode?'返回测试':soldOut?'准备出摊':'跳过，准备出摊';
   const refresh=$('btnOfferRefresh');
   const left=S.perks.refresh-S.offerRefreshes;
-  refresh.hidden=practiceMode||!S.perks.refresh;
-  refresh.disabled=!!S.shopBought||left<=0||shopCandidates().length<=S.shopPool.length;
-  refresh.textContent='免费重抽 ×'+left;
-  const box=$('shopCards'); box.innerHTML='';
-  box.scrollTop=0;
-  const soldOut=!practiceMode&&S.shopBought>=CFG.shopLimit;
-  if(practiceMode&&!S.shopPool.length)box.textContent='本关可用设备均已购入';
+  refresh.hidden=practiceMode||!S.perks.refresh||soldOut;
+  refresh.disabled=soldOut||left<=0||shopCandidates().length<=S.shopPool.length;
+  $('refreshLabel').textContent='免费重抽 ×'+left;
+  const box=$('shopCards');
+  const scroll=practiceMode?box.scrollTop:0;
+  box.innerHTML='';
+  box.classList.toggle('gs-long',S.shopPool.length>=5&&!practiceMode);
+  box.classList.toggle('gs-four',S.shopPool.length===4&&!practiceMode);
+  box.classList.toggle('gs-test',practiceMode);
+  if(!S.shopPool.length)box.textContent=practiceMode?'本关可用设备均已购入':'今日暂无可购设备';
   S.shopPool.map(id=>SHOP_ALL.find(x=>x.id===id)).filter(Boolean).forEach(it=>{
     const owned=S.shopOwned.includes(it.id);
     const afford=!owned && !soldOut && S.cash>=it.price;
     const d=document.createElement('div');
-    d.className='build-card shop-card rank-'+it.rank+(owned?' owned':'')+(it.rank===4?' rare':'');
-    const badge='<span class="shop-tier">Lv.'+it.rank+' '+GEAR_RANKS[it.rank]+'</span>';
-    const desc=it.desc;
-    d.innerHTML=`<div class="b-main"><div class="b-icon">${ic(it.icon,'ic-b')} <span class="b-name">${it.name}</span>${badge}</div>
-      <div class="b-desc">${desc}</div>${owned?'<div class="owned-tag">已购入，本局不可再买</div>':''}</div>
-      <button class="shop-buy" ${afford?'':'disabled'}>${owned?'已购入':'购买'}<span class="shop-price">${owned?'本局唯一':`${it.price} 元`}</span></button>`;
+    d.className='gs-row gs-rank'+it.rank+(soldOut&&!owned?' gs-lock':'');
+    const desc=it.desc.replace(/[+]?\d+(?:\.\d+)?(?:%| ?秒| ?份| ?次| ?格)?/g,'<strong>$&</strong>');
+    d.innerHTML=`<svg class="gs-art" aria-hidden="true" viewBox="0 0 100 100"><use href="#gs-${it.id}"/></svg>
+      <div class="gs-copy"><div class="gs-name">${it.name}<span class="gs-quality">${GEAR_RANKS[it.rank]}</span></div>
+        <div class="gs-desc">${desc}</div></div>
+      <button class="shop-buy ${owned?'gs-sold':'gs-buy'}" ${afford?'':'disabled'}>
+        ${owned?'✓ 已购入':'<svg class="gs-coin" aria-hidden="true" viewBox="0 0 32 32"><use href="#gs-money"/></svg>'+it.price}
+      </button>`;
     const btn=d.querySelector('.shop-buy');
+    btn.setAttribute('aria-label',owned?it.name+'已购入':'购买'+it.name+'，'+it.price+' 元'+(S.cash<it.price?'，余额不足':''));
     if(afford) btn.onclick=()=>buyShop(it.id);
     box.appendChild(d);
   });
+  box.scrollTop=scroll;
 }
 function buyShop(id){
   const it=SHOP_ALL.find(x=>x.id===id);
@@ -8215,7 +8448,7 @@ function buyShop(id){
   S.shopOwned.push(id);
   S.buffs.push(id);  // 与增益卡同源，跨天叠加
   if(id==='grillPlus')initSlots(true);
-  FX.spend(it.price);
+  FX.spend(it.price,$('shopCash'));
   renderHeader(); renderShop();
   renderReady();
   setMsg(`购入「${it.name}」`, 'good');
@@ -8693,7 +8926,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v77';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v78';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
