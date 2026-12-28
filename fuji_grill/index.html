@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v84 · 收摊前的最后一单</title>
+<title>烤肠摊日记 · 富士山夜摊 v86 · 窗台抽卡</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
 <link rel="preload" as="image" href="./assets/tray.webp">
+<link rel="preload" as="image" href="./assets/fuji/diary-sky.webp">
 <link rel="icon" href="../shanque-128.png">
 <link rel="apple-touch-icon" href="../shanque_emo.png">
 <meta name="description" content="在富士山下为小动物烤串，搭配增益卡，经营你的湖边小摊。">
@@ -1935,13 +1936,6 @@
   .pack-tear{height:10px;}
   @keyframes packIdle{0%,100%{transform:translate(-50%,-50%) rotate(-1.5deg)}
     50%{transform:translate(-50%,-52%) rotate(1.5deg)}}
-  /* 3) 金币数字与变化反馈 */
-  #maskBuff .build-sub{font-size:13px;color:#8E3F66;margin-bottom:8px;}
-  #buffCoin{display:inline-block;color:#B13A6B;font-weight:900;font-size:16px;
-    font-variant-numeric:tabular-nums;}
-  #buffCoin.hit{animation:coinHit .65s ease;}
-  @keyframes coinHit{0%{transform:scale(1);color:#B13A6B}
-    32%{transform:scale(1.55);color:#E4667E}100%{transform:scale(1);color:#B13A6B}}
   /* 重买卡包主按钮（跳过出口已移除：撕包后必选 1 张） */
   #btnRepack{margin-top:10px;width:100%;min-height:38px;
     background-color:#F6C445 !important;color:#5A2C46 !important;
@@ -3339,7 +3333,7 @@
 </style>
 <style>
 /* Both storyboards share a 9:16 canvas. Keep hit areas in scene coordinates. */
-#fuji #maskLevel,#fuji #maskBuff{
+#fuji #maskLevel{
   padding:0!important;background:radial-gradient(#95432b,#361c24 70%,#20141a)!important;
   align-items:center;justify-content:center;overflow:hidden;
 }
@@ -3357,7 +3351,7 @@
 }
 #maskLevel button:focus-visible{outline:3px solid #ffae25}
 #maskLevel .winter-scene button:active{backdrop-filter:brightness(1.15)}
-#mainCoin,#buffSub{
+#mainCoin{
   position:absolute;display:grid;place-items:center;border-radius:4cqw;background:#ffebce;
   left:14%;top:1.9%;width:14%;height:3.9%;font:900 5cqw/1 Arial;color:#873918;
 }
@@ -3394,33 +3388,48 @@
 .diary-photo[aria-pressed=true]{outline:.67cqw dashed #e14c2d;outline-offset:1cqw}
 .diary-photo[aria-pressed=true]::after{content:"✓";position:absolute;right:1%;top:-2%;color:white;background:#e94421;border:2px solid #fff4d9;border-radius:50%;width:7cqw}
 #fuji #maskLevel #levelSub{display:grid!important;place-items:center;position:absolute;inset:76.5% 14% 16.5% 17%;background:#fff0daed;border-radius:4cqw;font:700 3.3cqw/1.4 sans-serif;color:#844322}
-/* Draw scene */
-.draw-scene{background:url(./assets/fuji/diary-sky.webp) top/100% auto no-repeat,url(./assets/fuji/wood.webp) center/cover}
-.draw-scene::before{content:"";position:absolute;inset:33% 1.7% 1.5%;background:#ffeed7;border-radius:0 0 9cqw 9cqw;
- box-shadow:inset 0 -1cqw 2cqw #ce8a4777,0 .6cqw #b47440}
-.draw-scene::after{content:"";position:absolute;inset:0 0 63%;background:url(./assets/fuji/diary-sky.webp) top/100% auto no-repeat;pointer-events:none}
-#buffSub{z-index:1;left:77.8%;width:13.6%;height:3.1%;top:32.45%;font-size:3.6cqw}
-#fuji #maskBuff #packStage{position:absolute;inset:37.4% 4% auto;width:92%;height:40%;overflow:visible}
-#fuji #synergyBar{position:absolute;inset:84% 7% auto;display:flex;flex-wrap:nowrap;gap:0;border-block:1px solid #dda660;margin:0;padding:1.4cqw 0}
-#fuji #packStage.empty+#synergyBar{top:76%}
-#fuji #synergyBar .syn-chip{display:grid;justify-items:center;gap:0;flex:1;padding:0;border:0;border-radius:0;background:none!important;color:#793b18!important;border:none!important;font:800 3.3cqw/1.25 sans-serif;box-shadow:none}
+/* 透明模态层仍拦截触控，纸板与原操作台共用尺寸和窗台基线。 */
+#fuji #maskBuff{
+  background:transparent!important;box-sizing:border-box;overflow:hidden;
+  padding:0 0 var(--practice-h,0px)!important;align-items:center;justify-content:center;
+}
+#fuji:has(#maskBuff.show) #stall :is(.queue-wrap,#btnPause,#btnStart){visibility:hidden}
+.draw-scene{
+  position:relative;flex:none;width:var(--stall-w);height:var(--stall-h);overflow:hidden;
+  container-type:size;color:#713116;text-align:center;font-weight:900;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+.draw-scene::before{
+  content:"";position:absolute;inset:36.3% .9% .7%;border-radius:8cqw 8cqw 5cqw 5cqw;
+  background:linear-gradient(#ffe1b2,#fff2df 11%,#ffedd3 88%,#ffdfb6);
+  border:.42cqw solid #b9662c;box-shadow:inset 0 0 0 .7cqw #fff7df,inset 0 0 0 1cqw #efb26c,0 -.6cqw 2.4cqw #4b1e1340
+}
+.draw-friends{position:absolute;bottom:calc(63.7% - 2cqw);left:2%;width:96%;height:auto;display:block;
+  filter:drop-shadow(0 .55cqw .42cqw #7b331e44);pointer-events:none}
+.draw-heading{position:absolute;top:38%;height:5.3%;width:100%;margin:0;display:flex;align-items:center;justify-content:center;
+  gap:3cqw;font:900 6.6cqw/1 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#81391a;letter-spacing:.12em;text-indent:.12em;text-shadow:0 .4cqw #fffaf0}
+.draw-heading::before,.draw-heading::after{content:"";width:17cqw;height:.54cqw;border-radius:1cqw;
+  background:linear-gradient(90deg,transparent,#ed9c3c)}
+.draw-heading::after{transform:rotate(180deg)}
+#fuji #maskBuff #packStage{position:absolute;inset:44% 4% auto;width:92%;height:37%;overflow:visible}
+#fuji #synergyBar{position:absolute;inset:85.3% 7% auto;display:flex;flex-wrap:nowrap;gap:0;border-block:1px solid #dda660;margin:0;padding:.85cqw 0}
+#fuji #packStage.empty+#synergyBar{top:80.6%}
+#fuji #synergyBar .syn-chip{display:grid;justify-items:center;gap:0;flex:1;padding:0;border:0;border-radius:0;background:none!important;color:#793b18!important;border:none!important;font:800 3.25cqw/1.14 sans-serif;box-shadow:none}
 #fuji #synergyBar .syn-chip.on{color:#b63210!important;background:#ffda80!important;border-radius:2cqw}
 #fuji #synergyBar .syn-chip+.syn-chip{border-left:1px solid #e8bb87!important}
-#synergyBar .syn-chip .ic{width:7cqw!important;height:7cqw!important}
-#fuji #maskBuff #btnRepack{position:absolute;inset:88.5% 18% auto;width:64%;height:7%;min-height:0;margin:0;padding:0;
+#synergyBar .syn-chip .ic{width:6.6cqw!important;height:6.6cqw!important}
+#fuji #maskBuff #btnRepack{position:absolute;inset:91.7% 18% auto;width:64%;height:5.7%;min-height:0;margin:0;padding:0;
  background:linear-gradient(#ffea91,#ffb128)!important;color:#773414!important;font:bold 4.7cqw sans-serif;
  border:3px double #fff7d3!important;border-radius:8cqw!important;box-shadow:0 .8cqw #ba661d,0 1cqw 2cqw #a14e2955!important}
 #btnRepack:disabled{filter:grayscale(.65)}
-#buffSub #buffCoin{font:inherit;color:inherit;white-space:nowrap}
-#mainCoin,#buffSub{min-width:max-content;padding-inline:.6cqw}
-#buffSub{left:auto;right:8.6%}
+#mainCoin{min-width:max-content;padding-inline:.6cqw}
 .draw-icon{
   display:block;width:7.7cqw;aspect-ratio:1;
   background:url(./assets/fuji/diary-icons.webp) no-repeat 0 0/500% 100%;
   mask-image:radial-gradient(closest-side,#000 80%,transparent 105%);
 }
 #fuji #synergyBar .syn-chip{box-shadow:none!important}
-#buffSub{background:linear-gradient(#fff7e7,#ffe5c4);top:32.35%;height:3.45%;right:8.25%;width:14%;border-radius:0 5cqw 5cqw 0}
 #levelDiary #levelCards{border-radius:2cqw}
 #fuji #maskLevel .winter-scene button:focus-visible{outline:3px solid #ef6e11}
 /* 镭射增益卡，尺寸以每张牌的自身宽度为基准。 */
@@ -3428,7 +3437,7 @@
   padding:0!important;margin:0;min-height:0;background:transparent!important;border:0!important;
   box-shadow:none!important;color:inherit;font:inherit;text-align:center;cursor:pointer}
 #maskBuff [hidden]{display:none!important}
-#buffCards{position:absolute;top:9%;width:100%;display:flex;gap:2.2%;justify-content:center;perspective:150cqw}
+#buffCards{position:absolute;top:42%;translate:0 -50%;width:100%;display:flex;gap:2.2%;justify-content:center;perspective:150cqw}
 #packStage.packed #buffCards{visibility:hidden}
 #drawHint{position:absolute;top:100%;width:100%;font-size:4cqw;pointer-events:none}
 #packStage.empty #drawHint{top:83%;left:5%;width:44%}
@@ -3506,7 +3515,7 @@
 .bc-back svg{width:100%;height:100%;display:block}
 .bc-back:after{content:"";position:absolute;inset:0;background:linear-gradient(60deg,transparent 50%,#ffe7f02e 60%,transparent 73%)}
 .bc-slot:not(.bc-down) .bc-back,.bc-slot.bc-down .bc-card{visibility:hidden}
-#cardPack{position:absolute;width:62%;aspect-ratio:388/455;left:21.4%;top:55%;translate:0 -50%;transition:none!important;touch-action:none!important;cursor:grab;overflow:visible;filter:drop-shadow(0 1.8cqw 1.5cqw #7e2b194d)}
+#cardPack{position:absolute;width:min(66%,28cqh);aspect-ratio:388/455;left:50%;top:53%;translate:-50% -50%;transition:none!important;touch-action:none!important;cursor:grab;overflow:visible;filter:drop-shadow(0 1.8cqw 1.5cqw #7e2b194d)}
 #packStage.packed #cardPack:active{transform:none!important}
 #cardPack::before{content:"";position:absolute;inset:-7% 0 0}
 #cardPack span{pointer-events:none}
@@ -3878,7 +3887,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=82" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=86" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -4175,8 +4184,19 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   </defs>
 </svg>
 <div class="mask" id="maskBuff">
-  <section class="winter-scene draw-scene" aria-label="抽卡">
-    <div id="buffSub"><b id="buffCoin"></b></div>
+  <section class="draw-scene" aria-label="抽卡">
+    <!-- 只让小动物和爪子露出纸板，窗景由下层的营业场景绘制。 -->
+    <svg class="draw-friends" viewBox="0 208 663 150" aria-hidden="true">
+      <defs>
+        <clipPath id="drawFriendsClip">
+          <path d="M84 315 C60 313 64 267 101 254 C119 225 171 224 185 246 C213 243 222 260 209 271 Q233 298 220 329 Q232 345 212 350 Q191 354 189 346 L144 346 C141 355 112 354 105 346 L105 343 Q90 340 89 330 L84 330 L88 321 L83 322 Z"/>
+          <path d="M266 313 Q250 292 278 265 C256 243 296 218 311 245 Q333 240 352 245 C361 217 410 234 387 262 Q415 286 402 312 Q410 315 409 327 Q418 346 397 346 L395 346 C389 355 364 356 361 347 L309 347 C303 356 277 354 275 347 Q254 346 266 327 Q262 319 266 313 Z"/>
+          <path d="M454 314 Q448 288 485 269 C454 212 512 194 513 263 L526 263 C531 198 599 207 553 272 Q588 289 583 319 Q599 317 590 324 L592 339 Q615 338 601 354 L577 350 C571 357 542 356 542 349 L495 348 C490 356 464 355 463 347 Q438 347 450 330 Q445 319 454 314 Z"/>
+        </clipPath>
+      </defs>
+      <image href="./assets/fuji/diary-sky.webp" width="663" height="443" clip-path="url(#drawFriendsClip)"/>
+    </svg>
+    <h2 class="draw-heading">抽卡</h2>
     <div id="packStage">
       <div id="buffCards"></div>
       <button id="cardPack" aria-label="沿封口向右撕开，或轻点卡包"><canvas width="1200" height="1350"></canvas><span>»</span></button>
@@ -7875,7 +7895,7 @@ function repCardCount(rep){
   for(let i=0;i<CFG.repTier.length;i++){ if(rep>=CFG.repTier[i]) n=i; }
   return Math.min(n, CFG.repTier.length-1);
 }
-function openBuffPanel(){
+function openBuffPanel(fromSettlement=false){
   /* 必抽兜底：卡池被抽空（卡全已拥有）或剩余次数用完时直接推进，避免无牌可选的死局
      v39：卡包之后是「第二天到来 + 签当日契约」，不再直接进商店 */
   if(S.buffLeft<=0){ $('maskBuff').classList.remove('show'); enterNextDay(); return; }
@@ -7884,7 +7904,11 @@ function openBuffPanel(){
   if(!S.buffPool.length) S.buffPool=drawBuffPool();
   if(!S.buffPool.length){ S.buffLeft=0; $('maskBuff').classList.remove('show'); enterNextDay(); return; }
   buffView.render();
-  $('maskBuff').classList.add('show');
+  const panel=$('maskBuff');
+  if(!panel.classList.contains('show')){
+    panel.classList.add('show');
+    buffView.enter(panel,fromSettlement);
+  }
   saveGame();
 }
 function drawIcon(icon,size){
@@ -7990,9 +8014,38 @@ const buffView=(()=>{
         ${trim}
       </span></span>`;
   }
+  function enter(panel,fromSettlement){
+    if(reduced)return;
+    // 结算已退出游戏状态，淡入期间只保留画面，避免闪回烤架。
+    const report=fromSettlement?$('mask'):null;
+    if(report){
+      report.inert=true;
+      report.style.display='flex';
+    }
+    // 首次绘制卡包可能耗时较长，单帧最多推进 40ms。独立计时，不占用拖撕动画。
+    const sheet=panel.querySelector('.draw-scene');
+    let elapsed=0,last;
+    function step(now){
+      elapsed+=Math.min(40,now-(last??now));
+      last=now;
+      const riseTime=elapsed-(report?90:0);
+      const t=clamp(riseTime/360);
+      if(t<1 && panel.classList.contains('show')){
+        // 保持窗框、山景、工作台在原位。只让小动物和抽卡纸板整体升起。
+        if(report)report.style.opacity=1-clamp(elapsed/120);
+        panel.style.opacity=clamp(riseTime/155);
+        sheet.style.transform='translateY('+20*(1-t)**3+'%)';
+        requestAnimationFrame(step);
+        return;
+      }
+      panel.style.opacity=sheet.style.transform='';
+      if(report){report.style.display=report.style.opacity='';report.inert=false}
+    }
+    panel.style.opacity='0';
+    requestAnimationFrame(step);
+  }
   function render(){
     phase='pack';pull=0;grab=null;
-    $('buffCoin').textContent=S.cash+'元';
     stage.classList.remove('empty');
     stage.classList.add('packed');
     info.hidden=true;
@@ -8220,11 +8273,9 @@ const buffView=(()=>{
     S.cash-=price;
     S.gear.packs+=price;
     S.repackCount=(S.repackCount||0)+1;
-    FX.spend(price,$('buffCoin'));            // -¥N 飘字 + 顶部金币跳变
+    FX.spend(price);            // -¥N 飘字 + 顶部金币跳变
     S.buffPool=drawBuffPool();
     renderHeader(); render();            // 刷新金币数、换新一批牌、卡包复原
-    const coin=$('buffCoin');
-    if(coin){ coin.classList.remove('hit'); void coin.offsetWidth; coin.classList.add('hit'); }
     setMsg(`重新买了一包（-${price} 元），再撕开看看～`,'good');
     saveGame();
   }
@@ -8263,7 +8314,7 @@ const buffView=(()=>{
   }
   pack.onpointerup=pack.onpointercancel=pack.onlostpointercapture=stop;
   pack.onclick=e=>{if(!e.detail)openPack()};
-  return {render,canPick,reveal};
+  return {render,canPick,reveal,enter};
 })();
 /* ================= 恶魔契约抽卡：第二天开业前签当日契约 =================
    v39 流程：打烊结算 → 撕增益卡包 → 第二天到来(随机事件) → 抽 3 张签 1 张 → 小摊商店 → 待营业
@@ -8863,7 +8914,7 @@ $('btnCloseModal').onclick=()=>{
   }else{
     // v39：结算之后先撕增益卡包（张数由信誉决定），再进入次日 / 契约 / 商店
     S.buffLeft=repCardCount(S.rep); S.repackCount=0;
-    openBuffPanel();
+    openBuffPanel(true);
   }
 };
 // WebKit 会将按下时移除弹窗后的合成点击送给下层控件。等完整点击再关闭。
@@ -9043,7 +9094,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v84';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v86';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9298,6 +9349,7 @@ function fitViewport(){
   if(h>0){
     document.documentElement.style.setProperty('--app-h',h+'px');
     const playHeight=h-(practiceMode?$('practiceBar').offsetHeight:0);
+    document.documentElement.style.setProperty('--practice-h',(h-playHeight)+'px');
     const w=Math.min(window.innerWidth,Math.round(playHeight*.605));
     document.documentElement.style.setProperty('--stall-w',w+'px');
     document.documentElement.style.setProperty('--unit',w/100+'px');
