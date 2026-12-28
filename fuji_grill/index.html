@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v79 · 首排出餐</title>
+<title>烤肠摊日记 · 富士山夜摊 v80 · 三味烤场</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -2962,6 +2962,20 @@
 #stall #readySlots .ready-slot .taste-icon .ic{width:calc(var(--u)*3.3) !important;height:calc(var(--u)*3.9) !important;object-fit:contain !important;filter:none !important}
 #stall #productBar{display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;position:absolute !important;left:2.5% !important;width:41% !important;height:13% !important;top:76.55% !important;gap:1.5% !important}
 #stall #productBar .product-btn{position:relative !important;flex:none !important;height:49% !important;width:100% !important;background:url(./assets/fuji/plate.webp) center/100% 100% no-repeat !important;border-radius:0 !important;filter:drop-shadow(0 3px 2px #74381280) !important;touch-action:manipulation !important}
+/* 三味烤场用三只竖盘，库存显示在串下方。 */
+#stall #productBar.three-kinds{flex-direction:row !important;gap:2% !important}
+#stall #productBar.three-kinds .product-btn{
+  width:32% !important;height:100% !important;max-height:none !important;
+  background-image:url(./assets/tray.webp) !important;
+}
+#stall #productBar.three-kinds .product-btn .stock-art{
+  left:50% !important;top:36% !important;width:115% !important;height:43% !important;
+  transform:translate(-50%,-50%) rotate(-90deg);max-width:none;
+}
+#stall #productBar.three-kinds .product-btn b{
+  top:66% !important;right:0 !important;width:100% !important;height:25% !important;
+  font-size:calc(4 * var(--u)) !important;
+}
 #stall #productBar .product-btn.out{opacity:.68 !important}
 #stall #productBar .product-btn:active,#stall #btnStockEntry:active{transform:scale(.94) !important}
 #stall #productBar .product-btn .stock-art{position:absolute !important;left:10% !important;top:14% !important;width:61% !important;height:65% !important;object-fit:contain !important;filter:drop-shadow(0 2px 1px #85381355) !important}
@@ -4711,11 +4725,13 @@ const CFG = {
   fishQty: 10, fishCost: 25,       // 鱼丸一次补 10 颗（2.5 元/颗）
   teriyakiQty: 10, teriyakiCost: 12,// 照烧酱一次补 10 份
   fishPriceBonus: 2.5,             // 鱼丸售价 = 烤肠初始售价 + 2.5 元
+  thirdFishRate: 0.30,             // 三味烤场：鱼丸、西葫芦各三成，其余为烤肠
+  thirdZucchiniRate: 0.30,
   fishCustomerRate: 0.42,          // 进阶难度鱼丸顾客占比
   maxSameKindStreak: 3,           // v54：连续生成同一品类客人的上限（仅双/多产品线关卡）
   trafficMul: 0.9,                 // 整体客流 −10%（来客间隔 ×1/0.9）
   level2Cash: 100,                 // 进阶难度开店资金
-  levelZucchiniCash: 110,          // v49 新第 3 关（双料烤场）开店资金
+  levelZucchiniCash: 110,          // v49 新第 3 关（三味烤场）开店资金
   /* v49：原第 3 关整体平移到第 4 关，参数逐字保留 */
   level3Cash: 120,                 // 年糕夜市（第 4 关）开店资金
   cakeQty: 10, cakeCost: 20,       // 年糕一次补 10 片
@@ -4814,15 +4830,14 @@ const TASTE = {
   teriyaki:{ tag:'照烧', cls:'teriyaki',icon:'teriyaki' },
 };
 /* 产品线：烤肠与鱼丸共用烤架/出餐台，kind 与 taste 分开存储 */
-function isFishMode(){ return (S.level||1)===2; }   // 仅进阶难度：第 1 天起
+function isFishMode(){ return S.level===2 || S.level===3; }
 function isCakeMode(){ return (S.level||1)===4; }   // v49：年糕夜市平移到第 4 关
 function hasZucchini(){ return (S.level||1)===3 || isCakeMode(); }  // 新 3 关 / 第 4 关都有西葫芦
 function earlySpice(){ return (S.level||1)===3; }   // 仅新 3 关：第 1 天起孜然 + 双辣全解锁
 /* 破产判定的「核心库存」按关卡产品线求和，不让只剩一种货时误判 */
 function coreInvTotal(){
   if(isCakeMode()) return S.cakeInv + S.zucchiniInv;
-  if(hasZucchini()) return S.inv + S.zucchiniInv;
-  return S.inv+(isFishMode()?S.fishInv:0);
+  return S.inv+(isFishMode()?S.fishInv:0)+(hasZucchini()?S.zucchiniInv:0);
 }
 /* v36 音游式卡点：第 i 拍在 lead + i*seg；判定外圈提前 cakeApproach 秒出现并向目标金圈收拢，
    合圈瞬间即判定点。命中窗 [T-cakeHit, T+cakeHit]，早按只提示不惩罚（符合常规操作习惯），
@@ -4863,8 +4878,8 @@ function cakeApproachRatio(s){
   const d=cakeBeatTime(s)-s.progress;
   return d>CFG.cakeApproach ? -1 : (d<0 ? 0 : d/CFG.cakeApproach);
 }
-/* 进阶难度扩容：烤架 +1 格、备餐台 +1 格（应对鱼丸与烤肠同时烤） */
-function grillSlotCount(){ return CFG.grillSlots + (isFishMode()?1:0) + (owns('grillPlus')?2:0); }
+/* 第二关额外增加一个烤位，第二、三关初始均有五个备餐位。 */
+function grillSlotCount(){ return CFG.grillSlots + (S.level===2?1:0) + (owns('grillPlus')?2:0); }
 function readySlotCount(){ return CFG.maxReady + (isFishMode()?1:0); }
 /* 鱼丸只有原味 / 辣椒 / 照烧：任何含孜然的口味都不该出现在鱼丸订单上 */
 function fishTaste(t){
@@ -5318,8 +5333,8 @@ const LEVELS=[
    desc:'烤肠入门，通关解锁金币商店'},
   {id:2,name:'进阶难度',tag:'6 天 · 100 元',icon:'fire',
    desc:'烤肠与鱼丸同烤，随机事件'},
-  {id:3,name:'双料烤场',tag:'6 天 · 110 元',icon:'leaf',
-   desc:'烤肠翻面，西葫芦搓 3 次'},
+  {id:3,name:'三味烤场',tag:'6 天 · 110 元',icon:'leaf',
+   desc:'烤肠、鱼丸、西葫芦，备餐 5 格'},
   {id:4,name:'年糕夜市',tag:'6 天 · 120 元',icon:'cake',
    desc:'年糕搓 6 次，西葫芦搓 3 次'}
 ];
@@ -5327,7 +5342,7 @@ const LEVEL_SCALE=[null,
   {flow:1,   patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[]},
   {flowByDay:[1,1.05,1.10,1.15,1.20,1.25],   // 第 1 天与基础难度一致，逐日 +5%，第 6 天 +25%
    patience:1, maxCust:0, stress:1, midUnlockDay:4, eventDays:[2,5]},
-  /* v49 新第 3 关：双产品线但操作负担低于年糕夜市，客流同比进阶，耐心 +8% */
+  /* 第三关：三种食材与首日多口味增加操作量，客流同比进阶，耐心 +8% */
   {flowByDay:[1,1.05,1.10,1.15,1.20,1.25],
    patience:1.08, maxCust:0, stress:1, midUnlockDay:1, eventDays:[]},
   /* 年糕夜市（原第 3 关整体平移）：难度来自 ↔️ 搓动，客流略缓、耐心多 15% */
@@ -6783,17 +6798,21 @@ const FX = (()=>{
    不改来客间隔；连续满 3 个后改派给当前在场人数最少的其他品类；仅关卡 2/3/4 生效。 */
 function activeKinds(){
   if(isCakeMode()) return ['ricecake','zucchini'];
-  if(hasZucchini()) return ['sausage','zucchini'];
+  if(hasZucchini()) return ['sausage','fishball','zucchini'];
   if(isFishMode()) return ['sausage','fishball'];
   return ['sausage'];
 }
 function queueKindCount(kind){
   return S.customers.filter(c=>!c.served&&!c.leaving && (c.kind||'sausage')===kind).length;
 }
-/* 原有概率分布原样保留，只把「抽品类」这一步独立出来 */
+/* 先抽品类，再按各自的菜单生成口味 */
 function rawKindPick(){
   if(isCakeMode()) return Math.random()<CFG.zucchiniCustomerRate ? 'zucchini' : 'ricecake';
-  if(hasZucchini() && !isCakeMode()) return Math.random()<CFG.zucchiniCustomerRate ? 'zucchini' : 'sausage';
+  if(hasZucchini()){
+    const roll=Math.random();
+    if(roll<CFG.thirdFishRate)return 'fishball';
+    return roll<CFG.thirdFishRate+CFG.thirdZucchiniRate?'zucchini':'sausage';
+  }
   if(isFishMode() && Math.random()<CFG.fishCustomerRate) return 'fishball';
   return 'sausage';
 }
@@ -7489,6 +7508,7 @@ function renderProductBar(){
     if(count.textContent!==String(n)) count.textContent=n;
   }
   const fm=isFishMode(), cm=isCakeMode(), zc=hasZucchini();
+  $('productBar').classList.toggle('three-kinds',fm&&zc);
   $('btnToolFish').style.display=fm?'':'none';
   $('btnToolSausage').style.display=cm?'none':'';
   $('btnToolCake').style.display=cm?'':'none';
@@ -8678,7 +8698,7 @@ function chooseLevel(id){
   $('maskLevel').classList.remove('show');
   renderHeader();
   setMsg(id===4 ? '难度 4 · 年糕夜市：↔️ 年糕搓 6 次，西葫芦搓 3 次熟得更快～'
-    : (id===3 ? '难度 3 · 双料烤场：烤肠翻面 + 西葫芦 ↔️ 搓 3 次，第 1 天起孜然/双辣全解锁～'
+    : (id===3 ? '难度 3 · 三味烤场：烤肠、鱼丸翻面，西葫芦左右滑。照烧只刷鱼丸，备餐台 5 格。'
       : `难度 ${id} · ${LEVELS.find(x=>x.id===id).name}，准备出摊`),'good');
   saveGame();
   applyDefaultBuild();
@@ -8923,7 +8943,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v79';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v80';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
