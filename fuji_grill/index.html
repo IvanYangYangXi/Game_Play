@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v70 · 小摊自动化</title>
+<title>烤肠摊日记 · 富士山夜摊 v71 · 抽卡与设备测试</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3519,6 +3519,31 @@
 .bc-label{position:absolute;top:3%;left:6%;border-radius:8cqw;padding:1cqw 5cqw;z-index:1;background:#fff4daef;color:#6b361c;font:700 9cqw/1.2 sans-serif}
 .bc-card.bc-third .bc-shell:before{box-shadow:inset 0 0 0 1.7cqw #ffcb45,inset 0 0 0 2.3cqw #fff6bb}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
+#fuji .practice-link{
+  display:block;text-align:center;text-decoration:none;background:#fff0cf;color:#743a24;
+  border:1px solid #d69758;border-radius:14px;padding:8px;font-size:14px;font-weight:800;
+  box-shadow:0 2px 0 #7b331e38;
+}
+#diaryCover .practice-link{
+  position:absolute;right:17%;top:1.5%;padding:1.5cqw 3cqw;
+  font-size:3.4cqw;border-radius:5cqw;
+}
+#fuji.practice-mode .practice-link,#practiceBar[hidden]{display:none}
+#practiceBar{
+  position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;
+  width:min(100vw,440px);padding:5px 5px max(5px,env(safe-area-inset-bottom));
+  gap:4px;background:#372431;border-top:1px solid #f5ac63;
+}
+#fuji #practiceBar :is(select,button,a){
+  display:grid;place-items:center;flex:1 0 auto;height:36px;min-height:0;
+  border:0!important;border-radius:10px!important;box-shadow:none!important;
+  padding:0 4px!important;font:800 clamp(12px,3.5vw,15px)/1 system-ui;
+  background:#ffe5b5!important;color:#662f1a!important;text-decoration:none;touch-action:manipulation;
+}
+#fuji #practiceBar select{background:#59394a!important;color:white!important;text-align:center}
+#fuji #practiceBar #practiceDraw{background:#ffc44b!important}
+#fuji #practiceBar a{background:transparent!important;color:#ffd9b0!important}
+#fuji #practiceBar button:active{transform:translateY(1px);filter:brightness(.91)}
 </style>
 </head>
 <body id="fuji">
@@ -3554,6 +3579,7 @@
       <span id="audioStatus" role="status">音效试听</span>
       <button id="tryGrill">滋滋声</button><button id="tryGood">好评</button><button id="tryCrit">暴击</button>
     </div>
+    <a class="practice-link" href="?test=1">抽卡与设备测试</a>
     <button class="weak-btn" id="btnNextDay">打烊</button>
     <button class="weak-btn" id="btnEndRun">结束营业</button>
   </div>
@@ -3656,6 +3682,16 @@
 </div>
 </div>
 
+<nav id="practiceBar" aria-label="测试模式，不保存进度" hidden>
+  <select id="practiceLevel" aria-label="切换测试关卡并重置">
+    <option value="1">测试·1关</option><option value="2">测试·2关</option>
+    <option value="3">测试·3关</option><option value="4">测试·4关</option>
+  </select>
+  <button id="practiceDraw">抽卡</button>
+  <button id="practiceGear">设备升级</button>
+  <button id="practiceSkip">跳过今天</button>
+  <a href="?v=71" aria-label="退出测试，返回正式存档">退出</a>
+</nav>
 <div class="mask" id="mask">
   <div class="modal">
     <h2 id="maskTitle">今日打烊结算</h2>
@@ -3680,6 +3716,7 @@
 <div class="mask main-mask" id="maskLevel">
   <section class="winter-scene cover-scene" id="diaryCover" aria-label="烤肠摊日记">
     <b id="mainCoin"></b>
+    <a class="practice-link" href="?test=1">测试模式</a>
     <button id="coverSettings" aria-label="设置" aria-expanded="false"></button>
     <div id="coverOptions" hidden><button id="coverSound"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
     <button id="btnMainHome" aria-label="我的小窝"></button>
@@ -3792,7 +3829,7 @@
 <div class="mask" id="maskShop">
   <div class="modal">
     <h2><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 小摊改造屋</h2>
-    <p class="build-sub">每日限购 1 件 · 本局有效 ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
+    <p class="build-sub"><span id="shopRule">每日限购 1 件 · 本局有效</span> ｜ 现金：<b id="shopCash">0</b> 元 ｜ 已购：<b id="shopBought">0/1</b></p>
 <div id="gearSummary"></div>
     <div class="build-grid" id="shopCards"></div>
     <button id="btnShopSkip">跳过，准备出摊</button>
@@ -4882,6 +4919,7 @@ function currentPhase(){
   if(S.open) return 'open';
   return 'idle';
 }
+const practiceMode=typeof location!=='undefined' && new URLSearchParams(location.search).get('test')==='1';
 const auditionOnly=typeof location!=='undefined' && new URLSearchParams(location.search).get('listen')==='1';
 // Coalesce rapid replenishments. A regular save or page exit flushes the latest state.
 let stockSaveTimer=null;
@@ -4896,7 +4934,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) flushStock
 function saveGame(){
   clearTimeout(stockSaveTimer);
   stockSaveTimer=null;
-  if(auditionOnly)return;
+  if(auditionOnly||practiceMode)return;
   try{
     const data={
       v:1, phase:currentPhase(), level:S.level||1, maxLevel:S.maxLevel||1,
@@ -4933,6 +4971,7 @@ function saveGame(){
   }catch(e){}
 }
 function loadGame(){
+  if(practiceMode)return false;
   let d;
   try{ d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); }catch(e){}
   if(!d||d.v!==1) return false;
@@ -4995,6 +5034,7 @@ function loadGame(){
   return true;
 }
 function clearSave(){
+  if(practiceMode)return;
   clearTimeout(stockSaveTimer);
   stockSaveTimer=null;
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
@@ -6632,7 +6672,7 @@ function tick(now){
   syncStartBtn();
   syncLastCall();   // v38：每帧同步吊牌与营业状态，打烊 / 跨天 / 暂停都不会留下牌子
 
-  const trading=S.open && !S.paused && !tutActive && !$('maskBuff').classList.contains('show');
+  const trading=S.open && !S.paused && !tutActive && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
   FX.grillAudio(trading);
   if(trading){
     const st=getStats();
@@ -7101,6 +7141,7 @@ function tutPlace(){
   tutTimers.push(setTimeout(tutNext,6000));
 }
 function startTutorial(){
+  if(practiceMode)return;
   let done=false; try{done=localStorage.getItem(TUT_KEY)==='1';}catch(e){}
   if(done || tutActive) return;
   tutActive=true; tutStep=-1;
@@ -7122,7 +7163,7 @@ $('btnDoseOk').onclick=()=>{
 };
 function startShop(){
   toggleStockPanel(false);
-  if(showDoseHintIfNeeded()){
+  if(!practiceMode&&showDoseHintIfNeeded()){
     $('maskDose').classList.add('show');
     syncStartBtn();
     saveGame();
@@ -7685,6 +7726,10 @@ function rollShopPool(){
 function rareCandidates(){return RARE_SHOP.filter(x=>!owns(x.id)&&rareApplicable(x.id)).map(x=>x.id)}
 
 function ensureShopPool(){
+  if(practiceMode){
+    S.shopPool=[...shopCandidates().map(x=>x.id),...rareCandidates()];
+    return;
+  }
   if(S.day<2){S.shopPool=[];return}
   if(!S.shopBought&&S.shopPool?.some(id=>!SHOP_ALL.some(x=>x.id===id))) S.shopPool=[];
   const cand=shopCandidates().map(x=>x.id)
@@ -7700,13 +7745,15 @@ function ensureShopPool(){
 }
 function openShop(){ ensureShopPool(); renderShop(); $('maskShop').classList.add('show'); saveGame(); }
 function renderShop(){
-  $('btnShopSkip').textContent=S.shopBought?'准备出摊':'跳过，准备出摊';
+  $('btnShopSkip').textContent=practiceMode?'返回测试':S.shopBought?'准备出摊':'跳过，准备出摊';
   $('shopCash').textContent=S.cash;
-  $('shopBought').textContent=`${S.shopBought}/${CFG.shopLimit}`;
+  if(practiceMode)$('shopRule').textContent='测试 · 可连续升级';
+  $('shopBought').textContent=practiceMode?S.shopOwned.length:`${S.shopBought}/${CFG.shopLimit}`;
   $('gearSummary').textContent=owns('heat2')?'控温器工作中 · 火大仍为中评':'火大只能得中评 · 及时端走';
   ensureShopPool();
   const box=$('shopCards'); box.innerHTML='';
-  const soldOut=S.shopBought>=CFG.shopLimit;
+  const soldOut=!practiceMode&&S.shopBought>=CFG.shopLimit;
+  if(practiceMode&&!S.shopPool.length)box.textContent='本关可用设备均已购入';
   S.shopPool.map(id=>SHOP_ALL.find(x=>x.id===id)).filter(Boolean).forEach(it=>{
     const owned=S.shopOwned.includes(it.id);
     const afford=!owned && !soldOut && S.cash>=it.price;
@@ -7736,8 +7783,9 @@ function renderShop(){
 }
 function buyShop(id){
   const it=SHOP_ALL.find(x=>x.id===id);
-  if(S.day<2 || !it || !S.shopPool.includes(id) || S.shopOwned.includes(id) || S.shopBought>=CFG.shopLimit || S.cash<it.price) return;
-  if(it.rare && (S.day<CFG.rareStartDay||!rareApplicable(id))) return;   // 旧存档里残留的本关无效稀有项不可买
+  if(!it || !S.shopPool.includes(id) || owns(id) || S.cash<it.price) return;
+  if(!practiceMode&&(S.day<2||S.shopBought>=CFG.shopLimit))return;
+  if(it.rare && ((!practiceMode&&S.day<CFG.rareStartDay)||!rareApplicable(id))) return;   // 旧存档里残留的本关无效稀有项不可买
   if(!it.rare && !shopCandidates().includes(it)) return;   // 普通项只能是该属性当前解锁的下一级
   S.cash-=it.price;
   S.gear.spent+=it.price; S.gear.next=it.tier===1?it.attr:null;
@@ -7755,7 +7803,7 @@ function buyShop(id){
 function closeShopPanel(){
   $('maskShop').classList.remove('show');
   syncStartBtn();
-  setMsg('准备出摊，点「开始营业」～');
+  setMsg(practiceMode?'设备已生效 · 测试不保存':'准备出摊，点「开始营业」～');
   saveGame();
 }
 /* ===== v40：「新的一天」日夜过场 =====
@@ -7806,6 +7854,7 @@ function chooseBuff(id){
   S.buffPool=[];
   saveGame(); // 放大期间刷新时只续抽剩余次数
   const next=()=>{
+    if(practiceDrawActive){finishPracticeDraw();return}
     if(S.buffLeft>0){ openBuffPanel(); }
     else{ $('maskBuff').classList.remove('show'); enterNextDay(); }
   };
@@ -7960,9 +8009,11 @@ function renderLevels(){
 }
 function chooseLevel(id){
   S.level=id;
+  if(practiceMode)$('practiceLevel').value=String(id);
   warmStall();
   S.homeOpen=false;   // v51：选定难度开下一个周期，重新上锁
   S.cash = id===4 ? CFG.level3Cash : (id===3 ? CFG.levelZucchiniCash : (id>=2 ? CFG.level2Cash : 50));
+  if(practiceMode) S.cash=5000;
   if(id===4){ S.tool='ricecake'; S.condiment='none'; S.condDose=1; }
   if(id===3){ S.tool='sausage'; S.condiment='none'; S.condDose=1; }
   // 跨难度不继承暂停态 / 当日事件 / 契约代价，避免新周期主循环或数值异常
@@ -8056,13 +8107,63 @@ $('btnCloseModal').onclick=()=>{
     $('maskFinal').classList.add('show'); saveGame();
   }else{
     // v39：结算之后先撕增益卡包（张数由信誉决定），再进入次日 / 契约 / 商店
-    S.buffLeft=repCardCount(S.rep); S.repackCount=0;
+    S.buffLeft=Math.max(practiceMode?1:0,repCardCount(S.rep)); S.repackCount=0;
     openBuffPanel();
   }
 };
 bindTap($('btnShopSkip'),closeShopPanel);
 $('btnRetry').onclick=()=>{ openLevelPanel(); };
 
+// 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
+let practiceDrawActive=false;
+function finishPracticeDraw(){
+  practiceDrawActive=false;
+  $('maskBuff').classList.remove('show');
+  syncStartBtn();
+  renderHeader();
+  updateAllSlots();
+}
+function practiceAction(action){
+  if(!practiceMode||!S.build||!['idle','open'].includes(currentPhase()))return;
+  clearFling();
+  toggleTools(false);
+  toggleStockPanel(false);
+  if(action==='skip'){
+    S.paused=false;
+    syncPause();
+    closeShop();
+    return;
+  }
+  S.cash=Math.max(5000,S.cash);
+  renderHeader();
+  if(action==='gear'){
+    openShop();
+  }else{
+    if(!BUFFS.some(cardUnlocked)){
+      setMsg('已集齐可抽卡牌，刷新测试页即可重置');
+      return;
+    }
+    practiceDrawActive=true;
+    S.buffLeft=1;
+    S.buffPool=[];
+    S.repackCount=0;
+    openBuffPanel();
+  }
+  syncStartBtn();
+}
+function startPractice(){
+  const params=new URLSearchParams(location.search);
+  const level=Number(params.get('level'));
+  document.body.classList.add('practice-mode');
+  $('practiceBar').hidden=false;
+  $('practiceLevel').onchange=e=>location.replace('?test=1&level='+e.target.value);
+  $('practiceDraw').onclick=()=>practiceAction('draw');
+  $('practiceGear').onclick=()=>practiceAction('gear');
+  $('practiceSkip').onclick=()=>practiceAction('skip');
+  openLevelPanel();
+  chooseLevel(LEVELS.some(l=>l.id===level)?level:2);
+  setMsg('测试不保存 · 切换关卡或刷新可重置','good');
+}
 /* ================= 启动 ================= */
 const _hadSave=!auditionOnly && loadGame();
 warmStall();
@@ -8071,6 +8172,8 @@ ensureDayEvent();
 initSlots();
 if(auditionOnly){
   renderHeader();renderReady();
+}else if(practiceMode){
+  startPractice();
 }else if(_hadSave){
   renderReady(); renderQueue(); restoreSession(); renderHeader();
 }else{
@@ -8103,7 +8206,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v70';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v71';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -8355,10 +8458,11 @@ function fitViewport(){
   const h=Math.round(vv ? vv.height : window.innerHeight);
   if(h>0){
     document.documentElement.style.setProperty('--app-h',h+'px');
-    const w=Math.min(window.innerWidth,Math.round(h*.605));
+    const playHeight=h-(practiceMode?$('practiceBar').offsetHeight:0);
+    const w=Math.min(window.innerWidth,Math.round(playHeight*.605));
     document.documentElement.style.setProperty('--stall-w',w+'px');
     document.documentElement.style.setProperty('--unit',w/100+'px');
-    document.documentElement.style.setProperty('--stall-h',Math.min(h,Math.round(w*2.24))+'px');
+    document.documentElement.style.setProperty('--stall-h',Math.min(playHeight,Math.round(w*2.24))+'px');
     document.documentElement.classList.toggle('short-screen',h<760);
   }
 }
