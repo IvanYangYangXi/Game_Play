@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v76 · 小窝经营升级</title>
+<title>烤肠摊日记 · 富士山夜摊 v77 · 六色流派卡纹</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3454,6 +3454,7 @@
 #revealCard .bc-card,#revealCard .bc-shell:after{animation:none;transition:none}
 .bc-slot{flex:0 0 31.8%;min-width:0;position:relative;transform-style:preserve-3d;container-type:inline-size;border-radius:14% / 8.5%;touch-action:manipulation}
 .bc-card{
+  --bc-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeTurbulence baseFrequency='.52' stitchTiles='stitch' numOctaves='2'/%3E%3CfeColorMatrix values='1.9 .8 .4 0 -.95 .8 1.9 .4 0 -.95 .8 .4 1.9 0 -.95 0 0 0 0 1'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M0 0H160V160H0Z'/%3E%3C/svg%3E");
   --x:38%;--y:16%;--dx:0px;--dy:0px;
   display:block;position:relative;aspect-ratio: .607;width:100%;isolation:isolate;border-radius:13cqw;
   color:#733319;transform:perspective(300cqw) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
@@ -3571,9 +3572,29 @@
 /* 固定颗粒只印在底纸上，避开角色和文字。 */
 .bc-card[data-tier="3"] .bc-foil:after,.bc-card[data-tier="3"] .bc-print:before{
   content:"";position:absolute;inset:0;pointer-events:none;background-size:65cqw 65cqw;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeTurbulence baseFrequency='.52' stitchTiles='stitch' numOctaves='2'/%3E%3CfeColorMatrix values='1.9 .8 .4 0 -.95 .8 1.9 .4 0 -.95 .8 .4 1.9 0 -.95 0 0 0 0 1'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M0 0H160V160H0Z'/%3E%3C/svg%3E");
+  background-image:var(--bc-grain);
   mix-blend-mode:overlay;opacity:.69}
 .bc-card[data-tier="3"] .bc-print:before{mask-image:radial-gradient(ellipse,transparent 48%,black);border-radius:inherit}
+/* 单星纸面采用低对比颗粒和浅色压印，不参与扫光。 */
+.bc-card[data-tier="1"] .bc-foil:after{
+  content:"";position:absolute;inset:0;background:var(--bc-grain) 0 0/60cqw 60cqw;
+  filter:grayscale(1);mix-blend-mode:soft-light;opacity:.35}
+.bc-card[data-tier="1"] .bc-trim{opacity:.28;mix-blend-mode:multiply;filter:saturate(.74)}
+.bc-card[data-tier="3"]:not(.bc-speed) .bc-trim{filter:drop-shadow(0 .48cqw .24cqw #8f44276e)}
+.bc-card[data-tier="3"].bc-crit .bc-foil:before{
+  background:repeating-linear-gradient(45deg,transparent 0 9cqw,#fff7 9cqw 9.6cqw),
+    repeating-linear-gradient(-45deg,transparent 0 9cqw,#fff7 9cqw 9.6cqw)}
+.bc-card[data-tier="3"].bc-pay .bc-foil:before{
+  background:repeating-linear-gradient(90deg,#fff3 0 5cqw,transparent 5cqw 10cqw),
+    repeating-linear-gradient(0deg,#fff3 0 5cqw,transparent 5cqw 10cqw)}
+.bc-spot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bc-flecks{opacity:.8}
+.bc-sparkle{opacity:.58}
+.bc-card[data-tier="2"] .bc-sparkle{opacity:.4}
+.bc-card[data-tier="2"] .bc-spot{opacity:.62}
+.bc-card[data-tier="2"] .bc-flecks{opacity:.72}
+.bc-card.bc-tracking .bc-spot{opacity:1}
+.bc-tracking .bc-flecks{opacity:1}
 @media(prefers-reduced-motion:reduce){#cardPack span,.bc-shell:after{animation:none}}
 #fuji .practice-link{
   display:block;text-align:center;text-decoration:none;background:#fff0cf;color:#743a24;
@@ -3793,7 +3814,7 @@
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a href="?v=76" aria-label="退出测试，返回正式存档">退出</a>
+  <a href="?v=77" aria-label="退出测试，返回正式存档">退出</a>
 </nav>
 <div class="mask" id="mask">
   <div class="modal">
@@ -3948,6 +3969,130 @@
       <use href="#bc-bloom" transform="translate(26 304) scale(.58)"/>
       <use href="#bc-bloom" transform="translate(174 304) scale(.58)"/>
     </symbol>
+    <!-- 六种流派的小纹章，中心为原点。每种在同色卡内重复使用。 -->
+    <g id="bc-mark-crit" stroke="#a34138" stroke-linejoin="round">
+      <path d="M0 15C-30 -3 -10 -22 0 -10C10 -22 30 -3 0 15Z" fill="url(#bc-gold)" stroke-width="1.4"/>
+      <path d="M0 11C-21 -2 -8 -17 0 -6C8 -17 21 -2 0 11Z" fill="#f64d61"/>
+      <path d="M-8 -4Q-7 -8 -4 -6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="bc-mark-tip" stroke="#b05b1e">
+      <circle r="15" fill="url(#bc-gold)" stroke-width="1.6"/>
+      <circle r="11.7" fill="#ffb72c" stroke="#fff8ac" stroke-width="1.7"/>
+      <g fill="#fff4a2" stroke-width=".85">
+        <ellipse cx="-6" cy="-3" rx="2" ry="2.8" transform="rotate(-25 -6 -3)"/>
+        <ellipse cy="-6" rx="2.3" ry="3"/><ellipse cx="6" cy="-3" rx="2" ry="2.8" transform="rotate(25 6 -3)"/>
+        <path d="M-6 5Q0 -6 6 5C9 11 2 8 0 8C-2 8 -9 11 -6 5Z"/>
+      </g>
+    </g>
+    <g id="bc-mark-ready" fill="#f1fdff" stroke="#407bbb" stroke-linejoin="round">
+      <path id="bc-ice-arm" d="M-1.7 0V-6L-7 -10L-5 -12L-1.7 -10V-15L0 -17L1.7 -15V-10L5 -12L7 -10L1.7 -6V0Z"/>
+      <use href="#bc-ice-arm" transform="rotate(60)"/><use href="#bc-ice-arm" transform="rotate(120)"/>
+      <use href="#bc-ice-arm" transform="rotate(180)"/><use href="#bc-ice-arm" transform="rotate(240)"/>
+      <use href="#bc-ice-arm" transform="rotate(300)"/>
+      <path d="M0 -6L5 -3V3L0 6L-5 3V-3Z" fill="url(#bc-opal)"/>
+    </g>
+    <g id="bc-mark-calm" stroke-linejoin="round">
+      <path d="M4 -15C-23 -15 -17 23 6 13Q13 10 14 4C-1 11 -8 -7 4 -15Z" fill="url(#bc-gold)" stroke="#865886" stroke-width="1.5"/>
+      <path d="M8 -12L10 -7L16 -6L12 -2L13 3L8 0L3 3L4 -2L0 -6L6 -7Z" fill="#fff0b4" stroke="#9464ab" stroke-width="1.1"/>
+      <circle cx="-8" cy="-3" r="1.7" fill="white"/>
+    </g>
+    <g id="bc-mark-pay" stroke-linejoin="round">
+      <path d="M0 16C-9 14 -25 -9 0 -10C25 -9 9 14 0 16Z" fill="#ff7184" stroke="#974154" stroke-width="1.6"/>
+      <path d="M-12 -11L-4 -10L0 -16L4 -10L12 -11L6 -7L8 -3L0 -6L-8 -3L-6 -7Z" fill="#a2dcac" stroke="#588451" stroke-width="1.4"/>
+      <path d="M-7 0L-6 1M0 -2V0M7 0L6 1M-3 5L-2 6M3 5L2 6M0 10V11" stroke="#fff4be" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="bc-mark-speed"><use href="#bc-bloom"/></g>
+
+    <!-- 内框按流派排版，预留标题与数值的阅读区。 -->
+    <g id="bc-line-crit" stroke="#fff8da" fill="none">
+      <rect x="8" y="8" width="184" height="314" rx="19" stroke-width="3" stroke-dasharray=".4 5.6" stroke-linecap="round"/>
+      <rect x="12" y="12" width="176" height="306" rx="16" stroke-width="1.5"/>
+      <path d="M131 27L147 26L151 19M156 37L177 16M163 43L175 42L180 31M39 307H61M139 307H161" stroke-width="2"/>
+    </g>
+    <g id="bc-line-tip" fill="none" stroke="#fffcde" stroke-width="2">
+      <path d="M22 9H178L191 22V308L178 321H22L9 308V22Z"/>
+      <path d="M139 9L132 21L139 33H153L160 21L153 9M153 33L160 45H174L181 33M191 45H174L167 57L174 69H191M9 271H23L30 283L23 295H9M191 271H177L170 283L177 295H191M40 321L33 309L40 297H54L61 309L54 321M160 321L167 309L160 297H146L139 309L146 321" fill="#fff7a547"/>
+    </g>
+    <g id="bc-line-ready" fill="#e2ffff57" stroke="#f2ffff" stroke-width="1.7">
+      <path fill="none" d="M9 34L34 9H166L191 34V296L166 321H34L9 296Z"/>
+      <path d="M134 9L152 27L165 9L178 48L191 34L178 71L191 93M9 44L18 64L9 93M9 259L22 287L9 296L36 321L47 296L60 321M191 259L178 287L191 296L164 321L153 296L140 321"/>
+      <path d="M21 310L43 307L33 316M179 310L157 307L167 316"/>
+    </g>
+    <g id="bc-line-calm" fill="none" stroke="#fff8de" stroke-width="1.7">
+      <rect x="9" y="9" width="182" height="312" rx="24"/>
+      <path d="M103 10Q126 19 164 12M120 10Q146 45 184 18M191 32Q169 49 190 78M9 32Q31 49 10 78M21 316Q28 293 61 311L82 320M179 316Q172 293 139 311L118 320"/>
+      <g fill="#ffefac"><circle cx="139" cy="26" r="3"/><circle cx="116" cy="13" r="2"/><circle cx="182" cy="53" r="3"/><circle cx="18" cy="53" r="3"/><circle cx="52" cy="308" r="2.8"/><circle cx="148" cy="308" r="2.8"/></g>
+    </g>
+    <g id="bc-line-pay" fill="none" stroke="#fff6e8">
+      <rect x="8" y="8" width="184" height="314" rx="18" stroke-width="2"/>
+      <rect x="12" y="12" width="176" height="306" rx="16" stroke-width="3" stroke-dasharray=".5 6" stroke-linecap="round"/>
+      <path stroke-width="2.4" d="M71 10Q83 24 100 10Q117 24 130 10Q145 23 160 10M9 36Q25 48 9 64Q25 80 9 96M191 36Q175 48 191 64Q175 80 191 96M35 321Q49 306 64 321M165 321Q151 306 136 321"/>
+    </g>
+    <g id="bc-wings" stroke="#ab6049" stroke-width="1.2" stroke-linejoin="round">
+      <path id="bc-wing" d="M-6 0Q-18 -10 -30 -9Q-30 -3 -24 -1Q-25 4 -18 5Q-16 10 -6 7Z" fill="url(#bc-opal)"/>
+      <use href="#bc-wing" transform="scale(-1 1)"/>
+      <use href="#bc-mark-crit" transform="scale(.82)"/>
+    </g>
+    <g id="bc-bow-pay">
+      <use href="#bc-ribbon" transform="scale(1.2 .95)"/>
+      <use href="#bc-mark-pay" transform="scale(.58)"/>
+    </g>
+    <!-- 局部珠光范围以每格插画的 250 × 250 坐标标注，随角色一起倾斜。 -->
+    <clipPath id="bc-spot-crit4">
+      <path d="M95 145Q108 134 122 133Q126 149 161 152L136 158L126 177L93 185C75 190 84 213 100 207L129 196L158 204L170 198Q159 220 99 259Q9 225 14 175Q15 159 27 149Q57 146 72 132Q86 134 95 145Z"/>
+      <ellipse cx="54" cy="88" rx="15" ry="11"/><ellipse cx="169" cy="109" rx="14" ry="11"/>
+    </clipPath>
+    <clipPath id="bc-spot-crit6">
+      <path d="M44 164Q50 146 70 149Q90 119 109 145Q126 137 139 149Q150 121 175 128L180 139Q200 134 205 151L195 164ZM96 172H133L136 201L116 210L95 200Z"/>
+      <circle cx="77" cy="56" r="8"/><ellipse cx="79" cy="109" rx="13" ry="10"/><ellipse cx="174" cy="98" rx="11" ry="10"/>
+    </clipPath>
+    <clipPath id="bc-spot-crit7">
+      <path d="M74 113L107 146Q94 162 109 178Q74 243 37 184Q54 163 40 147Z M184 113L211 147Q196 166 209 181Q185 237 140 184Q151 165 139 145Z"/>
+      <ellipse cx="35" cy="106" rx="11" ry="9"/><ellipse cx="216" cy="108" rx="11" ry="9"/>
+    </clipPath>
+    <clipPath id="bc-spot-pay20">
+      <path d="M45 149L105 145L100 160L75 163L47 185Z"/>
+      <path d="M127 206Q157 192 162 176L149 174L175 151L193 179L180 177Q169 210 127 206Z"/>
+      <circle cx="75" cy="109" r="16"/><circle cx="188" cy="84" r="14"/>
+    </clipPath>
+    <clipPath id="bc-spot-tipKing">
+      <path d="M57 174Q65 130 124 129Q192 124 215 181L194 168L84 167Z M42 207L79 178L193 177L220 201L211 228L60 229Z"/>
+      <circle cx="131" cy="117" r="10"/><circle cx="155" cy="117" r="9"/>
+      <ellipse cx="73" cy="92" rx="15" ry="13"/><ellipse cx="186" cy="75" rx="14" ry="13"/>
+    </clipPath>
+    <clipPath id="bc-spot-seasonKing">
+      <path d="M169 177L206 191L192 235L140 219L151 208Z M49 191L97 186L78 199L50 201Z"/>
+      <ellipse cx="70" cy="143" rx="17" ry="15"/><ellipse cx="178" cy="111" rx="13" ry="12"/>
+    </clipPath>
+    <clipPath id="bc-spot-seasonKingPlus">
+      <path d="M85 155L111 155L143 212L101 236L86 220L96 199L71 181Z M151 157L179 147L191 179L165 198L161 220L144 210L135 189Z"/>
+      <ellipse cx="76" cy="132" rx="12" ry="10"/><ellipse cx="181" cy="125" rx="12" ry="10"/>
+    </clipPath>
+    <clipPath id="bc-spot-flowKing">
+      <path d="M35 45L59 12H82L71 46Q57 84 40 57Z M104 46L111 12H137L143 46L141 51L105 55Z M171 12H198L211 46Q196 87 179 52Z M77 210Q89 190 106 206Q132 212 158 200C188 186 181 233 130 231Q78 235 77 210Z"/>
+      <ellipse cx="95" cy="129" rx="11" ry="10"/><ellipse cx="172" cy="119" rx="9" ry="8"/>
+    </clipPath>
+    <linearGradient id="bc-lustre" x1="0" x2="1" y1="0" y2=".66">
+      <stop stop-color="#ffd0ed"/><stop offset=".23" stop-color="#ff5984" stop-opacity=".04"/>
+      <stop offset=".39" stop-color="#ffebac"/><stop offset=".47" stop-color="#fffcec"/>
+      <stop offset=".6" stop-color="#7ceaff" stop-opacity=".56"/><stop offset=".78" stop-color="#ff819c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffd2dc"/>
+    </linearGradient>
+    <pattern id="bc-dust" width="17" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <path fill="#fffde3" d="M2 3h1v1H2zM6 2h1.4v1H6zM11 9h1v1h-1zM3 15h1.5v1.5H3zM8 13h1v1H8zM14 20h1v1h-1zM15 4h1v1h-1zM7 20h1.4v1H7z"/>
+      <path fill="#ffbce6" d="M0 10h2v1H0zM11 15h2v1h-2zM4 7h1v1H4z"/>
+      <path fill="#ffc46c" d="M3 20h1v1H3zM14 11h1.3v1.4H14zM9 5h1.4v1.5H9z"/>
+    </pattern>
+    <pattern id="bc-flakes" width="37" height="41" patternUnits="userSpaceOnUse" patternTransform="rotate(13)">
+      <g fill="#fff9e4">
+        <circle cx="6" cy="7" r="1.55"/><circle cx="24" cy="11" r="1.05"/><circle cx="13" cy="19" r=".7"/>
+        <circle cx="13" cy="31" r="1.35"/><circle cx="31" cy="26" r=".95"/><circle cx="4" cy="34" r=".68"/>
+        <path d="M25 31L26 34L29 35L26 36L25 39L24 36L21 35L24 34Z M15 3L17 4L16 6L14 5Z"/>
+      </g>
+      <path fill="#ffdb68" d="M16 22L19 20L21 23L18 25Z M30 5L32 3L33 6L31 8Z M2 22L4 24L2 26L0 24Z"/>
+      <path fill="#ffe0fb" d="M26 17L28 15L30 17L28 19Z M5 15H8V18H5Z M18 38H20V40H18Z"/>
+      <path fill="#8d2544" opacity=".55" d="M9 25H11V27H9Z M17 10L19 12L17 14L15 12Z M32 32L34 30L35 33Z"/>
+    </pattern>
     <symbol id="back-design" viewBox="0 0 200 330">
       <g fill="none" stroke="url(#gilt)" stroke-width="2">
         <rect x="9" y="9" width="182" height="312" rx="20"/>
@@ -7487,15 +7632,49 @@ const buffView=(()=>{
   ].forEach(([file,group])=>group.forEach((id,n)=>{
     portraits.set(id, 'url('+file+') '+(n%3*50)+'% '+(Math.floor(n/3)*50)+'% / 300% 300% no-repeat');
   }));
+  // 每种流派的纹章与内框独立于阶级。绿色保留完整的樱花彩窗。
+  function ornament(type,tier){
+    const motif='bc-mark-'+type;
+    const stamp=(id,x,y,scale=1,angle=0)=>`<use href="#${id}" transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"/>`;
+    const frame=detail=>`<svg class="bc-trim" aria-hidden="true" viewBox="0 0 200 330">${detail}</svg>`;
+    if(tier===1)return frame(stamp(motif,171,29,.86,12));
+    if(type==='speed')return frame(`<use href="#${tier===3?'bc-floral':'bc-pearl'}"/>`);
+    const rich=tier===3;
+    let detail=`<use href="#bc-line-${type}"/>`;
+    const badge=type==='crit'?'bc-wings':type==='pay'?'bc-bow-pay':motif;
+    if(rich){
+      detail+=stamp(badge,107,24,.92);
+      for(const side of [0,1]){
+        const x=side?182:18,angle=side?18:-18;
+        detail+=stamp(motif,x,65,.52,angle)+stamp(motif,x,198,.97,angle)
+          +stamp(motif,side?164:36,209,.5,-angle)+stamp(motif,side?154:46,313,.56,-angle);
+      }
+    }
+    return frame(detail+stamp(motif,171,29,rich?1.25:1.02,14)
+      +stamp(motif,24,303,rich?1.12:.85,-16)+stamp(motif,176,303,rich?1.12:.85,16));
+  }
+
+  // 遮罩对应原图的局部，不在脸和轮廓上整片刷光。抱心猫在二阶使用较轻的珠光。
+  const spotIds=new Set(['crit4','crit6','crit7','pay20','tipKing','seasonKing','seasonKingPlus','flowKing']);
+  function spotFoil(b){
+    if(!spotIds.has(b.id)||b.tier===1||(b.tier===2&&b.id!=='crit4'))return '';
+    return `<svg class="bc-spot" viewBox="0 0 250 250">
+      <g clip-path="url(#bc-spot-${b.id})">
+        <rect width="250" height="250" fill="url(#bc-lustre)" opacity=".26"/>
+        <rect width="250" height="250" fill="url(#bc-dust)" class="bc-sparkle"/>
+        <rect width="250" height="250" fill="url(#bc-flakes)" class="bc-flecks"/>
+      </g>
+    </svg>`;
+  }
   function card(b,i){
     const type=themes[b.tag];
     const star='<svg viewBox="0 0 48 48"><use href="#rank"/></svg>';
-    const trim=b.tier===1?'':`<svg class="bc-trim" aria-hidden="true" viewBox="0 0 200 330"><use href="#${b.tier===3?'bc-floral':'bc-pearl'}"/></svg>`;
+    const trim=ornament(type,b.tier);
     return `<span class="bc-card bc-${type}" data-tier="${b.tier}" style="--lag:${i*.28}s">
       <span class="bc-shell">
         <span class="bc-foil">${b.tier===1?'':stardust[i]}</span>
-        ${b.tier===3?'<svg class="bc-glass" aria-hidden="true" viewBox="0 0 200 330"><use href="#bc-glass"/></svg>':''}
-        <span class="bc-art" aria-hidden="true" style="background:${portraits.get(b.id)}"></span>
+        ${b.tier===3&&type==='speed'?'<svg class="bc-glass" aria-hidden="true" viewBox="0 0 200 330"><use href="#bc-glass"/></svg>':''}
+        <span class="bc-art" aria-hidden="true" style="background:${portraits.get(b.id)}">${spotFoil(b)}</span>
         <span class="bc-label">${b.tag}</span>
         <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${summary[b.id]}</span>${star.repeat(b.tier)}</span>
         ${b.tier===1?'':'<i class="bc-sheen"></i>'}
@@ -8514,7 +8693,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v76';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v77';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
