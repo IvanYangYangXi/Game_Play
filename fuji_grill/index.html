@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v94 · 恶魔契约与魔法交易所</title>
-<link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
+<title>烤肠摊日记 · 富士山夜摊 v96 · 恶魔契约与魔法交易所</title>
+<link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
 <link rel="preload" as="image" href="./assets/tray.webp">
 <link rel="preload" as="image" href="./assets/fuji/diary-sky.webp">
-<link rel="prefetch" href="./assets/fuji/workshop.png">
-<link rel="prefetch" href="./assets/fuji/contract-night.png?v=94">
 <link rel="icon" href="../shanque-128.png">
 <link rel="apple-touch-icon" href="../shanque_emo.png">
 <meta name="description" content="在富士山下为小动物烤串，搭配增益卡，经营你的湖边小摊。">
@@ -3582,6 +3581,23 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 #fuji #maskShop .gs-long .gs-desc{font-size:3.05cqw;line-height:1.05;margin-top:.1cqw}
 #fuji #maskShop .gs-test{scrollbar-width:thin;scrollbar-color:#dda86a #ffefda}
 #fuji #maskShop .gs-test .gs-row{flex:none;height:22.5cqw}
+
+/* 图片解码后替换静态装饰。保留原绘制样式供断网、节流和新设备使用。 */
+#fuji #maskShop.paper-ready .gs-leather{display:none}
+#fuji #maskShop.paper-ready .gs-paper{
+  inset:36.2% 0 0;background:url(./assets/fuji/shop-paper.webp) center/100% 100% no-repeat;
+  border:none;box-shadow:none;border-radius:0
+}
+#fuji #maskShop .gs-art{aspect-ratio:1;display:grid;place-items:center}
+#fuji #maskShop #shopScene .gs-art svg{width:100%;height:100%;position:absolute}
+#fuji #maskShop.gear-ready .gs-art[data-tile]{filter:none}
+#fuji #maskShop.gear-ready #shopScene .gs-art[data-tile] svg{display:none}
+#fuji #maskShop.gear-ready .gs-art[data-tile]:after{
+  content:"";position:absolute;inset:-12.5%;background:url(./assets/fuji/gear-sheet.webp) var(--tile) / 600% 300% no-repeat
+}
+#fuji #maskShop.gear-ready .gs-long .gs-art[data-tile]:after{
+  width:auto;height:125%;aspect-ratio:1;margin:auto
+}
 /* 打烊手账。弹窗尺寸由摊位的可用宽、高共同限制。 */
 #fuji #mask{
   background:linear-gradient(#271b3b4d,#2d1624a6)!important;
@@ -3793,7 +3809,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;
   width:min(var(--stall-w),calc(var(--stall-h)*.562));aspect-ratio:941/1672;
   font:800 16px/1.2 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:#572018;text-align:center;background:#442446 url(./assets/fuji/contract-night.png?v=94) center/100% 100% no-repeat;
+  color:#572018;text-align:center;background:#442446 url(./assets/fuji/contract-night.webp) center/100% 100% no-repeat;
   box-shadow:0 0 9cqw #150d23
 }
 #signTitle{
@@ -3843,6 +3859,16 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     linear-gradient(-26deg,transparent 48%,#e9a466 49% 50%,transparent 51%),#ffe4ba}
 .sign-seal:before{content:"";position:absolute;inset:0 0 38%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#ffefcd,#f7c391)}
 .sign-seal .wax{scale:1.3}
+/* 高清装饰按 1000px 场景宽导出，投影预留 40px，旋转中心仍是原来的信封。 */
+.letter-ready .sign-seal,.wax-ready .sign-edge .wax{
+  background:none;border:0;box-shadow:none;overflow:visible;color:transparent;text-shadow:none
+}
+.letter-ready .sign-seal .wax{display:none}
+.letter-ready .sign-seal:before,.wax-ready .sign-edge .wax:after{
+  inset:-4cqw;width:auto;height:auto;rotate:none;clip-path:none;border-radius:0;
+  background:url(./assets/fuji/letter.webp) center/100% 100% no-repeat
+}
+.wax-ready .sign-edge .wax:after{background-image:url(./assets/fuji/wax.webp)}
 .revealed .sign-seal{opacity:0;transform:rotateX(90deg)}
 .revealed .sign-ticket{opacity:1;transform:none}
 #fuji #btnGachaReroll{position:absolute;left:20.5%;width:59%;top:158.1cqw;height:12.3cqw;
@@ -4081,7 +4107,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=94" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=96" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
   <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
@@ -4656,7 +4682,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     <path d="M110 245L122 233L137 259L134 262Z M134 222L148 218L152 254L146 254Z M398 222L405 210L428 227L425 232Z M415 190L429 183L441 216L435 218Z M449 182L463 182L459 210L452 210Z M844 287L850 276L873 288L872 292Z M853 260L863 250L881 278L877 281Z M880 245L891 243L892 271L887 271Z"/>
    </clipPath>
   </defs>
-  <image href="./assets/fuji/workshop.png" width="1000" height="563" clip-path="url(#gs-team-clip)"/>
+  <image id="workshopArt" width="1000" height="563" clip-path="url(#gs-team-clip)"/>
  </svg>
  <div class="gs-leather"></div><div class="gs-paper"></div>
  <div class="gs-brand"><svg class="gs-shoplogo" viewBox="0 0 100 100"><use href="#gs-shop"/></svg>
@@ -4753,7 +4779,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   </div>
   <div class="room-wrap">
     <div class="room-canvas" id="roomCanvas">
-      <img class="room-base" src="./assets/room-base.webp" alt="秋日小屋">
+      <img class="room-base" loading="lazy" decoding="async" src="./assets/room-base.webp" alt="秋日小屋">
     </div>
     <div class="room-count" id="roomCount"></div>
   </div>
@@ -4959,10 +4985,31 @@ const warmStall = (()=>{
       if(phase==='done') for(const kind of food) list.push('./assets/shadows/plate-'+kind+'.webp');
     }
     if(!navigator.connection?.saveData) list.push(...Object.values(FACE_SRC));
+    // 在选关或续档后低优先级备好小信封，跳过日切也能立即播放飞入动画。
+    prepareLetters();
     pending=list.filter(src=>!images.has(src));
     pump();
   };
 })();
+
+// 背景和装饰仅在相应场景临近时请求。下载或解码失败时仍用原 CSS 和 SVG。
+const prepareDecoration=(()=>{
+  const pending=new Set();
+  return (panel,kind,src)=>{
+    if(typeof Image==='undefined'||navigator.connection?.saveData||pending.has(src))return;
+    const img=new Image();
+    if(!img.decode)return;
+    pending.add(src);
+    img.decoding='async';
+    img.fetchPriority='low';
+    img.src=src;
+    img.decode().then(()=>$(panel).classList.add(kind+'-ready')).catch(()=>pending.delete(src));
+  };
+})();
+function prepareLetters(){
+  prepareDecoration('maskGacha','letter','./assets/fuji/letter.webp');
+  prepareDecoration('maskGacha','wax','./assets/fuji/wax.webp');
+}
 
 function ic(k,cls){ const n=ICO_SRC[k]?k:'leaf';
   return '<img class="ic '+(cls||'')+'" src="'+ICO_SRC[n]+'" alt="">'; }
@@ -5298,7 +5345,16 @@ function synergyProgress(){
     const b=BUFFS.find(x=>x.id===id); return b && b.tag===s.tag;
   }).length}));
 }
-function activeSynergies(){ return synergyProgress().filter(s=>s.have>=s.need); }
+// 营业中每帧都会读取联动。按卡牌内容比较，兼容原地增删和读档替换。
+let synergyCards=null, synergyList=[];
+function activeSynergies(){
+  if(!synergyCards || synergyCards.length!==S.buffs.length ||
+     S.buffs.some((id,i)=>id!==synergyCards[i])){
+    synergyList=synergyProgress().filter(s=>s.have>=s.need);
+    synergyCards=S.buffs.slice();
+  }
+  return synergyList;
+}
 
 /* ================= 恶魔契约卡池（参考《杯杯倒满》：花收益抽卡、强力增益附代价） =================
    数据层只描述卡牌与效果；抽卡 UI 与效果派生(getStats)各自独立，不互相持有状态。
@@ -8621,6 +8677,8 @@ function drawContractPool(){
   return out;
 }
 function openGacha(){
+  prepareLetters();
+  if(typeof Image!=='undefined' && !navigator.connection?.saveData) loadWorkshopArt();
   if(!S.contractPool.length) S.contractPool=drawContractPool();
   renderGacha();
   $('maskGacha').classList.add('show');
@@ -8864,7 +8922,18 @@ $('btnOfferRefresh').onclick=refreshOffers;
 // 仅测试工具栏手动打开全量设备，签约后的货架始终遵守当日规则。
 let manualGearTest=false;
 let savedDailyShelf=null;
+// 6 列 × 3 行，位置独立于货架抽选和 SHOP_ALL 排序。
+const gearTiles=['help1','heat1','cold1','tray1','help2','saveTaste1',
+  'tray2','guard','wholesale','saveFood1','bell','supply1',
+  'tray3','roller','heat2','grillPlus','autoFlip','collect'];
+function loadWorkshopArt(){
+  prepareDecoration('maskShop','paper','./assets/fuji/shop-paper.webp');
+  prepareDecoration('maskShop','gear','./assets/fuji/gear-sheet.webp');
+  const art=$('workshopArt');
+  if(!art.getAttribute('href')) art.setAttribute('href','./assets/fuji/workshop.webp');
+}
 function openShop(manual=false){
+  loadWorkshopArt();
   manualGearTest=practiceMode && manual===true;
   if(manualGearTest)savedDailyShelf=S.shopPool;
   renderShop();
@@ -8901,7 +8970,9 @@ function renderShop(){
     const d=document.createElement('div');
     d.className='gs-row gs-rank'+it.rank+(soldOut&&!owned?' gs-lock':'');
     const desc=it.desc.replace(/[+]?\d+(?:\.\d+)?(?:%| ?秒| ?份| ?次| ?格)?/g,'<strong>$&</strong>');
-    d.innerHTML=`<svg class="gs-art" aria-hidden="true" viewBox="0 0 100 100"><use href="#gs-${it.id}"/></svg>
+    const n=gearTiles.indexOf(it.id);
+    const tile=n<0?'':`data-tile style="--tile:${n%6*20}% ${Math.floor(n/6)*50}%"`;
+    d.innerHTML=`<span class="gs-art" aria-hidden="true" ${tile}><svg viewBox="0 0 100 100"><use href="#gs-${it.id}"/></svg></span>
       <div class="gs-copy"><div class="gs-name">${it.name}<span class="gs-quality">${GEAR_RANKS[it.rank]}</span></div>
         <div class="gs-desc">${desc}</div></div>
       <button class="shop-buy ${owned?'gs-sold':'gs-buy'}" ${afford?'':'disabled'}>
@@ -8974,6 +9045,12 @@ $('dayTransition').addEventListener('click',()=>closeDayTransition(false));
 function enterNextDay(){
   advanceDay();   // resetDay() 内生成当日随机事件、清空契约卡池与重抽次数
   if($('maskFinal').classList.contains('show') || $('maskFail').classList.contains('show')) return;
+  // 利用日切过场预取下一幕，跳过动画也无需等待下载。
+  if(typeof Image!=='undefined' && !navigator.connection?.saveData){
+    const scene=new Image();
+    scene.decoding='async';
+    scene.src='./assets/fuji/contract-night.webp';
+  }
   playDayTransition(openGacha);
 }
 function chooseBuff(id){
@@ -9331,7 +9408,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='94';
+const MODE_VERSION='96';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9422,7 +9499,6 @@ function startPractice(){
 }
 /* ================= 启动 ================= */
 const _hadSave=!auditionOnly && loadGame();
-warmStall();
 normalizeHome();   // v50：无论新开局还是旧存档续档，都先规范小窝家具
 ensureDayEvent();
 initSlots();
@@ -9435,7 +9511,11 @@ if(auditionOnly){
 }else{
   openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
 }
-if(!auditionOnly){bindModeSwitch();requestAnimationFrame(liveTick)}
+if(!auditionOnly){
+  if(_hadSave && !$('maskLevel').classList.contains('show')) warmStall();
+  bindModeSwitch();
+  requestAnimationFrame(liveTick);
+}
 
 /* 顶部工具：数值模拟器 / 清档重开 */
 $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
@@ -9462,7 +9542,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v94';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v96';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
