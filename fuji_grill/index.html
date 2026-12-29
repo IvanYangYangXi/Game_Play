@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v90 · 小摊改造屋</title>
+<title>烤肠摊日记 · 富士山夜摊 v91 · 夜摊契约与营业总账</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -510,31 +510,9 @@
   button.tut-next,button.tut-skip{font-size:11px;padding:4px 8px;min-height:0;border-radius:8px;flex:0 0 auto;}
   button.tut-skip{background:none;border:none;color:var(--sub);cursor:pointer;padding:2px 4px;}
 
-  /* ============ 恶魔契约抽卡 ============ */
-  .gacha-modal{max-width:380px;max-height:90vh;overflow-y:auto;}
-  .contract-card{flex-direction:column; align-items:flex-start; gap:3px; padding:11px 13px; border-left-width:8px;}
-  .contract-card .c-body{width:100%;}
-  .contract-card .b-icon{font-size:24px;}
-  .contract-card .c-good{font-size:12px;color:var(--brand);font-weight:700;margin-top:5px;}
-  .contract-card .c-price{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);background:rgba(255,201,79,.18);border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin-top:4px;}
-  .contract-card .c-bad{font-size:12px;color:var(--bad);margin-top:2px;}
-  .r-tag{display:inline-block;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;border:1px solid var(--line);vertical-align:middle;}
-  .r-common .r-tag{background:#F5EADA;color:#8A6E54;}
-  .r-rare .r-tag{background:#DCEBFA;color:#2C5F9E;}
-  .r-epic .r-tag{background:#FFEDC7;color:#9A5B0C;}
-  .r-common{border-left-color:#D3BD9F;}
-  .r-rare{border-left-color:#5B8FC9;}
-  .r-epic{border-left-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,79,.3);}
-  .contract-card.disabled{opacity:.45;cursor:not-allowed;}
   .synergy-bar{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px;}
   .syn-chip{font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--panel);color:var(--sub);}
   .syn-chip.on{background:#FFEDC7;border-color:var(--gold);color:#7A5200;}
-  .gacha-actions{display:flex;gap:8px;margin-top:12px;}
-  .gacha-actions button{font-size:13px;padding:10px 8px;}
-  #btnGachaReroll{flex:1;}
-  .gacha-foot{font-size:11px;color:var(--sub);margin-top:10px;line-height:1.5;}
-  .gacha-foot b{color:var(--ink);}
-
   /* ============ 赚钱反馈特效（纯 CSS 绘制，零图片） ============ */
   #fxLayer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden;}
   .fx-float{position:fixed;font-weight:900;font-size:22px;letter-spacing:.5px;
@@ -579,41 +557,6 @@
   .owned-tag{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#8A6E54;
     background:#F5EADA;border-radius:6px;padding:2px 6px;}
   .c-bad.c-unknown{border:1px dashed var(--bad);border-radius:6px;padding:2px 5px;margin-top:3px;}
-
-  /* 六日手账最终结算：纸张 / 格线 / 胶带 / 印章 / 逐格翻页 */
-  .journal{position:relative;max-width:520px;padding:26px 22px 20px;
-    background:linear-gradient(#FFFDF5,#FCEDD2);box-shadow:0 8px 0 rgba(90,70,54,.12);}
-  .journal::before{content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;
-    background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,70,54,.055) 27px 28px);}
-  .journal>*{position:relative;}
-  .journal-tape{position:absolute;top:-12px;width:76px;height:26px;
-    background:rgba(255,201,79,.55);border:1px solid rgba(90,70,54,.18);transform:rotate(-8deg);}
-  .journal-tape.tape-l{left:22px;} .journal-tape.tape-r{right:22px;transform:rotate(9deg);}
-  .journal-stamp{display:inline-block;border:2px solid var(--bad);color:var(--bad);
-    font-weight:900;font-size:12px;letter-spacing:2px;padding:4px 10px;border-radius:8px;transform:rotate(-6deg);}
-  .journal h2{font-size:21px;margin:10px 0 2px;}
-  .journal-sub{font-size:12px;color:var(--sub);margin:0 0 10px;}
-  .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
-  .journal-day{background:var(--panel);border:1.5px solid var(--line-soft);border-radius:10px;
-    padding:8px;text-align:left;min-height:72px;box-shadow:1px 2px 0 rgba(90,70,54,.08);
-    animation:jdIn .45s both;}
-  .journal-day:nth-child(2n){transform:rotate(-1.2deg);}
-  .journal-day:nth-child(3n){transform:rotate(1.2deg);}
-  @keyframes jdIn{from{opacity:0;translate:0 8px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
-  .jd-head{font-size:10px;font-weight:900;color:var(--brand);letter-spacing:1px;}
-  .jd-profit{font-size:17px;font-weight:900;margin-top:2px;}
-  .jd-line{font-size:10px;color:var(--sub);}
-  .journal-day.blank{opacity:.4;border-style:dashed;}
-  .journal-total{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;}
-  .journal-total div{background:#F7E6C9;border-radius:8px;padding:6px 2px;}
-  .journal-total span{display:block;font-size:10px;color:var(--sub);}
-  .journal-total b{font-size:16px;}
-  .journal-rank{font-size:15px;font-weight:800;color:var(--brand);margin:8px 0;}
-  .journal-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;}
-  .j-badge{font-size:11px;border:1.5px solid var(--line);border-radius:999px;
-    padding:3px 9px;background:var(--gold);color:var(--ink);}
-  .journal-actions{display:flex;gap:8px;justify-content:center;margin-top:10px;}
-  .journal-actions button{flex:1;}
 
   /* 家园：小窝 + 成就墙 + 装饰商店 */
   .home-modal{max-width:520px;text-align:left;}
@@ -1180,15 +1123,7 @@
   .badge{background-color:#FFFDF6 !important;border-color:#E8C9D6 !important;}
   .decor-card{background-color:#FFFDF6 !important;border-color:#E8C9D6 !important;}
   .syn-chip,.synergy-chip{color:#8E3F66 !important;}
-  .r-common .r-tag{background:#F7E8DA !important;color:#8A5E45 !important;}
-  .r-rare .r-tag{background:#DCEEFA !important;color:#2C6296 !important;}
-  .r-epic .r-tag{background:#FFEDC0 !important;color:#8A5A10 !important;}
-  .r-common{border-left-color:#D9BFA8 !important;}
-  .r-rare{border-left-color:#7FB5DE !important;}
-  .r-epic{border-left-color:#F6C445 !important;box-shadow:0 0 0 2px rgba(246,196,69,.4) !important;}
-  .contract-card .c-price{background:rgba(246,196,69,.24) !important;border-color:#E8C9D6 !important;}
-  .contract-card .c-good{color:#2E8064 !important;}
-  .contract-card .c-bad,.owned-tag{color:#C2416F !important;}
+  .owned-tag{color:#C2416F !important;}
   .stock-warn{background-color:#FFE0EA !important;color:#C2416F !important;
     border:2px solid #E8AFC6 !important;border-radius:999px !important;}
   .tools-drawer,.tut-tip{background-image:linear-gradient(175deg,#FFFCF4,#FFF2DE) !important;}
@@ -2116,133 +2051,6 @@
   .ready-slot:active{transform:scale(.94) !important;}
   button.product-btn:active{transform:scale(.92) !important;box-shadow:none !important;}
   .stock-item:active{transform:scale(.94) !important;}
-
-  /* ===== v32：契约抽取动效 =====
-     节奏参考市面抽卡游戏：暗场递牌 → 逐张揭封 → 签约翻面得失；
-     美术沿用当前粉彩手账风：深蓝紫夜雾 / 奶油纸 / 粉金镭射 / 深玫红墨印。
-     封蜡只表现「未知」，不泄露代价等级或内容（v31 不明示规则不变）。 */
-  #maskGacha{background-color:rgba(38,44,84,.74) !important;}
-  #maskGacha::before{content:'';position:absolute;inset:0;pointer-events:none;
-    background-image:
-      radial-gradient(circle at 20% 22%,rgba(143,205,235,.26),transparent 26%),
-      radial-gradient(circle at 80% 76%,rgba(246,196,69,.22),transparent 28%),
-      radial-gradient(circle at 52% 46%,rgba(201,182,247,.20),transparent 34%);
-    animation:ctMist 9s ease-in-out infinite alternate;}
-  @keyframes ctMist{0%{transform:translate(-2%,-1%) rotate(0)}100%{transform:translate(2%,2%) rotate(8deg)}}
-  #maskGacha .modal.gacha-modal{border:2.5px solid #E8AFC6 !important;
-    box-shadow:0 14px 34px rgba(24,30,64,.5),inset 0 0 0 4px rgba(255,255,255,.45) !important;}
-  #maskGacha .ct-omen{display:flex;justify-content:center;gap:9px;margin:2px 0 10px;}
-  #maskGacha .ct-omen i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);
-    box-shadow:0 0 0 2px rgba(255,255,255,.22);animation:ctOmen 1.5s ease-in-out infinite;}
-  #maskGacha .ct-omen i:nth-child(2){animation-delay:.2s;}
-  #maskGacha .ct-omen i:nth-child(3){animation-delay:.4s;}
-  @keyframes ctOmen{0%,100%{opacity:.4;transform:scale(.82)}
-    50%{opacity:1;transform:scale(1.28);background:#F6C445}}
-
-  /* 三张牌背面朝上飞入，内容藏在封蜡之下 */
-  #maskGacha .contract-card{position:relative;overflow:hidden;transform-style:preserve-3d;
-    animation:ctDraw .62s cubic-bezier(.18,1.2,.36,1) backwards;
-    animation-delay:calc(var(--i,0) * .14s);}
-  @keyframes ctDraw{0%{opacity:0;transform:translateY(28px) rotateY(-38deg) scale(.9)}
-    100%{opacity:1;transform:none}}
-  #maskGacha .contract-card>.b-icon,#maskGacha .contract-card>.c-body{
-    opacity:0;filter:blur(3px);transition:opacity .34s ease,filter .34s ease;}
-  #maskGacha .contract-card.revealed>.b-icon,#maskGacha .contract-card.revealed>.c-body{
-    opacity:1;filter:none;}
-  #maskGacha .contract-card.r-rare.revealed{box-shadow:0 0 0 2px rgba(143,205,235,.65) !important;}
-  #maskGacha .contract-card.r-epic.revealed{box-shadow:0 0 0 2px rgba(246,196,69,.6),
-    0 0 18px rgba(246,196,69,.62) !important;}
-  #maskGacha .ct-seal{position:absolute;inset:0;z-index:3;pointer-events:none;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    background-color:#5B568F;
-    background-image:
-      linear-gradient(116deg,transparent 22%,rgba(255,255,255,.55) 38%,transparent 52%),
-      linear-gradient(165deg,rgba(38,44,84,.55),rgba(74,47,76,.38)),
-      conic-gradient(from 205deg at 52% 44%,#FF9EC4,#D9B6F7,#8FCDEB,#A8EBD0,#FFE9A8,#F58A9E,#FF9EC4);
-    background-size:280% 100%,auto,auto;
-    animation:ctSealFoil 3.2s linear infinite;}
-  #maskGacha .contract-card.revealed .ct-seal{animation:ctSealOff .52s ease-in forwards;}
-  @keyframes ctSealOff{0%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
-    100%{opacity:0;transform:translateY(-26px) rotate(-10deg) scale(.86)}}
-  @keyframes ctSealFoil{0%{background-position:200% 0,0 0,0 0}100%{background-position:-100% 0,0 0,0 0}}
-  @keyframes ctFoil{0%{background-position:200% 0,0 0}100%{background-position:-100% 0,0 0}}
-  .ct-wax{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    background-image:radial-gradient(circle at 34% 28%,#FFE9A8,#E4667E 48%,#8E2C58);
-    box-shadow:0 3px 0 rgba(26,32,70,.5),inset 0 0 0 3px rgba(255,255,255,.75),0 0 20px rgba(255,233,168,.85);
-    color:#FFFDF5;font-size:26px;font-weight:900;font-family:Georgia,serif;
-    text-shadow:0 2px 3px rgba(61,76,124,.65);
-    animation:ctWax 2.4s ease-in-out infinite;}
-  @keyframes ctWax{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.08) rotate(4deg)}}
-  .ct-seal small{font-size:10px;font-weight:800;color:#FFF3D6;letter-spacing:2px;
-    text-shadow:0 2px 5px rgba(26,32,70,.95);}
-  /* 代价始终封蜡：只显示问号与未知，不按稀有度暗示代价等级 */
-  #maskGacha .c-bad.c-unknown{display:flex;align-items:center;gap:6px;
-    border:1.5px dashed #C86A8C !important;border-radius:9px;padding:5px 8px;margin-top:5px;
-    background-image:linear-gradient(100deg,rgba(91,86,143,.16),rgba(200,106,140,.10));
-    color:#7A2F55 !important;font-size:11px;font-weight:800;letter-spacing:.3px;
-    animation:ctUnknown 2.8s ease-in-out infinite;}
-  #maskGacha .c-bad.c-unknown .ic{width:16px !important;height:16px !important;
-    animation:ctWax 2.4s ease-in-out infinite;}
-  @keyframes ctUnknown{0%,100%{box-shadow:0 0 0 rgba(200,106,140,0)}
-    50%{box-shadow:0 0 12px rgba(200,106,140,.5)}}
-
-  /* 签约：同一张牌翻面，正面「得」金粉、背面「失」夜雾 + 墨印 */
-  .contract-reveal{position:fixed;inset:0;z-index:96;display:none;align-items:center;
-    justify-content:center;flex-direction:column;
-    background-color:rgba(38,44,84,.78);backdrop-filter:blur(4px);}
-  .contract-reveal.show{display:flex;}
-  .cr-halo{position:absolute;left:50%;top:44%;width:300px;height:300px;
-    transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-    background-image:radial-gradient(circle,rgba(255,233,168,.8),rgba(246,196,69,.3) 40%,transparent 70%);
-    animation:crHalo 3.6s ease-out forwards;transition:background-image .5s ease;}
-  .contract-reveal.turned .cr-halo{
-    background-image:radial-gradient(circle,rgba(168,58,99,.75),rgba(91,86,143,.42) 42%,transparent 72%);}
-  @keyframes crHalo{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
-    22%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-    100%{opacity:.85;transform:translate(-50%,-50%) scale(1.25)}}
-  .cr-card{position:relative;width:min(76vw,248px);height:min(46vh,306px);flex:0 0 auto;
-    transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.9,.3,1);
-    animation:crIn .7s cubic-bezier(.18,1.25,.36,1) backwards;}
-  .contract-reveal .cr-card.turned{transform:rotateY(180deg);}
-  @keyframes crIn{0%{opacity:0;transform:translateY(58px) rotateY(-72deg) scale(.66)}
-    100%{opacity:1;transform:none}}
-  .cr-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    padding:18px 16px;box-sizing:border-box;text-align:center;overflow:hidden;}
-  .cr-face::after{content:'';position:absolute;inset:-40%;pointer-events:none;
-    background-image:linear-gradient(116deg,transparent 30%,rgba(255,255,255,.42) 46%,transparent 60%);
-    background-size:260% 100%;animation:ctFoil 3.4s linear infinite;}
-  .cr-loss::after{opacity:.45;}
-  .cr-gain{background-image:linear-gradient(160deg,#FFFDF5,#FFE9CC 60%,#FFE0EC);
-    border:3px solid #F6C445;
-    box-shadow:0 10px 26px rgba(61,76,124,.4),inset 0 0 0 4px rgba(255,255,255,.7);}
-  .cr-loss{transform:rotateY(180deg);
-    background-image:linear-gradient(160deg,#4A4780,#6B3F72 62%,#3D4C7C);
-    border:3px solid #C86A8C;
-    box-shadow:0 10px 26px rgba(24,30,64,.6),inset 0 0 0 4px rgba(255,240,245,.18);
-    color:#FFF0F5;}
-  .cr-face .ic{width:64px !important;height:64px !important;flex:0 0 64px;}
-  .cr-kicker{font-size:11px;font-weight:900;letter-spacing:3px;color:#B13A6B;}
-  .cr-loss .cr-kicker{color:#FFC9DE;}
-  .cr-name{font-size:19px;font-weight:900;color:#4A2F4C;}
-  .cr-loss .cr-name{color:#FFFDF5;}
-  .cr-desc{font-size:13px;line-height:1.5;font-weight:800;color:#7A2F55;}
-  .cr-loss .cr-desc{color:#FFE3EE;}
-  .cr-stamp{position:absolute;right:10px;bottom:10px;width:62px;height:62px;border-radius:50%;
-    border:3px double #FFC9DE;color:#FFC9DE;display:flex;align-items:center;justify-content:center;
-    font-size:12px;font-weight:900;letter-spacing:2px;transform:rotate(-14deg);opacity:0;}
-  .contract-reveal.turned .cr-stamp{animation:crStamp .5s cubic-bezier(.2,1.5,.4,1) .62s forwards;}
-  @keyframes crStamp{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}
-    100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
-  .cr-balance{position:relative;display:flex;gap:14px;margin-top:18px;z-index:2;}
-  .cr-balance span{min-width:96px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;
-    opacity:0;transform:translateY(12px) scale(.9);}
-  .contract-reveal.balance .cr-balance span{animation:crTag .5s cubic-bezier(.2,1.4,.4,1) forwards;}
-  .contract-reveal.balance .cr-loss-tag{animation-delay:.16s;}
-  .cr-gain-tag{background-color:#F6C445 !important;color:#5A2C46 !important;border:2px solid #FFF3D6;}
-  .cr-loss-tag{background-color:#C2416F !important;color:#FFF0F5 !important;border:2px solid #FFC9DE;}
-  @keyframes crTag{to{opacity:1;transform:none}}
-  .cr-tip{margin-top:14px;font-size:11px;font-weight:800;color:rgba(255,240,245,.8);letter-spacing:1px;}
 
   /* ===== v34：所有补货项收进一个「补货」入口 =====
      入口只负责开合与缺货汇总，具体余量/价格/分级配色仍在展开面板内，层级不混淆。 */
@@ -3866,6 +3674,159 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 }
 @keyframes ledgerIn{from{opacity:0;transform:translateY(7%) scale(.96)}}
 @keyframes ledgerPeek{from{opacity:0;transform:translateY(28%) scale(.84)}}
+/* 契约与总账共用缝线封皮，尺寸跟随实际摊位，给测试栏留位。 */
+#fuji :is(#maskFinal,#contractReveal,#maskGacha){
+  background:linear-gradient(#2317334d,#27132fa6)!important;
+  padding:0 0 var(--practice-h,0px);overflow:hidden;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
+}
+#contractReveal{z-index:96}
+.night-book{
+  container-type:inline-size;position:relative;isolation:isolate;
+  width:min(calc(var(--stall-w)*.935),calc(var(--stall-h)*.55),485px);
+  font:700 16px/1.25 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;color:#743418;text-align:center;
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+  --skin:linear-gradient(120deg,#392865,#8462ae 32%,#553581 66%,#331b54);
+  --shade:#301845;--seam:#ffd27d
+}
+#maskFinal .night-book{
+  --skin:linear-gradient(120deg,#b22a1c,#fa6730 29%,#d23221 65%,#9f211c);
+  --shade:#862310;--seam:#ffbc68
+}
+.book-cover{
+  position:relative;margin-top:18cqw;border:.55cqw solid var(--shade);border-radius:7cqw;
+  background:var(--skin);padding:5cqw 4cqw 5cqw;
+  box-shadow:0 1.1cqw var(--shade),0 3cqw 5cqw #240f2773,inset 0 0 0 .65cqw var(--seam),inset 0 1cqw 2cqw #fff2ac7a
+}
+.book-cover:before{content:"";position:absolute;inset:1.6cqw;border:.34cqw dashed #ffe6abbd;border-radius:5.5cqw;pointer-events:none}
+.book-crest{position:absolute;width:100%;height:24cqw;top:-2cqw;z-index:1;pointer-events:none}
+.book-pet{position:absolute;width:30cqw;height:26.25cqw;bottom:0;left:35cqw;filter:drop-shadow(0 .6cqw .42cqw #541f2a66);
+  background:100% 100%/200% 200% no-repeat}
+.fox{background-image:url(./assets/face-winter-fox.webp)}
+.bear{background-image:url(./assets/face-winter-bear.webp);left:21cqw;rotate:-9deg}
+.cat{background-image:url(./assets/face-winter-cat.webp);left:49cqw;rotate:9deg}
+.book-crest svg,.book-crest img{position:absolute;bottom:-1cqw;width:25cqw;left:37.5cqw;filter:drop-shadow(0 .8cqw .4cqw #7c351b66)}
+.book-crest .fox-letter{width:13cqw;left:43.5cqw;bottom:-2.7cqw;rotate:-6deg}
+.book-crest:before,.book-crest:after{content:"";position:absolute;bottom:6cqw;left:10cqw;width:8cqw;height:8cqw;
+  background:linear-gradient(145deg,#fffae4,#ffd251 65%,#ff8737);
+  clip-path:polygon(35% 22%,45% 47%,69% 57%,45% 65%,35% 94%,26% 65%,0 57%,26% 47%,35% 22%,80% 0,86% 16%,100% 22%,86% 28%,80% 44%,74% 28%,60% 22%,74% 16%,80% 0)}
+.book-crest:after{left:auto;right:10cqw;scale:-1 1}
+#fuji .night-book h2{display:flex;gap:3cqw;align-items:center;justify-content:center;
+  margin:0;font-size:8.2cqw;line-height:1.3;font-weight:900;letter-spacing:.1em;text-indent:.1em;
+  color:#fff2bc;text-shadow:0 .75cqw var(--shade);-webkit-text-stroke:.14cqw currentColor}
+.night-book h2:before,.night-book h2:after{content:"";width:12cqw;height:3cqw;
+  background:linear-gradient(90deg,transparent,#ffdc82) left center/80% .58cqw no-repeat,
+    radial-gradient(circle,#ffe792 35%,transparent 42%) right center/3cqw 3cqw no-repeat}
+.night-book h2:after{scale:-1 1}
+.book-sub,.sign-note{font-size:3.85cqw;color:#fff0d1;margin:1.2cqw 0 3cqw;text-shadow:0 .36cqw var(--shade)}
+#fuji .night-book button{
+  font:inherit;min-height:0;padding:0;margin:0;touch-action:manipulation;letter-spacing:0;
+  background:none!important;border:none!important;box-shadow:none!important;text-shadow:none!important;
+  color:inherit!important;cursor:pointer
+}
+#fuji .night-book button:active{transform:translateY(.6cqw)}
+#fuji .night-book .book-action{
+  display:flex;justify-content:center;align-items:center;gap:1cqw;height:12.4cqw;
+  border:.46cqw solid #ac4e09!important;border-radius:9cqw!important;
+  color:#77300c!important;font-size:4.65cqw;font-weight:900;
+  background:linear-gradient(#fff6ad,#ffd047 57%,#ffa916)!important;
+  box-shadow:inset 0 0 0 .6cqw #fff6be,0 1cqw #a64b17,0 1.6cqw 1cqw #62200c40!important;
+  text-shadow:0 .32cqw #fff5c1!important
+}
+.book-action svg{width:6cqw;height:6cqw;object-fit:contain}
+#fuji #btnGachaReroll.book-action{width:64cqw;margin:auto}
+#fuji #btnGachaReroll:disabled{filter:grayscale(.95);cursor:default}
+#signTitle{padding-top:1.5cqw}
+#gachaCards{display:grid;gap:2.55cqw}
+#fuji .night-book .contract-card{
+  --rim:#c88a4b;--paper:#ffebc7;--ink:#914b1f;--tint:#fce2ac;
+  position:relative;overflow:hidden;display:grid;align-items:center;grid-template-columns:23% 1fr 16%;
+  text-align:left;min-height:25cqw;width:100%;border-radius:3.5cqw!important;
+  border:.47cqw solid var(--rim)!important;
+  background:linear-gradient(110deg,var(--paper),#fffdf2 49%,var(--paper))!important;
+  box-shadow:inset 0 0 0 .6cqw #fffdf0,0 .8cqw var(--rim),0 1.5cqw 1cqw #29123e61!important
+}
+#fuji .night-book .contract-card.r-rare{--rim:#6a99b9;--paper:#d3f3ff;--ink:#285d86;--tint:#c7eaff}
+#fuji .night-book .contract-card.r-epic{--rim:#f89a18;--paper:#ffd358;--ink:#ac3412;--tint:#ffcc6b}
+.sign-art{display:block;width:20cqw;height:20cqw;justify-self:center;filter:drop-shadow(0 .5cqw .35cqw #7e3a194a)}
+.sign-copy{display:grid;gap:.85cqw;padding:1.5cqw .75cqw;font-size:3.68cqw;line-height:1.25}
+.effect-lines span,#crGainDesc span{display:inline-block;white-space:nowrap}
+.sign-copy strong{display:flex;align-items:center;gap:1.5cqw;font-size:5cqw;font-weight:900}
+.sign-copy small{font-size:3.05cqw;color:var(--ink);background:var(--tint);border:.25cqw solid var(--rim);border-radius:2cqw;padding:.18cqw 1.2cqw}
+.sign-copy em{font-size:3.15cqw;font-style:normal;color:var(--ink)}
+.sign-edge{display:grid;align-items:center;justify-items:center;height:85%;border-left:.35cqw dashed var(--rim)}
+.sign-edge b{display:grid;place-items:center;font-size:4.4cqw;width:10.3cqw;height:10.3cqw;rotate:9deg;
+  background:radial-gradient(circle at 35% 28%,#ff9569,#cf3625 65%);border-radius:50%;color:#ffedae;
+  box-shadow:0 .6cqw #922b1b,inset 0 0 0 .58cqw #e74b32,inset 0 0 0 .94cqw #ffa06b,0 1cqw .7cqw #912b164d}
+.sign-note{font-size:3.45cqw;margin:3.4cqw auto 2.7cqw}
+.sign-seal{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  background:linear-gradient(26deg,#f2c285 49%,transparent 50%) left/51% 100% no-repeat,
+    linear-gradient(-26deg,#f2c285 49%,transparent 50%) right/51% 100% no-repeat,#ffefc6}
+.sign-seal img{width:19cqw}
+.revealed .sign-seal{opacity:0}
+#crCard{width:min(calc(var(--stall-w)*.8),calc(var(--stall-h)*.52),410px)}
+#crCard .book-cover{margin:0;padding-top:0}
+#signPortrait{margin:-16cqw auto 0;width:42cqw;height:42cqw;position:relative}
+#crCard .book-sub:last-child{margin:5cqw auto 0;font-size:4.2cqw}
+.signed-sheet{position:relative;border-radius:4cqw;background:linear-gradient(#fff6d6,#fffaf0,#ffe0ca);padding:5cqw 4cqw 9cqw;
+  box-shadow:inset 0 0 0 .7cqw #ffe294,0 1cqw #df905d;font-size:5cqw}
+.signed-sheet div{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#986125;margin-bottom:1.5cqw}
+.signed-sheet img{width:8cqw;height:8cqw;object-fit:contain}
+.signed-sheet strong{display:block;font-size:5.65cqw;line-height:1.4;min-height:14cqw;text-wrap:balance;padding-bottom:2cqw}
+.signed-sheet .sign-loss{padding-top:4cqw;border-top:.5cqw dashed #dfac74;color:#9c3a49}
+#crLossDesc{color:#942e3b}
+.ink-stamp{position:absolute;bottom:1cqw;right:4cqw;border:.95cqw double currentColor;border-radius:2cqw;
+  color:#ce432a;font-size:5cqw;padding:.3cqw 1.3cqw;rotate:-12deg}
+#contractReveal:not(.turned) :is(.sign-loss,#crLossDesc),#contractReveal:not(.balance) .ink-stamp{visibility:hidden}
+
+/* 总账的两个分页等高，切换时底部按钮不动。 */
+.sum-page{
+  background:linear-gradient(#fff5d5,#fffbed 31%,#fff1d3);border-radius:4cqw;
+  box-shadow:inset 0 0 0 .55cqw #fff,0 .7cqw #f4b057,0 1.2cqw #8d3314;
+  padding:2.6cqw 3.45cqw 4cqw;font-size:3.65cqw
+}
+.sum-rank{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#933d12;font-size:3.25cqw}
+.sum-rank b{font-size:4.4cqw}
+.sum-rank img{width:7cqw;height:7cqw;object-fit:contain;transform:scale(1.4)}
+.sum-rank img,.signed-sheet img,#fBadges .ic{filter:saturate(1.6) contrast(1.25) brightness(.88)}
+.sum-rank span{border-left:.3cqw solid #db9553;padding-left:1.65cqw;margin-left:.7cqw}
+.sum-hero{display:grid;grid-template-columns:1fr 1fr;margin:2cqw 0;
+  border:.3cqw solid #e4ae62;border-radius:3cqw;background:linear-gradient(#ffedb4,#ffe4ba);
+  box-shadow:inset 0 .55cqw 1cqw #ec97352e,0 .5cqw #fff;padding:2.2cqw 0 1.5cqw}
+.sum-hero div+div{border-left:.3cqw solid #d9a767}
+.sum-hero strong{display:block;color:#c34616;font-weight:900;font-size:5cqw;text-shadow:0 .47cqw #fff8de}
+.sum-hero b{font-size:7.6cqw;letter-spacing:-.035em}
+.sum-hero div+div strong,#finalCalendar b{color:#1d784e}
+#maskFinal #sumProfit.loss,#finalCalendar .loss{color:#be3022}
+.sum-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.45cqw 6cqw;padding:.6cqw 1.6cqw 2.6cqw;color:#985124}
+.sum-stats span{display:flex;align-items:center;justify-content:space-between}
+.sum-stats b{color:#723217;font-size:3.95cqw}
+.sum-tabs{display:flex;background:#f3dbb6;border-radius:3cqw;padding:.65cqw;box-shadow:inset 0 .32cqw .65cqw #8744113b}
+#fuji .sum-tabs button{flex:1;border-radius:2.5cqw!important;height:9cqw;font-size:3.8cqw;color:#85451f!important}
+#fuji .sum-tabs button[aria-pressed=true]{background:linear-gradient(#ff8741,#d5411f)!important;color:#fff9e4!important;
+  box-shadow:inset 0 0 0 .36cqw #ffbd71,0 .45cqw .5cqw #98372160!important}
+#finalCalendar,#fBadges{height:48cqw;margin:1.2cqw auto 2.4cqw}
+#finalCalendar:not([hidden]){display:flex;flex-direction:column}
+#finalCalendar div{flex:1;display:grid;grid-template-columns:1.1fr 1fr .95fr 1.2fr .85fr .85fr;align-items:center}
+#finalCalendar div+div{border-top:.28cqw dashed #deb67c}
+#finalCalendar div:first-child{color:#a45622;font-size:3.34cqw}
+#fBadges:not([hidden]){display:grid;align-content:center;grid-template-columns:1fr 1fr;gap:1.3cqw 2cqw}
+#fBadges span{display:flex;align-items:center;gap:1.6cqw;padding:.6cqw 3cqw;background:#ffe5ad;border-radius:4cqw}
+#fBadges .ic{width:6.85cqw!important;height:6.85cqw!important}
+.sum-empty{grid-column:2/-1}
+#fBadges .sum-empty{grid-column:1/-1;justify-content:center;background:none}
+.sum-actions{display:grid;grid-template-columns:40% 1fr;gap:3cqw}
+#fuji .night-book #btnFinalHome{background:linear-gradient(#fffdf0,#ffdc9c)!important}
+@media(prefers-reduced-motion:no-preference){
+  .show .night-book{animation:ledgerIn .34s cubic-bezier(.2,.85,.28,1) backwards}
+  .show .book-crest{animation:ledgerPeek .4s .09s cubic-bezier(.24,.86,.35,1.2) backwards}
+  .sign-seal{transition:opacity .24s,transform .3s}
+  .revealed .sign-seal{transform:translateY(-65%)}
+  .turned :is(.sign-loss,#crLossDesc),#finalCalendar div{animation:ledgerIn .25s backwards}
+  .balance .ink-stamp{animation:inkPress .29s backwards}
+}
+@keyframes inkPress{from{opacity:0;transform:scale(2.3)}75%{transform:scale(.89)}}
 </style>
 </head>
 <body id="fuji">
@@ -4354,37 +4315,39 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 </div>
 
 <div class="mask" id="maskGacha">
-  <div class="modal gacha-modal">
-    <h2><img class="ic ic-sm" src="./assets/ico-card.png" alt=""> 恶魔契约 · 抽卡</h2>
-    <p class="build-sub">契约免费 ｜ 今日营收 <b id="gachaIncome">0</b> 元 ｜ 现金 <b id="gachaCash">0</b> 元</p>
-    <div class="ct-omen" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="build-grid" id="gachaCards"></div>
-    <div class="gacha-actions">
-      <button class="ghost" id="btnGachaReroll"><img class="ic ic-sm" src="./assets/ico-refresh.png" alt=""> 换一批 · 剩余 <b id="gachaRerollCost">2</b> 次</button>
+  <section class="night-book" role="dialog" aria-labelledby="signTitle">
+    <div class="book-crest" aria-hidden="true"><i class="book-pet fox"></i><svg class="fox-letter" viewBox="0 0 100 66" fill="#ffe8af" stroke="#8b3a18" stroke-width="4" stroke-linejoin="round">
+      <rect x="3" y="3" width="94" height="60" rx="9"/>
+      <path d="M6 56L50 26L94 56M6 7L50 40L94 7" fill="#fffae3" stroke="#d88833"/>
+      <circle cx="50" cy="37" r="15" fill="#e1462f" stroke="#b12c17"/>
+      <path d="M50 46C28 32 46 25 50 34C54 25 72 32 50 46" stroke="none" fill="#ffe080"/>
+    </svg></div>
+    <div class="book-cover">
+      <h2 id="signTitle">签订契约</h2>
+      <div class="book-sub">第 <b id="signDay"></b> 天　·　免费签一份</div>
+      <div id="gachaCards"></div>
+      <div class="sign-note">增益越强，代价越大 · 签后揭晓，期限相同</div>
+      <button class="book-action" id="btnGachaReroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>免费重抽 × <b id="gachaRerollCost">2</b></button>
     </div>
-    <p class="gacha-foot"><b id="gachaCostTable"></b> · 最多免费重抽 <b id="gachaRerollStep">2</b> 次 · 越强的契约代价越大 · 签约后揭晓</p>
-  </div>
+  </section>
 </div>
 
-<div class="contract-reveal" id="contractReveal" aria-hidden="true">
-  <div class="cr-halo"></div>
-  <div class="cr-card" id="crCard">
-    <div class="cr-face cr-gain">
-      <div class="cr-kicker">有 所 得</div>
-      <img class="ic" src="./assets/ico-star.webp" alt="">
-      <div class="cr-name" id="crGainName"></div>
-      <div class="cr-desc" id="crGainDesc"></div>
+<div class="mask" id="contractReveal">
+  <section class="night-book" id="crCard" role="dialog" aria-label="签约结果">
+    <div class="book-cover">
+      <div class="sign-art" id="signPortrait"></div>
+      <h2 id="crGainName"></h2>
+      <div class="book-sub" id="signTerm"></div>
+      <div class="signed-sheet">
+        <div><img src="./assets/ico-star.webp" alt="">契约增益</div>
+        <strong id="crGainDesc"></strong>
+        <div class="sign-loss"><img src="./assets/ico-cloud.webp" alt="">代价 · <b id="crLossName"></b></div>
+        <strong id="crLossDesc"></strong>
+        <span class="ink-stamp">已签</span>
+      </div>
+      <div class="book-sub">轻触任意处继续</div>
     </div>
-    <div class="cr-face cr-loss">
-      <div class="cr-kicker">有 所 失</div>
-      <img class="ic" src="./assets/ico-cloud.webp" alt="">
-      <div class="cr-name" id="crLossName"></div>
-      <div class="cr-desc" id="crLossDesc"></div>
-      <div class="cr-stamp">已签</div>
-    </div>
-  </div>
-  <div class="cr-balance"><span class="cr-gain-tag">得 · 增益生效</span><span class="cr-loss-tag">失 · 代价同期限</span></div>
-  <p class="cr-tip">点击任意处继续</p>
+  </section>
 </div>
 
 <div class="mask" id="maskShop">
@@ -4614,26 +4577,43 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 </div>
 
 <div class="mask" id="maskFinal">
-  <div class="modal journal">
-    <div class="journal-tape tape-l"></div><div class="journal-tape tape-r"></div>
-    <div class="journal-stamp">营业周期 · 完结</div>
-    <h2 id="fTitle">烤肠摊日记 · 五日手账</h2>
-    <p class="journal-sub" id="fSub">一页一页摆过来，第 1 天 → 第 5 天</p>
-    <div class="journal-grid" id="finalCalendar"></div>
-    <div class="journal-total">
-      <div><span id="fIncomeLabel">五日总营收</span><b id="fIncome">0</b></div>
-      <div><span id="fProfitLabel">五日总利润</span><b id="fProfit">0</b></div><div><span>设备 / 重抽投入</span><b id="gearCost"></b></div><div><span>剩余现金</span><b id="gearCash"></b></div>
-      <div><span>最高连击</span><b id="fCombo">0</b></div>
-      <div><span>累计暴击</span><b id="fCrit">0</b></div>
+  <section class="night-book" role="dialog" aria-labelledby="fTitle">
+    <div class="book-crest" aria-hidden="true"><i class="book-pet bear"></i><i class="book-pet cat"></i>
+      <svg viewBox="0 0 100 100" fill="url(#cupGold)" stroke="#933911" stroke-width="3" stroke-linejoin="round">
+        <defs><linearGradient id="cupGold"><stop stop-color="#ff970c"/><stop offset=".29" stop-color="#fff999"/><stop offset=".62" stop-color="#ffca24"/><stop offset="1" stop-color="#fb7b11"/></linearGradient></defs>
+        <path fill-rule="evenodd" d="M28 16H4Q1 54 38 53L36 45Q13 44 12 24H28ZM72 16H96Q99 54 62 53L64 45Q87 44 88 24H72Z"/>
+        <path d="M19 11H81Q80 52 58 61Q53 75 70 78V85H30V78Q47 75 42 61Q20 52 19 11Z"/>
+        <rect x="15" y="5" width="70" height="10" rx="5"/><rect x="24" y="80" width="52" height="13" rx="5" fill="#d55722"/>
+        <path d="M50 20L55 30L67 32L59 40L60 51L50 46L40 51L41 40L33 32L45 30Z" fill="#fff6ad" stroke="#da710f" stroke-width="2"/>
+        <path d="M26 10H54M28 21L31 34M34 85H48" fill="none" stroke="#fff9d7" stroke-linecap="round"/>
+      </svg>
     </div>
-    <div class="journal-rank" id="fRank"></div>
-    <div class="journal-badges" id="fBadges"></div>
-    <div class="journal-actions">
-      <button class="ghost" id="btnFinalHome"><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 回小窝 · 周期收尾</button>
-      <button id="btnNextLevel">解锁难度 2 · 开启新周期</button>
-      <button class="ghost" id="btnFinalRestart">重新选择难度</button>
+    <div class="book-cover">
+      <h2 id="fTitle"></h2>
+      <div class="book-sub" id="fSub"></div>
+      <div class="sum-page">
+        <div class="sum-rank"><img src="./assets/ico-medal.png" alt=""><b id="fRank"></b><span id="fComment"></span></div>
+        <div class="sum-hero">
+          <div><span id="fIncomeLabel"></span><strong>¥<b id="fIncome"></b></strong></div>
+          <div><span id="fProfitLabel"></span><strong id="sumProfit">¥<b id="fProfit"></b></strong></div>
+        </div>
+        <div class="sum-stats">
+          <span>剩余现金<b id="gearCash"></b></span><span>设备 / 卡包<b id="gearCost"></b></span>
+          <span>最高连击<b id="fCombo"></b></span><span>累计暴击<b id="fCrit"></b></span>
+        </div>
+        <div class="sum-tabs">
+          <button id="showDays" aria-controls="finalCalendar">每日明细</button>
+          <button id="showBadges" aria-controls="fBadges">我的勋章 <span id="fCount"></span></button>
+        </div>
+        <div id="finalCalendar"></div>
+        <div id="fBadges" hidden></div>
+        <div class="sum-actions">
+          <button class="book-action" id="btnFinalHome"><svg viewBox="0 0 24 24" fill="#fff7cd" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 11L12 2L22 11H20V21H14V15H10V21H4V11Z"/></svg>回小窝</button>
+          <button class="book-action" id="btnNextLevel">返回主界面</button>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 </div>
 
 <!-- ===== v52：小窝独立全屏场景（房间底图 + 已购家具分层叠加） ===== -->
@@ -8466,7 +8446,7 @@ const buffView=(()=>{
   }
   pack.onpointerup=pack.onpointercancel=pack.onlostpointercapture=stop;
   pack.onclick=e=>{if(!e.detail)openPack()};
-  return {render,canPick,reveal};
+  return {render,canPick,reveal,portrait:id=>portraits.get(id)};
 })();
 /* ================= 恶魔契约抽卡：第二天开业前签当日契约 =================
    v39 流程：打烊结算 → 撕增益卡包 → 第二天到来(随机事件) → 抽 3 张签 1 张 → 小摊商店 → 待营业
@@ -8491,71 +8471,72 @@ function openGacha(){
   $('maskGacha').classList.add('show');
   saveGame();
 }
-/* v32：契约抽取演出。封蜡阶段只看得到牌背与问号，420ms 起逐张揭封；
-   揭封只是视觉层（pointer-events:none），任何时刻点卡都能立即签约，不牺牲触屏手感。 */
+// 契约沿用卡包的小动物插图。期限独立标注，避免长效果重复占行。
+const contractPets={
+  ct_crit:'crit',ct_tipjar:'tip',ct_horn:'flow',ct_queue:'queue',
+  ct_fire:'speed',ct_gold:'tipRate',ct_sauce:'season',ct_vip:'vipTip',
+  ct_fish:'tip2',ct_calm:'calm',ct_grill:'grillMaster',ct_gamble:'crit4',
+  ct_storm:'queueKing',ct_pay:'pay20',ct_quick:'tip4',
+  ct_epicpay:'tipKing',ct_epiccrit:'crit7',ct_epicflow:'flowKing'
+};
+function contractGood(c){return c.good.replace(/^今日|（本周期）$/g,'')}
+function effectLines(c){
+  return contractGood(c).match(/[^、]+、?/g).map(effect=>`<span>${effect}</span>`).join('');
+}
+function contractTerm(c){return c.scope==='today'?'仅今日':'本周期'}
 let ctRevealTimers=[];
 function clearCtTimers(){ ctRevealTimers.forEach(clearTimeout); ctRevealTimers=[]; }
-function revealContractCards(){
-  const cards=[...document.querySelectorAll('#gachaCards .contract-card')];
-  clearCtTimers();
-  cards.forEach((d,i)=>ctRevealTimers.push(setTimeout(()=>{
-    d.classList.add('revealed'); FX.sound('flip');
-  },420+i*230)));
-}
 function renderGacha(){
-  $('gachaCash').textContent=S.cash;
-  $('gachaIncome').textContent=S.income;
-  $('gachaCostTable').textContent='每天 3 张契约 · 必签 1 张';
-  $('gachaRerollStep').textContent=GACHA_REROLL_MAX;
+  $('signDay').textContent=S.day;
   $('gachaRerollCost').textContent=rerollLeft();
   clearCtTimers();
   const box=$('gachaCards'); box.innerHTML='';
+  const still=window.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
   S.contractPool.forEach((id,i)=>{
     const c=CONTRACTS.find(x=>x.id===id); if(!c) return;
-    const rr=RARITY[c.rarity], price=signCost(c);
-    const canSign=true;
-    const d=document.createElement('div');
-    d.className='build-card contract-card '+rr.cls+(canSign?'':' disabled');
-    d.style.setProperty('--i',i);
-    d.innerHTML=`<div class="b-icon">${ic(c.icon,'ic-b')}</div>
-      <div class="c-body"><div class="b-name">${c.name} <span class="r-tag">${rr.name}</span></div>
-        <div class="c-good">${ic('star','ic-xs')} ${c.good}</div>
-        <div class="c-price">${c.scope==='today'?'今日生效 · 隔天重置':'永久叠加 · 本周期有效'}</div>
-        <div class="c-bad c-unknown">${ic('angry','ic-xs')} 代价同期限 · 签后揭晓</div></div>
-      <div class="ct-seal"><div class="ct-wax">?</div><small>契 约 未 启</small></div>`;
-    if(canSign) d.onclick=()=>chooseContract(c.id);
+    const rr=RARITY[c.rarity];
+    const d=document.createElement('button');
+    d.className='contract-card '+rr.cls;
+    d.innerHTML=`<span class="sign-art" style="background:${buffView.portrait(contractPets[id])}"></span>
+      <span class="sign-copy"><strong>${c.name}<small>${rr.name}</small></strong>
+        <span class="effect-lines">${effectLines(c)}</span><em>${contractTerm(c)}</em></span>
+      <span class="sign-edge"><b>签</b></span>
+      <span class="sign-seal" aria-hidden="true"><img src="./assets/ico-envelope.webp" alt=""></span>`;
+    d.onclick=()=>chooseContract(c.id);
     box.appendChild(d);
+    if(!still) ctRevealTimers.push(setTimeout(()=>{
+      d.classList.add('revealed'); FX.sound('flip');
+    },300+i*150));
+    else d.classList.add('revealed');
   });
   $('btnGachaReroll').disabled = rerollLeft()<=0;
   $('btnGachaReroll').title = rerollLeft()>0 ? `还可免费重抽 ${rerollLeft()} 次` : '今日重抽已用完';
   FX.sound('seal');
-  revealContractCards();
 }
 
-/* v32 签约翻面：一张牌从「得」翻到「失」，两侧标签收束「有得也有失」。
-   只做演出，不写玩法状态；点击可提前收尾，3.9s 自动收尾，绝不卡流程。 */
+// 签约后保留增益，揭晓代价并落印。轻触可随时结束演出。
 let crFinish=null, crTimers=[];
 function crClose(){
   crTimers.forEach(clearTimeout); crTimers=[];
   const w=$('contractReveal');
   w.classList.remove('show','turned','balance');
-  $('crCard').classList.remove('turned');
   const done=crFinish; crFinish=null;
   if(done) done();
 }
 function showContractReveal(c,db,done){
-  const w=$('contractReveal'), card=$('crCard');
-  $('crGainName').textContent=c.name; $('crGainDesc').textContent=c.good;
-  $('crLossName').textContent=db.name; $('crLossDesc').textContent=(c.scope==='today'?'仅今日 · ':'本周期 · ')+db.desc;
+  const w=$('contractReveal');
+  $('signPortrait').style.background=buffView.portrait(contractPets[c.id]);
+  $('signTerm').textContent='增益与代价 · '+(c.scope==='today'?'仅今日有效':'本周期有效');
+  $('crGainName').textContent=c.name; $('crGainDesc').innerHTML=effectLines(c);
+  $('crLossName').textContent=db.name; $('crLossDesc').textContent=db.desc;
   crTimers.forEach(clearTimeout); crTimers=[];
-  w.classList.remove('show','turned','balance'); card.classList.remove('turned');
-  void card.offsetWidth;
   crFinish=done;
   w.classList.add('show');
   FX.sound('gain');
   crTimers.push(setTimeout(()=>{
-    card.classList.add('turned'); w.classList.add('turned');
-    FX.sound('loss'); FX.shake();
+    w.classList.add('turned');
+    FX.sound('loss');
+    if(!window.matchMedia?.('(prefers-reduced-motion:reduce)').matches) FX.shake();
   },900));
   crTimers.push(setTimeout(()=>w.classList.add('balance'),1580));
   crTimers.push(setTimeout(crClose,3900));
@@ -9280,7 +9261,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v90';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v91';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9310,51 +9291,56 @@ function checkAchievements(quiet){
   }
   return got;
 }
+function showSummaryBadges(badges){
+  $('finalCalendar').hidden=badges;
+  $('fBadges').hidden=!badges;
+  $('showDays').setAttribute('aria-pressed',String(!badges));
+  $('showBadges').setAttribute('aria-pressed',String(badges));
+}
+$('showDays').onclick=()=>showSummaryBadges(false);
+$('showBadges').onclick=()=>showSummaryBadges(true);
+
 function renderFinalReport(){
-  /* v55：手账标题 / 副标题 / 营收标签按当前难度周期天数显示 */
-  const _cd=cycleDays(), _cn=cycleDaysCN();
-  $('fTitle').textContent=`烤肠摊日记 · ${_cn}日手账`;
-  $('fIncomeLabel').textContent=`${_cn}日总营收`;
-  $('fProfitLabel').textContent=`${_cn}日总利润`;
+  const days=cycleDays();
+  $('fTitle').textContent=cycleDaysCN()+'日总账';
+  $('fIncomeLabel').textContent='总营收';
+  $('fProfitLabel').textContent='总利润';
   unlockShop();
-  S.homeOpen=true;   // v51 出口 1：正常跑完整个周期（advanceDay / btnCloseModal 两条路径都走这里）
+  S.homeOpen=true;
   $('fSub').textContent=(S.level||1)===1
-    ? '基础难度通关！金币商店已解锁 · 可用金币购置小窝布置与道具'
-    : `难度 ${S.level||1} 通关 · 回到主界面`;
-  $('btnFinalHome').innerHTML=ic('house','ic-sm')+' 回小窝 · 周期收尾';
-  const nb=$('btnNextLevel');
-  nb.style.display='';
-  nb.textContent='回到主界面 · 购置布置与道具';
+    ? '基础难度通关 · 金币商店已解锁'
+    : `难度 ${S.level} 通关 · 第 1 天至第 ${days} 天`;
   $('fIncome').textContent=S.totalIncome;
   $('fProfit').textContent=S.totalProfit;
+  $('sumProfit').classList.toggle('loss',S.totalProfit<0);
   $('gearCost').textContent=S.gear.spent+' / '+S.gear.packs; $('gearCash').textContent=S.cash;
   $('fCombo').textContent=S.bestCombo;
   $('fCrit').textContent=S.totalCrit;
-  const cal=$('finalCalendar'); cal.innerHTML='';
-  for(let d=1;d<=cycleDays();d++){
+  const cal=$('finalCalendar');
+  cal.innerHTML='<div><span>日期</span><span>营收</span><span>成本</span><span>利润</span><span>连击</span><span>暴击</span></div>';
+  for(let d=1;d<=days;d++){
     const rec=S.dayLog.find(x=>x.day===d);
     const el=document.createElement('div');
-    el.className='journal-day'+(rec?'':' blank');
-    el.style.animationDelay=(d*0.08)+'s';
-    el.innerHTML = rec
-      ? `<div class="jd-head">DAY ${d}</div><div class="jd-profit">+${rec.profit} 元</div>
-         <div class="jd-line">营收 ${rec.income} · 成本 ${rec.cost}</div>
-         <div class="jd-line">连击 ×${rec.combo} · 暴击 ${rec.crit}</div>`
-      : `<div class="jd-head">DAY ${d}</div><div class="jd-line">未营业</div>`;
+    el.style.animationDelay=(d*0.045)+'s';
+    el.innerHTML = `<span>第${d}天</span>`+(rec
+      ? `<span>${rec.income}</span><span>${rec.cost}</span>
+         <b class="${rec.profit<0?'loss':''}">${rec.profit>0?'+':''}${rec.profit}</b>
+         <span>${rec.combo}</span><span>${rec.crit}</span>`
+      : '<span class="sum-empty">未营业</span>');
     cal.appendChild(el);
   }
-  let rank;
-  if(S.totalIncome>=CFG.achTop) rank='顶尖烤手 · 这条街都认得你的摊子';
-  else if(S.totalIncome>=CFG.achGold) rank=`金牌烤手 · ${cycleDaysCN()}天下来，招牌立住了`;
-  else if(S.totalIncome>=CFG.achSilver) rank='银牌烤手 · 稳稳当当的一周期';
-  else rank='小本经营 · 手账记下了，下局再翻一页';
-  $('fRank').textContent=rank;
-  $('fBadges').innerHTML = S.achievements.length
-    ? S.achievements.map(id=>{
-        const a=ACHIEVEMENTS.find(x=>x.id===id);
-        return a?`<span class="j-badge">${ic(a.icon,'ic-xs')} ${a.name}</span>`:'';
-      }).join('')
-    : '<span class="j-badge">暂无勋章，下局再战</span>';
+  const [title,comment]=S.totalIncome>=CFG.achTop ? ['顶尖烤手','这条街都认得你的摊子']
+    : S.totalIncome>=CFG.achGold ? ['金牌烤手',cycleDaysCN()+'天下来，招牌立住了']
+    : S.totalIncome>=CFG.achSilver ? ['银牌烤手','稳稳当当的一周期']
+    : ['小本经营','手账记下了，下局再翻一页'];
+  $('fRank').textContent=title;
+  $('fComment').textContent=comment;
+  const badges=ACHIEVEMENTS.filter(a=>S.achievements.includes(a.id));
+  $('fCount').textContent=badges.length;
+  $('fBadges').innerHTML=badges.map(a=>
+    `<span>${ic(a.icon,'ic-xs')}${a.name}</span>`).join('') ||
+    '<span class="sum-empty">暂无勋章，下局再战</span>';
+  showSummaryBadges(false);
 }
 /* v51：normal = 周期结束后从主界面/顶栏回家；cycle = 手账周期收尾；fail = 经营失败收尾
    homeMode 声明必须早于启动序列 restoreSession()，否则 phase=home 续档会命中 TDZ 中断启动 */
@@ -9491,7 +9477,7 @@ function renderHomeScene(){
   it.title=`使用一次 −${RELAX_STRESS} 压力`;
   if(canBuy) it.onclick=()=>buyRelaxItem();
   is.appendChild(it);
-  $('btnHomeClose').textContent=cycle?'收好今天，回手账':(fail?'回到失败结算':'回到主界面');
+  $('btnHomeClose').textContent=cycle?'收好今天，回总账':(fail?'回到失败结算':'回到主界面');
 }
 
 function buyDecor(id){
@@ -9524,7 +9510,6 @@ $('btnBadgeClose').onclick=()=>{ $('maskHome').classList.remove('show'); saveGam
 /* 本难度通关周期的收尾 —— 手账保持打开，关掉场景自然回到手账 */
 $('btnFinalHome').onclick=()=>{ openHome('cycle'); };
 $('btnFailHome').onclick=()=>{ openHome('fail'); };
-$('btnFinalRestart').onclick=()=>{ openLevelPanel(); };
 $('btnNextLevel').onclick=()=>{ startNextLevel(); };
 
 /* v21 屏幕适配：visualViewport.height 精确等于当前可视高度（地址栏展开/收起会变化），
