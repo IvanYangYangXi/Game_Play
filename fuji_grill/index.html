@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v93 · 烟花夜市的恶魔契约</title>
+<title>烤肠摊日记 · 富士山夜摊 v94 · 恶魔契约与魔法交易所</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
 <link rel="preload" as="image" href="./assets/tray.webp">
 <link rel="preload" as="image" href="./assets/fuji/diary-sky.webp">
 <link rel="prefetch" href="./assets/fuji/workshop.png">
-<link rel="prefetch" href="./assets/fuji/contract-night.png">
+<link rel="prefetch" href="./assets/fuji/contract-night.png?v=94">
 <link rel="icon" href="../shanque-128.png">
 <link rel="apple-touch-icon" href="../shanque_emo.png">
 <meta name="description" content="在富士山下为小动物烤串，搭配增益卡，经营你的湖边小摊。">
@@ -3783,33 +3783,33 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   .show .book-crest{animation:ledgerPeek .4s .09s cubic-bezier(.24,.86,.35,1.2) backwards}
   #finalCalendar div{animation:ledgerIn .25s backwards}
 }
-/* 烟花小摊两幕共用同一张底图，同尺寸同位置。 */
+/* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
   -webkit-touch-callout:none;user-select:none;-webkit-user-select:none
 }
-#contractReveal{z-index:96}
+#contractReveal{z-index:96;cursor:pointer}
 .pact-scene{
   container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;
   width:min(var(--stall-w),calc(var(--stall-h)*.562));aspect-ratio:941/1672;
   font:800 16px/1.2 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:#572018;text-align:center;background:#442446 url(./assets/fuji/contract-night.png) center/100% 100% no-repeat;
+  color:#572018;text-align:center;background:#442446 url(./assets/fuji/contract-night.png?v=94) center/100% 100% no-repeat;
   box-shadow:0 0 9cqw #150d23
 }
 #signTitle{
-  display:flex;position:absolute;inset:48cqw 0 auto;align-items:center;justify-content:center;
-  font-size:11.7cqw;letter-spacing:.025em;font-weight:1000;margin:0;color:#ffefb9;
-  -webkit-text-stroke:2.1cqw #6d2117;paint-order:stroke fill;line-height:1.4;
+  display:flex;position:absolute;inset:52.05cqw 0 auto;align-items:center;justify-content:center;
+  font-size:9.65cqw;letter-spacing:.055em;font-weight:1000;margin:0;color:#ffefb9;
+  -webkit-text-stroke:1.6cqw #631c31;paint-order:stroke fill;line-height:1.4;
   filter:drop-shadow(.45cqw 0 #fff2bf) drop-shadow(-.45cqw 0 #fff2bf) drop-shadow(0 .6cqw #ffe9b4) drop-shadow(0 -.55cqw #fff2bf) drop-shadow(0 .95cqw #441328)
 }
-#signTitle svg{width:18cqw;rotate:-13deg;margin-right:1cqw}
+#signTitle svg{width:15.5cqw;rotate:-13deg;margin-right:1cqw}
 .pact-scene:before{content:"✦";position:absolute;top:58cqw;left:8cqw;font-size:5cqw;color:#ffe498;text-shadow:80cqw 1cqw #ffdf99,77cqw -3cqw #fff2b4}
-.pact-tag{position:absolute;top:66.5cqw;left:20%;width:60%;border-radius:2cqw;
-  padding:.85cqw 0;font-size:4.65cqw;letter-spacing:.035em;background:linear-gradient(#fff4c9,#ffdb9c);
+.pact-tag{position:absolute;top:67.15cqw;left:20%;width:60%;border-radius:2cqw;
+  padding:.85cqw 0;font-size:4.35cqw;letter-spacing:.035em;background:linear-gradient(#fff4c9,#ffdb9c);
   clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
 .pact-tag:before,.pact-tag:after{content:"✦";font-size:3.65cqw;color:#b94c1f;margin:0 3cqw;vertical-align:middle}
-.pact-note{position:absolute;top:151.3cqw;left:0;width:100%;color:#ffefcb;
-  font-size:4.5cqw;letter-spacing:.075em;text-shadow:0 .6cqw #351533}
+.pact-note{position:absolute;top:150.7cqw;left:0;width:100%;color:#ffefcb;
+  font-size:4.1cqw;letter-spacing:.075em;text-shadow:0 .6cqw #351533}
 .pact-note:before,.pact-note:after{content:"";display:inline-block;vertical-align:middle;width:7cqw;height:.42cqw;background:#ffdfa9;margin:0 2cqw}
 #gachaCards{position:absolute;top:77cqw;left:7%;width:86%;display:grid;gap:2.1cqw}
 #fuji .pact-scene button{padding:0;margin:0;min-height:0;touch-action:manipulation;
@@ -3819,12 +3819,12 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 .sign-ticket,.sign-seal{position:absolute;inset:0;border-radius:4cqw;display:grid;align-items:center;
   box-shadow:inset 0 0 0 .72cqw #fff0cb,inset 0 0 0 1.13cqw #df974d,0 .8cqw #782e21,0 1.3cqw 2cqw #2c081f80;
   border:.48cqw solid #91431b;background:linear-gradient(116deg,#ffdea9,#fff9df 48%,#ffe0bb)}
-.sign-ticket{grid-template-columns:23% 1fr 19%;padding:0 1cqw;opacity:0;transform:rotateX(-90deg)}
+.sign-ticket{grid-template-columns:23% 1fr 19%;padding:0 1.65cqw;opacity:0;transform:rotateX(-90deg)}
 .sign-ticket:before{content:"";position:absolute;inset:1.65cqw;border:.25cqw dashed #df9d6366;border-radius:2cqw}
 .r-rare .sign-ticket{background:linear-gradient(116deg,#d7e0ff,#fffaea 54%,#eadbff)}
 .r-epic .sign-ticket{background:linear-gradient(116deg,#ffd262,#fff7d3 54%,#ffd78b);border-color:#ffc534;box-shadow:inset 0 0 0 .6cqw #fffad1,inset 0 0 0 1cqw #e59825,0 0 2.5cqw #ffbc2d}
 .sign-art{width:18cqw;height:18cqw;filter:drop-shadow(0 .45cqw .3cqw #6838264d)}
-.sign-copy{position:relative;display:grid;align-content:center;gap:.4cqw;text-align:left;padding:0 .8cqw;font-size:3.76cqw;line-height:1.16}
+.sign-copy{position:relative;display:grid;align-content:center;gap:.4cqw;text-align:left;padding:0 .8cqw 0 1.25cqw;font-size:3.76cqw;line-height:1.16}
 .sign-copy strong{display:flex;align-items:center;gap:1.4cqw;font-size:5.25cqw;font-weight:900}
 .sign-copy small{font-size:3.1cqw;color:#8e451b;background:#ffdfaa;border-radius:2cqw;padding:.42cqw 1.2cqw}
 .r-rare small{color:#664489;background:#e5d2ff}
@@ -3845,13 +3845,14 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 .sign-seal .wax{scale:1.3}
 .revealed .sign-seal{opacity:0;transform:rotateX(90deg)}
 .revealed .sign-ticket{opacity:1;transform:none}
-#fuji #btnGachaReroll{position:absolute;left:19%;width:62%;top:159.3cqw;height:13cqw;
-  color:#642453!important;font-size:5.18cqw;border:.6cqw solid #68223b!important;border-radius:6cqw!important;
+#fuji #btnGachaReroll{position:absolute;left:20.5%;width:59%;top:158.1cqw;height:12.3cqw;
+  color:#642453!important;font-size:4.9cqw;border:.6cqw solid #68223b!important;border-radius:6cqw!important;
   background:linear-gradient(#fff1fc,#e8bbfc)!important;
   box-shadow:inset 0 0 0 .7cqw #fff0cf,inset 0 0 0 1.25cqw #be6197,0 .95cqw #752f2a!important}
 #fuji #btnGachaReroll:disabled{filter:grayscale(.8);opacity:.78}
 #btnGachaReroll:active,.contract-card:active{translate:0 .6cqw}
 .dealing :is(.pact-note,.pact-tag){opacity:0}
+@media(hover:hover){.sign-ticket:hover{box-shadow:0 0 0 .7cqw #fff697,0 0 4cqw #ffbf2d}}
 @media(prefers-reduced-motion:no-preference){
   #maskGacha.show .pact-scene{animation:pactEnter .26s backwards}
   .contract-card:active .sign-ticket{box-shadow:0 0 0 .7cqw #fff697,0 0 4cqw #ffbf2d}
@@ -3866,7 +3867,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 
 /* 共用一张卡。转到侧边再切换可见面，避免 WebKit 将背面镜像叠到正面。 */
 .pact-stage{position:absolute;inset:61cqw 13cqw auto;height:96cqw;perspective:220cqw}
-.pact-rays{position:absolute;inset:47cqw -14cqw -2cqw;color:#ffbf3a;
+.pact-rays{position:absolute;inset:51cqw -14cqw -2cqw;color:#ffbf3a;
   background:radial-gradient(closest-side,currentColor,transparent),repeating-conic-gradient(currentColor 0deg,transparent 6deg 12deg);
   mask-image:radial-gradient(closest-side,black 49%,transparent);opacity:.86}
 .turned .pact-rays{color:#f875ff}
@@ -3905,6 +3906,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 .pact-trim{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);pointer-events:none}
 .pact-effect{position:absolute;inset:63cqw 4cqw auto;display:flex;justify-content:center;align-content:center;flex-wrap:wrap;height:16cqw;
   font-size:5.15cqw;font-weight:900;line-height:1.3;text-wrap:balance}
+#crBack .pact-effect{font-size:4.85cqw}
 #crGainDesc span:only-child{font-size:5.05cqw}
 #signTerm,.pact-flags{position:absolute;top:79.5cqw;left:0;width:100%;font-size:4.05cqw;color:var(--deep)}
 #signTerm:before,#signTerm:after{content:"❧";margin:0 2cqw;color:var(--accent)}
@@ -3913,7 +3915,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 .ink-stamp{position:absolute;bottom:6cqw;right:-4cqw;rotate:-17deg;display:grid;place-items:center;width:14.6cqw;height:14.6cqw;
   border:1.3cqw double #cc291e;border-radius:50%;color:#ce291d;font-size:5.05cqw;font-weight:900;background:#fff5d4cf;opacity:0}
 .balance .ink-stamp{opacity:1}
-#crHint{top:163cqw;font-size:4.55cqw}
+#crHint{top:160.5cqw;font-size:4.55cqw}
 #crHint:before,#crHint:after{display:none}
 @media(prefers-reduced-motion:no-preference){
   #contractReveal.show .pact-stage{animation:dealIn .45s cubic-bezier(.2,.87,.28,1.13) backwards}
@@ -4079,7 +4081,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=93" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=94" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
   <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
@@ -9329,7 +9331,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='93';
+const MODE_VERSION='94';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9460,7 +9462,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v93';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v94';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
