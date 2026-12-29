@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v91 · 夜摊契约与营业总账</title>
+<title>烤肠摊日记 · 富士山夜摊 v92 · 抽卡与已选卡牌</title>
 <link rel="preload" as="image" href="./assets/fuji/window.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
 <link rel="preload" as="image" href="./assets/grill.webp">
@@ -3259,7 +3259,18 @@
 #buffEffects section{text-align:left;padding:8px 4px 12px;border-bottom:1px solid #edc491}
 #buffEffects strong{display:block;color:#893610;margin-bottom:4px}
 #buffEffects small{display:block;margin-top:4px;color:#895033}
-#buffDetails button{margin-top:14px;padding:8px 25px;border:1px solid #d58e30!important;border-radius:40px;background:#ffd065!important;color:#743511!important;box-shadow:0 3px #ad601d!important;text-shadow:none!important}
+#fuji #maskBuff #ownedCards{position:absolute;top:18%;left:7%;width:86%;height:6.5%;min-height:0;
+  display:flex;align-items:center;justify-content:space-evenly;gap:1cqw;padding:0 2cqw;margin:0;
+  color:#fff4d2!important;background:#382844e8!important;border:1px solid #ffdda0!important;border-radius:6cqw;
+  font:700 3.55cqw/1.2 "Microsoft YaHei",sans-serif;white-space:nowrap;text-shadow:none!important;box-shadow:0 .7cqw 1cqw #34152933!important}
+#ownedCards span{overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:500}
+#ownedCards b{color:#ffd77b}
+#fuji #maskBuff #ownedCards:disabled{opacity:1;cursor:default}
+#buffDetails{padding-top:0}
+#buffDetails form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;background:#fff1d9;border-bottom:1px solid #edc491}
+#buffEffects section>i{float:right;width:46px;height:46px;margin-left:4px}
+#buffDetails button{width:auto!important;min-width:0!important;flex:none;margin:0;font-size:14px;padding:8px 14px;border:1px solid #d58e30!important;border-radius:40px;background:#ffd065!important;color:#743511!important;box-shadow:0 3px #ad601d!important;text-shadow:none!important}
 #cardReveal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;color:#fff5d6;text-align:center}
 #revealCard{width:min(60vw,40vh,410px);container-type:inline-size}
 #revealTip{position:absolute;top:85%;width:min(92vw,490px);margin:0;font-size:clamp(14px,2.4vh,21px);font-weight:600}
@@ -3293,18 +3304,18 @@
   background-size:152% 156%;background-position:var(--x) var(--y);
   mix-blend-mode:screen}
 .bc-stardust{position:absolute;inset:0;width:100%;height:100%;fill:white}
-.bc-art{width:88%;aspect-ratio:1;left:6%;bottom:34.5%;
+.bc-art{width:81%;aspect-ratio:1;left:9.5%;bottom:40%;
   filter:drop-shadow(0 1.1cqw .35cqw #fff2ce) drop-shadow(0 2cqw 2cqw #8e49253b);
   transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.35))}
 .bc-print{
-  inset:61.5% 0 0;background:linear-gradient(155deg,#fff6dc,#fff0da 50%,var(--tone));
+  inset:55% 0 0;background:linear-gradient(155deg,#fff6dc,#fff0da 50%,var(--tone));
   border-radius:50% 50% 0 0 / 15% 15% 0 0;box-shadow:inset 0 1cqw 1cqw #fffdf2,0 -.55cqw 1cqw #89541d33;
-  font-size:0;padding-top:6.9cqw;text-shadow:0 .75cqw #fff;line-height:1.25}
+  font-size:0;padding-top:5cqw;text-shadow:0 .75cqw #fff;line-height:1.25}
 .bc-print strong,.bc-print span{display:block;white-space:nowrap}
 .bc-print strong{font-size:13.65cqw;letter-spacing:.034em;font-weight:700}
-.bc-print span{width:93%;margin:2cqw auto 0;padding-top:2.8cqw;font-size:10.85cqw;font-weight:600;color:#85411d;line-height:1.1;
+.bc-print span{width:93%;margin:2cqw auto 0;padding-top:2.8cqw;font-size:10.6cqw;font-weight:600;color:#85411d;min-height:2.5em;line-height:1.25;align-content:center;
   background:linear-gradient(90deg,transparent,#eeb067 15% 85%,transparent) top center/100% .8cqw no-repeat}
-.bc-print svg{display:inline-block;width:11.5cqw;margin:2.9cqw auto 0;filter:drop-shadow(0 1cqw .7cqw #b5622e40)}
+.bc-print svg{display:inline-block;width:11.5cqw;margin:1cqw auto 0;filter:drop-shadow(0 1cqw .7cqw #b5622e40)}
 .bc-sheen,.bc-shell:after{inset:0}
 .bc-sheen{background:linear-gradient(58deg,transparent 32%,#fff4 38%,#ffffffbc 44%,#fff1 49%,transparent 53%),
  radial-gradient(ellipse at var(--x) var(--y),#fff9,transparent 23%);
@@ -3976,7 +3987,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=90" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=92" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
   <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
@@ -4294,6 +4305,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
       </defs>
       <image href="./assets/fuji/diary-sky.webp" width="663" height="443" clip-path="url(#drawFriendsClip)"/>
     </svg>
+    <button id="ownedCards" aria-haspopup="dialog"></button>
     <h2 class="draw-heading">抽卡</h2>
     <div id="packStage">
       <div id="buffCards"></div>
@@ -4304,9 +4316,9 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     <div class="synergy-bar" id="synergyBar"></div>
     <button id="btnRepack" style="visibility:hidden">换一包 · ¥50</button>
   </section>
-  <dialog id="buffDetails" aria-label="本包效果">
+  <dialog id="buffDetails" aria-labelledby="buffDetailTitle">
+    <form method="dialog"><strong id="buffDetailTitle"></strong><button>返回选卡</button></form>
     <div id="buffEffects"></div>
-    <form method="dialog"><button>返回选卡</button></form>
   </dialog>
   <div id="cardReveal" hidden>
     <div id="revealCard"></div>
@@ -5075,7 +5087,7 @@ const BUILDS = [
     mods:{ spicyPriceBonus:2 } },
   { id:'fast',   icon:'fire', name:'快火猛烤', desc:'烤制速度 +30%，变焦余量不变',
     mods:{ grillTimeMul:0.7 } },
-  { id:'crit',   icon:'target', name:'暴击猎手', desc:'暴击率 +15%，暴击倍率 +0.5',
+  { id:'crit',   icon:'target', name:'暴击猎手', desc:'暴击率 +15%，暴击倍率 +50%',
     mods:{ critRateBonus:0.15, critMultBonus:0.5 } },
   { id:'bulk',   icon:'box', name:'薄利多销', desc:'基础售价 -1，客流更快、排队 +2',
     mods:{ priceBonus:-1, spawnGapMul:0.8, maxCustBonus:2 } },
@@ -5086,44 +5098,52 @@ const BUILDS = [
 /* 结算增益卡池：按信誉档位抽取，跨天叠加；tag 标记路线 */
 const BUFFS = [
   // 暴击线：纯率 / 纯倍率 / 率+倍率重合；抽到基础暴击卡才解锁更好的
-  { id:'crit',   icon:'target', tag:'暴击', tier:1, name:'暴击强化', desc:'暴击率 +10%，倍率 +0.2', mods:{ critRateBonus:0.10,critMultBonus:0.2 } },
-  { id:'crit2',  icon:'boom', tag:'暴击', tier:1, name:'重击火候', desc:'暴击倍率 +0.3', mods:{ critMultBonus:0.3 } },
-  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', desc:'暴击率 +15%', reqAny:['crit','crit4'], mods:{ critRateBonus:0.15 } },
-  { id:'crit4',  icon:'boom', tag:'暴击', tier:2, name:'一击入魂', desc:'暴击率 +5%、倍率 +0.25', reqAny:['crit','crit2'], mods:{ critRateBonus:0.05, critMultBonus:0.25 } },
-  { id:'crit5',  icon:'target', tag:'暴击', tier:2, name:'暴击连锁', desc:'暴击率 +10%、倍率 +0.5', reqAny:['crit3','crit4'], mods:{ critRateBonus:0.10, critMultBonus:0.5 } },
-  { id:'crit6',  icon:'star', tag:'暴击', tier:3, name:'一击暴富', desc:'暴击倍率 +1.0', reqAny:['crit4','crit5'], foil:true, mods:{ critMultBonus:1.0 } },
-  { id:'crit7',  icon:'crown', tag:'暴击', tier:3, name:'双暴共鸣', desc:'暴击率 +20%、倍率 +0.4', req:['crit5'], foil:true, mods:{ critRateBonus:0.20, critMultBonus:0.4 } },
+  { id:'crit',   icon:'target', tag:'暴击', tier:1, name:'暴击强化', mods:{ critRateBonus:0.10,critMultBonus:0.2 } },
+  { id:'crit2',  icon:'boom', tag:'暴击', tier:1, name:'重击火候', mods:{ critMultBonus:0.3 } },
+  { id:'crit3',  icon:'target', tag:'暴击', tier:2, name:'火眼金睛', reqAny:['crit','crit4'], mods:{ critRateBonus:0.20 } },
+  { id:'crit4',  icon:'boom', tag:'暴击', tier:2, name:'一击入魂', reqAny:['crit','crit2'], mods:{ critRateBonus:0.05, critMultBonus:0.25 } },
+  { id:'crit5',  icon:'target', tag:'暴击', tier:2, name:'暴击连锁', reqAny:['crit3','crit4'], mods:{ critRateBonus:0.05, critMultBonus:0.35 } },
+  { id:'crit6',  icon:'star', tag:'暴击', tier:3, name:'一击暴富', reqAny:['crit4','crit5'], foil:true, mods:{ critMultBonus:1.0 } },
+  { id:'crit7',  icon:'crown', tag:'暴击', tier:3, name:'双暴共鸣', req:['crit5'], foil:true, mods:{ critRateBonus:0.20, critMultBonus:0.4 } },
   // 小费 / 消费线：好评小费 +15% 是「消费提升」的前置，两者不会同时进池
-  { id:'tip',    icon:'coin', tag:'小费', tier:1, name:'慷慨客人', desc:'每单 +1 元', mods:{ priceBonus:1 } },
-  { id:'tip2',   icon:'coin', tag:'小费', tier:1, name:'好评小费', desc:'每笔好评额外 +2 元', mods:{ tipBonus:2 } },
-  { id:'tip3',   icon:'envelope', tag:'小费', tier:2, name:'熟客打赏', desc:'每笔好评额外 +2 元', reqAny:['tip2','tipRate'], mods:{ tipBonus:2 } },
-  { id:'tip4',   icon:'run', tag:'小费', tier:2, name:'快手加赏', desc:'快速好评 +5，搭配提速再 +2', reqAny:['tip2','speed','flow','queue'], mods:{ quickService:1, quickTipBonus:5 } },
-  { id:'season', icon:'salt', tag:'小费', tier:1, name:'调料溢价', desc:'每多 1 份调料，售价 +25%', mods:{ seasonPriceRate:CFG.seasonPriceRate } },
-  { id:'tipRate',icon:'coin', tag:'小费', tier:2, name:'好评加赏', desc:'好评小费 +1 后提升 15%', reqAny:['tip','tip2','tip3'], mods:{ tipBonus:1,tipMul:1.15 } },
-  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'消费提升', desc:'整单成交额 +20%', req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
-  { id:'tipKing',icon:'crown', tag:'消费', tier:3, name:'丰厚打赏', desc:'好评基础小费 ×1.7', req:['pay20'], foil:true, mods:{ tipMul:1.7 } },
-  { id:'vipTip', icon:'envelope', tag:'小费', tier:2, name:'贵客打赏', desc:'每笔好评额外 +3 元', reqAny:['tipRate','tip3'], mods:{ tipBonus:3 } },
-  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', desc:'每份调料售价 +20%', req:['season'], foil:true, mods:{ seasonPriceRate:0.20 } },
-  { id:'seasonKingPlus',icon:'salt', tag:'消费', tier:3, name:'调料大师+', desc:'每份调料售价再 +40%', req:['seasonKing'], foil:true, mods:{ seasonPriceRate:0.40 } },
+  { id:'tip',    icon:'coin', tag:'小费', tier:1, name:'慷慨客人', effects:['每单售价 +1元'], mods:{ priceBonus:1 } },
+  { id:'tip2',   icon:'coin', tag:'小费', tier:1, name:'好评小费', effects:['好评小费 +2元'], mods:{ tipBonus:2 } },
+  { id:'tip3',   icon:'envelope', tag:'小费', tier:2, name:'熟客打赏', effects:['好评小费 +2元'], reqAny:['tip2','tipRate'], mods:{ tipBonus:2 } },
+  { id:'tip4',   icon:'run', tag:'小费', tier:2, name:'快手加赏', effects:['快速好评 +5元', '配提速再 +2元'], note:'有任意提速卡时，快速好评额外多得 2 元，此联动只计一次。', reqAny:['tip2','speed','flow','queue'], mods:{ quickService:1, quickTipBonus:5 } },
+  { id:'season', icon:'salt', tag:'小费', tier:1, name:'调料溢价', effects:['每份调料', '售价 +25%'], mods:{ seasonPriceRate:CFG.seasonPriceRate } },
+  { id:'tipRate',icon:'coin', tag:'小费', tier:2, name:'好评加赏', effects:['好评小费 +1元', '再提高 15%'], reqAny:['tip','tip2','tip3'], mods:{ tipBonus:1,tipMul:1.15 } },
+  { id:'pay20',  icon:'star', tag:'消费', tier:3, name:'消费提升', effects:['整单收入 +20%'], req:['tipRate'], foil:true, mods:{ payMul:1.20 } },
+  { id:'tipKing',icon:'crown', tag:'消费', tier:3, name:'丰厚打赏', effects:['好评小费 +70%'], req:['pay20'], foil:true, mods:{ tipMul:1.7 } },
+  { id:'vipTip', icon:'envelope', tag:'小费', tier:2, name:'贵客打赏', effects:['好评小费 +3元'], reqAny:['tipRate','tip3'], mods:{ tipBonus:3 } },
+  { id:'seasonKing',icon:'salt', tag:'消费', tier:3, name:'调料大师', effects:['每份调料', '售价 +20%'], req:['season'], foil:true, mods:{ seasonPriceRate:0.20 } },
+  { id:'seasonKingPlus',icon:'salt', tag:'消费', tier:3, name:'调料大师+', effects:['每份调料', '售价 +40%'], req:['seasonKing'], foil:true, mods:{ seasonPriceRate:0.40 } },
   // 提速线
-  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', desc:'烤制用时 ×0.85，焦化余量不变', mods:{ grillTimeMul:0.85 } },
-  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', desc:'排队 +2 位，与客流络绎同持时，队列满 4 人好评 +2 元', mods:{ maxCustBonus:2 } },
-  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', desc:'来客间隔 ×0.85', mods:{ spawnGapMul:0.85 } },
-  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', desc:'烤制用时 ×0.9', reqAny:['speed'], mods:{ grillTimeMul:0.9 } },
-  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', desc:'烤制用时 ×0.75', reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75 } },
-  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', desc:'排队 +3、来客间隔 ×0.9', req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
-  { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', desc:'来客间隔 ×0.7、排队 +2', reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
+  { id:'speed',  icon:'fire', tag:'提速', tier:1, name:'炉火纯青', effects:['烤制用时 −15%'], note:'烤熟后到烤焦的时间不变。', mods:{ grillTimeMul:0.85 } },
+  { id:'queue',  icon:'basket', tag:'提速', tier:1, name:'疏通排队', effects:['排队位 +2', '配客流满4人+2'], note:'同时持有「疏通排队」和「客流络绎」时，排队达到 4 人（含当前顾客），每单好评多得 2 元。', mods:{ maxCustBonus:2 } },
+  { id:'flow',   icon:'run', tag:'提速', tier:1, name:'客流络绎', effects:['来客间隔 −15%', '配排队满4人+2'], note:'同时持有「疏通排队」和「客流络绎」时，排队达到 4 人（含当前顾客），每单好评多得 2 元。', mods:{ spawnGapMul:0.85 } },
+  { id:'speed2', icon:'fire', tag:'提速', tier:2, name:'双灶齐开', effects:['烤制用时 −10%'], reqAny:['speed'], mods:{ grillTimeMul:0.9 } },
+  { id:'grillMaster', icon:'fire', tag:'提速', tier:2, name:'双炉齐开', effects:['烤制用时 −25%'], reqAny:['speed','speed2'], mods:{ grillTimeMul:0.75 } },
+  { id:'queueKing', icon:'basket', tag:'提速', tier:2, name:'排队王', effects:['排队位 +3', '来客间隔 −10%'], req:['queue'], mods:{ maxCustBonus:3, spawnGapMul:0.9 } },
+  { id:'flowKing', icon:'run', tag:'提速', tier:3, name:'门庭若市', effects:['排队位 +2', '来客间隔 −30%'], reqAny:['flow','queueKing'], foil:true, mods:{ spawnGapMul:0.7, maxCustBonus:2 } },
   // 容错线
-  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', desc:'耐心 +15%，有提速卡时快单窗口 +1.5 秒', mods:{ patienceMul:1.15 } },
-  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'安心等候', desc:'客人耐心 +8%', req:['patience'], mods:{ patienceMul:1.08 } },
-  { id:'patience2', icon:'tea', tag:'容错', tier:2, name:'慢工细活', desc:'客人耐心 +20%', reqAny:['patience','ready2'], mods:{ patienceMul:1.20 } },
+  { id:'patience', icon:'clock', tag:'容错', tier:1, name:'耐心招呼', effects:['顾客耐心 +15%', '配提速多1.5秒'], note:'有任意提速卡时，快速出餐的判定时间延长 1.5 秒。', mods:{ patienceMul:1.15 } },
+  { id:'ready2', icon:'ice', tag:'容错', tier:2, name:'安心等候', effects:['顾客耐心 +8%'], req:['patience'], mods:{ patienceMul:1.08 } },
+  { id:'patience2', icon:'tea', tag:'容错', tier:2, name:'慢工细活', effects:['顾客耐心 +20%'], reqAny:['patience','ready2'], mods:{ patienceMul:1.20 } },
   // 对冲线
-  { id:'calm',   icon:'zen', tag:'对冲', tier:1, name:'稳住心态', desc:'差评压力减半，每天首次流失免压力', mods:{ badStressMul:0.5,lossShield:1 } },
-  { id:'steady', icon:'shield', tag:'对冲', tier:1, name:'处变不惊', desc:'每天前 3 次流失免压力', mods:{ lossShield:3 } },
-  { id:'relief', icon:'tea', tag:'对冲', tier:1, name:'舒缓压力', desc:'立刻降低 6 点压力', mods:{ stressReduce:6 } },
-  { id:'calm2',  icon:'leaf', tag:'对冲', tier:2, name:'心平气和', desc:'差评/流失压力 ×0.8 / ×0.5', reqAny:['calm','steady'], mods:{ badStressMul:0.8, leaveStressMul:0.5 } },
-  { id:'midGuard', icon:'shield', tag:'对冲', tier:2, name:'差评不痛', desc:'差评压力 ×0.3，每天首次中评减 1 压力', reqAny:['calm','calm2'], mods:{ badStressMul:0.3 } },
-];
+  { id:'calm',   icon:'zen', tag:'对冲', tier:1, name:'稳住心态', effects:['差评压力减半', '首位流失免压'], note:'每天首位顾客流失时不增加压力。', mods:{ badStressMul:0.5,lossShield:1 } },
+  { id:'steady', icon:'shield', tag:'对冲', tier:1, name:'处变不惊', effects:['每天前3次流失', '不增加压力'], mods:{ lossShield:3 } },
+  { id:'relief', icon:'tea', tag:'对冲', tier:1, name:'舒缓压力', effects:['立即减6点压力'], mods:{ stressReduce:6 } },
+  { id:'calm2',  icon:'leaf', tag:'对冲', tier:2, name:'心平气和', effects:['差评压力 −20%', '流失压力减半'], reqAny:['calm','steady'], mods:{ badStressMul:0.8, leaveStressMul:0.5 } },
+  { id:'midGuard', icon:'shield', tag:'对冲', tier:2, name:'差评不痛', effects:['差评压力 −70%', '首个中评减1压'], note:'每天第一次中评时立即减少 1 点压力。', reqAny:['calm','calm2'], mods:{ badStressMul:0.3 } },
+].map(card=>{
+  // 同一组效果用于卡面、揭晓、读屏和详情。暴击卡直接读取结算参数。
+  const {critRateBonus,critMultBonus}=card.mods;
+  const effects=card.effects||[
+    critRateBonus && `暴击率 +${Math.round(critRateBonus*100)}%`,
+    critMultBonus && `暴击倍率 +${Math.round(critMultBonus*100)}%`
+  ].filter(Boolean);
+  return {...card,effects,desc:effects.join('，')};
+});
 /* 选卡免费，重购仅按当晚换包次数扣费。 */
 const CARD_W={1:60,2:30,3:10};
 /* 解锁链：已拥有的卡不再进池；req 需全部已拥有，reqAny 需任一已拥有。
@@ -5150,11 +5170,11 @@ function drawBuffPool(){
 /* 卡组联动：同 tag 集齐 need 张即激活额外加成。
    数据层只描述组合规则，效果统一由 getStats() 派生，选中进度只从 S.buffs 计算、不另存状态。 */
 const SYNERGIES = [
-  { tag:'暴击', need:3, icon:'target', name:'暴击三件套', desc:'暴击倍率 +0.3', mods:{ critMultBonus:0.3 } },
+  { tag:'暴击', need:3, icon:'target', name:'暴击三件套', desc:'暴击倍率 +30%', mods:{ critMultBonus:0.3 } },
   { tag:'小费', need:3, icon:'coin', name:'小费联盟',   desc:'每单售价 +1 元', mods:{ priceBonus:1 } },
-  { tag:'提速', need:3, icon:'fire', name:'流水线摊王', desc:'烤时和来客间隔 ×0.9，每连 4 单 +8', mods:{ streakPay:8, grillTimeMul:0.9, spawnGapMul:0.9 } },
+  { tag:'提速', need:3, icon:'fire', name:'流水线摊王', desc:'烤制用时 −10%，每连续 4 单好评 +16 元', mods:{ streakPay:16, grillTimeMul:0.9 } },
   { tag:'容错', need:3, icon:'basket', name:'从容出餐',   desc:'耐心 +15%', mods:{ patienceMul:1.15 } },
-  { tag:'对冲', need:3, icon:'shield', name:'稳如老狗',   desc:'差评/流失压力 ×0.6', mods:{ badStressMul:0.6, leaveStressMul:0.6 } },
+  { tag:'对冲', need:3, icon:'shield', name:'稳如老狗',   desc:'差评和流失压力各 −40%', mods:{ badStressMul:0.6, leaveStressMul:0.6 } },
 ];
 function synergyProgress(){
   return SYNERGIES.map(s=>({...s, have:S.buffs.filter(id=>{
@@ -5212,7 +5232,7 @@ const CONTRACTS = [
   { id:'ct_grill', icon:'refresh', rarity:'rare', scope:'forever', name:'双炉齐开',
     good:'烤制速度 +12%、出餐台 +1（本周期）', mods:{grillTimeMul:0.88,maxReadyBonus:1} },
   { id:'ct_gamble', icon:'card', rarity:'rare', scope:'today', name:'恶魔豪赌',
-    good:'今日暴击倍率 +1.2', mods:{critMultBonus:1.2} },
+    good:'今日暴击倍率 +120%', mods:{critMultBonus:1.2} },
   { id:'ct_storm', icon:'sign', rarity:'rare', scope:'today', name:'客流风暴',
     good:'今日来客间隔 ×0.6、排队 +2', mods:{spawnGapMul:0.6,maxCustBonus:2} },
   { id:'ct_pay', icon:'coin', rarity:'rare', scope:'today', name:'满座加价',
@@ -5223,7 +5243,7 @@ const CONTRACTS = [
   { id:'ct_epicpay', icon:'star', rarity:'epic', scope:'forever', name:'黄金盛宴',
     good:'每单售价 +2 元、成交金额 ×1.12（本周期）', mods:{priceBonus:2,payMul:1.12} },
   { id:'ct_epiccrit', icon:'boom', rarity:'epic', scope:'today', name:'暴走火候',
-    good:'今日暴击率 +35%、暴击倍率 +0.8', mods:{critRateBonus:0.35,critMultBonus:0.8} },
+    good:'今日暴击率 +35%、暴击倍率 +80%', mods:{critRateBonus:0.35,critMultBonus:0.8} },
   { id:'ct_epicflow', icon:'cloud', rarity:'epic', scope:'today', name:'人潮契约',
     good:'今日来客间隔 ×0.55、排队 +3、耐心 +15%', mods:{spawnGapMul:0.55,maxCustBonus:3,patienceMul:1.15} },
 ];
@@ -7328,6 +7348,14 @@ function addRep(delta){
   S.rep=Math.max(0,S.rep+delta);
   S.repDelta+=delta;
 }
+// 按累计值取整。两次 0.5 点合计 1 点，叠加减压后的小数也能生效。
+// 余差随本局 gear 保存，差评和流失各自累计，旧档默认从零开始。
+function roundedStress(key,amount){
+  const total=(S.gear[key]||0)+amount;
+  const points=Math.round(total+1e-9);
+  S.gear[key]=total-points;
+  return points;
+}
 function addStress(n){
   const before=S.stress;
   S.stress=Math.min(CFG.stressMax, S.stress+n);
@@ -7372,7 +7400,7 @@ function deliver(c, sausage){
   const ratio=c.patience/c.max;
   const kindMatch=(sausage.kind||'sausage')===(c.kind||'sausage');
   const grade = match && sausage.state!=='over' ? 'good' : (kindMatch ? 'mid' : 'bad');
-  let pay=base, crit=false, repGain=0;
+  let pay=base, crit=false, repGain=0, badStress=0;
 
   if(grade==='good'){
     if(Math.random()<st.critRate){ crit=true; pay=Math.ceil(base*st.critMult); S.critCount++; }
@@ -7394,7 +7422,8 @@ function deliver(c, sausage){
       if(ownsCard('midGuard')&&!S.gear.midUsed){S.gear.midUsed=true;S.stress=Math.max(0,S.stress-1)}
     }else{
       addRep(CFG.repBad);
-      addStress(Math.round(2*st.badStressMul));
+      badStress=roundedStress('badRemainder',2*st.badStressMul);
+      addStress(badStress);
     }
   }
   // 小费、连击和额外奖励都计入整单。提示和实际入账共用同一个取整结果。
@@ -7404,7 +7433,7 @@ function deliver(c, sausage){
   }else if(grade==='mid'){
     setMsg(sausage.state==='over'?`中评 · 火大了，+${pay} 元 · 信誉 +${CFG.repMid}`:`中评：口味不对，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 +${CFG.repMid}`,'');
   }else{
-    setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${Math.round(2*st.badStressMul)}`,'bad');
+    setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${badStress}`,'bad');
   }
   S.cash+=pay; S.income+=pay; S.sold++;
   S.maxPay=Math.max(S.maxPay,pay);
@@ -7421,8 +7450,9 @@ function leaveCustomer(c){
   S.combo=0;  // 耐心耗尽没收到肠，连击断开
   addRep(CFG.repPerLeave);
   const st=getStats();
-  const baseStress=++S.gear.loss<=st.lossShield?0:Math.round(st.leaveStressMul);
-  const leaveStress=baseStress+(baseStress>0 && lastCallActive()?CFG.closingStress:0);
+  const shielded=++S.gear.loss<=st.lossShield;
+  const leaveStress=shielded?0:roundedStress('lossRemainder',st.leaveStressMul)
+    +(lastCallActive()?CFG.closingStress:0);
   if(leaveStress>0) addStress(leaveStress);  // 对冲卡可让流失不加压力
   setMsg(`客人等不及走了… 连击断开、口碑下降${leaveStress>0?`、压力 +${leaveStress}`:''}`, 'bad');
   setTimeout(()=>{ S.customers=S.customers.filter(x=>x.id!==c.id); renderQueue(); },600);
@@ -8090,17 +8120,9 @@ function renderSynergy(){
   });
 }
 
-/* 卡面只突出一项数值，详情始终读取卡池的完整效果。 */
+/* 卡面和已选列表共用卡池效果。 */
 const buffView=(()=>{
   const themes={'暴击':'crit','小费':'tip','提速':'speed','容错':'ready','对冲':'calm','消费':'pay'};
-  const summary={
-    crit:'暴击率 +10%',crit2:'倍率 +0.3',crit3:'暴击率 +15%',crit4:'暴击率 +5%',crit5:'暴击率 +10%',crit6:'倍率 +1.0',crit7:'暴击率 +20%',
-    tip:'每单 +1元',tip2:'好评 +2元',tip3:'好评 +2元',tip4:'快单 +5元',season:'调料 +25%',tipRate:'小费 +15%',vipTip:'好评 +3元',
-    pay20:'成交额 +20%',tipKing:'小费 ×1.7',seasonKing:'调料 +20%',seasonKingPlus:'调料 +40%',
-    speed:'烤速 +15%',queue:'排队 +2位',flow:'来客间隔 ×0.85',speed2:'烤速 +10%',grillMaster:'烤速 +25%',queueKing:'排队 +3位',flowKing:'来客间隔 ×0.7',
-    patience:'耐心 +15%',ready2:'耐心 +8%',patience2:'耐心 +20%',
-    calm:'差评压力减半',steady:'免流失压力×3',relief:'压力 −6',calm2:'流失压力减半',midGuard:'差评压力 ×0.3'
-  };
   const pack=$('cardPack'),stage=$('packStage'),row=$('buffCards'),hint=$('drawHint'),info=$('buffInfo'),repack=$('btnRepack');
   const reduced=window.matchMedia?.('(prefers-reduced-motion:reduce)').matches||!pack.animate;
   const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
@@ -8141,8 +8163,8 @@ const buffView=(()=>{
       detail+=stamp(badge,107,24,.92);
       for(const side of [0,1]){
         const x=side?182:18,angle=side?18:-18;
-        detail+=stamp(motif,x,65,.52,angle)+stamp(motif,x,198,.97,angle)
-          +stamp(motif,side?164:36,209,.5,-angle)+stamp(motif,side?154:46,313,.56,-angle);
+        detail+=stamp(motif,x,65,.52,angle)+stamp(motif,x,177,.97,angle)
+          +stamp(motif,side?164:36,186,.5,-angle)+stamp(motif,side?154:46,313,.56,-angle);
       }
     }
     return frame(detail+stamp(motif,171,29,rich?1.25:1.02,14)
@@ -8171,12 +8193,21 @@ const buffView=(()=>{
         ${b.tier===3&&type==='speed'?'<svg class="bc-glass" aria-hidden="true" viewBox="0 0 200 330"><use href="#bc-glass"/></svg>':''}
         <span class="bc-art" aria-hidden="true" style="background:${portraits.get(b.id)}">${spotFoil(b)}</span>
         <span class="bc-label">${b.tag}</span>
-        <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${summary[b.id]}</span>${star.repeat(b.tier)}</span>
+        <span class="bc-print"><strong class="${b.name.length>5?'bc-long':''}">${b.name}</strong><span>${b.effects.join('<br>')}</span>${star.repeat(b.tier)}</span>
         ${b.tier===1?'':'<i class="bc-sheen"></i>'}
         ${trim}
       </span></span>`;
   }
+  // 设备和契约也写入 S.buffs，只展示本局抽到的卡。
+  const ownedButton=$('ownedCards');
+  const ownedCards=()=>S.buffs.map(id=>BUFFS.find(b=>b.id===id)).filter(Boolean).reverse();
   function render(){
+    const cards=ownedCards();
+    ownedButton.disabled=!cards.length;
+    const recent=cards.slice(0,2).map(b=>b.name).join(' · ');
+    ownedButton.innerHTML=cards.length
+      ? `<b>已选 ${cards.length} 张</b><span>${recent}${cards.length>2?'…':''}</span>查看 ›`
+      : '本局尚未选卡';
     phase='pack';pull=0;grab=null;
     stage.classList.remove('empty');
     stage.classList.add('packed');
@@ -8193,7 +8224,7 @@ const buffView=(()=>{
       el.className='bc-slot bc-down';
       el.dataset.buffId=b.id;
       el.disabled=true;
-      el.setAttribute('aria-label',`${b.tag} · ${b.name} · ${b.tier}阶 · ${b.desc}`);
+      el.setAttribute('aria-label',`${b.tag} · ${b.name} · ${b.tier}阶 · ${b.desc} ${b.note||''}`);
       el.innerHTML=card(b,i)+'<span class="bc-back" aria-hidden="true"><svg viewBox="0 0 200 330"><use href="#back-design"/></svg></span>';
       el.onclick=()=>{if(slots[i]===el)chooseBuff(b.id)};
       tilt(el);
@@ -8202,16 +8233,24 @@ const buffView=(()=>{
     });
     renderSynergy();
   }
-  info.onclick=()=>{
-    if(!canPick())return;
+  info.onclick=()=>{if(canPick())showEffects(pool,false)};
+  ownedButton.onclick=()=>{
+    if(phase==='pack'||canPick())showEffects(ownedCards(),true);
+  };
+  function showEffects(cards,owned){
+    $('buffDetailTitle').textContent=owned?`本局已选 · ${cards.length} 张`:'本包效果';
     const progress=synergyProgress();
-    $('buffEffects').innerHTML=pool.map(b=>{
+    const stats=getStats();
+    const critHelp=cards.some(b=>b.tag==='暴击') ?
+      `<section>仅好评可暴击。<br>当前暴击率 ${Math.round(stats.critRate*100)}%，暴击倍率 ${Math.round(stats.critMult*100)}%。<small>暴击按售价结算，例如 150% + 50% = 200%，小费另算。暴击率上限 95%，倍率加成超出 300% 的部分减半。</small></section>` : '';
+    $('buffEffects').innerHTML=critHelp+cards.map(b=>{
       const syn=progress.find(x=>x.tag===b.tag);
-      const link=syn?`${syn.name} ${Math.min(syn.have,syn.need)}/${syn.need} · ${syn.desc}`:'独立消费卡，不计入小费套装';
-      return `<section><strong>${b.name} · ${b.tag} ${b.tier}阶</strong>${b.desc}<small>${link}</small></section>`;
+      const link=syn?`${syn.name} ${Math.min(syn.have,syn.need)}/${syn.need} · ${syn.have>=syn.need?'已生效':!owned&&syn.have+1===syn.need?'选后激活':'集齐后生效'} · ${syn.desc}`:'独立消费卡，不计入小费套装';
+      return `<section><i aria-hidden="true" style="background:${portraits.get(b.id)}"></i><strong>${b.name} · ${b.tag} ${b.tier}阶</strong>${b.effects.join('<br>')}${b.note?'<small>'+b.note+'</small>':''}<small>${link}</small></section>`;
     }).join('');
     $('buffDetails').showModal();
-  };
+    $('buffDetails').scrollTop=0;
+  }
   function tilt(el){
     function move(e){
       if(reduced||phase!=='cards')return;
@@ -9130,7 +9169,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='90';
+const MODE_VERSION='92';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9261,7 +9300,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v91';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v92';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
