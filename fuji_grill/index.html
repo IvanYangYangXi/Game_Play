@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v98 · 夜摊收金</title>
+<title>烤肠摊日记 · 富士山夜摊 v99 · 招财猫存钱罐</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -3505,38 +3505,110 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 #fuji #maskShop.gear-ready .gs-long .gs-art[data-tile]:after{
   width:auto;height:125%;aspect-ratio:1;margin:auto
 }
-/* 打烊时垂下挂轴，点按钮保留原来的抽卡流程。 */
-#fuji #mask{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;
-  background:linear-gradient(#20122c44,#1e1037d4)!important;backdrop-filter:blur(3px)}
-.closing{container-type:inline-size;width:min(calc(var(--stall-w)*.85),calc(var(--stall-h)*.60),425px);
-  position:relative;aspect-ratio:100/126;text-align:center;color:#762913;font-weight:900;user-select:none}
-.closing-cat{position:absolute;width:39%;aspect-ratio:192/168;left:30.5%;top:0;
-  background:url(./assets/face-winter-cat.webp) 0 100%/200% 200% no-repeat}
-[data-result=great] .closing-cat{background-position:100% 100%}
-[data-result=loss] .closing-cat{background-position:100% 0}
-.closing-roll{position:absolute;inset:29cqw 5cqw 0;border-inline:1.8cqw solid #b42b20;
-  background:radial-gradient(ellipse at 50% 39%,#fffbea 23%,#ffe8bc 76%,#edb670);
-  box-shadow:0 4cqw 7cqw #290b1a99,inset 0 0 0 .66cqw #ffcd62,inset 0 0 0 1cqw #bf521a}
-.closing-roll:before,.closing-roll:after{content:"";position:absolute;left:-7cqw;right:-7cqw;height:6cqw;
-  top:-2.6cqw;border-radius:2.4cqw;border:.52cqw solid #7b3019;
-  background:linear-gradient(90deg,#923314 2%,#ffc552 2% 5%,transparent 5% 95%,#ffc552 95% 98%,#923314 98%),
-  linear-gradient(#a2381a,#fa9346 32%,#b4411e 65%,#74241b);box-shadow:0 .9cqw #65241255}
-.closing-roll:after{top:auto;bottom:-2.6cqw}
-#maskTitle{margin:2cqw auto 2.5cqw;background:linear-gradient(#be291b,#e7542e);color:#fff6c3;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);width:64%;padding:4cqw 0 6cqw;
-  font:1000 8cqw/1.12 ui-rounded,sans-serif;letter-spacing:.1em;text-shadow:0 .65cqw #93241a}
-.close-date{font-size:4.3cqw;color:#96572a}
-#dayCaption{margin:5cqw auto 0;font-size:5cqw;letter-spacing:.08em}
-#mProfit{display:block;font:1000 14cqw/1.3 Arial;color:#ca4014;text-shadow:0 .7cqw #ffc977;letter-spacing:-.04em}
-#dayBonus{font-size:4.35cqw;padding:3cqw 0;margin:2.4cqw 5cqw 4.2cqw;border-block:1px dashed #c78e54;color:#903b23}
-#fuji #btnCloseModal{width:70%;font-size:5.3cqw}
-@media(prefers-reduced-motion:no-preference){
-  #mask.show .closing{animation:closeSwing .72s cubic-bezier(.22,.76,.21,1) backwards;transform-origin:50% 0}
-  #mask.show .closing-cat{animation:peekOver .48s .26s backwards}
-  #mask.show #dayBonus{animation:peekOver .36s .65s backwards}
+/* 打烊手账。弹窗尺寸由摊位的可用宽、高共同限制。 */
+#fuji #mask{
+  background:linear-gradient(#271b3b4d,#2d1624a6)!important;
+  padding:0 0 var(--practice-h,0px)!important;overflow:hidden;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
 }
-@keyframes closeSwing{0%{transform:translateY(-85%) rotate(-9deg);opacity:0}60%{transform:translateY(3%) rotate(2deg)}85%{transform:rotate(-1deg)}}
-@keyframes peekOver{from{opacity:0;transform:translateY(50%)}}
+.ledger{
+  container-type:inline-size;position:relative;isolation:isolate;
+  width:min(calc(var(--stall-w)*.92),calc(var(--stall-h)*.556),480px);
+  aspect-ratio:100/149;color:#723819;text-align:center;
+  font:700 16px/1.2 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none
+}
+.ledger-cover{
+  position:absolute;inset:16cqw 0 0;border-radius:8cqw;border:.54cqw solid #773017;
+  background:linear-gradient(120deg,#b62f21,#fb6942 32%,#d64124 65%,#ac241d);
+  box-shadow:inset 0 0 0 .64cqw #ffb374,inset 0 1.6cqw 1.5cqw #ffb95b77,
+    0 1.25cqw #833511,0 3cqw 5cqw #35141d73
+}
+.ledger-cover:before{content:"";position:absolute;inset:1.6cqw;border:.38cqw dashed #ffd599bd;border-radius:6cqw}
+.ledger-cat{
+  position:absolute;width:31cqw;aspect-ratio:192/168;top:-3cqw;left:34.5cqw;
+  background:url(./assets/face-winter-cat.webp) 0 100%/200% 200% no-repeat;
+  filter:drop-shadow(0 .8cqw .45cqw #54250559)
+}
+[data-result=great] .ledger-cat{background-position:100% 100%}
+[data-result=loss] .ledger-cat{background-position:100% 0}
+.ledger-date{
+  position:absolute;top:21cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;
+  align-items:center;font-size:3.8cqw;letter-spacing:.06em;color:#fff0bf;text-shadow:0 .32cqw #9e301c
+}
+.ledger-date span{min-width:22cqw}
+.ledger-date b{font-size:4.45cqw}
+#maskTitle{
+  position:absolute;top:24.4cqw;width:100%;display:flex;align-items:center;justify-content:center;
+  gap:3cqw;margin:0;color:#fff3ca;font-size:8.2cqw;font-weight:900;line-height:1.25;
+  letter-spacing:.11em;text-indent:.11em;text-shadow:0 .75cqw #a33119;
+  -webkit-text-stroke:.17cqw #ffefbd
+}
+#maskTitle:before,#maskTitle:after{
+  content:"";width:11cqw;height:3cqw;background:linear-gradient(#ffe690,#ffe690) center/100% .45cqw no-repeat;
+  border-radius:50%;transform:rotate(6deg)
+}
+#maskTitle:after{transform:rotate(-6deg)}
+.ledger-page{
+  position:absolute;inset:37.2cqw 3.65cqw 3.55cqw;background:linear-gradient(#fff9e9,#fff2d7);
+  border:.38cqw solid #bc5728;border-radius:4cqw 4cqw 5.5cqw 5.5cqw;
+  box-shadow:inset 0 0 0 .55cqw white,inset 0 0 3.5cqw #ffbb6596,0 .8cqw #eda968,0 1.2cqw #89351d;
+  font-size:4.2cqw
+}
+.ledger-total{
+  position:relative;display:grid;justify-items:center;align-content:center;gap:.5cqw;
+  height:31.2cqw;background:radial-gradient(ellipse at 50% 58%,#ffde7891,transparent 69%);
+  color:#904319;letter-spacing:.06em
+}
+.ledger-total strong{
+  display:flex;align-items:baseline;justify-content:center;gap:.8cqw;line-height:1.05;
+  font-size:12cqw;font-weight:900;letter-spacing:-.04em;color:#c44817;
+  text-shadow:0 .55cqw white,0 .85cqw #ecac5c77
+}
+.ledger-total strong.wide{font-size:9cqw}
+.ledger-total small{font-size:6.4cqw}
+#mComment{position:relative;font-size:3.7cqw;letter-spacing:0;color:#8f491f}
+.ledger-coins{position:absolute;left:5cqw;top:9cqw;width:15cqw;height:12cqw;filter:drop-shadow(0 .6cqw .32cqw #aa622555)}
+.ledger-coins.right{left:auto;right:5cqw;transform:scaleX(-1)}
+.ledger-coins i{position:absolute;bottom:0;left:0;width:10.7cqw;height:10.7cqw;background:url(./assets/ico-coin.webp) center/contain no-repeat;transform:rotate(-20deg)}
+.ledger-coins i:nth-child(2){width:7.4cqw;height:7.4cqw;bottom:-1.6cqw;left:6cqw;transform:rotate(18deg)}
+.ledger-coins i:last-child{width:3.7cqw;height:3.7cqw;left:11cqw;bottom:8cqw;transform:none;
+  background:#ffb117;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.ledger-math{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  margin:0 5cqw;height:17.2cqw;border-radius:3cqw;
+  background:#ffe8bd;border:.32cqw solid #edbc7b;box-shadow:inset 0 .65cqw 1cqw #df994038,0 .48cqw white;
+  font-size:3.8cqw;color:#87461d
+}
+.ledger-math div+div{border-left:.32cqw solid #d8a56c}
+.ledger-math strong{display:block;font-size:5.9cqw;color:#743813;margin-top:.48cqw}
+.ledger-math div+div strong{color:#238355}
+[data-result=loss] .ledger-math div+div strong{color:#bd3c22}
+.ledger-list{margin:2.1cqw 7cqw 0}
+.ledger-list>div{height:9.35cqw;display:flex;align-items:center;gap:2cqw}
+.ledger-list>div+div{border-top:.32cqw dashed #e1b880}
+.ledger-list b{margin-left:auto;font-size:4.85cqw;color:#6b3017}
+.ledger-list svg{width:6.3cqw;height:6.3cqw;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .36cqw #fff)}
+#mRep{color:#28734a;background:#e1efc4;border:.27cqw solid #a4c07c;padding:.28cqw 1.35cqw;border-radius:3cqw;font:inherit;font-size:3.5cqw;line-height:1.15}
+#mRep.negative{color:#ab3419;background:#ffdfca;border-color:#e89c79}
+#fuji #mask #btnCloseModal{
+  position:absolute;inset:auto 9cqw 3.7cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;
+  width:auto;height:13.2cqw;padding:0;margin:0;min-height:0;
+  background:linear-gradient(#fff39c,#ffcc3b 60%,#ffaa1d)!important;
+  border:.48cqw solid #b35b0e!important;border-radius:9cqw;color:#78300e!important;
+  font-size:5cqw;font-weight:900;line-height:1;
+  box-shadow:inset 0 0 0 .65cqw #fff5bd,0 1.04cqw #b66017,0 1.9cqw 1.4cqw #a84e224f!important;
+  text-shadow:0 .32cqw #fff3a9!important;touch-action:manipulation
+}
+#btnCloseModal:after{content:"";width:2cqw;height:2cqw;border:solid currentColor;border-width:.85cqw .85cqw 0 0;rotate:45deg}
+#btnCloseModal:active{translate:0 .6cqw}
+@media(prefers-reduced-motion:no-preference){
+  #mask.show .ledger{animation:ledgerIn .32s cubic-bezier(.2,.82,.28,1) backwards}
+  #mask.show .ledger-cat{animation:ledgerPeek .39s .07s cubic-bezier(.24,.86,.35,1.23) backwards}
+}
+@keyframes ledgerIn{from{opacity:0;transform:translateY(7%) scale(.96)}}
+@keyframes ledgerPeek{from{opacity:0;transform:translateY(28%) scale(.84)}}
 
 /* 夜市来信：雪景亮起，台历翻页，封蜡信笺推近，接入紫色契约舞台。 */
 .day-transition{position:fixed;inset:0;z-index:102;display:none;overflow:hidden;place-items:center;cursor:pointer;
@@ -3578,95 +3650,46 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   100%{transform:translateY(-26cqw) scale(5)}}
 @keyframes mailHint{0%,45%,88%,100%{opacity:0}55%,78%{opacity:1}}
 @keyframes mailVeil{from{opacity:0}}
-/* 整轮收金。所有装饰使用同一舞台宽度作为坐标。 */
-#fuji #maskFinal{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;background:#211237!important}
+/* 存钱罐插画按原宽对齐，画布与投币口共享同一坐标系。 */
+#fuji #maskFinal{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;background:#230820!important}
 .jackpot{
   position:relative;isolation:isolate;container-type:inline-size;width:min(var(--stall-w),calc(var(--stall-h)*.598));
   aspect-ratio:100/167;overflow:hidden;text-align:center;user-select:none;touch-action:manipulation;
   color:#ffeab4;font:900 16px/1.22 ui-rounded,"Microsoft YaHei",sans-serif;
-  background:radial-gradient(ellipse at 50% 37%,#ffaf48 0%,#ae4050 27%,#572554 49%,#341941 68%,#1e1436 100%)}
-.prize-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 9deg at 50% 39%,#ffda7236 0deg 10deg,transparent 10deg 22.5deg);
-  mask-image:radial-gradient(ellipse at 50% 39%,#000,transparent 60%)}
-.prize-stars{position:absolute;inset:0;background:
-  radial-gradient(circle,#ffef94 0 .38cqw,transparent .6cqw) 3cqw 0/23cqw 26cqw,
-  radial-gradient(circle,#ffda8699 0 .24cqw,transparent .5cqw) 0 0/14cqw 18cqw;
-  mask-image:linear-gradient(#000 30%,transparent 79%)}
-.festival-trim{position:absolute;top:-6cqw;width:100%;height:18cqw;border-radius:50%;border-bottom:.32cqw solid #ffac55;
-  background:repeating-linear-gradient(90deg,#76102e,#be2c39 5cqw,#da4047 10cqw,#88142e 14cqw);box-shadow:0 1cqw #660f34,0 2cqw 3cqw #27113399}
-.festival-trim:before,.festival-trim:after{content:"";position:absolute;top:14cqw;left:5cqw;width:10cqw;height:14cqw;
-  border-radius:46%;border-block:1.5cqw solid #632137;
-  background:repeating-linear-gradient(transparent 0 1.9cqw,#b4462959 2cqw 2.25cqw),radial-gradient(#fff8a1,#ffae37 45%,#d53327 75%);
-  box-shadow:0 0 6cqw #ff9339,inset 0 0 1cqw #d3371e}
-.festival-trim:after{left:auto;right:5cqw}
-#fTitle{position:absolute;top:17cqw;width:100%;font-size:4.35cqw;letter-spacing:.12em;text-shadow:0 .6cqw 1cqw #712031}
-.prize-stage{position:absolute;top:26cqw;left:0;width:100%;height:59cqw}
-.prize-stage:before,.prize-stage:after{content:"✦";position:absolute;left:16%;top:22%;font-size:8cqw;color:#fffbd2;text-shadow:0 0 3cqw gold}
-.prize-stage:after{left:auto;right:13%;top:10%;font-size:6cqw}
-.prize-cat{position:absolute;top:-2.2cqw;left:32%;width:36%;aspect-ratio:192/168;background:url(./assets/face-winter-cat.webp) 0 100%/200% 200%}
-.purse{position:absolute;top:18cqw;left:21%;width:58%;filter:drop-shadow(0 1.3cqw .85cqw #681e39a6);transform-origin:50% 92%}
-.purse svg{display:block;width:100%}
-.counted:not(.no-gold) .prize-cat{background-position:100% 100%}
-.no-gold .prize-cat{background-position:100% 0}
-#goldRain i,.gold-stack{position:absolute;left:45.5%;top:17cqw;width:9cqw;aspect-ratio:1;
-  background:radial-gradient(#ffbd27,#ffe471 56%,#f6920a 59%,#fff8a0 70%);border:.48cqw solid #ffcf53;
-  color:#ac5206;font:1000 5.8cqw/8cqw Arial;border-radius:50%;box-shadow:0 .8cqw #c46209,0 0 2cqw #ffd26e}
-#goldRain i:after,.gold-stack:after{content:"¥"}
-#goldRain i{animation:goldFall .72s var(--delay) cubic-bezier(.43,.02,.82,.51) both}
-@keyframes goldFall{
-  0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(-90deg)}
-  17%{opacity:1}
-  55%{transform:translate(calc(var(--x)*.54),-9cqw) rotateY(320deg) rotate(25deg)}
-  89%{opacity:1}
-  100%{transform:translate(0,6cqw) rotateY(540deg) scale(.4);opacity:0}}
-.gold-stack{left:12%;top:43cqw;width:15cqw;transform:scaleY(.46);font-size:8cqw;line-height:14cqw;
-  box-shadow:0 3cqw #dc7c12,0 3.7cqw #914118,0 5cqw #ffde54,0 8cqw #e08108,0 8.7cqw #914118,0 10cqw #fff278,0 13cqw #df790a,0 14cqw #9b3b16}
-.gold-stack.right{left:73%;top:45cqw;rotate:9deg}
-.no-gold .gold-stack{display:none}
-.prize-label{position:absolute;top:86cqw;width:100%;font-size:5cqw;letter-spacing:.15em}
+  background:linear-gradient(transparent 78%,#230820 90%),url(./assets/fuji/lucky-bank.webp) center top/100% auto no-repeat,#230820}
+#bankCoins{position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none}
+.prize-label{position:absolute;top:89cqw;width:100%;font-size:5cqw;letter-spacing:.15em}
 .prize-label:before,.prize-label:after{content:"";display:inline-block;vertical-align:middle;width:12cqw;height:.4cqw;background:#ffbb52;margin:0 3cqw}
-#fAmount{position:absolute;top:92cqw;width:100%;color:#ffdf59;font:1000 16.5cqw/1.23 Arial,sans-serif;
+#fAmount{position:absolute;top:95cqw;width:100%;color:#ffdf59;font:1000 16.5cqw/1.23 Arial,sans-serif;
   letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 .75cqw #db6116,0 1.6cqw #841d21,0 2cqw 3cqw #241029}
 #fAmount[data-long]{font-size:12cqw;line-height:1.65}
-.prize-result{position:absolute;top:113cqw;width:100%;font-size:4.5cqw}
+.prize-result{position:absolute;top:116cqw;width:100%;font-size:4.5cqw}
 #fStars{display:flex;align-items:center;justify-content:center;height:13cqw;gap:3cqw}
 #fStars i{font:normal 10cqw/1 sans-serif;color:#623454;text-shadow:0 .4cqw #271033;-webkit-text-stroke:.4cqw #d38260}
 #fStars i:nth-child(2){font-size:12cqw;margin-top:-1.8cqw}
 #fStars .lit{color:#ffdf44;-webkit-text-stroke:.48cqw #fff097;text-shadow:0 .8cqw #e77e11,0 0 3cqw #f29930}
 #coinEarned{display:inline-block;margin-top:2cqw;padding:1.1cqw 4.5cqw 1.1cqw 10cqw;border-radius:6cqw;
  background:#221633 url(./assets/ico-coin.webp) 3cqw center/5.6cqw no-repeat;border:1px solid #a86056;color:#ffda6d;font-size:4.25cqw}
-.sum-actions{position:absolute;top:147cqw;left:7%;right:7%;display:grid;grid-template-columns:40% 1fr;gap:3cqw}
-#fuji :is(.sum-actions button,#btnCloseModal){min-height:0;height:12.4cqw;padding:0;margin:0;font-size:4.65cqw;
+.sum-actions{position:absolute;top:149cqw;left:7%;right:7%;display:grid;grid-template-columns:40% 1fr;gap:3cqw}
+#fuji .sum-actions button{min-height:0;height:12.4cqw;padding:0;margin:0;font-size:4.65cqw;
   background:linear-gradient(#fff399,#ffb41f)!important;color:#743212!important;border-radius:8cqw!important;border:.52cqw solid #853713!important;
   box-shadow:inset 0 0 0 .6cqw #fff3ad,0 1.1cqw #9e421c,0 2cqw 2cqw #260e2288!important;text-shadow:0 .25cqw #fff3b3!important}
 #fuji #btnFinalHome{background:linear-gradient(#fffbdf,#ffd297)!important}
 #fuji #skipPayout{position:absolute;inset:0;width:100%;height:100%;background:none!important;color:#ffe6b9!important;
   border:0!important;box-shadow:none!important;font:700 4cqw/1 sans-serif;display:flex;justify-content:center;align-items:flex-end;padding:0 0 10cqw}
 #fuji #skipPayout[hidden],#maskFinal:not(.counted) .prize-result,#maskFinal:not(.complete) .sum-actions{display:none}
+
 @media(prefers-reduced-motion:no-preference){
-  #maskFinal.show:not(.instant) .prize-stage{animation:prizePop .5s backwards}
-  #maskFinal:not(.instant) .prize-stars{animation:twinkle 1.35s ease-in-out infinite alternate}
-  #maskFinal:not(.instant):not(.counted) .purse{animation:bagJump .36s .5s infinite alternate}
-  #maskFinal:not(.instant) .gold-stack{animation:goldStack 1.45s .45s steps(4) backwards}
-  #maskFinal.counted:not(.instant) :is(#fAmount,.purse){animation:prizePop .46s}
+  #maskFinal.show:not(.instant) .jackpot{animation:bankAppear .38s ease-out backwards}
+  #maskFinal.counted:not(.instant) #fAmount{animation:prizePop .46s}
   #maskFinal.counted:not(.instant) #fStars i{animation:prizePop .35s backwards}
   #maskFinal #fStars i:nth-child(2){animation-delay:.18s!important}
   #maskFinal #fStars i:nth-child(3){animation-delay:.36s!important}
   #maskFinal.counted:not(.instant) :is(#coinEarned,#fSub){animation:prizePop .36s .53s backwards}
   #maskFinal.complete:not(.instant) .sum-actions{animation:prizePop .28s backwards}
 }
-.instant #goldRain{display:none}
+@keyframes bankAppear{from{opacity:0;transform:translateY(2%)}}
 @keyframes prizePop{0%{opacity:0;transform:scale(.6)}68%{transform:scale(1.09)}100%{transform:scale(1)}}
-@keyframes bagJump{to{transform:scale(1.04,.93)}}
-@keyframes goldStack{from{clip-path:inset(100% -10% -100%);translate:0 3cqw;opacity:0}to{clip-path:inset(-10% -10% -100%);opacity:1}}
-@keyframes twinkle{to{opacity:.3;transform:translateY(-1.5cqw)}}
-
-@media(prefers-reduced-motion:no-preference){
-  .counted:not(.instant):not(.no-gold) .prize-stage:before,
-  .counted:not(.instant):not(.no-gold) .prize-stage:after{animation:purseGlint .68s both}
-  .counted:not(.instant):not(.no-gold) .prize-rays{animation:coinFlash .68s}
-}
-@keyframes purseGlint{0%{transform:scale(.25) rotate(-50deg)}40%{transform:scale(1.75) rotate(18deg)}}
-@keyframes coinFlash{35%{filter:brightness(2)}}
 /* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
@@ -3995,18 +4018,33 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=98" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=99" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
-  <section class="closing" role="dialog" aria-labelledby="maskTitle">
-    <div class="closing-cat"></div>
-    <div class="closing-roll">
-      <h2 id="maskTitle">今日打烊</h2>
-      <div class="close-date" id="mDate"></div>
-      <div id="dayCaption">今天赚到</div>
-      <strong id="mProfit"></strong>
-      <div id="dayBonus"></div>
-      <button id="btnCloseModal"></button>
+  <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
+    <div class="ledger-cover"></div>
+    <div class="ledger-cat" aria-hidden="true"></div>
+    <div class="ledger-date"><span>难度 <b id="mLevel"></b></span><span id="mDate"></span></div>
+    <h2 id="maskTitle">打烊结算</h2>
+    <div class="ledger-page">
+      <div class="ledger-total">
+        <span>今日营收</span>
+        <strong><small>¥</small><b id="mIncome">0</b></strong>
+        <div id="mComment"></div>
+        <div class="ledger-coins" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ledger-coins right" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="ledger-math">
+        <div>原料成本<strong>¥<b id="mCost">0</b></strong></div>
+        <div>当日利润<strong>¥<b id="mProfit">0</b></strong></div>
+      </div>
+      <div class="ledger-list">
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcb31" stroke="#cd6919" d="M14 4Q16 0 18 4L21 10L28 11Q32 12 29 15L24 20L25 27Q25 30 22 29L16 26L9 29Q6 30 7 26L8 20L3 15Q0 12 4 11L11 10Z"/><path d="M6 14L13 13L16 6" stroke="#fff7aa"/></svg>信誉度 <em id="mRep" aria-label="口碑变动"></em><b id="mRepTotal"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff8543" stroke="#bc4923" d="M16 30C3 30 1 18 9 10L10 16Q18 9 14 2Q23 4 22 15L26 11C32 22 26 30 16 30Z"/><path fill="#ffed70" stroke="#ffbe33" d="M16 29Q8 27 14 21L16 24L19 17Q26 27 16 29Z"/></svg>最高连击<b id="mCombo"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="13" fill="#ff7164" stroke="#b73327"/><circle cx="15" cy="17" r="8" stroke="#fff1cf" stroke-width="4"/><path d="M15 17L28 4" stroke="#752d17" stroke-width="4"/><path d="M16 16L26 6" stroke="#ffc338"/><path d="M21 10L22 5L27 1V5L31 6L26 11Z" stroke="#ac431c" fill="#ffc431"/></svg>暴击次数<b id="mCrit"></b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#bcb2d5" stroke="#776291" d="M7 25C0 24 0 14 6 13C6 3 21 1 24 12C33 12 32 24 25 25Z"/><path d="M9 15L12 17M22 15L19 17M13 22Q16 19 18 22" stroke="#55435d"/></svg>当前压力<b id="mStress"></b></div>
+      </div>
+      <button id="btnCloseModal">进入下一天</button>
     </div>
   </section>
 </div>
@@ -4605,40 +4643,8 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 
 <div class="mask" id="maskFinal">
   <section class="jackpot" role="dialog" aria-labelledby="fTitle">
-    <div class="prize-rays" aria-hidden="true"></div>
-    <div class="prize-stars" aria-hidden="true"></div>
-    <div class="festival-trim" aria-hidden="true"></div>
-    <div id="fTitle"></div>
-    <div class="prize-stage" aria-hidden="true">
-      <div class="prize-cat"></div>
-      <div class="purse" id="purse">
-        <svg viewBox="0 0 260 190" stroke-linejoin="round" stroke-linecap="round">
-          <defs>
-            <radialGradient id="silk" cx=".42" cy=".22" r=".79"><stop stop-color="#ff9161"/><stop offset=".44" stop-color="#ff4829"/><stop offset=".84" stop-color="#c12220"/><stop offset="1" stop-color="#8c1427"/></radialGradient>
-            <linearGradient id="clasp" x2="0" y2="1"><stop stop-color="#fff8ad"/><stop offset=".4" stop-color="#ffcd42"/><stop offset="1" stop-color="#dc6a0d"/></linearGradient>
-          </defs>
-          <ellipse cx="130" cy="170" rx="124" ry="13" fill="#351334" opacity=".5"/>
-          <path d="M40 60Q45 25 130 28T220 60Q260 100 232 144Q211 174 130 174T28 144Q0 100 40 60Z" fill="url(#silk)" stroke="#71102a" stroke-width="5"/>
-          <path d="M33 108Q33 87 49 74M47 143L52 147" fill="none" stroke="#ffaa66" stroke-width="7"/>
-          <path d="M199 77Q232 131 185 148M68 158Q130 178 204 150" stroke="#a71628" stroke-width="5" fill="none"/>
-          <path d="M39 61Q46 12 130 16T221 61Z" fill="#611635" stroke="#9c4215" stroke-width="7"/>
-          <path d="M35 65Q38 27 130 32T225 65" stroke="#82330f" stroke-width="20" fill="none"/>
-          <path d="M35 65Q38 27 130 32T225 65" stroke="url(#clasp)" stroke-width="14" fill="none"/>
-          <g stroke="#994213" stroke-width="3" fill="url(#clasp)">
-            <circle cx="116" cy="24" r="14"/><circle cx="144" cy="24" r="14"/>
-            <circle cx="130" cy="104" r="46"/><circle cx="130" cy="104" r="36" fill="#e38615" stroke="#ffe790"/>
-          </g>
-          <g fill="#fff08e"><ellipse cx="112" cy="98" rx="5" ry="7" transform="rotate(-23 112 98)"/><ellipse cx="124" cy="89" rx="5" ry="7"/><ellipse cx="137" cy="89" rx="5" ry="7"/><ellipse cx="148" cy="98" rx="5" ry="7" transform="rotate(23 148 98)"/>
-            <path d="M130 101Q119 101 112 117T130 125Q155 133 148 117T130 101"/>
-            <path d="M57 86l4 12 11 4-11 4-4 12-4-12-11-4 11-4ZM197 69l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z"/>
-          </g>
-          <path d="M74 38L98 35M111 19L114 17M140 19L143 17M185 39L194 41" stroke="#fffde2" stroke-width="5"/>
-        </svg>
-      </div>
-      <div id="goldRain"></div>
-      <div class="gold-stack left"></div><div class="gold-stack right"></div>
-    </div>
-    <div class="prize-label" id="prizeLabel"></div>
+    <canvas id="bankCoins" width="768" height="420" aria-hidden="true"></canvas>
+    <div class="prize-label" id="fTitle"><span id="prizeLabel"></span></div>
     <div id="fAmount"></div>
     <div class="prize-result">
       <div id="fStars"></div>
@@ -8955,15 +8961,31 @@ bindTap($('btnStart'),()=>{
   startShop();
 });
 
-function fillSettlement(animate=false){
+function fillSettlement(){
+  if(S.day>=cycleDays())prepareBank();
   const profit=S.income-S.cost;
-  $('mDate').textContent=`第 ${S.day} 天　·　${LEVELS[S.level-1].name}`;
-  $('dayCaption').textContent=profit<0?'今天亏了':'今天赚到';
+  $('mIncome').textContent=S.income;
+  $('mIncome').parentElement.classList.toggle('wide',String(S.income).length>6);
+  $('mCost').textContent=S.cost;
+  $('mRep').textContent=(S.repDelta>=0?'+':'')+S.repDelta;
+  $('mRepTotal').textContent=S.rep;
+  $('mCombo').textContent=S.bestCombo;
+  $('mCrit').textContent=S.critCount;
+  $('mStress').textContent=`${S.stress}/${CFG.stressMax}`;
+  $('mProfit').textContent=profit;
+  let comment;
+  if(profit>=80) comment='大爆满！这摊太火了！';
+  else if(profit>=40) comment='今天生意不错！';
+  else if(profit>=0) comment='平稳收摊，明天再加把劲～';
+  else comment='略有亏损，调整下节奏再来';
+  $('mComment').textContent=comment;
+  $('mLevel').textContent=S.level||1;
+  $('mDate').textContent=`第 ${S.day} / ${cycleDays()} 天`;
   $('mask').dataset.result=profit<0?'loss':profit>=80?'great':'normal';
-  const count=BUFFS.some(cardUnlocked)?repCardCount(S.rep):0;
-  $('dayBonus').textContent=S.day===cycleDays()?'本轮营业结束':count?`信誉 ${S.rep}　·　可选 ${count} 张增益卡`:`信誉 ${S.rep}　·　明天继续摆摊`;
-  $('btnCloseModal').textContent=S.day>=cycleDays()?'揭晓本局收获':count?'撕增益卡包':'进入下一天';
-  rollMoney($('mProfit'),Math.abs(profit),animate?850:0);
+  $('mRep').classList.toggle('negative',S.repDelta<0);
+  const canDraw=repCardCount(S.rep)>0 && BUFFS.some(cardUnlocked);
+  $('btnCloseModal').textContent=S.day>=cycleDays() ? `查看${cycleDaysCN()}日总账` :
+    canDraw?'撕增益卡包':'进入下一天';
 }
 function showRoundResult(){
   settleRound();
@@ -8989,9 +9011,8 @@ function closeShop(){
     S.totalIncome+=S.income; S.totalProfit+=profit;
   }
   checkAchievements();
-  if(S.day>=cycleDays()){showRoundResult();return}
+  fillSettlement();
   $('mask').classList.add('show');
-  fillSettlement(true);
   saveGame();
 }
 $('btnNextDay').onclick=()=>{if(S.open)closeShop()};
@@ -9214,7 +9235,6 @@ function resetDay(){
 }
 $('btnCloseModal').onclick=()=>{
   if(!$('mask').classList.contains('show'))return;
-  $('mProfit').finishRoll?.();
   $('mask').classList.remove('show');
   if(S.day>=cycleDays()){
     showRoundResult();
@@ -9292,7 +9312,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='98';
+const MODE_VERSION='99';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9426,7 +9446,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v98';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v99';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9456,35 +9476,135 @@ function checkAchievements(quiet){
   }
   return got;
 }
-// 动画只读结算数值。整轮落盘、旧档恢复、跳过演出都不会重新发放金币。
-function rollMoney(label,amount,duration,done){
-  label.finishRoll?.();
+/* 坐标以画面宽度的百分之一为单位，猫头投币口位于 (510, 321)/1024。 */
+function prepareBank(){
+  if(typeof Image==='undefined')return null;
+  const canvas=$('bankCoins');
+  if(!canvas.bank){
+    canvas.bank=new Image();
+    canvas.bank.src='./assets/fuji/lucky-bank.webp';
+  }
+  return canvas.bank;
+}
+function drawCoin(ctx,x,y,r,turn,tilt){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(tilt);
+  const face=Math.abs(Math.cos(turn)),edge=Math.sin(turn)*.22*r;
+  function disk(dx,radius,paint){
+    ctx.beginPath();
+    ctx.ellipse(dx,0,Math.max(.08,face)*radius,radius,0,0,Math.PI*2);
+    ctx.fillStyle=paint;
+    ctx.fill();
+  }
+  const rim=ctx.createLinearGradient(0,-r,0,r);
+  ['#fff59a','#bd5606','#ffca31','#e67605','#9c3904'].forEach((c,i)=>rim.addColorStop(i/4,c));
+  for(let i=6;i>=1;i--)disk(edge*i/6,r,rim);
+  const gold=ctx.createLinearGradient(-r,-r*.8,r,r);
+  ['#ffc639','#fffca7','#ffbc13','#ffea66','#f17e04'].forEach((c,i)=>gold.addColorStop(i/4,c));
+  disk(0,r,'#b85204');disk(0,r*.95,gold);disk(0,r*.79,'#cd6306');disk(0,r*.73,gold);
+  ctx.scale(Math.max(.08,face),1);
+  ctx.font='900 '+r*1.33+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#fff6a9';ctx.fillText('¥',0,.19*r);
+  ctx.fillStyle='#a84a04';ctx.fillText('¥',0,.11*r);
+  ctx.restore();
+}
+function bankFrame(ctx,ms,hits){
+  const x=49.8,y=31.5;
+  ctx.clearRect(0,0,100,55);
+  hits.forEach((hit,i)=>{
+    const last=i===hits.length-1;
+    const flight=last?980:620;
+    const t=1+(ms-hit)/flight;
+    if(t<=0||t>=1)return;
+    // 飞向槽口时先收拢水平位移，最后一段垂直入罐，由槽前沿遮住币身。
+    const side=i%2?-1:1;
+    const dx=(last?0:side*(24+i%4*6))*Math.pow(1-t,2);
+    const h=last?Math.pow(t,3.8):t*t;
+    const cy=last?(-8+22*Math.min(1,t*3)+23.8*h):(-7+45*h);
+    const angle=(last?3:2)*Math.PI*2*Math.pow(1-t,1.5);
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,0,100,y);ctx.clip();
+    const radius=last?6+3*Math.sin(t*Math.PI):5.45;
+    drawCoin(ctx,x+dx,cy,radius,angle,side*.46*(1-t));
+    ctx.restore();
+  });
+  hits.forEach((hit,i)=>{
+    const age=ms-hit+75;
+    if(age<0||age>410)return;
+    const t=age/410;
+    const last=i===hits.length-1;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.globalAlpha=(1-t)*(last?1:.8);
+    const glow=ctx.createRadialGradient(0,0,0,0,0,9);
+    glow.addColorStop(0,'#fffcd7');glow.addColorStop(.45,'#ffe26abd');glow.addColorStop(1,'#ffb41300');
+    ctx.fillStyle=glow;ctx.scale(1.25,.58);ctx.fillRect(-9,-9,18,18);ctx.scale(.8,1/.58);
+    ctx.fillStyle='#fff8ae';
+    const n=last?16:6;
+    for(let j=0;j<n;j++){
+      const a=(j+.5)/n*Math.PI;
+      const d=(3+(last?24:13)*t)*(1+.18*Math.sin(j*17+i));
+      const sx=d*Math.cos(a),sy=-d*Math.sin(a)+t*t*6;
+      const r=(1-t)*(last?2.1:1.35);
+      ctx.beginPath();
+      for(let k=0;k<8;k++){
+        const rad=k%2?r*.28:r;
+        ctx.lineTo(sx+rad*Math.cos(k*Math.PI/4),sy+rad*Math.sin(k*Math.PI/4));
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+}
+// 只读已结算金额。点按或续档只结束演出，绝不再次发币。
+function payIntoBank(label,total,play,done){
+  const canvas=$('bankCoins');
   const finish=()=>{
     label.finishRoll=null;
-    label.textContent='¥'+amount.toLocaleString('en-US');
-    done?.();
+    label.textContent='¥'+Math.abs(total).toLocaleString('en-US');
+    canvas.hidden=true;
+    done();
   };
-  if(!duration||stillMotion()||!label.animate||amount===0){finish();return}
+  if(!play){finish();return}
   label.finishRoll=finish;
-  const start=performance.now();
-  let beat=-1,previous=0;
+  const image=prepareBank();
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(canvas.width/100,0,0,canvas.width/100,0,0);
+  ctx.clearRect(0,0,100,55);
+  canvas.hidden=total<=0;
   label.textContent='¥0';
+  const hits=[620,840,1040,1220,1380,1530,1680,1830,1980,2140,2310,2510,3130];
+  let start,beat=-1;
   function frame(now){
     if(label.finishRoll!==finish)return;
-    const t=Math.max(0,(now-start)/duration);
-    if(t>=1){finish();return}
-    const progress=1-Math.pow(1-t,1.65);
-    const value=Math.floor(amount*progress);
-    if(value!==previous){label.textContent='¥'+value.toLocaleString('en-US');previous=value}
-    const next=Math.floor(t*duration/180);
-    if(beat!==next){
-      beat=next;
-      FX.sound('coin');
-      label.animate([{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:155,easing:'ease-out'});
+    start??=now;
+    const ms=now-start;
+    if(total<0){
+      if(ms>=850){finish();return}
+      label.textContent='¥'+Math.floor(-total*ms/850).toLocaleString('en-US');
+    }else{
+      bankFrame(ctx,ms,hits);
+      if(ms>=hits[hits.length-1]+240){finish();return}
+      let index=beat;
+      while(index+1<hits.length&&ms>=hits[index+1])index++;
+      if(index!==beat){
+        beat=index;
+        FX.sound('coin');
+        label.animate([{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:145,easing:'ease-out'});
+      }
+      if(beat>=0){
+        const phase=Math.min(1,(ms-hits[beat])/140);
+        const progress=(beat+1-(1-phase)**2)/hits.length;
+        const value=progress===1?total:Math.floor(total*progress);
+        label.textContent='¥'+value.toLocaleString('en-US');
+      }
     }
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  // 末日日报预取插画。弱网有等待上限，跳过按钮始终有效。
+  Promise.race([image.decode?.().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,900))])
+    .then(()=>requestAnimationFrame(frame));
 }
 function renderFinalReport(animate=false){
   const mask=$('maskFinal'),amount=$('fAmount'),skip=$('skipPayout');
@@ -9492,21 +9612,14 @@ function renderFinalReport(animate=false){
   const stars=roundStars()||0,goal=STAR_TARGETS[S.level][stars];
   amount.toggleAttribute('data-long',Math.abs(S.totalProfit).toLocaleString('en-US').length>8);
   const play=animate&&S.totalProfit!==0&&!stillMotion()&&!!amount.animate;
-  const won=S.totalProfit>0;
   mask.classList.remove('counted','complete');
   mask.classList.toggle('instant',!play);
-  mask.classList.toggle('no-gold',!won);
-  $('fTitle').textContent=`${LEVELS[S.level-1].name}　·　${cycleDaysCN()}日收摊`;
+  $('fTitle').setAttribute('aria-label',LEVELS[S.level-1].name+' · '+cycleDaysCN()+'日收摊');
   $('prizeLabel').textContent=S.totalProfit<0?'本局亏了':'本局赚到';
   $('fStars').innerHTML=[0,1,2].map(i=>`<i class="${i<stars?'lit':''}">★</i>`).join('');
   $('fStars').setAttribute('aria-label',stars+' 星');
   $('fSub').textContent=stars?['','一星通关 · 顺利经营','二星通关 · 优秀摊主','三星通关 · 夜市传奇'][stars]:`未通关 · 离一星还差 ${goal-S.totalProfit} 元`;
   $('coinEarned').textContent=`小窝金币  +${S.roundCoins??0}`;
-  const rain=$('goldRain');
-  rain.innerHTML=play&&won?Array.from({length:24},(_,i)=>{
-    const x=(i%2?-1:1)*(36+i*7%23);
-    return `<i style="--x:${x}cqw;--y:${-12-i*13%30}cqw;--delay:${i*73}ms"></i>`;
-  }).join(''):'';
   const actions=mask.querySelector('.sum-actions');
   actions.inert=true;
   skip.hidden=false;
@@ -9522,7 +9635,7 @@ function renderFinalReport(animate=false){
     clearTimeout(skip.timer);
     complete();
   };
-  rollMoney(amount,Math.abs(S.totalProfit),play?2500:0,()=>{
+  payIntoBank(amount,S.totalProfit,play,()=>{
     mask.classList.add('counted');
     if(!play||mask.classList.contains('instant')){complete();return}
     FX.sound(stars?'good':'seal');
