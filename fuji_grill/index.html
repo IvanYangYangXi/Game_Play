@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v99 · 招财猫存钱罐</title>
+<title>烤肠摊日记 · 富士山夜摊 v100 · 围巾猫收金</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -3650,50 +3650,148 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   100%{transform:translateY(-26cqw) scale(5)}}
 @keyframes mailHint{0%,45%,88%,100%{opacity:0}55%,78%{opacity:1}}
 @keyframes mailVeil{from{opacity:0}}
-/* 存钱罐插画按原宽对齐，画布与投币口共享同一坐标系。 */
-#fuji #maskFinal{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;background:#230820!important}
-.jackpot{
-  position:relative;isolation:isolate;container-type:inline-size;width:min(var(--stall-w),calc(var(--stall-h)*.598));
-  aspect-ratio:100/167;overflow:hidden;text-align:center;user-select:none;touch-action:manipulation;
-  color:#ffeab4;font:900 16px/1.22 ui-rounded,"Microsoft YaHei",sans-serif;
-  background:linear-gradient(transparent 78%,#230820 90%),url(./assets/fuji/lucky-bank.webp) center top/100% auto no-repeat,#230820}
-#bankCoins{position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none}
-.prize-label{position:absolute;top:89cqw;width:100%;font-size:5cqw;letter-spacing:.15em}
-.prize-label:before,.prize-label:after{content:"";display:inline-block;vertical-align:middle;width:12cqw;height:.4cqw;background:#ffbb52;margin:0 3cqw}
-#fAmount{position:absolute;top:95cqw;width:100%;color:#ffdf59;font:1000 16.5cqw/1.23 Arial,sans-serif;
-  letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 .75cqw #db6116,0 1.6cqw #841d21,0 2cqw 3cqw #241029}
-#fAmount[data-long]{font-size:12cqw;line-height:1.65}
-.prize-result{position:absolute;top:116cqw;width:100%;font-size:4.5cqw}
-#fStars{display:flex;align-items:center;justify-content:center;height:13cqw;gap:3cqw}
-#fStars i{font:normal 10cqw/1 sans-serif;color:#623454;text-shadow:0 .4cqw #271033;-webkit-text-stroke:.4cqw #d38260}
-#fStars i:nth-child(2){font-size:12cqw;margin-top:-1.8cqw}
-#fStars .lit{color:#ffdf44;-webkit-text-stroke:.48cqw #fff097;text-shadow:0 .8cqw #e77e11,0 0 3cqw #f29930}
-#coinEarned{display:inline-block;margin-top:2cqw;padding:1.1cqw 4.5cqw 1.1cqw 10cqw;border-radius:6cqw;
- background:#221633 url(./assets/ico-coin.webp) 3cqw center/5.6cqw no-repeat;border:1px solid #a86056;color:#ffda6d;font-size:4.25cqw}
-.sum-actions{position:absolute;top:149cqw;left:7%;right:7%;display:grid;grid-template-columns:40% 1fr;gap:3cqw}
-#fuji .sum-actions button{min-height:0;height:12.4cqw;padding:0;margin:0;font-size:4.65cqw;
-  background:linear-gradient(#fff399,#ffb41f)!important;color:#743212!important;border-radius:8cqw!important;border:.52cqw solid #853713!important;
-  box-shadow:inset 0 0 0 .6cqw #fff3ad,0 1.1cqw #9e421c,0 2cqw 2cqw #260e2288!important;text-shadow:0 .25cqw #fff3b3!important}
-#fuji #btnFinalHome{background:linear-gradient(#fffbdf,#ffd297)!important}
-#fuji #skipPayout{position:absolute;inset:0;width:100%;height:100%;background:none!important;color:#ffe6b9!important;
-  border:0!important;box-shadow:none!important;font:700 4cqw/1 sans-serif;display:flex;justify-content:center;align-items:flex-end;padding:0 0 10cqw}
-#fuji #skipPayout[hidden],#maskFinal:not(.counted) .prize-result,#maskFinal:not(.complete) .sum-actions{display:none}
-
-@media(prefers-reduced-motion:no-preference){
-  #maskFinal.show:not(.instant) .jackpot{animation:bankAppear .38s ease-out backwards}
-  #maskFinal.counted:not(.instant) #fAmount{animation:prizePop .46s}
-  #maskFinal.counted:not(.instant) #fStars i{animation:prizePop .35s backwards}
-  #maskFinal #fStars i:nth-child(2){animation-delay:.18s!important}
-  #maskFinal #fStars i:nth-child(3){animation-delay:.36s!important}
-  #maskFinal.counted:not(.instant) :is(#coinEarned,#fSub){animation:prizePop .36s .53s backwards}
-  #maskFinal.complete:not(.instant) .sum-actions{animation:prizePop .28s backwards}
+/* 分镜基准 360 × 640。画布和账本共用同一宽度，保留底部练习工具栏。 */
+#fuji #maskFinal{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;background:#352121!important}
+.scarf-book{
+  width:min(var(--stall-w),calc(var(--stall-h)*.5625));aspect-ratio:9/16;
+  position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
+  text-align:center;touch-action:manipulation;user-select:none;
+  background:#cd6a34;color:#793614;font:900 16px/normal "Microsoft YaHei",sans-serif
 }
-@keyframes bankAppear{from{opacity:0;transform:translateY(2%)}}
-@keyframes prizePop{0%{opacity:0;transform:scale(.6)}68%{transform:scale(1.09)}100%{transform:scale(1)}}
+.scarf-book :is(.sky,.wood,.bank,.friend,.shadow,.bank-page,canvas,.paper,#fAmount,.sum-actions,.prize,#fStars,#fSub,.caption,.rule,.pre,.mark,.tie){position:absolute}
+.scarf-book .sky{inset:0 0 auto;height:71.389cqw;background:url(./assets/fuji/window.webp) center top/100% 100%}
+.scarf-book .wood{inset:71.389cqw 0 0;background:url(./assets/fuji/wood.webp) center top/cover;box-shadow:inset 0 1.111cqw 2.222cqw #7e391932}
+.scarf-book #bankSnow,.scarf-book #bankCoins{inset:0;width:100cqw;height:177.778cqw}
+.scarf-book .friend{width:27.778cqw;height:24.306cqw;background-size:200% 200%;top:50.278cqw;filter:drop-shadow(0 0.833cqw 0.556cqw #5e300f55);transform-origin:50% 92%}
+.scarf-book #bankBird{left:1.111cqw;background-image:url(./assets/face-winter-bird.webp)}
+.scarf-book #bankBear{right:1.111cqw;background-image:url(./assets/face-winter-bear.webp)}
+.scarf-book .shadow{top:75.556cqw;
+  left:24.167cqw;
+  width:51.667cqw;
+  height:9.444cqw;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#793914bf,#95451f65 49%,transparent 72%);
+  filter:blur(0.833cqw)}
+.scarf-book .bank{width:53.889cqw;left:23.611cqw;top:33.889cqw;filter:drop-shadow(0cqw 0.833cqw 0.278cqw #8c49154a)}
+.scarf-book .bank-page{left:3.889cqw;
+  top:83.333cqw;
+  width:92.222cqw;
+  height:87.778cqw;
+  border-radius:7.5cqw;
+  background:linear-gradient(115deg,#c64222,#f5663d 42%,#d84320 76%,#ac301b);
+  border:0.556cqw solid #9c3919;
+  box-shadow:inset 0 0 0 0.556cqw #ffac66,0 1.389cqw #8c3417,0 3.333cqw 3.611cqw #5a200f80}
+.scarf-book .bank-page:before{content:"";position:absolute;inset:1.667cqw;border-radius:5.278cqw;border:0.417cqw dashed #ffd792}
+.scarf-book .paper{inset:3.611cqw;
+  border:0.278cqw solid #af5529;
+  border-radius:4.444cqw;
+  background:radial-gradient(ellipse at 50% 26%,#fff0bb,transparent 60%),linear-gradient(#fff9e9,#fff3da);
+  box-shadow:0 0.833cqw #efa860,0 1.389cqw #b05022,inset 0 0 0 0.694cqw #fffdf1,inset 0 0 3.611cqw #ffc879}
+.scarf-book .tie{height:7.5cqw;
+  width:2.778cqw;
+  top:-2.5cqw;
+  border-radius:2.222cqw;
+  background:linear-gradient(90deg,#8c4316,#ffd970 23%,#fff4bd 50%,#e59028 84%,#854116);
+  box-shadow:0 0.556cqw #a0441a,0 0.833cqw 0.556cqw #9e4c17a6;
+  border:0.278cqw solid #8d4316}
+.scarf-book .tie.a{left:10.833cqw}
+.scarf-book .tie.b{left:16.111cqw}
+.scarf-book .tie.c{right:10.833cqw}
+.scarf-book .tie.d{right:16.111cqw}
+.scarf-book .caption{width:100%;top:5.278cqw;font-size:5.278cqw;letter-spacing:0.556cqw;color:#89431d}
+.scarf-book .caption:before,.scarf-book .caption:after{content:"";
+  display:inline-block;
+  width:8.611cqw;
+  height:1.389cqw;
+  margin:0 3.056cqw 1.389cqw;
+  background:linear-gradient(#da8a35,#da8a35) center/100% 0.389cqw no-repeat;
+  transform:rotate(5deg);
+  border-radius:60%}
+.scarf-book .caption:after{transform:rotate(-5deg)}
+.scarf-book #fAmount{top:12.5cqw;
+  left:0;
+  right:0;
+  color:#c44515;
+  line-height:1;
+  font-size:15.556cqw;
+  letter-spacing:-0.556cqw;
+  text-shadow:0 0.556cqw #fff,0 0.833cqw #f2bc64;
+  font-variant-numeric:tabular-nums}
+.scarf-book .rule{top:37.778cqw;
+  left:7.5cqw;
+  right:7.5cqw;
+  border-top:0.417cqw dashed #dda361;
+  clip-path:inset(0);
+  mask-image:linear-gradient(90deg,black 15%,transparent 15%,transparent 85%,black 85%)}
+.scarf-book #fStars{top:30.278cqw;width:100%;height:16.389cqw;display:flex;align-items:center;justify-content:center;gap:2.5cqw}
+.scarf-book #fStars svg{width:12.5cqw;height:12.5cqw;overflow:visible;transform-origin:center}
+.scarf-book #fStars svg:nth-child(2){width:15.278cqw;height:15.278cqw;margin-top:-2.5cqw}
+.scarf-book #fSub{top:46.389cqw;left:0;width:100%;font-size:5.278cqw;letter-spacing:0.333cqw;color:#86431e}
+.scarf-book .prize{top:54.722cqw;
+  left:50%;
+  white-space:nowrap;
+  padding:0 3cqw;
+  transform:translateX(-50%);
+  height:8.333cqw;
+  line-height:7.778cqw;
+  background:#ffe8be;
+  border-radius:5cqw;
+  box-shadow:inset 0 0.278cqw 0.833cqw #eca456;
+  color:#904616;
+  font-size:4.167cqw}
+.scarf-book .prize img{vertical-align:middle;width:6.389cqw;margin:-0.833cqw 1.389cqw 0 0}
+.scarf-book .prize b{color:#267856;font-size:5cqw}
+.scarf-book .sum-actions{left:0;right:0;top:66.389cqw;display:flex;justify-content:center;gap:3.056cqw}
+#fuji .sum-actions button{flex:none;padding:0;
+  margin:0;
+  min-height:0;
+  font:900 4.722cqw/1 "Microsoft YaHei",sans-serif;
+  color:#78300e!important;
+  height:13.333cqw;
+  border:0.5cqw solid #ac520c!important;
+  border-radius:6.944cqw!important;
+  box-shadow:inset 0 0 0 0.694cqw #fff8bd,0 1.111cqw #ac5313,0 1.667cqw 1.944cqw #8b431654!important;
+  text-shadow:0 0.278cqw #fff1bc!important;
+  background:linear-gradient(#fff89d,#ffca38 63%,#ffb122)!important;
+  width:43.333cqw}
+#fuji .sum-actions button:first-child{padding:0;margin:0;min-height:0;background:linear-gradient(#fffef0,#ffdf9e)!important;width:30.278cqw}
+.scarf-book .pre{top:47.778cqw;font-size:4.722cqw;text-align:center;left:0;right:0;color:#a26537;letter-spacing:0.556cqw}
+.scarf-book .mark{height:4.444cqw;
+  width:3.333cqw;
+  top:110.278cqw;
+  left:20.278cqw;
+  background:#ffaf11;
+  clip-path:polygon(50% 0,65% 38%,100% 50%,65% 62%,50% 100%,35% 62%,0 50%,35% 38%)}
+.scarf-book.long-total .mark{display:none}
+.scarf-book .mark.r{left:76.667cqw;top:103.889cqw}
+.scarf-book #bankSnow{height:71.389cqw}
+.scarf-book canvas{pointer-events:none}
+.scarf-book #fAmount::first-letter{font-size:8.89cqw;letter-spacing:.56cqw}
+.scarf-book #fAmount[data-long]{font-size:min(11cqw, var(--fit-total));line-height:15.56cqw}
+.scarf-book #fSub.tight{font-size:4cqw;letter-spacing:0;line-height:1.6}
+.scarf-book .friend{transform:rotate(-7deg)}
+#bankBear{transform:rotate(7deg)}
+.scarf-book .friend.happy{background-position:100% 100%}
+.scarf-book .bank:not([src]),.scarf-book .bank[hidden]{display:none}
+#fuji #skipPayout{
+  position:absolute;inset:0;width:100%;height:100%;background:none!important;color:#a56536!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;
+  font:900 3.89cqw/1 sans-serif;display:flex;justify-content:center;align-items:flex-end;padding:0 0 20.8cqw
+}
+#fuji #skipPayout[hidden],#maskFinal.complete .pre,#maskFinal:not(.complete) .sum-actions{display:none}
+#maskFinal:not(.complete) :is(.prize,#fSub){opacity:0}
+#maskFinal.bank-loading .pre{font-size:0}
+#maskFinal.bank-loading .pre:before{content:"正在清点金币…";font-size:4.7cqw}
+#maskFinal.complete:not(.instant) .sum-actions{animation:bankActions .3s ease-out backwards}
+@keyframes bankActions{from{opacity:0;transform:translateY(4cqw)}}
 
-.bank-loading .jackpot:before{content:'正在清点金币…';position:absolute;inset:0 0 auto;height:87cqw;display:grid;place-items:center;
-  font-size:5cqw;color:#ffdd8d;background:radial-gradient(#692741,#230820 70%)}
-.bank-loading #fAmount{visibility:hidden}
+.scarf-book #fStars svg{filter:none;transform:rotate(var(--tilt))}
+.scarf-book #fStars svg:first-child{--tilt:-10deg}
+.scarf-book #fStars svg:nth-child(2){--tilt:0deg}
+.scarf-book #fStars svg:last-child{--tilt:10deg}
+.scarf-book #fStars .lit{filter:drop-shadow(0 .56cqw #bb5e16)}
+#maskFinal:not(.instant).show .scarf-book{animation:bankScene .4s ease-out backwards}
+@keyframes bankScene{from{opacity:0}}
 /* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
@@ -4646,20 +4744,30 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 </div>
 
 <div class="mask" id="maskFinal">
-  <section class="jackpot" role="dialog" aria-labelledby="fTitle">
-    <canvas id="bankCoins" width="768" height="420" aria-hidden="true"></canvas>
-    <div class="prize-label" id="fTitle"><span id="prizeLabel"></span></div>
-    <div id="fAmount"></div>
-    <div class="prize-result">
-      <div id="fStars"></div>
+  <section class="scarf-book" role="dialog" aria-labelledby="fTitle">
+    <div class="wood"></div><div class="sky"></div>
+    <canvas id="bankSnow" width="720" height="514" aria-hidden="true"></canvas>
+    <div class="friend" id="bankBird"></div><div class="friend" id="bankBear"></div>
+    <div class="shadow"></div>
+    <div class="bank-page">
+      <div class="paper"></div>
+      <i class="tie a"></i><i class="tie b"></i><i class="tie c"></i><i class="tie d"></i>
+      <div class="caption" id="fTitle"><span id="prizeLabel"></span></div>
+      <div id="fAmount"></div>
+      <div class="rule"></div>
+      <div id="fStars" role="img"></div>
+      <div class="pre">数一数，攒了多少…</div>
       <div id="fSub"></div>
-      <div id="coinEarned"></div>
+      <div class="prize"><img src="./assets/ico-coin.webp" alt="">小窝金币 <b id="coinEarned"></b></div>
+      <div class="sum-actions">
+        <button id="btnFinalHome">回小窝</button>
+        <button id="btnNextLevel">返回主界面</button>
+      </div>
     </div>
-    <div class="sum-actions">
-      <button id="btnFinalHome">回小窝</button>
-      <button id="btnNextLevel">返回主界面</button>
-    </div>
-    <button id="skipPayout">点按揭晓</button>
+    <img class="bank" id="scarfBank" alt="">
+    <div class="mark"></div><div class="mark r"></div>
+    <canvas id="bankCoins" width="720" height="1280" aria-hidden="true"></canvas>
+    <button id="skipPayout">轻点揭晓</button>
   </section>
 </div>
 
@@ -9451,7 +9559,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v99';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v100';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9481,183 +9589,272 @@ function checkAchievements(quiet){
   }
   return got;
 }
-/* 坐标以画面宽度的百分之一为单位，猫头投币口位于 (510, 321)/1024。 */
+/* 账本和投币动画以 360 × 640 为基准。预载与显示共用同一张透明插画。 */
 function prepareBank(){
-  if(typeof Image==='undefined')return null;
-  const canvas=$('bankCoins');
-  if(!canvas.bank){
-    canvas.bank=new Image();
-    canvas.bank.src='./assets/fuji/lucky-bank.webp';
+  const image=$('scarfBank');
+  if(!image.src){
+    image.onerror=()=>{image.hidden=true};
+    image.src='./assets/fuji/scarf-bank.webp';
   }
-  return canvas.bank;
-}
-function drawCoin(ctx,x,y,r,turn,tilt){
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(tilt);
-  const face=Math.abs(Math.cos(turn)),edge=Math.sin(turn)*.22*r;
-  function disk(dx,radius,paint){
-    ctx.beginPath();
-    ctx.ellipse(dx,0,Math.max(.08,face)*radius,radius,0,0,Math.PI*2);
-    ctx.fillStyle=paint;
-    ctx.fill();
-  }
-  const rim=ctx.createLinearGradient(0,-r,0,r);
-  ['#fff59a','#bd5606','#ffca31','#e67605','#9c3904'].forEach((c,i)=>rim.addColorStop(i/4,c));
-  for(let i=6;i>=1;i--)disk(edge*i/6,r,rim);
-  const gold=ctx.createLinearGradient(-r,-r*.8,r,r);
-  ['#ffc639','#fffca7','#ffbc13','#ffea66','#f17e04'].forEach((c,i)=>gold.addColorStop(i/4,c));
-  disk(0,r,'#b85204');disk(0,r*.95,gold);disk(0,r*.79,'#cd6306');disk(0,r*.73,gold);
-  ctx.scale(Math.max(.08,face),1);
-  ctx.font='900 '+r*1.33+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle='#fff6a9';ctx.fillText('¥',0,.19*r);
-  ctx.fillStyle='#a84a04';ctx.fillText('¥',0,.11*r);
-  ctx.restore();
-}
-function bankFrame(ctx,ms,hits){
-  const x=49.8,y=31.5;
-  ctx.clearRect(0,0,100,55);
-  hits.forEach((hit,i)=>{
-    const last=i===hits.length-1;
-    const flight=last?980:620;
-    const t=1+(ms-hit)/flight;
-    if(t<=0||t>=1)return;
-    // 飞向槽口时先收拢水平位移，最后一段垂直入罐，由槽前沿遮住币身。
-    const side=i%2?-1:1;
-    const dx=(last?0:side*(24+i%4*6))*Math.pow(1-t,2);
-    const h=last?Math.pow(t,3.8):t*t;
-    const cy=last?(-8+22*Math.min(1,t*3)+23.8*h):(-7+45*h);
-    const angle=(last?3:2)*Math.PI*2*Math.pow(1-t,1.5);
-    ctx.save();
-    ctx.beginPath();ctx.rect(0,0,100,y);ctx.clip();
-    const radius=last?6+3*Math.sin(t*Math.PI):5.45;
-    drawCoin(ctx,x+dx,cy,radius,angle,side*.46*(1-t));
-    ctx.restore();
-  });
-  hits.forEach((hit,i)=>{
-    const age=ms-hit+75;
-    if(age<0||age>410)return;
-    const t=age/410;
-    const last=i===hits.length-1;
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.globalAlpha=(1-t)*(last?1:.8);
-    const glow=ctx.createRadialGradient(0,0,0,0,0,9);
-    glow.addColorStop(0,'#fffcd7');glow.addColorStop(.45,'#ffe26abd');glow.addColorStop(1,'#ffb41300');
-    ctx.fillStyle=glow;ctx.scale(1.25,.58);ctx.fillRect(-9,-9,18,18);ctx.scale(.8,1/.58);
-    ctx.fillStyle='#fff8ae';
-    const n=last?16:6;
-    for(let j=0;j<n;j++){
-      const a=(j+.5)/n*Math.PI;
-      const d=(3+(last?24:13)*t)*(1+.18*Math.sin(j*17+i));
-      const sx=d*Math.cos(a),sy=-d*Math.sin(a)+t*t*6;
-      const r=(1-t)*(last?2.1:1.35);
-      ctx.beginPath();
-      for(let k=0;k<8;k++){
-        const rad=k%2?r*.28:r;
-        ctx.lineTo(sx+rad*Math.cos(k*Math.PI/4),sy+rad*Math.sin(k*Math.PI/4));
-      }
-      ctx.fill();
-    }
-    ctx.restore();
-  });
-}
-// 只读已结算金额。点按或续档只结束演出，绝不再次发币。
-function payIntoBank(label,total,play,done){
-  const canvas=$('bankCoins');
-  const finish=()=>{
-    label.finishRoll=null;
-    label.textContent='¥'+Math.abs(total).toLocaleString('en-US');
-    canvas.hidden=true;
-    $('maskFinal').classList.remove('bank-loading');
-    done();
-  };
-  if(!play){finish();return}
-  label.finishRoll=finish;
-  const image=prepareBank();
-  const ctx=canvas.getContext('2d');
-  ctx.setTransform(canvas.width/100,0,0,canvas.width/100,0,0);
-  ctx.clearRect(0,0,100,55);
-  canvas.hidden=total<=0;
-  label.textContent='¥0';
-  const hits=[620,840,1040,1220,1380,1530,1680,1830,1980,2140,2310,2510,3130];
-  let start,beat=-1;
-  function frame(now){
-    if(label.finishRoll!==finish)return;
-    start??=now;
-    const ms=now-start;
-    if(total<0){
-      if(ms>=850){finish();return}
-      label.textContent='¥'+Math.floor(-total*ms/850).toLocaleString('en-US');
-    }else{
-      bankFrame(ctx,ms,hits);
-      if(ms>=hits[hits.length-1]+240){finish();return}
-      let index=beat;
-      while(index+1<hits.length&&ms>=hits[index+1])index++;
-      if(index!==beat){
-        beat=index;
-        FX.sound('coin');
-        label.animate([{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:145,easing:'ease-out'});
-      }
-      if(beat>=0){
-        const phase=Math.min(1,(ms-hits[beat])/140);
-        const progress=(beat+1-(1-phase)**2)/hits.length;
-        const value=progress===1?total:Math.floor(total*progress);
-        label.textContent='¥'+value.toLocaleString('en-US');
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  // 即使直接跳过末日，也要等整幅画解码后再投币；网络异常仍允许立即揭晓。
-  const mask=$('maskFinal');
-  if(!image.complete)mask.classList.add('bank-loading');
-  const ready=image.decode?image.decode():new Promise((resolve,reject)=>{
-    if(image.complete){resolve();return}
-    image.onload=resolve;image.onerror=reject;
-  });
-  const timeout=setTimeout(()=>{if(label.finishRoll===finish)finish()},5000);
-  ready.catch(()=>{}).then(()=>{
-    clearTimeout(timeout);
-    if(label.finishRoll!==finish)return;
-    mask.classList.remove('bank-loading');
-    if(!image.complete||!image.naturalWidth){finish();return}
-    requestAnimationFrame(frame);
-  });
+  return image;
 }
 function renderFinalReport(animate=false){
   const mask=$('maskFinal'),amount=$('fAmount'),skip=$('skipPayout');
   amount.finishRoll?.();
-  const stars=roundStars()||0,goal=STAR_TARGETS[S.level][stars];
-  amount.toggleAttribute('data-long',Math.abs(S.totalProfit).toLocaleString('en-US').length>8);
-  const play=animate&&S.totalProfit!==0&&!stillMotion()&&!!amount.animate;
-  mask.classList.remove('counted','complete');
+  const total=S.totalProfit,stars=roundStars()||0,goal=STAR_TARGETS[S.level][0];
+  const book=mask.querySelector('.scarf-book'),actions=mask.querySelector('.sum-actions');
+  const image=prepareBank(),canvas=$('bankCoins'),snow=$('bankSnow');
+  const play=animate&&total!==0&&!stillMotion()&&!!amount.animate;
+  const digits=Math.abs(total).toLocaleString('en-US');
+  amount.toggleAttribute('data-long',digits.length>6);
+  amount.style.setProperty('--fit-total',(115/digits.length)+'cqw');
+  book.classList.toggle('long-total',digits.length>5);
+  mask.classList.remove('counted','complete','bank-loading');
   mask.classList.toggle('instant',!play);
   $('fTitle').setAttribute('aria-label',LEVELS[S.level-1].name+' · '+cycleDaysCN()+'日收摊');
-  $('prizeLabel').textContent=S.totalProfit<0?'本局亏了':'本局赚到';
-  $('fStars').innerHTML=[0,1,2].map(i=>`<i class="${i<stars?'lit':''}">★</i>`).join('');
-  $('fStars').setAttribute('aria-label',stars+' 星');
-  $('fSub').textContent=stars?['','一星通关 · 顺利经营','二星通关 · 优秀摊主','三星通关 · 夜市传奇'][stars]:`未通关 · 离一星还差 ${goal-S.totalProfit} 元`;
-  $('coinEarned').textContent=`小窝金币  +${S.roundCoins??0}`;
-  const actions=mask.querySelector('.sum-actions');
-  actions.inert=true;
-  skip.hidden=false;
-  clearTimeout(skip.timer);
-  function complete(){
-    skip.hidden=true;
-    actions.inert=false;
-    mask.classList.add('complete');
+  $('prizeLabel').textContent=total<0?'本局亏了':cycleDaysCN()+'天赚到';
+  const row=$('fStars');
+  row.innerHTML=[0,1,2].map(i=>`
+    <svg viewBox="0 0 50 50">
+      <defs><linearGradient id="bankLit${i}" x2="0" y2="1">
+        <stop stop-color="#fff6a9"/><stop offset=".44" stop-color="#ffdb45"/><stop offset="1" stop-color="#ffa219"/>
+      </linearGradient></defs>
+      <path fill="#f2dfb9" stroke="#dbb480" d="M21.8 5Q25 -1 28.2 5L34 16L46 18Q52 19 47 24L38 33L40 45Q41 50 35 47L25 42L15 47Q9 50 10 45L12 33L3 24Q-2 19 4 18L16 16Z" stroke-linejoin="round" stroke-width="2.1"/>
+      <path d="M6 21L18 19L24 7" stroke-linejoin="round" stroke="#fff8d2" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </svg>`).join('');
+  row.setAttribute('aria-label',stars+' 星');
+  const sub=$('fSub'),prize=book.querySelector('.prize'),pre=book.querySelector('.pre');
+  sub.textContent=stars?['','一星通关 · 顺利经营','二星通关 · 优秀摊主','三星通关 · 夜市传奇'][stars]:
+    `未通关 · 离一星还差 ${Math.round((goal-total)*100)/100} 元`;
+  sub.classList.toggle('tight',!stars);
+  $('coinEarned').textContent='+'+(S.roundCoins??0);
+  pre.textContent=total<0?'正在核对账本…':'数一数，攒了多少…';
+  const friends=[$('bankBird'),$('bankBear')];
+  const pieces=[book.querySelector('.bank-page'),image,book.querySelector('.shadow'),...friends];
+  const marks=book.querySelectorAll('.mark');
+  const lights=Array.from(row.children);
+  function light(i){
+    const star=lights[i];
+    star.classList.add('lit');
+    const face=star.querySelector('path');
+    face.setAttribute('fill','url(#bankLit'+i+')');
+    face.setAttribute('stroke','#d27219');
   }
+
+  // 只读已结算金额。点按、续档、弱网超时都复用同一个结束状态。
+  let timer,exit;
+  function finish(){
+    clearTimeout(timer);
+    exit?.cancel();
+    amount.finishRoll=null;
+    amount.textContent='¥'+digits;
+    for(const el of [...pieces,...marks,...lights,amount,sub,prize,pre,skip]){
+      el.style.removeProperty('transform');
+      el.style.removeProperty('opacity');
+    }
+    for(const el of friends){
+      el.style.removeProperty('background-position');
+      el.classList.toggle('happy',stars>0);
+    }
+    for(let i=0;i<stars;i++)light(i);
+    mask.classList.remove('bank-loading');
+    mask.classList.add('counted','complete');
+    skip.hidden=true;
+    skip.onclick=null;
+    actions.inert=false;
+    canvas.hidden=snow.hidden=true;
+  }
+  if(!play){finish();return}
+  amount.finishRoll=finish;
+  amount.textContent='¥0';
+  skip.hidden=false;
+  actions.inert=true;
   skip.onclick=()=>{
     mask.classList.add('instant');
     amount.finishRoll?.();
-    clearTimeout(skip.timer);
-    complete();
   };
-  payIntoBank(amount,S.totalProfit,play,()=>{
-    mask.classList.add('counted');
-    if(!play||mask.classList.contains('instant')){complete();return}
-    FX.sound(stars?'good':'seal');
-    skip.timer=setTimeout(complete,850);
+  // 日报已经退出存档流程，只在最后一天点击查看总账时播放退场。
+  exit=$('mask').animate([
+    {display:'flex',pointerEvents:'none',zIndex:51,opacity:1,transform:'none'},
+    {display:'flex',pointerEvents:'none',zIndex:51,opacity:0,transform:'translateY(26%) scale(.93)'}
+  ],{duration:500,easing:'ease-in'});
+  const ctx=canvas.getContext('2d'),sky=snow.getContext('2d');
+  if(!ctx||!sky){finish();return}
+  ctx.setTransform(2,0,0,2,0,0);
+  sky.setTransform(2,0,0,2,0,0);
+  canvas.hidden=snow.hidden=true;
+  friends.forEach(el=>el.classList.remove('happy'));
+  const show=(el,value,transform='')=>{
+    el.style.opacity=cap(value);
+    el.style.transform=transform;
+  };
+  const cap=t=>Math.max(0,Math.min(1,t));
+  const ease=t=>1-(1-cap(t))**3;
+  const pop=t=>1+2.5*(cap(t)-1)**3+1.5*(cap(t)-1)**2;
+  function dot(g,x,y,r,color){
+    g.beginPath();
+    g.arc(x,y,r,0,Math.PI*2);
+    g.fillStyle=color;
+    g.fill();
+  }
+  function spark(g,x,y,r,color){
+    g.beginPath();
+    for(let k=0;k<8;k++){
+      const a=k*Math.PI/4,d=k%2 ? .27*r : r;
+      g.lineTo(x+d*Math.cos(a)*.76,y+d*Math.sin(a));
+    }
+    g.fillStyle=color;
+    g.fill();
+  }
+  function coin(x,y,r,a){
+    const g=ctx;
+    g.save();
+    g.translate(x,y);
+    g.rotate(.18*Math.sin(a));
+    const face=Math.max(.07,Math.abs(Math.cos(a)));
+    const gold=g.createLinearGradient(-r,-r,r,r);
+    ['#ffbb22','#fff4a7','#ffcd3a','#ffa813','#ffed94'].forEach((v,k)=>gold.addColorStop(.25*k,v));
+    for(let i=4;i>=0;i--){
+      g.beginPath();
+      g.ellipse(i*Math.sin(a)*.9,i*.54,r*face,r,0,0,Math.PI*2);
+      g.fillStyle=i?'#d68320':gold;
+      g.fill();
+      g.strokeStyle=i?'#ad5314':'#fff19a';
+      g.lineWidth=1.7;
+      g.stroke();
+    }
+    g.scale(face*r/18,r/18);
+    g.strokeStyle='#da8421';
+    g.lineWidth=1.5;
+    g.beginPath();g.arc(0,0,14.5,0,Math.PI*2);g.stroke();
+    for(const [x,y,d] of [[-8,-2,2.1],[-3,-7,2.5],[3,-7,2.5],[8,-2,2.1],[0,4,5.7],[-4,6,3.6],[4,6,3.6]]){
+      dot(g,x,y,d,'#bc6215');
+    }
+    g.strokeStyle='#fffbcc';g.lineCap='round';g.lineWidth=2.6;
+    g.beginPath();g.arc(0,0,16,3.48,4.64);g.stroke();
+    g.restore();
+  }
+  const hits=[2240,2500,2750,2960,3160,3330,3490,3640,3790,3950,4140,4380,5240];
+  function drawCoins(t){
+    const g=ctx;
+    // 猫头槽口的前沿遮住下落的币身。最后一枚放大，在槽口上方短暂停留。
+    const sx=179.5,sy=170;
+    hits.forEach((hit,i)=>{
+      const last=i===hits.length-1,flight=last?1000:690,u=1+(t-hit)/flight;
+      if(u>0&&u<1){
+        const side=i%2?-1:1;
+        const x=sx+(last?0:side*(120+i%4*18)*(1-u)**2);
+        const y=last?-22+110*ease(u*2.15)+102*u**4:6+183*u*u;
+        const spin=(last?6:4)*Math.PI*(1-u)**1.8;
+        g.save();
+        g.beginPath();g.rect(0,0,360,sy);g.clip();
+        coin(x,y,last?18+9*Math.sin(u*Math.PI):16.5,spin);
+        if(last)spark(g,x+17,y-16,6+3*Math.sin(20*u),'#fffbea');
+        g.restore();
+      }
+      const a=(t-hit+60)/380;
+      if(a>0&&a<1){
+        g.save();g.globalAlpha=1-a;
+        const flash=g.createRadialGradient(sx,sy,0,sx,sy,26);
+        flash.addColorStop(0,'#fffeda');flash.addColorStop(1,'#ffd44300');
+        dot(g,sx,sy,26,flash);
+        for(let j=0;j<9;j++){
+          const ang=(j+.5)*Math.PI/9,d=(12+(last?77:39)*a)*(1+.24*Math.sin(i+j*3.3));
+          spark(g,sx+Math.cos(ang)*d,sy-Math.sin(ang)*d+a*a*17,(1-a)*(last?8:5),j%2?'#ffea56':'#fffce4');
+        }
+        g.restore();
+      }
+    });
+    if(!stars||t<=5500)return;
+    for(let i=0;i<35;i++){
+      const u=(t-5500-(i*61)%230)/620;
+      if(u<0||u>1)continue;
+      const x=180+(i%2?1:-1)*(52+(i*13)%130)*(1-(1-u)**3);
+      const y=185-120*Math.sin(Math.PI*u)+u*u*190;
+      g.save();g.globalAlpha=1-u*u;
+      g.translate(x,y);g.rotate(i+u*7);
+      g.fillStyle=['#ffc53a','#fff0af','#ed7641'][i%3];
+      g.fillRect(-2,-4,4,8);
+      g.restore();
+    }
+  }
+  // 分镜 960 ms 为点击查看总账的时刻。首枚入罐后，金额按每枚的落点递增。
+  let start,beat=-1,lit=0;
+  function frame(now){
+    if(amount.finishRoll!==finish)return;
+    start??=now;
+    const t=960+now-start;
+    if(t>=6350){finish();return}
+    ctx.clearRect(0,0,360,640);
+    sky.clearRect(0,0,360,257);
+    for(let i=0;i<38;i++){
+      sky.globalAlpha=.35+.28*Math.cos(t/470+i);
+      dot(sky,19+i*37%315+6*Math.sin(i+t/1400),54+(i*79+t*.011)%186,i%3*.38+.45,'#fff');
+    }
+    const entry=pop((t-1320)/480);
+    show(pieces[0],entry,`translateY(${(1-entry)*87.5}cqw)`);
+    show(image,entry,`translateY(${(1-entry)*64}cqw)`);
+    show(pieces[2],entry);
+    friends.forEach((el,k)=>{
+      const q=pop((t-1330-115*k)/480);
+      const jump=stars?Math.sin(Math.PI*cap((t-5760-145*k)/370)):0;
+      const dy=(1-q)*90-10*jump-1.6*Math.sin(t/380+k);
+      show(el,q,`translateY(${dy/3.6}cqw) rotate(${k?7:-7}deg)`);
+      el.style.backgroundPosition=stars&&t>5300?(t>5630?'100% 100%':'0% 100%'):'0% 0%';
+    });
+    marks.forEach((el,i)=>show(el,entry,`scale(${1+.34*Math.cos(t/230+i)})`));
+    if(total>0){
+      drawCoins(t);
+      const lastBeat=beat;
+      while(beat+1<hits.length&&t>=hits[beat+1])beat++;
+      if(beat!==lastBeat)FX.sound('coin');
+      if(beat>=0){
+        const dt=t-hits[beat],pulse=Math.sin(Math.PI*cap(dt/165));
+        const value=t>=5395?total:Math.floor(total*(beat+ease(dt/155))/hits.length);
+        amount.textContent='¥'+value.toLocaleString('en-US');
+        amount.style.transform=`scale(${1+pulse*(beat===hits.length-1?.13:.055)})`;
+      }
+    }else{
+      const value=Math.floor(-total*cap((t-1700)/850));
+      amount.textContent='¥'+value.toLocaleString('en-US');
+      if(t>=2550){finish();return}
+    }
+    if(t>=5400&&!mask.classList.contains('counted')){
+      mask.classList.add('counted');
+      FX.sound(stars?'good':'seal');
+    }
+    show(pre,1-cap((t-5400)/220));
+    show(skip,1-cap((t-5400)/220));
+    show(sub,ease((t-5920)/240),`translateY(${2.22*(1-ease((t-5920)/300))}cqw)`);
+    show(prize,ease((t-6160)/310),`translateX(-50%) scale(${pop((t-6160)/360)})`);
+    for(let i=0;i<stars;i++){
+      const u=(t-5450-i*230)/360;
+      if(u<0)continue;
+      if(i>=lit)light(lit++);
+      lights[i].style.transform=`rotate(${(i-1)*10}deg) scale(${1+.38*Math.sin(Math.PI*cap(u))})`;
+      if(u<1)for(let j=0;j<7;j++){
+        const a=j*2*Math.PI/7;
+        spark(ctx,180+(i-1)*59+(21+25*u)*Math.cos(a),436+(20+23*u)*Math.sin(a),6*(1-u),'#ffa613');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  // 等待插画解码，确保第一枚金币不会落到空白处。等待中仍可跳过。
+  if(!image.complete)mask.classList.add('bank-loading');
+  else for(const el of [...pieces,...marks])el.style.opacity=0;
+  const ready=image.decode?image.decode():new Promise((resolve,reject)=>{
+    if(image.complete){resolve();return}
+    image.addEventListener('load',resolve,{once:true});
+    image.addEventListener('error',reject,{once:true});
+  });
+  timer=setTimeout(()=>{if(amount.finishRoll===finish)finish()},5000);
+  ready.catch(()=>{}).then(()=>{
+    clearTimeout(timer);
+    if(amount.finishRoll!==finish)return;
+    mask.classList.remove('bank-loading');
+    if(!image.naturalWidth){finish();return}
+    canvas.hidden=snow.hidden=false;
+    requestAnimationFrame(frame);
   });
 }
 /* v51：normal = 周期结束后从主界面/顶栏回家；cycle = 手账周期收尾；fail = 经营失败收尾
