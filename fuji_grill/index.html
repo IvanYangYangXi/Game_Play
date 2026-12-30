@@ -3690,6 +3690,10 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 }
 @keyframes bankAppear{from{opacity:0;transform:translateY(2%)}}
 @keyframes prizePop{0%{opacity:0;transform:scale(.6)}68%{transform:scale(1.09)}100%{transform:scale(1)}}
+
+.bank-loading .jackpot:before{content:'正在清点金币…';position:absolute;inset:0 0 auto;height:87cqw;display:grid;place-items:center;
+  font-size:5cqw;color:#ffdd8d;background:radial-gradient(#692741,#230820 70%)}
+.bank-loading #fAmount{visibility:hidden}
 /* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
@@ -9188,6 +9192,7 @@ function advanceDay(){
   resetDay();
 }
 function resetDay(){
+  if(S.day===cycleDays())prepareBank();
   clearFling();     // v40：跨天收掉抓起态，避免动画层挂到新一天
   S.customers=[];
   S.kindStreak={kind:null,count:0};   // v54：新一天从空序列开始，避免开局就撞上连续上限
@@ -9564,6 +9569,7 @@ function payIntoBank(label,total,play,done){
     label.finishRoll=null;
     label.textContent='¥'+Math.abs(total).toLocaleString('en-US');
     canvas.hidden=true;
+    $('maskFinal').classList.remove('bank-loading');
     done();
   };
   if(!play){finish();return}
@@ -9602,9 +9608,21 @@ function payIntoBank(label,total,play,done){
     }
     requestAnimationFrame(frame);
   }
-  // 末日日报预取插画。弱网有等待上限，跳过按钮始终有效。
-  Promise.race([image.decode?.().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,900))])
-    .then(()=>requestAnimationFrame(frame));
+  // 即使直接跳过末日，也要等整幅画解码后再投币；网络异常仍允许立即揭晓。
+  const mask=$('maskFinal');
+  if(!image.complete)mask.classList.add('bank-loading');
+  const ready=image.decode?image.decode():new Promise((resolve,reject)=>{
+    if(image.complete){resolve();return}
+    image.onload=resolve;image.onerror=reject;
+  });
+  const timeout=setTimeout(()=>{if(label.finishRoll===finish)finish()},5000);
+  ready.catch(()=>{}).then(()=>{
+    clearTimeout(timeout);
+    if(label.finishRoll!==finish)return;
+    mask.classList.remove('bank-loading');
+    if(!image.complete||!image.naturalWidth){finish();return}
+    requestAnimationFrame(frame);
+  });
 }
 function renderFinalReport(animate=false){
   const mask=$('maskFinal'),amount=$('fAmount'),skip=$('skipPayout');
