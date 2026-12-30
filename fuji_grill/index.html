@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v96 · 恶魔契约与魔法交易所</title>
+<title>烤肠摊日记 · 富士山夜摊 v97 · 三星总账与小窝金币</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -3243,6 +3243,7 @@
 #fuji #synergyBar .syn-chip{box-shadow:none!important}
 #levelDiary #levelCards{border-radius:2cqw}
 #fuji #maskLevel .winter-scene button:focus-visible{outline:3px solid #ef6e11}
+.diary-photo .best-stars{position:absolute;right:4%;bottom:25%;font:900 4.5cqw/1 sans-serif;background:#fff4d3;color:#b86008;border-radius:4cqw;padding:.7cqw 1.5cqw}
 /* 镭射增益卡，尺寸以每张牌的自身宽度为基准。 */
 #fuji #maskBuff :is(#cardPack,.bc-slot,#buffInfo){
   padding:0!important;margin:0;min-height:0;background:transparent!important;border:0!important;
@@ -3799,6 +3800,9 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   .show .book-crest{animation:ledgerPeek .4s .09s cubic-bezier(.24,.86,.35,1.2) backwards}
   #finalCalendar div{animation:ledgerIn .25s backwards}
 }
+#fStars{color:#e98b05;font:900 5.3cqw/1 sans-serif;letter-spacing:.1cqw;text-shadow:0 .36cqw #ad5310}
+.sum-coins{display:flex;align-items:center;justify-content:space-between;background:#ffe6a1;padding:1.4cqw 2cqw;border-radius:1.8cqw;color:#84410e;font-size:3.25cqw;margin-bottom:1.6cqw}
+.sum-coins b{font-size:4cqw}
 /* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
@@ -4107,7 +4111,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=96" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=97" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
   <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
@@ -4746,11 +4750,12 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
       <h2 id="fTitle"></h2>
       <div class="book-sub" id="fSub"></div>
       <div class="sum-page">
-        <div class="sum-rank"><img src="./assets/ico-medal.png" alt=""><b id="fRank"></b><span id="fComment"></span></div>
+        <div class="sum-rank"><strong id="fStars"></strong><b id="fRank"></b><span id="fComment"></span></div>
         <div class="sum-hero">
           <div><span id="fIncomeLabel"></span><strong>¥<b id="fIncome"></b></strong></div>
           <div><span id="fProfitLabel"></span><strong id="sumProfit">¥<b id="fProfit"></b></strong></div>
         </div>
+        <div class="sum-coins"><b id="coinEarned"></b><span id="coinRule"></span></div>
         <div class="sum-stats">
           <span>剩余现金<b id="gearCash"></b></span><span>设备 / 卡包<b id="gearCost"></b></span>
           <span>最高连击<b id="fCombo"></b></span><span>累计暴击<b id="fCrit"></b></span>
@@ -4774,7 +4779,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 <div class="home-scene" id="homeScene" aria-hidden="true">
   <div class="scene-head">
     <h2 id="homeTitle"><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 我的小窝</h2>
-    <p class="build-sub" id="homeSub">金币来自每个周期的盈利 ｜ 现有 <b id="homeFund">0</b> 金币</p>
+    <p class="build-sub" id="homeSub">完成整轮后按总营收兑换金币 ｜ 现有 <b id="homeFund">0</b> 金币</p>
     <div class="home-stagebar" id="homeStageBar"></div>
   </div>
   <div class="room-wrap">
@@ -4789,7 +4794,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     <button id="btnHomeClose">回到主界面</button>
   </div>
   <!-- v52：购置家具从侧面按键折叠展开 -->
-  <button class="room-shop-toggle" id="roomShopToggle"><img class="ic ic-sm" src="./assets/ico-basket.webp" alt=""> 购置家具</button>
+  <button class="room-shop-toggle" id="roomShopToggle"><img class="ic ic-sm" src="./assets/ico-basket.webp" alt=""> 家具道具</button>
   <aside class="room-shop" id="roomShop">
     <div class="shop-head"><b id="decorShopTitle">第 2 阶段 · 按顺序解锁</b>
       <button class="ghost weak-btn" id="btnShopClose">收起</button></div>
@@ -5482,8 +5487,8 @@ const ACHIEVEMENTS = [
 ];
 /* v52：家具树换成「秋日小屋-房间分层素材」的 40 件真实家具。
    · 6 阶段顺序解锁、阶段内按列表顺序逐件解锁，一次回家不限件数但不跨阶段；
-   · 阶段 1 三件开局免费，不改 closeShop() 的 homeFund 入账规则；
-   · 37 件付费合计 14550 金币，阶段均价 129→563 递增，与一个周期 500~1400 的产出对齐；
+   · 阶段 1 三件开局免费；
+   · 37 件付费合计 14550 金币，阶段均价 129→563 递增；
    · 每件家具带 1~2 个房间绘制层（布局坐标.json 的 x/y/w/h/skew/rot），购置后即时出现在小屋场景。 */
 const ROOM_CANVAS={w:1402,h:1122};
 const HOME_STAGES = [
@@ -5821,7 +5826,8 @@ const S = {
   decor: ['rm01','rm22','rm04'],  // v52：开局免费三件（单人床 / 藤篮 / 台灯）
   perks:{shelf:0,refresh:0,luck:0},
   offerRefreshes:0,
-  homeFund: 0,         // 家园装修基金（每日利润累积，入账规则不变）
+  homeFund: 0,         // 跨局小窝金币
+  bestStars:{}, roundCoins:null, paidIncome:0, // null 表示本轮尚未兑换
   homeOpen: false,     // v51：当前营业周期是否已结束/失败（解锁回小窝买家具）
   totalIncome: 0, totalProfit: 0, tipTotal: 0, maxPay: 0, totalCrit: 0,
   seasonChain: 0, bestSeasonChain: 0, _lastSeasonAt: 0,
@@ -5896,7 +5902,7 @@ function saveGame(){
       dayEvents:(S.dayEvents||[]).map(e=>({id:e.id,day:e.day,name:e.name,desc:e.desc,mods:e.mods})),
       gearVersion:75,gear:S.gear,shopOwned:S.shopOwned.slice(), dayLog:S.dayLog.slice(), achievements:S.achievements.slice(),
       perks:S.perks,offerRefreshes:S.offerRefreshes,
-      decor:S.decor.slice(), homeFund:S.homeFund, homeOpen:!!S.homeOpen,
+      decor:S.decor.slice(), homeFund:S.homeFund,bestStars:S.bestStars,roundCoins:S.roundCoins,paidIncome:S.paidIncome, homeOpen:!!S.homeOpen,
       totalIncome:S.totalIncome, totalProfit:S.totalProfit, tipTotal:S.tipTotal,
       maxPay:S.maxPay, totalCrit:S.totalCrit, bestSeasonChain:S.bestSeasonChain,
       kindStreak:S.kindStreak?{kind:S.kindStreak.kind,count:S.kindStreak.count}:null,
@@ -5969,6 +5975,10 @@ function loadGame(){
   S.decor=Array.isArray(d.decor)?d.decor.slice():[];
   S.perks=readPerks(d.perks);
   S.offerRefreshes=Number.isInteger(d.offerRefreshes)?Math.max(0,Math.min(S.perks.refresh,d.offerRefreshes)):0;
+  S.bestStars=d.bestStars||{};
+  S.roundCoins=d.roundCoins??null;
+  // 旧档按日发过金币，只兑换升级后新增的营收。
+  S.paidIncome=d.paidIncome??(d.totalIncome||0);
   S.homeFund=d.homeFund||0; S.homeOpen=!!d.homeOpen;
   S.totalIncome=d.totalIncome||0; S.totalProfit=d.totalProfit||0;
   S.tipTotal=d.tipTotal||0; S.maxPay=d.maxPay||0; S.totalCrit=d.totalCrit||0;
@@ -6048,7 +6058,7 @@ function restoreSession(){
   }else if(ph==='buff'){
     S.open=false; syncStartBtn(); openBuffPanel();
   }else if(ph==='final'){
-    S.open=false; syncStartBtn(); renderFinalReport(); $('maskFinal').classList.add('show');
+    S.open=false; syncStartBtn(); settleRound(); renderFinalReport(); $('maskFinal').classList.add('show');
   }else if(ph==='mainhome'){
     S.open=false; syncStartBtn(); renderLevels(); $('maskLevel').classList.add('show'); openHome('normal');
   }else if(ph==='badges'){
@@ -6056,7 +6066,7 @@ function restoreSession(){
   }else if(ph==='homefail'){
     S.open=false; syncStartBtn(); showFailModal(S.failReason); openHome('fail');
   }else if(ph==='homefinal'){
-    S.open=false; syncStartBtn(); renderFinalReport(); $('maskFinal').classList.add('show'); openHome('cycle');
+    S.open=false; syncStartBtn(); settleRound(); renderFinalReport(); $('maskFinal').classList.add('show'); openHome('cycle');
   }else if(ph==='home'||ph==='homesettle'){
     /* v50 旧档 phase=homesettle 已无每日结算入口，统一回周期结束后的普通小窝形态 */
     S.open=false; syncStartBtn(); openHome('normal');
@@ -9120,7 +9130,6 @@ function closeShop(){
   if(!S.dayLog.some(x=>x.day===S.day)){
     S.dayLog.push({day:S.day,income:S.income,cost:S.cost,profit,combo:S.bestCombo,crit:S.critCount,rep:S.rep});
     S.totalIncome+=S.income; S.totalProfit+=profit;
-    S.homeFund+=Math.max(0,profit);
   }
   checkAchievements();
   fillSettlement();
@@ -9159,9 +9168,10 @@ function restartRun(keepMeta){
   S.stress=0; S.bestCombo=0; S.build=null; S.failReason='stress'; S.contractPool=[];
   S.gear=newGear();
   S.contractCurses=[]; S.dailyContract=null; S.dayEvents=[]; S.shopOwned=[]; S.dayLog=[];
-  if(!keepMeta){ S.achievements=[]; S.decor=[]; S.perks=readPerks(); S.homeFund=0; S.homeOpen=false;
+  if(!keepMeta){ S.achievements=[]; S.decor=[]; S.perks=readPerks(); S.homeFund=0; S.bestStars={}; S.homeOpen=false;
     S.shopUnlocked=false; S.items={relax:0}; }
   if(S.slots.length!==grillSlotCount())initSlots();
+  S.roundCoins=null; S.paidIncome=0;
   S.totalIncome=0; S.totalProfit=0; S.tipTotal=0; S.maxPay=0;
   S.totalCrit=0; S.seasonChain=0; S.bestSeasonChain=0; S._lastSeasonAt=0; S.gachaRerolls=0;
   S.paused=false; S.condDose=1; S.shopPool=[]; S.doseHintShown=false;
@@ -9208,12 +9218,12 @@ function renderLevels(){
   function select(l){
     selected=l;
     [...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',LEVELS[i]===l?'true':'false'));
-    $('levelSub').textContent=l.tag+' · '+l.desc;
+    $('levelSub').innerHTML=`<b>${l.id===1?5:6} 天 · 一星通关${l.id===1?'解锁道具铺':''}</b>利润目标　${STAR_TARGETS[l.id].join(' / ')} 元`;
   }
   LEVELS.forEach(l=>{
     const b=document.createElement('button');
     b.className='diary-photo';
-    b.innerHTML=`<span>0${l.id}</span><i></i>${l.name}`;
+    b.innerHTML=`<span>0${l.id}</span><i></i>${l.name}<em class="best-stars" aria-label="最佳 ${S.bestStars[l.id]||0} 星">${starText(S.bestStars[l.id]||0)}</em>`;
     b.onclick=()=>select(l);
     box.appendChild(b);
   });
@@ -9258,9 +9268,28 @@ function chooseLevel(id){
   saveGame();
   applyDefaultBuild();
 }
-/* 通关条件：基础难度跑完 5 天 → 解锁金币商店（布置 + 道具），跨周期保留 */
+const STAR_TARGETS={1:[1000,1300,1500],2:[1800,2400,2900],3:[2400,3100,3800],4:[2100,2700,3400]};
+const COIN_RATE=10;
+function starText(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function roundStars(){
+  if(S.day!==cycleDays())return null;
+  for(let day=1;day<=cycleDays();day++)if(!S.dayLog.some(r=>r.day===day))return null;
+  return STAR_TARGETS[S.level].filter(t=>S.totalProfit>=t).length;
+}
+function settleRound(){
+  const stars=roundStars();
+  if(stars===null||S.roundCoins!==null)return;
+  S.roundCoins=Math.floor(Math.max(0,S.totalIncome-S.paidIncome)/COIN_RATE);
+  S.homeFund+=S.roundCoins;
+  if(stars){
+    S.bestStars[S.level]=Math.max(S.bestStars[S.level]||0,stars);
+    unlockShop();
+  }
+  S.homeOpen=true;
+  renderMainMeta();
+}
 function unlockShop(){
-  if((S.level||1)!==1 || S.shopUnlocked) return false;
+  if(S.level!==1 || !roundStars() || S.shopUnlocked) return false;
   S.shopUnlocked=true;
   S.maxLevel=LEVELS.length;
   return true;
@@ -9274,6 +9303,7 @@ function advanceDay(){
   if(S.day>cycleDays()){
     S.day=cycleDays();
     S.open=false; syncStartBtn();
+    settleRound();
     checkAchievements(true);
     renderFinalReport();
     $('maskFinal').classList.add('show');
@@ -9332,6 +9362,7 @@ $('btnCloseModal').onclick=()=>{
   if(!$('mask').classList.contains('show'))return;
   $('mask').classList.remove('show');
   if(S.day>=cycleDays()){
+    settleRound();
     checkAchievements(true); renderFinalReport();
     $('maskFinal').classList.add('show'); saveGame();
   }else{
@@ -9408,7 +9439,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='96';
+const MODE_VERSION='97';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9542,7 +9573,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v96';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v97';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9586,11 +9617,14 @@ function renderFinalReport(){
   $('fTitle').textContent=cycleDaysCN()+'日总账';
   $('fIncomeLabel').textContent='总营收';
   $('fProfitLabel').textContent='总利润';
-  unlockShop();
-  S.homeOpen=true;
-  $('fSub').textContent=(S.level||1)===1
-    ? '基础难度通关 · 金币商店已解锁'
-    : `难度 ${S.level} 通关 · 第 1 天至第 ${days} 天`;
+  const stars=roundStars()||0;
+  const target=STAR_TARGETS[S.level][stars];
+  $('fSub').textContent=stars ? `${LEVELS[S.level-1].name} · ${stars} 星通关` : '未通关 · 至少获得一星';
+  $('fStars').textContent=starText(stars);
+  $('fRank').textContent=['再接再厉','顺利经营','优秀摊主','夜市传奇'][stars];
+  $('fComment').textContent=target?`距${['一','二','三'][stars]}星还差 ${target-S.totalProfit} 元`:'已达最高星级';
+  $('coinEarned').textContent='+'+(S.roundCoins??0)+' 小窝金币';
+  $('coinRule').textContent=S.paidIncome?'旧档已结算营收不重复兑换':`总营收每 ${COIN_RATE} 元兑 1 枚`;
   $('fIncome').textContent=S.totalIncome;
   $('fProfit').textContent=S.totalProfit;
   $('sumProfit').classList.toggle('loss',S.totalProfit<0);
@@ -9610,12 +9644,6 @@ function renderFinalReport(){
       : '<span class="sum-empty">未营业</span>');
     cal.appendChild(el);
   }
-  const [title,comment]=S.totalIncome>=CFG.achTop ? ['顶尖烤手','这条街都认得你的摊子']
-    : S.totalIncome>=CFG.achGold ? ['金牌烤手',cycleDaysCN()+'天下来，招牌立住了']
-    : S.totalIncome>=CFG.achSilver ? ['银牌烤手','稳稳当当的一周期']
-    : ['小本经营','手账记下了，下局再翻一页'];
-  $('fRank').textContent=title;
-  $('fComment').textContent=comment;
   const badges=ACHIEVEMENTS.filter(a=>S.achievements.includes(a.id));
   $('fCount').textContent=badges.length;
   $('fBadges').innerHTML=badges.map(a=>
@@ -9718,7 +9746,7 @@ function renderHomeScene(){
   $('homeSub').innerHTML=(cycle
       ? `${cycleDaysCN()}天走完了，今天先歇一歇 ｜ 本周期总利润 ${S.totalProfit} · 今日利润 ${profit} ｜ `
       : (fail ? `这周期没能撑完，先回家歇一歇 ｜ 本局营收 ${S.income} ｜ `
-              : '金币来自每个周期的盈利 ｜ '))
+              : `完整营业每 ${COIN_RATE} 元营收兑 1 金币 ｜ `))
     + `现有 <b id="homeFund">${S.homeFund}</b> 金币`;
   const got=st.items.filter(x=>S.decor.includes(x.id)).length;
   $('homeStageBar').innerHTML=
@@ -9749,7 +9777,7 @@ function renderHomeScene(){
     if(can) el.onclick=()=>buyDecor(d.id);
     shop.appendChild(el);
   });
-  $('itemLock').textContent=S.shopUnlocked?'':`🔒 金币道具铺需先通关基础难度（跑完 ${cycleDays()} 天），小窝家具不受此限制`;
+  $('itemLock').textContent=S.shopUnlocked?'':`🔒 金币道具铺需先通关基础难度（5 天总利润至少 1000 元），小窝家具不受此限制`;
   const is=$('itemShop'); is.innerHTML='';
   const canBuy=S.shopUnlocked && S.homeFund>=RELAX_PRICE;
   const it=document.createElement('div');
