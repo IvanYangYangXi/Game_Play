@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v97 · 三星总账与小窝金币</title>
+<title>烤肠摊日记 · 富士山夜摊 v98 · 夜摊收金</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -2196,100 +2196,6 @@
     box-shadow:0 3px 0 #8E2F50,inset 0 1px 2px rgba(255,255,255,.4) !important;}
   #btnEndRun{color:#B63C62 !important;}
 
-  /* ===== v40：新的一天 · 日夜过场 =====
-     参考《星露谷物语》日切（结算后新的一天开始 / 日落天空渐变 / 灯次第亮起）
-     与网易游戏学堂「淡入淡出 + 划像」转场：3.2 秒内一轮收摊夜市 → 日出 → 白昼 → 日落 → 开摊夜市。
-     纯 CSS 天空叠层 + 已有素材，零新增图片、零视频，点任意处可跳过。 */
-  .day-transition{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;
-    background:#202C50;color:#FFF6E4;pointer-events:auto;user-select:none;}
-  .day-transition.show{display:block;}
-  .dt-sky{position:absolute;inset:0;opacity:0;}
-  .dt-sky.night{opacity:1;background:linear-gradient(#1E2A50 0%,#4A3E6B 55%,#8C5A6B 100%);}
-  .dt-sky.dawn{background:linear-gradient(#8CA6C9 0%,#F7BFA8 52%,#FFE0AE 100%);animation:dtDawn 3.2s linear both;}
-  .dt-sky.day{background:linear-gradient(#76B4D6 0%,#BCE2EC 58%,#F6E7C6 100%);animation:dtDay 3.2s linear both;}
-  .dt-sky.dusk{background:linear-gradient(#5C5A91 0%,#F0A170 52%,#FFD6A0 100%);animation:dtDusk 3.2s linear both;}
-  @keyframes dtDawn{0%,18%{opacity:0}34%,44%{opacity:1}58%,100%{opacity:0}}
-  @keyframes dtDay{0%,36%{opacity:0}54%,64%{opacity:1}76%,100%{opacity:0}}
-  @keyframes dtDusk{0%,62%{opacity:0}78%,88%{opacity:1}100%{opacity:.45}}
-  .dt-sun,.dt-moon{position:absolute;width:54px;height:54px;border-radius:50%;left:0;bottom:0;}
-  .dt-sun{background:radial-gradient(circle at 38% 36%,#FFF6C9,#FFC85C 62%,#F09A56);
-    box-shadow:0 0 32px 14px rgba(255,196,105,.55);animation:dtSunArc 3.2s linear both;}
-  .dt-moon{width:32px;height:32px;background:radial-gradient(circle at 36% 34%,#FFFDF0,#DCE3F0);
-    box-shadow:0 0 18px 7px rgba(226,234,255,.35);left:76%;bottom:66%;animation:dtMoon 3.2s linear both;}
-  /* 太阳从左侧地平线下升起 → 当空 → 右侧落下；Y 用负值（向上），别被集市剪影挡住 */
-  @keyframes dtSunArc{
-    0%{transform:translate(4vw,7vh) scale(.82);opacity:.35}
-    32%{transform:translate(30vw,-40vh) scale(1);opacity:1}
-    56%{transform:translate(50vw,-55vh) scale(1.04);opacity:1}
-    78%{transform:translate(70vw,-32vh) scale(.95);opacity:.95}
-    100%{transform:translate(92vw,8vh) scale(.8);opacity:.3}}
-  @keyframes dtMoon{0%,14%{opacity:.9}32%,82%{opacity:0}100%{opacity:.85}}
-  /* 纯 CSS 云朵：不用带闪电的事件乌云图标，避免「随机事件」语义误入过场 */
-  .dt-cloud{position:absolute;width:56px;height:18px;border-radius:999px;
-    background:rgba(255,250,238,.82);filter:drop-shadow(0 3px 4px rgba(30,40,80,.18));
-    opacity:.72;animation:dtCloud 3.2s linear both;}
-  .dt-cloud::before,.dt-cloud::after{content:'';position:absolute;border-radius:50%;background:inherit;}
-  .dt-cloud::before{width:26px;height:26px;left:9px;bottom:3px;}
-  .dt-cloud::after{width:20px;height:20px;right:8px;bottom:2px;}
-  .dt-cloud.c1{top:22%;animation-delay:-.2s;}
-  .dt-cloud.c2{top:38%;animation-delay:-1.6s;opacity:.5;}
-  @keyframes dtCloud{0%{transform:translateX(-18vw)}100%{transform:translateX(112vw)}}
-
-  .dt-market{position:absolute;left:0;right:0;bottom:0;height:40%;}
-  .dt-ground{position:absolute;left:0;right:0;bottom:0;height:22%;
-    background:linear-gradient(#3C3350,#251F3B);border-top:3px solid rgba(255,220,160,.32);}
-  .dt-stall{position:absolute;bottom:16%;width:24%;height:74%;}
-  .dt-stall.s1{left:1%;} .dt-stall.s2{left:26%;}.dt-stall.s3{left:51%;}.dt-stall.s4{left:76%;}
-  .dt-awning{position:absolute;left:0;right:0;top:0;height:34%;border-radius:10px 10px 3px 3px;
-    border:2.5px solid #2A2440;
-    background:repeating-linear-gradient(90deg,#D8646E 0 12px,#FFF0D6 12px 24px);}
-  .dt-stall.s2 .dt-awning{background:repeating-linear-gradient(90deg,#E9A04E 0 12px,#FFF0D6 12px 24px);}
-  .dt-stall.s3 .dt-awning{background:repeating-linear-gradient(90deg,#6E9AA8 0 12px,#FFF0D6 12px 24px);}
-  .dt-stall.s4 .dt-awning{background:repeating-linear-gradient(90deg,#B07FA8 0 12px,#FFF0D6 12px 24px);}
-  .dt-body{position:absolute;left:8%;right:8%;top:34%;bottom:0;border-radius:4px 4px 0 0;
-    background:linear-gradient(#6B4A46,#3A2C3C);border:2.5px solid #2A2440;}
-  .dt-lamp{position:absolute;left:50%;top:36%;width:26px;height:26px;margin-left:-13px;
-    animation:dtLamp 3.2s linear both;}
-  .dt-lamp img{width:100%;height:100%;object-fit:contain;}
-  .dt-stall.s2 .dt-lamp{animation-delay:-.12s;}
-  .dt-stall.s3 .dt-lamp{animation-delay:-.24s;}
-  .dt-stall.s4 .dt-lamp{animation-delay:-.36s;}
-  @keyframes dtLamp{
-    0%,8%{opacity:.35;filter:brightness(.8)}
-    20%,32%{opacity:1;filter:brightness(1.2) drop-shadow(0 0 8px #FFC95E)}
-    50%,64%{opacity:.3;filter:brightness(.8)}
-    82%,100%{opacity:1;filter:brightness(1.3) drop-shadow(0 0 10px #FFC95E)}}
-  .dt-steam{position:absolute;bottom:38%;width:8px;height:34px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,246,225,.75),rgba(255,246,225,0) 70%);
-    animation:dtSteam 1.6s ease-out infinite;}
-  .dt-steam.v1{left:16%;} .dt-steam.v2{left:52%;animation-delay:-.6s;} .dt-steam.v3{left:82%;animation-delay:-1.1s;}
-  @keyframes dtSteam{0%{opacity:.7;transform:translateY(0) scale(.7)}
-    100%{opacity:0;transform:translateY(-46px) scale(1.8)}}
-
-  .dt-card{position:absolute;left:50%;top:31%;width:88%;max-width:340px;text-align:center;
-    text-shadow:0 2px 6px rgba(28,32,60,.6);transform:translate(-50%,-50%);}
-  .dt-card-out{animation:dtCardOut 3.2s ease both;}
-  .dt-card-in{animation:dtCardIn 3.2s ease both;}
-  @keyframes dtCardOut{
-    0%{opacity:0;transform:translate(-50%,-35%)}
-    12%,36%{opacity:1;transform:translate(-50%,-50%)}
-    54%,100%{opacity:0;transform:translate(-50%,-65%)}}
-  @keyframes dtCardIn{
-    0%,58%{opacity:0;transform:translate(-50%,-30%) scale(.9)}
-    74%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-  .dt-kicker{font-size:12px;letter-spacing:3px;font-weight:800;opacity:.92;}
-  .dt-line{font-size:13px;margin-top:10px;opacity:.92;}
-  .dt-day{font-size:44px;font-weight:900;letter-spacing:2px;margin:8px 0 6px;
-    color:#FFF3C4;text-shadow:0 4px 0 rgba(150,72,74,.65),0 0 24px rgba(255,205,120,.8);}
-  .dt-stamp{display:inline-flex;align-items:center;gap:5px;margin-top:16px;padding:6px 14px;
-    border:2.5px solid #FFE0AE;border-radius:999px;background:rgba(168,58,99,.55);
-    font-size:13px;font-weight:900;letter-spacing:1px;text-shadow:none;}
-  .dt-stamp .ic{width:18px !important;height:18px !important;}
-  .dt-skip{position:absolute;right:14px;bottom:14px;font-size:11px;opacity:.75;letter-spacing:1px;}
-  .dt-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);}
-  .dt-bar i{display:block;height:100%;width:0;background:#FFD27A;animation:dtBar 3.2s linear both;}
-  @keyframes dtBar{from{width:0}to{width:100%}}
-
   /* ===== v43：烤盘底图 + 备餐区每格一个备餐盘 =====
      末尾「收口」CSS 用 background-image:none !important 屏蔽了旧 grill.png / tray.png；
      这里用更高特异性把两张新素材挂回去：烤架整块一张电烤盘，备餐区每个格子各一张托盘。
@@ -3599,210 +3505,168 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 #fuji #maskShop.gear-ready .gs-long .gs-art[data-tile]:after{
   width:auto;height:125%;aspect-ratio:1;margin:auto
 }
-/* 打烊手账。弹窗尺寸由摊位的可用宽、高共同限制。 */
-#fuji #mask{
-  background:linear-gradient(#271b3b4d,#2d1624a6)!important;
-  padding:0 0 var(--practice-h,0px)!important;overflow:hidden;
-  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
-}
-.ledger{
-  container-type:inline-size;position:relative;isolation:isolate;
-  width:min(calc(var(--stall-w)*.92),calc(var(--stall-h)*.556),480px);
-  aspect-ratio:100/149;color:#723819;text-align:center;
-  font:700 16px/1.2 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
-  font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;
-  -webkit-touch-callout:none
-}
-.ledger-cover{
-  position:absolute;inset:16cqw 0 0;border-radius:8cqw;border:.54cqw solid #773017;
-  background:linear-gradient(120deg,#b62f21,#fb6942 32%,#d64124 65%,#ac241d);
-  box-shadow:inset 0 0 0 .64cqw #ffb374,inset 0 1.6cqw 1.5cqw #ffb95b77,
-    0 1.25cqw #833511,0 3cqw 5cqw #35141d73
-}
-.ledger-cover:before{content:"";position:absolute;inset:1.6cqw;border:.38cqw dashed #ffd599bd;border-radius:6cqw}
-.ledger-cat{
-  position:absolute;width:31cqw;aspect-ratio:192/168;top:-3cqw;left:34.5cqw;
-  background:url(./assets/face-winter-cat.webp) 0 100%/200% 200% no-repeat;
-  filter:drop-shadow(0 .8cqw .45cqw #54250559)
-}
-[data-result=great] .ledger-cat{background-position:100% 100%}
-[data-result=loss] .ledger-cat{background-position:100% 0}
-.ledger-date{
-  position:absolute;top:21cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;
-  align-items:center;font-size:3.8cqw;letter-spacing:.06em;color:#fff0bf;text-shadow:0 .32cqw #9e301c
-}
-.ledger-date span{min-width:22cqw}
-.ledger-date b{font-size:4.45cqw}
-#maskTitle{
-  position:absolute;top:24.4cqw;width:100%;display:flex;align-items:center;justify-content:center;
-  gap:3cqw;margin:0;color:#fff3ca;font-size:8.2cqw;font-weight:900;line-height:1.25;
-  letter-spacing:.11em;text-indent:.11em;text-shadow:0 .75cqw #a33119;
-  -webkit-text-stroke:.17cqw #ffefbd
-}
-#maskTitle:before,#maskTitle:after{
-  content:"";width:11cqw;height:3cqw;background:linear-gradient(#ffe690,#ffe690) center/100% .45cqw no-repeat;
-  border-radius:50%;transform:rotate(6deg)
-}
-#maskTitle:after{transform:rotate(-6deg)}
-.ledger-page{
-  position:absolute;inset:37.2cqw 3.65cqw 3.55cqw;background:linear-gradient(#fff9e9,#fff2d7);
-  border:.38cqw solid #bc5728;border-radius:4cqw 4cqw 5.5cqw 5.5cqw;
-  box-shadow:inset 0 0 0 .55cqw white,inset 0 0 3.5cqw #ffbb6596,0 .8cqw #eda968,0 1.2cqw #89351d;
-  font-size:4.2cqw
-}
-.ledger-total{
-  position:relative;display:grid;justify-items:center;align-content:center;gap:.5cqw;
-  height:31.2cqw;background:radial-gradient(ellipse at 50% 58%,#ffde7891,transparent 69%);
-  color:#904319;letter-spacing:.06em
-}
-.ledger-total strong{
-  display:flex;align-items:baseline;justify-content:center;gap:.8cqw;line-height:1.05;
-  font-size:12cqw;font-weight:900;letter-spacing:-.04em;color:#c44817;
-  text-shadow:0 .55cqw white,0 .85cqw #ecac5c77
-}
-.ledger-total strong.wide{font-size:9cqw}
-.ledger-total small{font-size:6.4cqw}
-#mComment{position:relative;font-size:3.7cqw;letter-spacing:0;color:#8f491f}
-.ledger-coins{position:absolute;left:5cqw;top:9cqw;width:15cqw;height:12cqw;filter:drop-shadow(0 .6cqw .32cqw #aa622555)}
-.ledger-coins.right{left:auto;right:5cqw;transform:scaleX(-1)}
-.ledger-coins i{position:absolute;bottom:0;left:0;width:10.7cqw;height:10.7cqw;background:url(./assets/ico-coin.webp) center/contain no-repeat;transform:rotate(-20deg)}
-.ledger-coins i:nth-child(2){width:7.4cqw;height:7.4cqw;bottom:-1.6cqw;left:6cqw;transform:rotate(18deg)}
-.ledger-coins i:last-child{width:3.7cqw;height:3.7cqw;left:11cqw;bottom:8cqw;transform:none;
-  background:#ffb117;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
-.ledger-math{
-  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;
-  margin:0 5cqw;height:17.2cqw;border-radius:3cqw;
-  background:#ffe8bd;border:.32cqw solid #edbc7b;box-shadow:inset 0 .65cqw 1cqw #df994038,0 .48cqw white;
-  font-size:3.8cqw;color:#87461d
-}
-.ledger-math div+div{border-left:.32cqw solid #d8a56c}
-.ledger-math strong{display:block;font-size:5.9cqw;color:#743813;margin-top:.48cqw}
-.ledger-math div+div strong{color:#238355}
-[data-result=loss] .ledger-math div+div strong{color:#bd3c22}
-.ledger-list{margin:2.1cqw 7cqw 0}
-.ledger-list>div{height:9.35cqw;display:flex;align-items:center;gap:2cqw}
-.ledger-list>div+div{border-top:.32cqw dashed #e1b880}
-.ledger-list b{margin-left:auto;font-size:4.85cqw;color:#6b3017}
-.ledger-list svg{width:6.3cqw;height:6.3cqw;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .36cqw #fff)}
-#mRep{color:#28734a;background:#e1efc4;border:.27cqw solid #a4c07c;padding:.28cqw 1.35cqw;border-radius:3cqw;font:inherit;font-size:3.5cqw;line-height:1.15}
-#mRep.negative{color:#ab3419;background:#ffdfca;border-color:#e89c79}
-#fuji #mask #btnCloseModal{
-  position:absolute;inset:auto 9cqw 3.7cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;
-  width:auto;height:13.2cqw;padding:0;margin:0;min-height:0;
-  background:linear-gradient(#fff39c,#ffcc3b 60%,#ffaa1d)!important;
-  border:.48cqw solid #b35b0e!important;border-radius:9cqw;color:#78300e!important;
-  font-size:5cqw;font-weight:900;line-height:1;
-  box-shadow:inset 0 0 0 .65cqw #fff5bd,0 1.04cqw #b66017,0 1.9cqw 1.4cqw #a84e224f!important;
-  text-shadow:0 .32cqw #fff3a9!important;touch-action:manipulation
-}
-#btnCloseModal:after{content:"";width:2cqw;height:2cqw;border:solid currentColor;border-width:.85cqw .85cqw 0 0;rotate:45deg}
-#btnCloseModal:active{translate:0 .6cqw}
+/* 打烊时垂下挂轴，点按钮保留原来的抽卡流程。 */
+#fuji #mask{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;
+  background:linear-gradient(#20122c44,#1e1037d4)!important;backdrop-filter:blur(3px)}
+.closing{container-type:inline-size;width:min(calc(var(--stall-w)*.85),calc(var(--stall-h)*.60),425px);
+  position:relative;aspect-ratio:100/126;text-align:center;color:#762913;font-weight:900;user-select:none}
+.closing-cat{position:absolute;width:39%;aspect-ratio:192/168;left:30.5%;top:0;
+  background:url(./assets/face-winter-cat.webp) 0 100%/200% 200% no-repeat}
+[data-result=great] .closing-cat{background-position:100% 100%}
+[data-result=loss] .closing-cat{background-position:100% 0}
+.closing-roll{position:absolute;inset:29cqw 5cqw 0;border-inline:1.8cqw solid #b42b20;
+  background:radial-gradient(ellipse at 50% 39%,#fffbea 23%,#ffe8bc 76%,#edb670);
+  box-shadow:0 4cqw 7cqw #290b1a99,inset 0 0 0 .66cqw #ffcd62,inset 0 0 0 1cqw #bf521a}
+.closing-roll:before,.closing-roll:after{content:"";position:absolute;left:-7cqw;right:-7cqw;height:6cqw;
+  top:-2.6cqw;border-radius:2.4cqw;border:.52cqw solid #7b3019;
+  background:linear-gradient(90deg,#923314 2%,#ffc552 2% 5%,transparent 5% 95%,#ffc552 95% 98%,#923314 98%),
+  linear-gradient(#a2381a,#fa9346 32%,#b4411e 65%,#74241b);box-shadow:0 .9cqw #65241255}
+.closing-roll:after{top:auto;bottom:-2.6cqw}
+#maskTitle{margin:2cqw auto 2.5cqw;background:linear-gradient(#be291b,#e7542e);color:#fff6c3;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);width:64%;padding:4cqw 0 6cqw;
+  font:1000 8cqw/1.12 ui-rounded,sans-serif;letter-spacing:.1em;text-shadow:0 .65cqw #93241a}
+.close-date{font-size:4.3cqw;color:#96572a}
+#dayCaption{margin:5cqw auto 0;font-size:5cqw;letter-spacing:.08em}
+#mProfit{display:block;font:1000 14cqw/1.3 Arial;color:#ca4014;text-shadow:0 .7cqw #ffc977;letter-spacing:-.04em}
+#dayBonus{font-size:4.35cqw;padding:3cqw 0;margin:2.4cqw 5cqw 4.2cqw;border-block:1px dashed #c78e54;color:#903b23}
+#fuji #btnCloseModal{width:70%;font-size:5.3cqw}
 @media(prefers-reduced-motion:no-preference){
-  #mask.show .ledger{animation:ledgerIn .32s cubic-bezier(.2,.82,.28,1) backwards}
-  #mask.show .ledger-cat{animation:ledgerPeek .39s .07s cubic-bezier(.24,.86,.35,1.23) backwards}
+  #mask.show .closing{animation:closeSwing .72s cubic-bezier(.22,.76,.21,1) backwards;transform-origin:50% 0}
+  #mask.show .closing-cat{animation:peekOver .48s .26s backwards}
+  #mask.show #dayBonus{animation:peekOver .36s .65s backwards}
 }
-@keyframes ledgerIn{from{opacity:0;transform:translateY(7%) scale(.96)}}
-@keyframes ledgerPeek{from{opacity:0;transform:translateY(28%) scale(.84)}}
-/* 总账缝线封皮，尺寸跟随实际摊位，给测试栏留位。 */
-#fuji #maskFinal{
-  background:linear-gradient(#2317334d,#27132fa6)!important;
-  padding:0 0 var(--practice-h,0px);overflow:hidden;
-  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
-}
-.night-book{
-  container-type:inline-size;position:relative;isolation:isolate;
-  width:min(calc(var(--stall-w)*.935),calc(var(--stall-h)*.55),485px);
-  font:700 16px/1.25 ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
-  font-variant-numeric:tabular-nums;color:#743418;text-align:center;
-  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
-  --skin:linear-gradient(120deg,#b22a1c,#fa6730 29%,#d23221 65%,#9f211c);
-  --shade:#862310;--seam:#ffbc68
-}
-.book-cover{
-  position:relative;margin-top:18cqw;border:.55cqw solid var(--shade);border-radius:7cqw;
-  background:var(--skin);padding:5cqw 4cqw 5cqw;
-  box-shadow:0 1.1cqw var(--shade),0 3cqw 5cqw #240f2773,inset 0 0 0 .65cqw var(--seam),inset 0 1cqw 2cqw #fff2ac7a
-}
-.book-cover:before{content:"";position:absolute;inset:1.6cqw;border:.34cqw dashed #ffe6abbd;border-radius:5.5cqw;pointer-events:none}
-.book-crest{position:absolute;width:100%;height:24cqw;top:-2cqw;z-index:1;pointer-events:none}
-.book-pet{position:absolute;width:30cqw;height:26.25cqw;bottom:0;left:35cqw;filter:drop-shadow(0 .6cqw .42cqw #541f2a66);
-  background:100% 100%/200% 200% no-repeat}
-.bear{background-image:url(./assets/face-winter-bear.webp);left:21cqw;rotate:-9deg}
-.cat{background-image:url(./assets/face-winter-cat.webp);left:49cqw;rotate:9deg}
-.book-crest svg{position:absolute;bottom:-1cqw;width:25cqw;left:37.5cqw;filter:drop-shadow(0 .8cqw .4cqw #7c351b66)}
-.book-crest:before,.book-crest:after{content:"";position:absolute;bottom:6cqw;left:10cqw;width:8cqw;height:8cqw;
-  background:linear-gradient(145deg,#fffae4,#ffd251 65%,#ff8737);
-  clip-path:polygon(35% 22%,45% 47%,69% 57%,45% 65%,35% 94%,26% 65%,0 57%,26% 47%,35% 22%,80% 0,86% 16%,100% 22%,86% 28%,80% 44%,74% 28%,60% 22%,74% 16%,80% 0)}
-.book-crest:after{left:auto;right:10cqw;scale:-1 1}
-#fuji .night-book h2{display:flex;gap:3cqw;align-items:center;justify-content:center;
-  margin:0;font-size:8.2cqw;line-height:1.3;font-weight:900;letter-spacing:.1em;text-indent:.1em;
-  color:#fff2bc;text-shadow:0 .75cqw var(--shade);-webkit-text-stroke:.14cqw currentColor}
-.night-book h2:before,.night-book h2:after{content:"";width:12cqw;height:3cqw;
-  background:linear-gradient(90deg,transparent,#ffdc82) left center/80% .58cqw no-repeat,
-    radial-gradient(circle,#ffe792 35%,transparent 42%) right center/3cqw 3cqw no-repeat}
-.night-book h2:after{scale:-1 1}
-.book-sub{font-size:3.85cqw;color:#fff0d1;margin:1.2cqw 0 3cqw;text-shadow:0 .36cqw var(--shade)}
-#fuji .night-book button{
-  font:inherit;min-height:0;padding:0;margin:0;touch-action:manipulation;letter-spacing:0;
-  background:none!important;border:none!important;box-shadow:none!important;text-shadow:none!important;
-  color:inherit!important;cursor:pointer
-}
-#fuji .night-book button:active{transform:translateY(.6cqw)}
-#fuji .night-book .book-action{
-  display:flex;justify-content:center;align-items:center;gap:1cqw;height:12.4cqw;
-  border:.46cqw solid #ac4e09!important;border-radius:9cqw!important;
-  color:#77300c!important;font-size:4.65cqw;font-weight:900;
-  background:linear-gradient(#fff6ad,#ffd047 57%,#ffa916)!important;
-  box-shadow:inset 0 0 0 .6cqw #fff6be,0 1cqw #a64b17,0 1.6cqw 1cqw #62200c40!important;
-  text-shadow:0 .32cqw #fff5c1!important
-}
-.book-action svg{width:6cqw;height:6cqw;object-fit:contain}
-/* 总账的两个分页等高，切换时底部按钮不动。 */
-.sum-page{
-  background:linear-gradient(#fff5d5,#fffbed 31%,#fff1d3);border-radius:4cqw;
-  box-shadow:inset 0 0 0 .55cqw #fff,0 .7cqw #f4b057,0 1.2cqw #8d3314;
-  padding:2.6cqw 3.45cqw 4cqw;font-size:3.65cqw
-}
-.sum-rank{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#933d12;font-size:3.25cqw}
-.sum-rank b{font-size:4.4cqw}
-.sum-rank img{width:7cqw;height:7cqw;object-fit:contain;transform:scale(1.4)}
-.sum-rank img,#fBadges .ic{filter:saturate(1.6) contrast(1.25) brightness(.88)}
-.sum-rank span{border-left:.3cqw solid #db9553;padding-left:1.65cqw;margin-left:.7cqw}
-.sum-hero{display:grid;grid-template-columns:1fr 1fr;margin:2cqw 0;
-  border:.3cqw solid #e4ae62;border-radius:3cqw;background:linear-gradient(#ffedb4,#ffe4ba);
-  box-shadow:inset 0 .55cqw 1cqw #ec97352e,0 .5cqw #fff;padding:2.2cqw 0 1.5cqw}
-.sum-hero div+div{border-left:.3cqw solid #d9a767}
-.sum-hero strong{display:block;color:#c34616;font-weight:900;font-size:5cqw;text-shadow:0 .47cqw #fff8de}
-.sum-hero b{font-size:7.6cqw;letter-spacing:-.035em}
-.sum-hero div+div strong,#finalCalendar b{color:#1d784e}
-#maskFinal #sumProfit.loss,#finalCalendar .loss{color:#be3022}
-.sum-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.45cqw 6cqw;padding:.6cqw 1.6cqw 2.6cqw;color:#985124}
-.sum-stats span{display:flex;align-items:center;justify-content:space-between}
-.sum-stats b{color:#723217;font-size:3.95cqw}
-.sum-tabs{display:flex;background:#f3dbb6;border-radius:3cqw;padding:.65cqw;box-shadow:inset 0 .32cqw .65cqw #8744113b}
-#fuji .sum-tabs button{flex:1;border-radius:2.5cqw!important;height:9cqw;font-size:3.8cqw;color:#85451f!important}
-#fuji .sum-tabs button[aria-pressed=true]{background:linear-gradient(#ff8741,#d5411f)!important;color:#fff9e4!important;
-  box-shadow:inset 0 0 0 .36cqw #ffbd71,0 .45cqw .5cqw #98372160!important}
-#finalCalendar,#fBadges{height:48cqw;margin:1.2cqw auto 2.4cqw}
-#finalCalendar:not([hidden]){display:flex;flex-direction:column}
-#finalCalendar div{flex:1;display:grid;grid-template-columns:1.1fr 1fr .95fr 1.2fr .85fr .85fr;align-items:center}
-#finalCalendar div+div{border-top:.28cqw dashed #deb67c}
-#finalCalendar div:first-child{color:#a45622;font-size:3.34cqw}
-#fBadges:not([hidden]){display:grid;align-content:center;grid-template-columns:1fr 1fr;gap:1.3cqw 2cqw}
-#fBadges span{display:flex;align-items:center;gap:1.6cqw;padding:.6cqw 3cqw;background:#ffe5ad;border-radius:4cqw}
-#fBadges .ic{width:6.85cqw!important;height:6.85cqw!important}
-.sum-empty{grid-column:2/-1}
-#fBadges .sum-empty{grid-column:1/-1;justify-content:center;background:none}
-.sum-actions{display:grid;grid-template-columns:40% 1fr;gap:3cqw}
-#fuji .night-book #btnFinalHome{background:linear-gradient(#fffdf0,#ffdc9c)!important}
+@keyframes closeSwing{0%{transform:translateY(-85%) rotate(-9deg);opacity:0}60%{transform:translateY(3%) rotate(2deg)}85%{transform:rotate(-1deg)}}
+@keyframes peekOver{from{opacity:0;transform:translateY(50%)}}
+
+/* 夜市来信：雪景亮起，台历翻页，封蜡信笺推近，接入紫色契约舞台。 */
+.day-transition{position:fixed;inset:0;z-index:102;display:none;overflow:hidden;place-items:center;cursor:pointer;
+  background:#20142f;user-select:none;touch-action:manipulation;padding-bottom:var(--practice-h,0px)}
+.day-transition.show{display:grid;animation:nightFade .32s backwards}
+.night-shift{position:relative;width:min(var(--stall-w),calc(var(--stall-h)*.562));aspect-ratio:941/1672;
+  background:radial-gradient(ellipse at 50% 23%,#ffb994,#985580 31%,#352450 66%,#24162f 86%);
+  text-align:center;color:#fff1bd;overflow:hidden;container-type:inline-size}
+.dt-view{position:absolute;inset:0 0 auto;height:94cqw;
+  background:url(./assets/fuji/window.webp) center top/auto 100% no-repeat;
+  mask-image:linear-gradient(#000 57%,transparent);animation:nightWindow 2.45s ease-in-out both}
+.dt-snow{position:absolute;inset:-25% -10% 32%;background:
+  radial-gradient(circle,#fff 0 .35cqw,transparent .56cqw) 0 0/19cqw 23cqw,
+  radial-gradient(circle,#fff8d8 0 .25cqw,transparent .45cqw) 4cqw 5cqw/13cqw 15cqw;
+  animation:snowFall 2.45s linear both;mask-image:linear-gradient(black,transparent)}
+.dt-ticket{position:absolute;top:64cqw;left:21%;width:58%;perspective:140cqw;
+  filter:drop-shadow(0 2cqw 2cqw #1e092877);animation:ticketFly 2.45s ease both}
+#dtPrev{padding:5cqw 0 3cqw;border-radius:5cqw 5cqw 0 0;background:linear-gradient(#f66038,#b72925);
+  font:900 4.8cqw/1.2 sans-serif;border:.6cqw solid #ffe09b;border-bottom:0;letter-spacing:.12em}
+#dtPrev:before,#dtPrev:after{content:"";position:absolute;top:-2.3cqw;left:8cqw;width:2cqw;height:6cqw;
+  border-radius:2cqw;background:linear-gradient(90deg,#ae540f,#fff7c4,#f6b53e);box-shadow:0 .65cqw #7a2510}
+#dtPrev:after{left:auto;right:8cqw}
+.dt-paper{position:relative;height:35cqw;box-shadow:0 1cqw #e4ac72,0 2cqw #ffedcc;border-radius:0 0 4cqw 4cqw}
+.dt-paper>*{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#ffe2ab,#fff9df 27%,#fff4cb);
+  color:#903316;font:1000 11cqw/32cqw ui-rounded,sans-serif}
+#dtFlip{transform-origin:center top;animation:turnPaper .68s .52s cubic-bezier(.56,.02,.4,1) both}
+.dt-letter{position:absolute;top:42cqw;left:5%;width:90%;height:25cqw;background:url(./assets/fuji/letter.webp) center/contain no-repeat;
+  transform-origin:center;animation:mailArrival 2.45s ease both}
+.dt-invite{position:absolute;top:137cqw;width:100%;font:900 6.3cqw/1.3 sans-serif;letter-spacing:.14em;animation:mailHint 2.45s both}
+.dt-skip{position:absolute;bottom:5%;width:100%;font-size:3.9cqw;color:#ffecd8}
+.night-shift:after{content:"";position:absolute;inset:0;background:radial-gradient(#774078,#331c43 52%,#24162f);animation:mailVeil .38s 2.07s both}
+@keyframes nightFade{from{opacity:0}}
+@keyframes nightWindow{from{transform:scale(1.24);filter:brightness(.5)}60%{transform:scale(1)}to{transform:scale(1.05);filter:brightness(.69)}}
+@keyframes snowFall{to{transform:translate(6%,24%)}}
+@keyframes ticketFly{0%{opacity:0;transform:translateY(15cqw) scale(.85)}22%{opacity:1;transform:translateY(0)}75%{transform:translateY(-2cqw)}100%{transform:translateY(-4cqw)}}
+@keyframes turnPaper{0%{transform:rotateX(0)}70%{opacity:1}100%{opacity:0;transform:rotateX(152deg) translateY(10cqw)}}
+@keyframes mailArrival{0%,39%{opacity:0;transform:translate(-50cqw,14cqw) rotate(-22deg) scale(.5)}
+  56%{opacity:1;transform:rotate(5deg)}68%{transform:rotate(-4deg)}80%{transform:translateY(-4cqw) scale(1.18)}
+  100%{transform:translateY(-26cqw) scale(5)}}
+@keyframes mailHint{0%,45%,88%,100%{opacity:0}55%,78%{opacity:1}}
+@keyframes mailVeil{from{opacity:0}}
+/* 整轮收金。所有装饰使用同一舞台宽度作为坐标。 */
+#fuji #maskFinal{padding:0 0 var(--practice-h,0px)!important;overflow:hidden;background:#211237!important}
+.jackpot{
+  position:relative;isolation:isolate;container-type:inline-size;width:min(var(--stall-w),calc(var(--stall-h)*.598));
+  aspect-ratio:100/167;overflow:hidden;text-align:center;user-select:none;touch-action:manipulation;
+  color:#ffeab4;font:900 16px/1.22 ui-rounded,"Microsoft YaHei",sans-serif;
+  background:radial-gradient(ellipse at 50% 37%,#ffaf48 0%,#ae4050 27%,#572554 49%,#341941 68%,#1e1436 100%)}
+.prize-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 9deg at 50% 39%,#ffda7236 0deg 10deg,transparent 10deg 22.5deg);
+  mask-image:radial-gradient(ellipse at 50% 39%,#000,transparent 60%)}
+.prize-stars{position:absolute;inset:0;background:
+  radial-gradient(circle,#ffef94 0 .38cqw,transparent .6cqw) 3cqw 0/23cqw 26cqw,
+  radial-gradient(circle,#ffda8699 0 .24cqw,transparent .5cqw) 0 0/14cqw 18cqw;
+  mask-image:linear-gradient(#000 30%,transparent 79%)}
+.festival-trim{position:absolute;top:-6cqw;width:100%;height:18cqw;border-radius:50%;border-bottom:.32cqw solid #ffac55;
+  background:repeating-linear-gradient(90deg,#76102e,#be2c39 5cqw,#da4047 10cqw,#88142e 14cqw);box-shadow:0 1cqw #660f34,0 2cqw 3cqw #27113399}
+.festival-trim:before,.festival-trim:after{content:"";position:absolute;top:14cqw;left:5cqw;width:10cqw;height:14cqw;
+  border-radius:46%;border-block:1.5cqw solid #632137;
+  background:repeating-linear-gradient(transparent 0 1.9cqw,#b4462959 2cqw 2.25cqw),radial-gradient(#fff8a1,#ffae37 45%,#d53327 75%);
+  box-shadow:0 0 6cqw #ff9339,inset 0 0 1cqw #d3371e}
+.festival-trim:after{left:auto;right:5cqw}
+#fTitle{position:absolute;top:17cqw;width:100%;font-size:4.35cqw;letter-spacing:.12em;text-shadow:0 .6cqw 1cqw #712031}
+.prize-stage{position:absolute;top:26cqw;left:0;width:100%;height:59cqw}
+.prize-stage:before,.prize-stage:after{content:"✦";position:absolute;left:16%;top:22%;font-size:8cqw;color:#fffbd2;text-shadow:0 0 3cqw gold}
+.prize-stage:after{left:auto;right:13%;top:10%;font-size:6cqw}
+.prize-cat{position:absolute;top:-2.2cqw;left:32%;width:36%;aspect-ratio:192/168;background:url(./assets/face-winter-cat.webp) 0 100%/200% 200%}
+.purse{position:absolute;top:18cqw;left:21%;width:58%;filter:drop-shadow(0 1.3cqw .85cqw #681e39a6);transform-origin:50% 92%}
+.purse svg{display:block;width:100%}
+.counted:not(.no-gold) .prize-cat{background-position:100% 100%}
+.no-gold .prize-cat{background-position:100% 0}
+#goldRain i,.gold-stack{position:absolute;left:45.5%;top:17cqw;width:9cqw;aspect-ratio:1;
+  background:radial-gradient(#ffbd27,#ffe471 56%,#f6920a 59%,#fff8a0 70%);border:.48cqw solid #ffcf53;
+  color:#ac5206;font:1000 5.8cqw/8cqw Arial;border-radius:50%;box-shadow:0 .8cqw #c46209,0 0 2cqw #ffd26e}
+#goldRain i:after,.gold-stack:after{content:"¥"}
+#goldRain i{animation:goldFall .72s var(--delay) cubic-bezier(.43,.02,.82,.51) both}
+@keyframes goldFall{
+  0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(-90deg)}
+  17%{opacity:1}
+  55%{transform:translate(calc(var(--x)*.54),-9cqw) rotateY(320deg) rotate(25deg)}
+  89%{opacity:1}
+  100%{transform:translate(0,6cqw) rotateY(540deg) scale(.4);opacity:0}}
+.gold-stack{left:12%;top:43cqw;width:15cqw;transform:scaleY(.46);font-size:8cqw;line-height:14cqw;
+  box-shadow:0 3cqw #dc7c12,0 3.7cqw #914118,0 5cqw #ffde54,0 8cqw #e08108,0 8.7cqw #914118,0 10cqw #fff278,0 13cqw #df790a,0 14cqw #9b3b16}
+.gold-stack.right{left:73%;top:45cqw;rotate:9deg}
+.no-gold .gold-stack{display:none}
+.prize-label{position:absolute;top:86cqw;width:100%;font-size:5cqw;letter-spacing:.15em}
+.prize-label:before,.prize-label:after{content:"";display:inline-block;vertical-align:middle;width:12cqw;height:.4cqw;background:#ffbb52;margin:0 3cqw}
+#fAmount{position:absolute;top:92cqw;width:100%;color:#ffdf59;font:1000 16.5cqw/1.23 Arial,sans-serif;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 .75cqw #db6116,0 1.6cqw #841d21,0 2cqw 3cqw #241029}
+#fAmount[data-long]{font-size:12cqw;line-height:1.65}
+.prize-result{position:absolute;top:113cqw;width:100%;font-size:4.5cqw}
+#fStars{display:flex;align-items:center;justify-content:center;height:13cqw;gap:3cqw}
+#fStars i{font:normal 10cqw/1 sans-serif;color:#623454;text-shadow:0 .4cqw #271033;-webkit-text-stroke:.4cqw #d38260}
+#fStars i:nth-child(2){font-size:12cqw;margin-top:-1.8cqw}
+#fStars .lit{color:#ffdf44;-webkit-text-stroke:.48cqw #fff097;text-shadow:0 .8cqw #e77e11,0 0 3cqw #f29930}
+#coinEarned{display:inline-block;margin-top:2cqw;padding:1.1cqw 4.5cqw 1.1cqw 10cqw;border-radius:6cqw;
+ background:#221633 url(./assets/ico-coin.webp) 3cqw center/5.6cqw no-repeat;border:1px solid #a86056;color:#ffda6d;font-size:4.25cqw}
+.sum-actions{position:absolute;top:147cqw;left:7%;right:7%;display:grid;grid-template-columns:40% 1fr;gap:3cqw}
+#fuji :is(.sum-actions button,#btnCloseModal){min-height:0;height:12.4cqw;padding:0;margin:0;font-size:4.65cqw;
+  background:linear-gradient(#fff399,#ffb41f)!important;color:#743212!important;border-radius:8cqw!important;border:.52cqw solid #853713!important;
+  box-shadow:inset 0 0 0 .6cqw #fff3ad,0 1.1cqw #9e421c,0 2cqw 2cqw #260e2288!important;text-shadow:0 .25cqw #fff3b3!important}
+#fuji #btnFinalHome{background:linear-gradient(#fffbdf,#ffd297)!important}
+#fuji #skipPayout{position:absolute;inset:0;width:100%;height:100%;background:none!important;color:#ffe6b9!important;
+  border:0!important;box-shadow:none!important;font:700 4cqw/1 sans-serif;display:flex;justify-content:center;align-items:flex-end;padding:0 0 10cqw}
+#fuji #skipPayout[hidden],#maskFinal:not(.counted) .prize-result,#maskFinal:not(.complete) .sum-actions{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .show .night-book{animation:ledgerIn .34s cubic-bezier(.2,.85,.28,1) backwards}
-  .show .book-crest{animation:ledgerPeek .4s .09s cubic-bezier(.24,.86,.35,1.2) backwards}
-  #finalCalendar div{animation:ledgerIn .25s backwards}
+  #maskFinal.show:not(.instant) .prize-stage{animation:prizePop .5s backwards}
+  #maskFinal:not(.instant) .prize-stars{animation:twinkle 1.35s ease-in-out infinite alternate}
+  #maskFinal:not(.instant):not(.counted) .purse{animation:bagJump .36s .5s infinite alternate}
+  #maskFinal:not(.instant) .gold-stack{animation:goldStack 1.45s .45s steps(4) backwards}
+  #maskFinal.counted:not(.instant) :is(#fAmount,.purse){animation:prizePop .46s}
+  #maskFinal.counted:not(.instant) #fStars i{animation:prizePop .35s backwards}
+  #maskFinal #fStars i:nth-child(2){animation-delay:.18s!important}
+  #maskFinal #fStars i:nth-child(3){animation-delay:.36s!important}
+  #maskFinal.counted:not(.instant) :is(#coinEarned,#fSub){animation:prizePop .36s .53s backwards}
+  #maskFinal.complete:not(.instant) .sum-actions{animation:prizePop .28s backwards}
 }
-#fStars{color:#e98b05;font:900 5.3cqw/1 sans-serif;letter-spacing:.1cqw;text-shadow:0 .36cqw #ad5310}
-.sum-coins{display:flex;align-items:center;justify-content:space-between;background:#ffe6a1;padding:1.4cqw 2cqw;border-radius:1.8cqw;color:#84410e;font-size:3.25cqw;margin-bottom:1.6cqw}
-.sum-coins b{font-size:4cqw}
+.instant #goldRain{display:none}
+@keyframes prizePop{0%{opacity:0;transform:scale(.6)}68%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes bagJump{to{transform:scale(1.04,.93)}}
+@keyframes goldStack{from{clip-path:inset(100% -10% -100%);translate:0 3cqw;opacity:0}to{clip-path:inset(-10% -10% -100%);opacity:1}}
+@keyframes twinkle{to{opacity:.3;transform:translateY(-1.5cqw)}}
+
+@media(prefers-reduced-motion:no-preference){
+  .counted:not(.instant):not(.no-gold) .prize-stage:before,
+  .counted:not(.instant):not(.no-gold) .prize-stage:after{animation:purseGlint .68s both}
+  .counted:not(.instant):not(.no-gold) .prize-rays{animation:coinFlash .68s}
+}
+@keyframes purseGlint{0%{transform:scale(.25) rotate(-50deg)}40%{transform:scale(1.75) rotate(18deg)}}
+@keyframes coinFlash{35%{filter:brightness(2)}}
 /* 魔法交易所两幕共用同一张底图，同尺寸同位置。 */
 #fuji :is(#maskGacha,#contractReveal){
   padding:0 0 var(--practice-h,0px);background:#24162f!important;overflow:hidden;
@@ -3962,6 +3826,26 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 }
 @keyframes dealIn{from{opacity:0;translate:0 14%;scale:.64}}
 @keyframes inkPress{from{opacity:0;transform:scale(2.5)}75%{transform:scale(.88)}}
+
+/* 信封的紫色光晕接续到交易所，门帘分开后才发牌。 */
+@media(prefers-reduced-motion:no-preference){
+  #maskGacha.arriving.show .pact-scene{animation:throughDoor .95s cubic-bezier(.16,.75,.28,1) backwards}
+  #maskGacha.arriving.show:before,#maskGacha.arriving.show:after{
+    content:"";position:absolute;top:0;bottom:0;left:0;width:50.2%;z-index:4;pointer-events:none;
+    background:radial-gradient(ellipse at right center,#774078,#331c43 52%,#24162f);
+    border-right:2px solid #ffdc8d;box-shadow:0 0 24px #ffcc78;
+    animation:pactDoor .82s cubic-bezier(.7,0,.17,1) forwards}
+  #maskGacha.arriving.show:after{left:auto;right:0;scale:-1 1}
+  #maskGacha.arriving.show #signTitle{animation:prizePop .45s .43s backwards}
+  #maskGacha.arriving.show #btnGachaReroll{animation:nightFade .32s 1.24s backwards}
+  #maskGacha.arriving.show .sign-seal{animation-delay:.68s}
+  #maskGacha.arriving.show .contract-card:nth-child(2) .sign-seal{animation-delay:.79s}
+  #maskGacha.arriving.show .contract-card:nth-child(3) .sign-seal{animation-delay:.9s}
+}
+@keyframes throughDoor{from{transform:scale(1.26);filter:brightness(.5)}}
+@keyframes pactDoor{0%{transform:translateX(0)}100%{transform:translateX(-105%)}}
+
+#maskGacha.arriving.dealing #btnGachaReroll{pointer-events:none;visibility:hidden}
 </style>
 </head>
 <body id="fuji">
@@ -4111,33 +3995,18 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   <button id="practiceDraw">抽卡</button>
   <button id="practiceGear">设备升级</button>
   <button id="practiceSkip">跳过今天</button>
-  <a id="returnPlayer" href="?v=97" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
+  <a id="returnPlayer" href="?v=98" aria-label="返回玩家模式，读取正式存档">玩家模式</a>
 </nav>
 <div class="mask" id="mask">
-  <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="maskTitle">
-    <div class="ledger-cover"></div>
-    <div class="ledger-cat" aria-hidden="true"></div>
-    <div class="ledger-date"><span>难度 <b id="mLevel"></b></span><span id="mDate"></span></div>
-    <h2 id="maskTitle">打烊结算</h2>
-    <div class="ledger-page">
-      <div class="ledger-total">
-        <span>今日营收</span>
-        <strong><small>¥</small><b id="mIncome">0</b></strong>
-        <div id="mComment"></div>
-        <div class="ledger-coins" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="ledger-coins right" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-      <div class="ledger-math">
-        <div>原料成本<strong>¥<b id="mCost">0</b></strong></div>
-        <div>当日利润<strong>¥<b id="mProfit">0</b></strong></div>
-      </div>
-      <div class="ledger-list">
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcb31" stroke="#cd6919" d="M14 4Q16 0 18 4L21 10L28 11Q32 12 29 15L24 20L25 27Q25 30 22 29L16 26L9 29Q6 30 7 26L8 20L3 15Q0 12 4 11L11 10Z"/><path d="M6 14L13 13L16 6" stroke="#fff7aa"/></svg>信誉度 <em id="mRep" aria-label="口碑变动"></em><b id="mRepTotal"></b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff8543" stroke="#bc4923" d="M16 30C3 30 1 18 9 10L10 16Q18 9 14 2Q23 4 22 15L26 11C32 22 26 30 16 30Z"/><path fill="#ffed70" stroke="#ffbe33" d="M16 29Q8 27 14 21L16 24L19 17Q26 27 16 29Z"/></svg>最高连击<b id="mCombo"></b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="13" fill="#ff7164" stroke="#b73327"/><circle cx="15" cy="17" r="8" stroke="#fff1cf" stroke-width="4"/><path d="M15 17L28 4" stroke="#752d17" stroke-width="4"/><path d="M16 16L26 6" stroke="#ffc338"/><path d="M21 10L22 5L27 1V5L31 6L26 11Z" stroke="#ac431c" fill="#ffc431"/></svg>暴击次数<b id="mCrit"></b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#bcb2d5" stroke="#776291" d="M7 25C0 24 0 14 6 13C6 3 21 1 24 12C33 12 32 24 25 25Z"/><path d="M9 15L12 17M22 15L19 17M13 22Q16 19 18 22" stroke="#55435d"/></svg>当前压力<b id="mStress"></b></div>
-      </div>
-      <button id="btnCloseModal">进入下一天</button>
+  <section class="closing" role="dialog" aria-labelledby="maskTitle">
+    <div class="closing-cat"></div>
+    <div class="closing-roll">
+      <h2 id="maskTitle">今日打烊</h2>
+      <div class="close-date" id="mDate"></div>
+      <div id="dayCaption">今天赚到</div>
+      <strong id="mProfit"></strong>
+      <div id="dayBonus"></div>
+      <button id="btnCloseModal"></button>
     </div>
   </section>
 </div>
@@ -4735,43 +4604,52 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 </div>
 
 <div class="mask" id="maskFinal">
-  <section class="night-book" role="dialog" aria-labelledby="fTitle">
-    <div class="book-crest" aria-hidden="true"><i class="book-pet bear"></i><i class="book-pet cat"></i>
-      <svg viewBox="0 0 100 100" fill="url(#cupGold)" stroke="#933911" stroke-width="3" stroke-linejoin="round">
-        <defs><linearGradient id="cupGold"><stop stop-color="#ff970c"/><stop offset=".29" stop-color="#fff999"/><stop offset=".62" stop-color="#ffca24"/><stop offset="1" stop-color="#fb7b11"/></linearGradient></defs>
-        <path fill-rule="evenodd" d="M28 16H4Q1 54 38 53L36 45Q13 44 12 24H28ZM72 16H96Q99 54 62 53L64 45Q87 44 88 24H72Z"/>
-        <path d="M19 11H81Q80 52 58 61Q53 75 70 78V85H30V78Q47 75 42 61Q20 52 19 11Z"/>
-        <rect x="15" y="5" width="70" height="10" rx="5"/><rect x="24" y="80" width="52" height="13" rx="5" fill="#d55722"/>
-        <path d="M50 20L55 30L67 32L59 40L60 51L50 46L40 51L41 40L33 32L45 30Z" fill="#fff6ad" stroke="#da710f" stroke-width="2"/>
-        <path d="M26 10H54M28 21L31 34M34 85H48" fill="none" stroke="#fff9d7" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="book-cover">
-      <h2 id="fTitle"></h2>
-      <div class="book-sub" id="fSub"></div>
-      <div class="sum-page">
-        <div class="sum-rank"><strong id="fStars"></strong><b id="fRank"></b><span id="fComment"></span></div>
-        <div class="sum-hero">
-          <div><span id="fIncomeLabel"></span><strong>¥<b id="fIncome"></b></strong></div>
-          <div><span id="fProfitLabel"></span><strong id="sumProfit">¥<b id="fProfit"></b></strong></div>
-        </div>
-        <div class="sum-coins"><b id="coinEarned"></b><span id="coinRule"></span></div>
-        <div class="sum-stats">
-          <span>剩余现金<b id="gearCash"></b></span><span>设备 / 卡包<b id="gearCost"></b></span>
-          <span>最高连击<b id="fCombo"></b></span><span>累计暴击<b id="fCrit"></b></span>
-        </div>
-        <div class="sum-tabs">
-          <button id="showDays" aria-controls="finalCalendar">每日明细</button>
-          <button id="showBadges" aria-controls="fBadges">我的勋章 <span id="fCount"></span></button>
-        </div>
-        <div id="finalCalendar"></div>
-        <div id="fBadges" hidden></div>
-        <div class="sum-actions">
-          <button class="book-action" id="btnFinalHome"><svg viewBox="0 0 24 24" fill="#fff7cd" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 11L12 2L22 11H20V21H14V15H10V21H4V11Z"/></svg>回小窝</button>
-          <button class="book-action" id="btnNextLevel">返回主界面</button>
-        </div>
+  <section class="jackpot" role="dialog" aria-labelledby="fTitle">
+    <div class="prize-rays" aria-hidden="true"></div>
+    <div class="prize-stars" aria-hidden="true"></div>
+    <div class="festival-trim" aria-hidden="true"></div>
+    <div id="fTitle"></div>
+    <div class="prize-stage" aria-hidden="true">
+      <div class="prize-cat"></div>
+      <div class="purse" id="purse">
+        <svg viewBox="0 0 260 190" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <radialGradient id="silk" cx=".42" cy=".22" r=".79"><stop stop-color="#ff9161"/><stop offset=".44" stop-color="#ff4829"/><stop offset=".84" stop-color="#c12220"/><stop offset="1" stop-color="#8c1427"/></radialGradient>
+            <linearGradient id="clasp" x2="0" y2="1"><stop stop-color="#fff8ad"/><stop offset=".4" stop-color="#ffcd42"/><stop offset="1" stop-color="#dc6a0d"/></linearGradient>
+          </defs>
+          <ellipse cx="130" cy="170" rx="124" ry="13" fill="#351334" opacity=".5"/>
+          <path d="M40 60Q45 25 130 28T220 60Q260 100 232 144Q211 174 130 174T28 144Q0 100 40 60Z" fill="url(#silk)" stroke="#71102a" stroke-width="5"/>
+          <path d="M33 108Q33 87 49 74M47 143L52 147" fill="none" stroke="#ffaa66" stroke-width="7"/>
+          <path d="M199 77Q232 131 185 148M68 158Q130 178 204 150" stroke="#a71628" stroke-width="5" fill="none"/>
+          <path d="M39 61Q46 12 130 16T221 61Z" fill="#611635" stroke="#9c4215" stroke-width="7"/>
+          <path d="M35 65Q38 27 130 32T225 65" stroke="#82330f" stroke-width="20" fill="none"/>
+          <path d="M35 65Q38 27 130 32T225 65" stroke="url(#clasp)" stroke-width="14" fill="none"/>
+          <g stroke="#994213" stroke-width="3" fill="url(#clasp)">
+            <circle cx="116" cy="24" r="14"/><circle cx="144" cy="24" r="14"/>
+            <circle cx="130" cy="104" r="46"/><circle cx="130" cy="104" r="36" fill="#e38615" stroke="#ffe790"/>
+          </g>
+          <g fill="#fff08e"><ellipse cx="112" cy="98" rx="5" ry="7" transform="rotate(-23 112 98)"/><ellipse cx="124" cy="89" rx="5" ry="7"/><ellipse cx="137" cy="89" rx="5" ry="7"/><ellipse cx="148" cy="98" rx="5" ry="7" transform="rotate(23 148 98)"/>
+            <path d="M130 101Q119 101 112 117T130 125Q155 133 148 117T130 101"/>
+            <path d="M57 86l4 12 11 4-11 4-4 12-4-12-11-4 11-4ZM197 69l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z"/>
+          </g>
+          <path d="M74 38L98 35M111 19L114 17M140 19L143 17M185 39L194 41" stroke="#fffde2" stroke-width="5"/>
+        </svg>
       </div>
+      <div id="goldRain"></div>
+      <div class="gold-stack left"></div><div class="gold-stack right"></div>
     </div>
+    <div class="prize-label" id="prizeLabel"></div>
+    <div id="fAmount"></div>
+    <div class="prize-result">
+      <div id="fStars"></div>
+      <div id="fSub"></div>
+      <div id="coinEarned"></div>
+    </div>
+    <div class="sum-actions">
+      <button id="btnFinalHome">回小窝</button>
+      <button id="btnNextLevel">返回主界面</button>
+    </div>
+    <button id="skipPayout">点按揭晓</button>
   </section>
 </div>
 
@@ -4839,38 +4717,18 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   </div>
 </div>
 
-<!-- ===== v40：新的一天 · 日夜过场（恶魔契约前） ===== -->
-<div class="day-transition" id="dayTransition" aria-hidden="true">
-  <div class="dt-sky night"></div>
-  <div class="dt-sky dawn"></div>
-  <div class="dt-sky day"></div>
-  <div class="dt-sky dusk"></div>
-  <div class="dt-moon"></div>
-  <div class="dt-sun"></div>
-  <div class="dt-cloud c1"></div>
-  <div class="dt-cloud c2"></div>
-
-  <div class="dt-market">
-    <div class="dt-stall s1"><div class="dt-awning"></div><div class="dt-body"></div><span class="dt-lamp"><img src="./assets/ico-lamp.webp" alt=""></span></div>
-    <div class="dt-stall s2"><div class="dt-awning"></div><div class="dt-body"></div><span class="dt-lamp"><img src="./assets/ico-lamp.webp" alt=""></span></div>
-    <div class="dt-stall s3"><div class="dt-awning"></div><div class="dt-body"></div><span class="dt-lamp"><img src="./assets/ico-lamp.webp" alt=""></span></div>
-    <div class="dt-stall s4"><div class="dt-awning"></div><div class="dt-body"></div><span class="dt-lamp"><img src="./assets/ico-lamp.webp" alt=""></span></div>
-    <div class="dt-steam v1"></div><div class="dt-steam v2"></div><div class="dt-steam v3"></div>
-    <div class="dt-ground"></div>
-  </div>
-
-  <div class="dt-card dt-card-out">
-    <div class="dt-kicker" id="dtPrev">第 1 / 5 天 · 收摊</div>
-    <div class="dt-line">热闹的集市慢慢安静下来</div>
-  </div>
-  <div class="dt-card dt-card-in">
-    <div class="dt-kicker">日出 · 日落 · 又一天</div>
-    <div class="dt-day" id="dtDay">第 2 天</div>
-    <div class="dt-line">集市又醒了，烤肠摊再次支起来</div>
-    <div class="dt-stamp"><img class="ic ic-sm" src="./assets/ico-sign.webp" alt=""> 今日开摊</div>
-  </div>
-  <div class="dt-skip">点任意处跳过</div>
-  <div class="dt-bar"><i></i></div>
+<div class="day-transition" id="dayTransition" role="button" aria-label="跳过日切" tabindex="0">
+  <section class="night-shift">
+    <div class="dt-view"></div>
+    <div class="dt-snow"></div>
+    <div class="dt-ticket">
+      <div id="dtPrev"></div>
+      <div class="dt-paper"><b id="dtDay"></b><i id="dtFlip" aria-hidden="true"></i></div>
+      <div class="dt-letter"></div>
+    </div>
+    <div class="dt-invite">夜市来信</div>
+    <div class="dt-skip">点按跳过</div>
+  </section>
 </div>
 
 <div id="fxLayer"></div>
@@ -8686,10 +8544,11 @@ function drawContractPool(){
   }
   return out;
 }
-function openGacha(){
+function openGacha(arriving=false){
   prepareLetters();
   if(typeof Image!=='undefined' && !navigator.connection?.saveData) loadWorkshopArt();
   if(!S.contractPool.length) S.contractPool=drawContractPool();
+  $('maskGacha').classList.toggle('arriving',arriving&&!stillMotion());
   renderGacha();
   $('maskGacha').classList.add('show');
   saveGame();
@@ -8715,6 +8574,7 @@ function renderGacha(){
   const box=$('gachaCards'); box.innerHTML='';
   const still=window.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
   const mask=$('maskGacha');
+  const entrance=mask.classList.contains('arriving')?620:0;
   mask.classList.toggle('dealing',!still);
   S.contractPool.forEach((id,i)=>{
     const c=CONTRACTS.find(x=>x.id===id); if(!c) return;
@@ -8737,7 +8597,7 @@ function renderGacha(){
       if(mask.classList.contains('dealing')){
         clearCtTimers();
         for(const letter of box.children)letter.classList.add('revealed');
-        mask.classList.remove('dealing');
+        mask.classList.remove('dealing','arriving');
         FX.sound('flip');
         return;
       }
@@ -8746,10 +8606,10 @@ function renderGacha(){
     box.appendChild(d);
     if(!still) ctRevealTimers.push(setTimeout(()=>{
       d.classList.add('revealed'); FX.sound('flip');
-    },760+i*210));
+    },entrance+760+i*210));
     else d.classList.add('revealed');
   });
-  if(!still)ctRevealTimers.push(setTimeout(()=>mask.classList.remove('dealing'),1450));
+  if(!still)ctRevealTimers.push(setTimeout(()=>mask.classList.remove('dealing'),entrance+1450));
   $('btnGachaReroll').disabled = rerollLeft()<=0;
   $('btnGachaReroll').title = rerollLeft()>0 ? `还可免费重抽 ${rerollLeft()} 次` : '今日重抽已用完';
   FX.sound('seal');
@@ -8840,6 +8700,7 @@ function chooseContract(id){
   });
 }
 function rerollGacha(){
+  $('maskGacha').classList.remove('arriving');
   if(rerollLeft()<=0) return;
   S.gachaRerolls=(S.gachaRerolls||0)+1;
   S.contractPool=drawContractPool();
@@ -9025,11 +8886,9 @@ function closeShopPanel(){
   setMsg(practiceMode?'设备已生效 · 测试不保存':'准备出摊，点「开始营业」～');
   saveGame();
 }
-/* ===== v40：「新的一天」日夜过场 =====
-   参考《星露谷物语》日切与电影式淡入淡出：收摊夜市 → 日出 → 白昼 → 日落 → 开摊夜市，
-   3.2 秒一轮天色循环，灯笼随日落次第亮起，日期卡落下。过场只是视觉层，
-   advanceDay() 已提前落库，刷新续档不重播（phase='transition' 直接进契约）。 */
-const DT_MS=3200;
+/* 营业日先落盘，再播放来信过场。刷新从签约页继续。 */
+const DT_MS=2450;
+function stillMotion(){return window.matchMedia?.('(prefers-reduced-motion:reduce)').matches}
 let dtTimer=0, dtPlaying=false, dtDone=null;
 function closeDayTransition(silent){
   if(!dtPlaying){ $('dayTransition').classList.remove('show'); return; }
@@ -9041,7 +8900,9 @@ function closeDayTransition(silent){
 function playDayTransition(done){
   closeDayTransition(true);
   const el=$('dayTransition');
-  $('dtPrev').textContent=`第 ${Math.max(1,S.day-1)} / ${cycleDays()} 天 · 收摊`;
+  if(stillMotion()){done();return}
+  $('dtPrev').textContent=LEVELS[S.level-1].name;
+  $('dtFlip').textContent=`第 ${S.day-1} 天`;
   $('dtDay').textContent=`第 ${S.day} 天`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   dtPlaying=true; dtDone=done;
@@ -9050,6 +8911,10 @@ function playDayTransition(done){
   saveGame();
 }
 $('dayTransition').addEventListener('click',()=>closeDayTransition(false));
+
+$('dayTransition').onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();closeDayTransition(false)}
+};
 
 /* v40 结算顺序：打烊结算 → 撕增益卡包 → 第二天到来(随机事件) → 新的一天过场 → 签订当日契约 → 小摊商店 → 待营业 */
 function enterNextDay(){
@@ -9061,7 +8926,7 @@ function enterNextDay(){
     scene.decoding='async';
     scene.src='./assets/fuji/contract-night.webp';
   }
-  playDayTransition(openGacha);
+  playDayTransition(()=>openGacha(true));
 }
 function chooseBuff(id){
   const b=BUFFS.find(x=>x.id===id);
@@ -9090,30 +8955,22 @@ bindTap($('btnStart'),()=>{
   startShop();
 });
 
-function fillSettlement(){
+function fillSettlement(animate=false){
   const profit=S.income-S.cost;
-  $('mIncome').textContent=S.income;
-  $('mIncome').parentElement.classList.toggle('wide',String(S.income).length>6);
-  $('mCost').textContent=S.cost;
-  $('mRep').textContent=(S.repDelta>=0?'+':'')+S.repDelta;
-  $('mRepTotal').textContent=S.rep;
-  $('mCombo').textContent=S.bestCombo;
-  $('mCrit').textContent=S.critCount;
-  $('mStress').textContent=`${S.stress}/${CFG.stressMax}`;
-  $('mProfit').textContent=profit;
-  let comment;
-  if(profit>=80) comment='大爆满！这摊太火了！';
-  else if(profit>=40) comment='今天生意不错！';
-  else if(profit>=0) comment='平稳收摊，明天再加把劲～';
-  else comment='略有亏损，调整下节奏再来';
-  $('mComment').textContent=comment;
-  $('mLevel').textContent=S.level||1;
-  $('mDate').textContent=`第 ${S.day} / ${cycleDays()} 天`;
+  $('mDate').textContent=`第 ${S.day} 天　·　${LEVELS[S.level-1].name}`;
+  $('dayCaption').textContent=profit<0?'今天亏了':'今天赚到';
   $('mask').dataset.result=profit<0?'loss':profit>=80?'great':'normal';
-  $('mRep').classList.toggle('negative',S.repDelta<0);
-  const canDraw=repCardCount(S.rep)>0 && BUFFS.some(cardUnlocked);
-  $('btnCloseModal').textContent=S.day>=cycleDays() ? `查看${cycleDaysCN()}日总账` :
-    canDraw?'撕增益卡包':'进入下一天';
+  const count=BUFFS.some(cardUnlocked)?repCardCount(S.rep):0;
+  $('dayBonus').textContent=S.day===cycleDays()?'本轮营业结束':count?`信誉 ${S.rep}　·　可选 ${count} 张增益卡`:`信誉 ${S.rep}　·　明天继续摆摊`;
+  $('btnCloseModal').textContent=S.day>=cycleDays()?'揭晓本局收获':count?'撕增益卡包':'进入下一天';
+  rollMoney($('mProfit'),Math.abs(profit),animate?850:0);
+}
+function showRoundResult(){
+  settleRound();
+  checkAchievements(true);
+  $('maskFinal').classList.add('show');
+  renderFinalReport(true);
+  saveGame();
 }
 function closeShop(){
   if(S.open && pendingOrders()){
@@ -9132,8 +8989,9 @@ function closeShop(){
     S.totalIncome+=S.income; S.totalProfit+=profit;
   }
   checkAchievements();
-  fillSettlement();
+  if(S.day>=cycleDays()){showRoundResult();return}
   $('mask').classList.add('show');
+  fillSettlement(true);
   saveGame();
 }
 $('btnNextDay').onclick=()=>{if(S.open)closeShop()};
@@ -9303,11 +9161,7 @@ function advanceDay(){
   if(S.day>cycleDays()){
     S.day=cycleDays();
     S.open=false; syncStartBtn();
-    settleRound();
-    checkAchievements(true);
-    renderFinalReport();
-    $('maskFinal').classList.add('show');
-    saveGame();
+    showRoundResult();
     return;
   }
   resetDay();
@@ -9360,11 +9214,10 @@ function resetDay(){
 }
 $('btnCloseModal').onclick=()=>{
   if(!$('mask').classList.contains('show'))return;
+  $('mProfit').finishRoll?.();
   $('mask').classList.remove('show');
   if(S.day>=cycleDays()){
-    settleRound();
-    checkAchievements(true); renderFinalReport();
-    $('maskFinal').classList.add('show'); saveGame();
+    showRoundResult();
   }else{
     // v39：结算之后先撕增益卡包（张数由信誉决定），再进入次日 / 契约 / 商店
     S.buffLeft=repCardCount(S.rep); S.repackCount=0;
@@ -9439,7 +9292,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='97';
+const MODE_VERSION='98';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9573,7 +9426,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v97';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v98';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9603,53 +9456,78 @@ function checkAchievements(quiet){
   }
   return got;
 }
-function showSummaryBadges(badges){
-  $('finalCalendar').hidden=badges;
-  $('fBadges').hidden=!badges;
-  $('showDays').setAttribute('aria-pressed',String(!badges));
-  $('showBadges').setAttribute('aria-pressed',String(badges));
-}
-$('showDays').onclick=()=>showSummaryBadges(false);
-$('showBadges').onclick=()=>showSummaryBadges(true);
-
-function renderFinalReport(){
-  const days=cycleDays();
-  $('fTitle').textContent=cycleDaysCN()+'日总账';
-  $('fIncomeLabel').textContent='总营收';
-  $('fProfitLabel').textContent='总利润';
-  const stars=roundStars()||0;
-  const target=STAR_TARGETS[S.level][stars];
-  $('fSub').textContent=stars ? `${LEVELS[S.level-1].name} · ${stars} 星通关` : '未通关 · 至少获得一星';
-  $('fStars').textContent=starText(stars);
-  $('fRank').textContent=['再接再厉','顺利经营','优秀摊主','夜市传奇'][stars];
-  $('fComment').textContent=target?`距${['一','二','三'][stars]}星还差 ${target-S.totalProfit} 元`:'已达最高星级';
-  $('coinEarned').textContent='+'+(S.roundCoins??0)+' 小窝金币';
-  $('coinRule').textContent=S.paidIncome?'旧档已结算营收不重复兑换':`总营收每 ${COIN_RATE} 元兑 1 枚`;
-  $('fIncome').textContent=S.totalIncome;
-  $('fProfit').textContent=S.totalProfit;
-  $('sumProfit').classList.toggle('loss',S.totalProfit<0);
-  $('gearCost').textContent=S.gear.spent+' / '+S.gear.packs; $('gearCash').textContent=S.cash;
-  $('fCombo').textContent=S.bestCombo;
-  $('fCrit').textContent=S.totalCrit;
-  const cal=$('finalCalendar');
-  cal.innerHTML='<div><span>日期</span><span>营收</span><span>成本</span><span>利润</span><span>连击</span><span>暴击</span></div>';
-  for(let d=1;d<=days;d++){
-    const rec=S.dayLog.find(x=>x.day===d);
-    const el=document.createElement('div');
-    el.style.animationDelay=(d*0.045)+'s';
-    el.innerHTML = `<span>第${d}天</span>`+(rec
-      ? `<span>${rec.income}</span><span>${rec.cost}</span>
-         <b class="${rec.profit<0?'loss':''}">${rec.profit>0?'+':''}${rec.profit}</b>
-         <span>${rec.combo}</span><span>${rec.crit}</span>`
-      : '<span class="sum-empty">未营业</span>');
-    cal.appendChild(el);
+// 动画只读结算数值。整轮落盘、旧档恢复、跳过演出都不会重新发放金币。
+function rollMoney(label,amount,duration,done){
+  label.finishRoll?.();
+  const finish=()=>{
+    label.finishRoll=null;
+    label.textContent='¥'+amount.toLocaleString('en-US');
+    done?.();
+  };
+  if(!duration||stillMotion()||!label.animate||amount===0){finish();return}
+  label.finishRoll=finish;
+  const start=performance.now();
+  let beat=-1,previous=0;
+  label.textContent='¥0';
+  function frame(now){
+    if(label.finishRoll!==finish)return;
+    const t=Math.max(0,(now-start)/duration);
+    if(t>=1){finish();return}
+    const progress=1-Math.pow(1-t,1.65);
+    const value=Math.floor(amount*progress);
+    if(value!==previous){label.textContent='¥'+value.toLocaleString('en-US');previous=value}
+    const next=Math.floor(t*duration/180);
+    if(beat!==next){
+      beat=next;
+      FX.sound('coin');
+      label.animate([{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:155,easing:'ease-out'});
+    }
+    requestAnimationFrame(frame);
   }
-  const badges=ACHIEVEMENTS.filter(a=>S.achievements.includes(a.id));
-  $('fCount').textContent=badges.length;
-  $('fBadges').innerHTML=badges.map(a=>
-    `<span>${ic(a.icon,'ic-xs')}${a.name}</span>`).join('') ||
-    '<span class="sum-empty">暂无勋章，下局再战</span>';
-  showSummaryBadges(false);
+  requestAnimationFrame(frame);
+}
+function renderFinalReport(animate=false){
+  const mask=$('maskFinal'),amount=$('fAmount'),skip=$('skipPayout');
+  amount.finishRoll?.();
+  const stars=roundStars()||0,goal=STAR_TARGETS[S.level][stars];
+  amount.toggleAttribute('data-long',Math.abs(S.totalProfit).toLocaleString('en-US').length>8);
+  const play=animate&&S.totalProfit!==0&&!stillMotion()&&!!amount.animate;
+  const won=S.totalProfit>0;
+  mask.classList.remove('counted','complete');
+  mask.classList.toggle('instant',!play);
+  mask.classList.toggle('no-gold',!won);
+  $('fTitle').textContent=`${LEVELS[S.level-1].name}　·　${cycleDaysCN()}日收摊`;
+  $('prizeLabel').textContent=S.totalProfit<0?'本局亏了':'本局赚到';
+  $('fStars').innerHTML=[0,1,2].map(i=>`<i class="${i<stars?'lit':''}">★</i>`).join('');
+  $('fStars').setAttribute('aria-label',stars+' 星');
+  $('fSub').textContent=stars?['','一星通关 · 顺利经营','二星通关 · 优秀摊主','三星通关 · 夜市传奇'][stars]:`未通关 · 离一星还差 ${goal-S.totalProfit} 元`;
+  $('coinEarned').textContent=`小窝金币  +${S.roundCoins??0}`;
+  const rain=$('goldRain');
+  rain.innerHTML=play&&won?Array.from({length:24},(_,i)=>{
+    const x=(i%2?-1:1)*(36+i*7%23);
+    return `<i style="--x:${x}cqw;--y:${-12-i*13%30}cqw;--delay:${i*73}ms"></i>`;
+  }).join(''):'';
+  const actions=mask.querySelector('.sum-actions');
+  actions.inert=true;
+  skip.hidden=false;
+  clearTimeout(skip.timer);
+  function complete(){
+    skip.hidden=true;
+    actions.inert=false;
+    mask.classList.add('complete');
+  }
+  skip.onclick=()=>{
+    mask.classList.add('instant');
+    amount.finishRoll?.();
+    clearTimeout(skip.timer);
+    complete();
+  };
+  rollMoney(amount,Math.abs(S.totalProfit),play?2500:0,()=>{
+    mask.classList.add('counted');
+    if(!play||mask.classList.contains('instant')){complete();return}
+    FX.sound(stars?'good':'seal');
+    skip.timer=setTimeout(complete,850);
+  });
 }
 /* v51：normal = 周期结束后从主界面/顶栏回家；cycle = 手账周期收尾；fail = 经营失败收尾
    homeMode 声明必须早于启动序列 restoreSession()，否则 phase=home 续档会命中 TDZ 中断启动 */
