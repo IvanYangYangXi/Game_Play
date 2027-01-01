@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v100 · 围巾猫收金</title>
+<title>烤肠摊日记 · 富士山夜摊 v101 · 跟做第一单</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -2767,6 +2767,16 @@
 #stall header #btnPause::before{content:"" !important;position:absolute !important;inset:-3px -6px !important}
 #stall footer #btnStockEntry{border-radius:18% !important}
 
+
+#tutorial .tut-tip{width:min(320px,calc(100vw - 20px));box-sizing:border-box;flex-wrap:nowrap;white-space:normal;line-height:1.45;gap:6px;padding:10px 12px;text-align:left}
+#tutorial .tut-tip>div{flex:1;min-width:0}
+#tutTitle{display:block;color:#a0441a;font-size:14px;margin-bottom:2px}
+#tutorial #tutSkip{border:1px solid #d8a468!important;border-radius:12px!important;font-weight:800;font-size:12px;min-height:36px}
+#tutorial .tut-spot{transition:none;box-sizing:border-box;border-radius:13px;box-shadow:0 0 0 100vmax #25130866,0 0 10px #ffdf69!important}
+#tutorial.quick .tut-spot{box-shadow:0 0 8px #ffd456!important}
+#tutorial.quick .tut-tip{pointer-events:none}
+#tutorial.quick #tutSkip{pointer-events:auto}
+#stall #btnGuide{background:#fff0cc!important;color:#70351a!important;min-height:36px}
 </style>
 <style id="food-v57">
 /* The progress meter belongs to the parent. Sprite and shadow are centered on
@@ -4008,6 +4018,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     </div>
     <div class="mode-row">
       <small id="modeStatus"></small>
+      <button type="button" id="btnGuide">重看出餐引导</button>
       <button type="button" id="switchMode"></button>
     </div>
     <button class="weak-btn" id="btnNextDay">打烊</button>
@@ -4471,7 +4482,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     </h2>
     <div class="pact-tag">免费签约 · 三选一</div>
     <div id="gachaCards"></div>
-    <div class="pact-note">代价签约后揭晓</div>
+    <div class="pact-note">选一张拿收益，签后揭晓代价</div>
     <button id="btnGachaReroll">换一批 · 剩余 <b id="gachaRerollCost">2</b> 次</button>
   </section>
 </div>
@@ -4853,11 +4864,8 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
 
 <div class="tutorial" id="tutorial">
   <div class="tut-spot" id="tutSpot"></div>
-  <div class="tut-finger" id="tutFinger"><img class="ic ic-sm" src="./assets/ico-check.webp" alt=""></div>
   <div class="tut-tip" id="tutTip">
-    <span class="tut-dots" id="tutDots"></span>
-    <span id="tutText"></span>
-    <button class="tut-next" id="tutNext">→</button>
+    <div role="status"><strong id="tutTitle"></strong><span id="tutText"></span></div>
     <button class="tut-skip" id="tutSkip">跳过</button>
   </div>
 </div>
@@ -6370,6 +6378,7 @@ function gearControls(){
 }
 $('ringBell').onclick=()=>{
  if(!owns('bell')||!S.open||frozen()||S.gear.until>S.dayElapsed||!S.gear.bells)return;
+ rememberTip('bell');
  S.gear.bells--;S.gear.until=S.dayElapsed+4;gearControls();setMsg('服务铃 · 顾客耐心暂停 4 秒','good');saveGame()
 };
 
@@ -6436,6 +6445,7 @@ function buyStock(d){
   S.cash-=cost;
   S.cost+=cost;
   S[d.key]+=qty;
+  if(tutCurrent?.key==='buy')rememberTip('buy');
   renderPurchase(multiplier);
   stockReceipt(`${d.name} +${qty}　−¥${cost}`);
 }
@@ -6779,6 +6789,7 @@ function endFling(f){
 function discardSlot(i){
   const p=flingPayload('slot',i);
   if(!p||p.item.state!=='burnt'||!S.open||S.paused)return;
+  rememberTip('burnt');
   const g=makeToss(p,p.box.getBoundingClientRect());
   if(releaseFood('slot',i,p.item))animateToss(g,0,0);
 }
@@ -7266,6 +7277,7 @@ function putOnGrill(i,k){
   s.readyAt=null;
   s.state='raw'; s.progress=0; s.taste='none';
   s.kind=cake?'ricecake':(zuc?'zucchini':(fish?'fishball':'sausage')); s.flips=0; s.rubs=0;
+  rememberTip(s.kind);
   s.late=false; s.extra=0; s.cooled=false; s.auto=freeHand(s.kind);
   if(!isRubKind(s.kind)&&!s.auto&&owns('turn1')){
     const n=++S.gear.count;
@@ -7319,6 +7331,7 @@ function rubItem(i,src){
   root.classList.add(toRight?'rub-right':'rub-left', toRight?'cake-rub-r':'cake-rub-l');
   FX.sound('cakeflip');
   if(s.rubs>=need){
+    rememberTip('rub-'+s.kind);
     s.state=s.late?'over':'done'; s.extra=0; s.progress=getStats().grillTime; FX.sound('ready');
 
     s.readyAt=S.dayElapsed;
@@ -7594,6 +7607,7 @@ function deliver(c, sausage){
     setMsg(`差评：品类给错，要${wantTxt}给了${tasteTxt}，+${pay} 元 · 信誉 ${CFG.repBad} · 压力 +${badStress}`,'bad');
   }
   S.cash+=pay; S.income+=pay; S.sold++;
+  guideDelivered(c);
   S.maxPay=Math.max(S.maxPay,pay);
   if(crit) S.totalCrit++;
   c.result = crit ? 'crit' : grade;  // good | crit | mid | bad
@@ -7674,8 +7688,9 @@ function tick(now){
   const dt=Math.max(0,(now-last)/1000); last=now;
   if(document.hidden)return requestAnimationFrame(liveTick);
   syncStartBtn();
+  syncGuide();
 
-  const trading=S.open && !S.paused && !tutActive && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
+  const trading=S.open && !S.paused && !tutHold && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
   FX.grillAudio(trading);
   if(trading){
     const st=getStats();
@@ -7805,7 +7820,7 @@ function toggleStockPanel(force){
   if(!open && document.activeElement && p.contains(document.activeElement)) entry.focus({preventScroll:true});
   entry.classList.toggle('active',open);
   entry.setAttribute('aria-expanded',String(open));
-  if(open) renderStock();
+  if(open){rememberTip('stock');renderStock()}
   else {
     clearTimeout(receiptTimer);
     receiptMotion?.cancel();
@@ -8080,95 +8095,214 @@ function runSimulator(){
 }
 $('simRun').onclick=runSimulator;
 
-/* ================= 视觉化新手指引 =================
-   挖空高亮 + 手指动画 + 极短提示；点高亮目标或「→」推进，每步 6 秒自动前进，可跳过。
-   只负责引导层，不写玩法状态；高亮层 pointer-events:none，玩家随时能正常操作。 */
+/* 首单跟随真实订单。只有当前动作可执行且提示可见时才暂停计时。 */
 const TUT_KEY='shanque_fuji_grill_tutorial_v1';
-const TUT_STEPS=[
-  {t:'btnStart',   text:'点这里开张'},
-  {t:'productBar', text:'点下方食材上烤架'},
-  {t:'btnSpicy',   text:'撒料加味'},
-  {t:'readySlots', text:'点成品，按订单自动送出'},
-  {t:'btnStockEntry', text:'点冰箱补货'},
-];
-const CAKE_TUT_TEXT={btnStart:'点这里开张',productBar:'点年糕上烤架',btnSpicy:'撒料加味',
-  readySlots:'点成品，按订单自动送出',btnStockEntry:'点冰箱补货'};
-let tutTimers=[], tutBound=[], tutStep=-1, tutActive=false, tutRetry=0;
-function tutMarkDone(){ if(practiceMode)return; try{localStorage.setItem(TUT_KEY,'1');}catch(e){} }
-function tutClear(){
-  tutTimers.forEach(clearTimeout); tutTimers=[];
-  tutBound.forEach(x=>x.el.removeEventListener('pointerdown',x.fn,true)); tutBound=[];
+const GUIDE_KEY='shanque_fuji_grill_tips_v1';
+const GUIDE_FOOD={
+  sausage:['烤肠','btnToolSausage','inv'],fishball:['鱼丸','btnToolFish','fishInv'],
+  zucchini:['西葫芦','btnToolZucchini','zucchiniInv'],ricecake:['年糕','btnToolCake','cakeInv']
+};
+const GUIDE_SPICE={spicy:['辣椒','btnSpicy'],teriyaki:['照烧','btnTeriyaki'],ketchup:['孜然','btnKetchup']};
+let tutActive=false, tutHold=false, tutDone=false, tutSeen=new Set(), tutCurrent=null, tutCheck=0;
+try{
+  tutDone=localStorage.getItem(TUT_KEY)==='1';
+  const seen=JSON.parse(localStorage.getItem(GUIDE_KEY));
+  if(Array.isArray(seen))tutSeen=new Set(seen);
+}catch(e){}
+function tutMarkDone(){
+  if(practiceMode)return;
+  tutDone=true;
+  try{localStorage.setItem(TUT_KEY,'1')}catch(e){}
+}
+function rememberTip(key){
+  if(!key||practiceMode||tutSeen.has(key))return;
+  tutSeen.add(key);
+  try{localStorage.setItem(GUIDE_KEY,JSON.stringify([...tutSeen]))}catch(e){}
+}
+function hideGuide(){
+  tutHold=false;
+  if(tutCurrent)$('tutorial').classList.remove('show','quick');
+  tutCurrent=null;
 }
 function endTutorial(){
-  tutClear(); tutActive=false; tutStep=-1;
-  ['tutSpot','tutFinger','tutTip'].forEach(id=>$(id).style.visibility='');
-  $('tutorial').classList.remove('show');
+  hideGuide();
+  tutActive=false;
   tutMarkDone();
 }
-function tutNext(){
-  if(!tutActive) return;
-  tutStep++; tutRetry=0;
-  if(tutStep>=TUT_STEPS.length) return endTutorial();
-  tutPlace();
-}
-function tutPlace(){
-  tutClear();
-  const st=TUT_STEPS[tutStep];
-  if(!st) return endTutorial();
-  let el=$(st.t);
-  if(st.t==='slots') el=document.querySelector('#slots .slot');
-  if(!el) return tutNext();
-  const r=el.getBoundingClientRect(), pad=4;
-  /* 目标尚未布局（隐藏或 0 尺寸）时不要按 0 定位：先隐藏引导层，等一帧重试，避免高亮缩到左上角、气泡甩到顶部 */
-  if(r.width<4 || r.height<4){
-    if(tutRetry++>8){ tutRetry=0; return tutNext(); }
-    ['tutSpot','tutFinger'].forEach(id=>$(id).style.visibility='hidden');
-    /* v27b：目标未布局时只藏高亮与手指，气泡和「跳过」始终停在安全区下方，
-       保证教程暂停游戏时间的同时，玩家随时有可见可点的退出出口。 */
-    const tip=$('tutTip'), head=document.querySelector('.safe-top')||document.querySelector('header');
-    const safeY=(head?head.getBoundingClientRect().bottom:48)+8;
-    tip.style.visibility='visible'; tip.style.left='10px'; tip.style.top=Math.max(76,safeY)+'px';
-    tutTimers.push(setTimeout(tutPlace,60));
-    return;
-  }
-  tutRetry=0;
-  ['tutSpot','tutFinger','tutTip'].forEach(id=>$(id).style.visibility='');
-  const spot=$('tutSpot');
-  spot.style.left=(r.left-pad)+'px'; spot.style.top=(r.top-pad)+'px';
-  spot.style.width=(r.width+pad*2)+'px'; spot.style.height=(r.height+pad*2)+'px';
-  const fg=$('tutFinger');
-  fg.style.left=(r.left+r.width/2-14)+'px'; fg.style.top=Math.min(innerHeight-38,r.top+r.height+pad+2)+'px';
-  $('tutText').textContent=(isCakeMode() && CAKE_TUT_TEXT[st.t]) || st.text;
-  $('tutDots').innerHTML=TUT_STEPS.map((_,i)=>'<i class="'+(i<=tutStep?'on':'')+'"></i>').join('');
-  const tip=$('tutTip'), tw=tip.offsetWidth||190, th=tip.offsetHeight||40;
-  /* 气泡不得压住顶部状态栏 / 小红书安全区；优先放目标上方，放不下才放下方 */
-  const head=document.querySelector('.safe-top')||document.querySelector('header');
-  const safeY=(head?head.getBoundingClientRect().bottom:48)+8;
-  let ty=r.top-th-14;
-  if(ty<safeY) ty=r.top+r.height+pad+14;
-  if(ty+th>window.innerHeight-10) ty=Math.max(safeY,window.innerHeight-th-14);
-  tip.style.top=ty+'px';
-  tip.style.left=Math.max(10,Math.min(window.innerWidth-tw-10,r.left+r.width/2-tw/2))+'px';
-  const fn=()=>tutNext();
-  el.addEventListener('pointerdown',fn,true); tutBound.push({el,fn});
-  tutTimers.push(setTimeout(tutNext,6000));
-}
 function startTutorial(){
-  if(practiceMode)return;
-  let done=false; try{done=localStorage.getItem(TUT_KEY)==='1';}catch(e){}
-  if(done || tutActive) return;
-  tutActive=true; tutStep=-1;
-  $('tutorial').classList.add('show');
-  tutNext();
+  if(practiceMode||tutDone)return;
+  tutActive=true;
+  syncGuide();
 }
-bindTap($('tutNext'),tutNext);
-bindTap($('tutSkip'),endTutorial);
-window.addEventListener('resize',()=>{ if(tutActive && tutStep>=0) tutPlace(); });
+function showGuide(el,title,text,hold=false,key=''){
+  if(!el)return hideGuide();
+  if(tutCurrent?.el===el&&tutCurrent.text===text&&tutCurrent.title===title&&tutCurrent.key===key)return;
+  const r=el.getBoundingClientRect();
+  if(r.width<4||r.height<4||r.bottom<=0||r.top>=innerHeight)return hideGuide();
+  tutHold=tutActive&&hold;
+  tutCurrent={el,title,text,hold,key};
+  const layer=$('tutorial'),spot=$('tutSpot'),tip=$('tutTip');
+  layer.classList.toggle('quick',!tutActive);
+  layer.classList.add('show');
+  $('tutTitle').textContent=title;
+  $('tutText').textContent=text;
+  $('tutSkip').textContent=tutActive?'跳过':'知道了';
+  Object.assign(spot.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'});
+  const w=tip.offsetWidth,h=tip.offsetHeight||70;
+  const top=r.top>h+50?r.top-h-14:r.bottom+14;
+  tip.style.top=Math.max(8,Math.min(top,innerHeight-h-8))+'px';
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
+  if(tutActive)rememberTip(key);
+  else tutCurrent.until=performance.now()+6500;
+}
+function positionGuide(){
+  const current=tutCurrent;
+  if(!current)return;
+  hideGuide();
+  showGuide(current.el,current.title,current.text,current.hold,current.key);
+  if(tutCurrent)tutCurrent.until=current.until;
+}
+window.addEventListener('resize',positionGuide);
+bindTap($('tutSkip'),()=>{
+  if(tutActive)endTutorial();
+  else{rememberTip(tutCurrent?.key);hideGuide()}
+});
+$('btnGuide').hidden=practiceMode;
+$('btnGuide').onclick=()=>{
+  toggleTools(false);
+  tutActive=true;
+  hideGuide();
+  syncGuide();
+};
 
-/* 双辣需求首次出现的当天，开张前给一次快速指引；只看一次，且存进存档 */
-function showDoseHintIfNeeded(){
-  return (earlySpice() ? S.day===1 : S.day===midUnlockDay()) && !S.doseHintShown;
+function guideStock(def){
+  const open=$('stockPanel').classList.contains('open');
+  showGuide($(open?def.btn:'btnStockEntry'),'补货 · '+def.name,
+    open?'点这格花钱补货，买好后关上冰箱。':def.name+'快用完了，点冰箱查看价格和数量。',true,open?'buy':'stock');
 }
+function guideCook(s){
+  const rub=isRubKind(s.kind), name=GUIDE_FOOD[s.kind][0], el=s.el.root;
+  if(s.state==='burnt')return showGuide(el,'清理烤架','点一下丢掉烤糊的食物，再烤一份。',true,'burnt');
+  if(s.state==='done'||s.state==='over')return showGuide(el,'收盘 · '+name,'烤好了！点它放到备餐盘，别让它烤焦。',true);
+  if(s.state==='half'||s.auto||freeHand(s.kind)||s.queuedFlip)
+    return showGuide(el,'等烤熟','先不用点，烤熟后就可以收盘。');
+  if(rub){
+    if(s.progress<rubWindow(s)[0])return showGuide(el,'预热 · '+name,'等左右箭头亮起，再按住来回搓。');
+    return showGuide(el,'搓动 · '+name,'按住左右来回滑，每次换向算一次。还差 '+(rubTarget(s.kind)-s.rubs)+' 次。',true,'rub-'+s.kind);
+  }
+  if(s.progress<getStats().flipStart)return showGuide(el,'等翻面','等金色翻面提示亮起，再点这串。');
+  showGuide(el,'翻面 · '+name,'现在点一下，让另一面也烤熟。',true);
+}
+// 按已撒的料逐份抵扣，兼容先撒孜然、分两次加辣等顺序。
+function guidePlate(c,i){
+  const left=parseTaste(c.taste), plate=readyEl.children[i];
+  for(const x of parseTaste(S.ready[i].taste)){
+    const at=left.indexOf(x);
+    if(at<0)return false;
+    left.splice(at,1);
+  }
+  const held=S.condiment;
+  if(!left.length){
+    if(GUIDE_SPICE[held])showGuide($(GUIDE_SPICE[held][1]),'取消调料','点到瓶子不再高亮，再点盘中成品。',true);
+    else showGuide(plate,'出餐','点盘中成品，自动送给看得见的匹配顾客。',true);
+    return true;
+  }
+  const x=left.includes(held)?held:left[0], [name,id]=GUIDE_SPICE[x];
+  const double=x==='spicy'&&left.filter(v=>v===x).length===2;
+  const mixed=new Set(parseTaste(c.taste)).size>1;
+  let key=double?'double':x;
+  if(mixed&&(!double||tutSeen.has('double'))&&!tutSeen.has('mix'))key='mix';
+  if(!tutActive&&tutSeen.has(key))return false;
+  if(S[x+'Inv']<(double?2:1)){
+    if(!tutActive&&tutSeen.has('stock'))return false;
+    guideStock(STOCK_DEFS.find(d=>d.key===x+'Inv'));
+  }
+  else if(held!==x)showGuide($(id),double?'中辣 · 两份辣椒':key==='mix'?'混合口味 · 逐种加料':'调味 · '+name,
+    double?'连点辣椒瓶两下，看到 ×2 再点成品。':'点'+name+'，再点盘里的'+GUIDE_FOOD[c.kind][0]+'。'+(x==='teriyaki'?'照烧只配鱼丸。':''),true,key);
+  else if(x==='spicy'&&S.condDose!==(double?2:1))
+    showGuide($(id),'调整辣度',double?'再点一次辣椒瓶，选到 ×2。':'点到 ×1，只需要一份辣椒。',true,key);
+  else showGuide(plate,'撒上'+name,left.length>(double?2:1)?'点这份成品，再按订单加下一种料。':'点成品撒料，口味配齐就会自动送出。',true,key);
+  return true;
+}
+function guideOrder(){
+  const orders=visibleOrders();
+  const c=orders.find(o=>S.ready.some(r=>orderMatch(r,o)))||orders[0];
+  if(!c&&pendingOrders())return showGuide(queueEl,'寻找订单','左右滑动队列，找到还在等餐的客人。');
+  if(!c)return showGuide(queueEl,'等客人来','看客人头顶的图标，先认食材，再看调料。');
+  const [name,id,inv]=GUIDE_FOOD[c.kind];
+  for(let i=0;i<S.ready.length;i++)if(S.ready[i].kind===c.kind&&guidePlate(c,i))return;
+  if(S.ready.length>=_readyCells.length)return showGuide(readyEl,'备餐盘满了','先出餐，或按住多余的成品甩出去腾空。',true);
+  const slot=S.slots.find(s=>s.state!=='empty'&&s.kind===c.kind);
+  if(slot)return guideCook(slot);
+  if(!S.slots.some(s=>s.state==='empty'))return guideCook(S.slots[0]);
+  if(!S[inv])return guideStock(STOCK_DEFS.find(d=>d.key===inv));
+  if(S.ready.some(r=>r.kind===c.kind))return showGuide($(id),'口味不符','盘里这份先留给其他客人。点'+name+'重新烤一份。',true);
+
+  const taste=parseTaste(c.taste).map(x=>GUIDE_SPICE[x][0]).join('＋')||'原味';
+  showGuide($(id),'接单 · '+taste+name,'点一份'+name+'上烤架。调料等收盘后再加。',true,c.kind);
+}
+
+// 后续提示按独立键记录。新增机制在此匹配首次可操作的场景，不占用营业时间。
+function guideExtras(now){
+  if(tutCurrent&&now>=tutCurrent.until){rememberTip(tutCurrent.key);hideGuide()}
+  const stock=$('stockPanel').classList.contains('open');
+  if(stock){
+    const d=STOCK_DEFS.find(d=>$(d.btn).style.display!=='none'&&S[d.key]<=STOCK_LOW);
+    if(d&&!tutSeen.has('buy'))return guideStock(d);
+    return hideGuide();
+  }
+  for(const s of S.slots){
+    if(s.state==='raw'&&isRubKind(s.kind)&&!s.auto&&!freeHand(s.kind)&&!tutSeen.has('rub-'+s.kind)&&s.progress>=rubWindow(s)[0])return guideCook(s);
+    if(s.state==='burnt'&&!tutSeen.has('burnt'))return guideCook(s);
+  }
+  for(const c of visibleOrders()){
+    if(c.taste!=='none'){
+      for(let i=0;i<S.ready.length;i++)if(S.ready[i].kind===c.kind&&!bestMatchCustomer(S.ready[i])&&guidePlate(c,i))return;
+    }
+    if(c.kind!=='sausage'&&!tutSeen.has(c.kind)&&!S.slots.some(s=>s.kind===c.kind&&s.state!=='empty')&&!S.ready.some(r=>r.kind===c.kind)){
+      const [name,id,inv]=GUIDE_FOOD[c.kind];
+      if(S[inv])return showGuide($(id),'新食材 · '+name,isRubKind(c.kind)?'点它上炉，箭头亮起时按住左右搓。':'鱼丸也要点翻面，酱汁看订单，照烧只配鱼丸。',false,c.kind);
+    }
+  }
+  if(!tutSeen.has('stock')){
+    const d=STOCK_DEFS.find(d=>$(d.btn).style.display!=='none'&&S[d.key]<=STOCK_LOW);
+    if(d)return guideStock(d);
+  }
+  if(!tutSeen.has('relax')&&S.items?.relax&&S.stress>0)
+    return showGuide($('btnUseRelax'),'减压道具','压力满了会停业。点这里用一份道具，减轻 '+RELAX_STRESS+' 点压力。',false,'relax');
+  if(!tutSeen.has('queue')&&S.customers.length>4)return showGuide($('moreOrders'),'排队中','左右滑动顾客队列，只有当前可见的订单能出餐。',false,'queue');
+  if(!tutSeen.has('bell')&&owns('bell')&&S.gear.bells)return showGuide($('ringBell'),'服务铃','忙不过来时点铃，顾客耐心暂停 4 秒。',false,'bell');
+  hideGuide();
+}
+function syncGuide(){
+  if(practiceMode)return;
+  const now=performance.now();
+  if(!tutActive){
+    if(!S.open)return hideGuide();
+    if(now<tutCheck)return;
+    tutCheck=now+200;
+  }
+  const phase=currentPhase();
+  if(S.paused||$('toolsDrawer').classList.contains('open')||!['idle','open'].includes(phase))return hideGuide();
+  if(!tutActive)return guideExtras(now);
+  if(!S.open&&!S.build)return hideGuide();
+  if(!S.open)return showGuide($('btnStart'),'第一单 · 开张','点开始营业，跟着金框做一单。');
+  if($('stockPanel').classList.contains('open'))return showGuide($('stockClose'),'补货冰箱','点缺货的格子购买，点这里回到烤架。',true,'buy');
+  guideOrder();
+}
+function guideDelivered(c){
+  if(practiceMode)return;
+  if(tutActive)endTutorial();
+  rememberTip(c.kind);
+  const spices=parseTaste(c.taste);
+  spices.forEach(rememberTip);
+  if(new Set(spices).size>1)rememberTip('mix');
+  if(spices.filter(x=>x==='spicy').length>1)rememberTip('double');
+  hideGuide();
+}
+
+
+// 兼容旧档停在双辣说明页的情况。
 $('btnDoseOk').onclick=()=>{
   S.doseHintShown=true;
   $('maskDose').classList.remove('show');
@@ -8176,12 +8310,6 @@ $('btnDoseOk').onclick=()=>{
 };
 function startShop(){
   toggleStockPanel(false);
-  if(!practiceMode&&showDoseHintIfNeeded()){
-    $('maskDose').classList.add('show');
-    syncStartBtn();
-    saveGame();
-    return;
-  }
   S.open=true; FX.sound("open");
   S.paused=false; syncPause();
   S.dayElapsed=0;
@@ -8588,7 +8716,7 @@ const buffView=(()=>{
     phase='cards';row.inert=false;
     for(const el of slots)el.disabled=false;
     stage.classList.add('empty');
-    hint.textContent=S.buffLeft>1?'选一张 · 还有一轮':'任选一张';
+    hint.textContent=S.buffLeft>1?'选一张 · 还有一轮':'点一张卡，获得增益';
     info.hidden=false;
     const price=repackPrice();
     repack.style.visibility='';
@@ -8939,7 +9067,7 @@ function renderShop(){
   $('shopScene').classList.toggle('gs-done',soldOut);
   $('shopRule').textContent=manualGearTest?'测试 · 可连续升级 · 已购 '+S.shopOwned.length+' 件':
     soldOut?'今日已购 '+S.shopBought+'/'+CFG.shopLimit+' · 本局生效':
-    '每日限购 '+CFG.shopLimit+' 件 · 已购 '+S.shopBought+'/'+CFG.shopLimit;
+    '每日限购 '+CFG.shopLimit+' 件 · 可跳过存钱';
   $('shopSkipLabel').textContent=manualGearTest?'返回测试':soldOut?'准备出摊':'跳过，准备出摊';
   const refresh=$('btnOfferRefresh');
   const left=S.perks.refresh-S.offerRefreshes;
@@ -9525,6 +9653,7 @@ if(auditionOnly){
   startPractice();
 }else if(_hadSave){
   renderReady(); renderQueue(); restoreSession(); renderHeader();
+  if(S.build&&S.day===1&&!S.sold)startTutorial();
 }else{
   openLevelPanel(); // 内部 resetDay 已同步库存、顾客和餐盘
 }
@@ -9559,7 +9688,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v100';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v101';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9892,6 +10021,7 @@ function renderItemBar(){
 function useRelaxItem(){
   if(!S.items || S.items.relax<=0){ setMsg('没有减压道具，通关基础难度后用金币购买','bad'); return; }
   if(S.stress<=0){ setMsg('当前没有压力，先留着道具','bad'); return; }
+  rememberTip('relax');
   S.items.relax--;
   const before=S.stress;
   S.stress=Math.max(0,S.stress-RELAX_STRESS);
