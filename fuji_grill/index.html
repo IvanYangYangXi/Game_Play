@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v105 · 教学停表</title>
+<title>烤肠摊日记 · 富士山夜摊 v106 · 环顾小窝</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -582,74 +582,13 @@
   .decor-card.owned,.decor-card.cant{opacity:.5;cursor:not-allowed;}
   .decor-card.cant{filter:grayscale(1);}
   .home-modal>button{width:100%;}
-  /* v50 阶段条：玩法层信息用纯文本承载，场景视觉（雨夜窗 / 猫 / 桌上收入）本轮留白 */
-  .home-stagebar{border:1.5px solid #E8AFC6;border-radius:10px;
-    background-color:#FFF6E9 !important;background-image:linear-gradient(180deg,#FFFCF4,#FFF0DC) !important;
-    padding:7px 8px;margin:8px 0 2px;}
-  .hs-now{font-size:11px;font-weight:800;color:#7A2F55 !important;line-height:1.45;}
-  .hs-now b{color:#B13A6B !important;}
-  .hs-desc{font-size:10px;color:#8E3F66 !important;line-height:1.4;margin-top:2px;}
-  .hs-pills{display:flex;gap:3px;margin-top:6px;}
-  .hs-pill{flex:1;min-width:0;text-align:center;font-size:9px;font-weight:800;
-    padding:4px 1px;border-radius:6px;border:1px solid #E8AFC6;
-    background-color:#FFFDF6 !important;color:#8E3F66 !important;white-space:nowrap;overflow:hidden;}
-  .hs-pill.done{background-color:#FFF3D2 !important;border-color:#E0B44A;color:#8A6320 !important;}
-  .hs-pill.cur{background-color:#FFE0EC !important;border-color:#C86A8C;color:#8E3F66 !important;
-    box-shadow:0 0 0 1px rgba(200,106,140,.3);}
-  .hs-pill.locked{opacity:.5;}
   .home-modal .den-grid{max-height:170px;overflow:auto;}
   /* v50 小屏：小窝内容可能高于视口，flex 居中会把标题与底部按钮裁到可视区外且滚不到。
      改用 flex-start + margin:auto：空间够时仍居中，超高时从顶部开始并可整弹窗滚动。 */
   /* v52：成就墙由全屏小窝页唤起，必须压过 .home-scene 的 z-index:60 */
   #maskHome{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:70;}
   #maskHome .home-modal{margin:auto;flex:0 0 auto;}
-  /* ===== v52 小窝独立全屏场景 ===== */
-  .home-scene{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;
-    background-color:#FFF4DE !important;
-    background-image:radial-gradient(circle at 30% 20%,#FFF9EC,#F6E2C2) !important;
-    overflow:hidden;padding:10px 12px 14px;box-sizing:border-box;}
-  .home-scene.show{display:flex;}
-  .scene-head{flex:0 0 auto;text-align:center;}
-  .scene-head h2{font-size:17px;font-weight:900;color:#7A2F55 !important;margin:0 0 4px;}
-  .scene-head .build-sub{margin:0 0 6px;font-size:11px;}
-  .room-wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
-    align-items:center;min-height:0;}
-  .room-canvas{position:relative;width:min(100%,680px);aspect-ratio:1402/1122;
-    max-height:100%;filter:drop-shadow(0 8px 12px rgba(122,47,85,.18));}
-  .room-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
-  .room-layer{position:absolute;display:none;pointer-events:none;object-fit:fill;}
-  .room-layer.on{display:block;}
-  .room-count{font-size:10px;font-weight:800;color:#8E3F66;margin-top:4px;}
-  .scene-foot{flex:0 0 auto;display:flex;gap:8px;margin-top:8px;}
-  .scene-foot button{font-size:12px;padding:8px 6px;min-height:40px;}
-  .scene-foot #btnHomeClose{flex:2;}
-  .scene-foot #btnBadgeOpen{flex:1;}
-  .room-shop-toggle{position:absolute;right:0;top:40%;z-index:2;
-    writing-mode:vertical-rl;flex:none;width:38px;padding:10px 6px;
-    font-size:12px;font-weight:900;border-radius:12px 0 0 12px !important;
-    display:flex;align-items:center;gap:6px;}
-  .room-shop-toggle .ic{width:18px !important;height:18px !important;}
-  .room-shop{position:absolute;right:0;top:0;bottom:0;z-index:3;
-    width:min(80%,340px);box-sizing:border-box;padding:12px;
-    background-color:#FFF9EC !important;border-left:2px solid #E8AFC6;
-    box-shadow:-8px 0 20px rgba(122,47,85,.2);
-    transform:translateX(102%);transition:transform .24s ease;
-    overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  .room-shop.open{transform:none;}
-  .shop-head{display:flex;align-items:center;justify-content:space-between;gap:6px;
-    font-size:12px;color:#7A2F55;margin-bottom:6px;}
-  .shop-head #btnShopClose{width:auto;flex:none;font-size:11px;padding:5px 9px;min-height:30px;}
-  .room-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 12px;}
-  .room-card{border:1.5px solid #E8AFC6;border-radius:10px;background:#FFFDF6;
-    padding:6px;text-align:center;font-size:10px;cursor:pointer;color:#7A2F55;font-weight:700;}
-  .room-card img{width:100%;height:72px;object-fit:contain;display:block;}
-  .room-card b{display:block;font-size:11px;margin-top:2px;}
-  .room-card.next{border-color:#C86A8C;box-shadow:0 0 0 2px rgba(200,106,140,.22);}
-  .room-card.owned,.room-card.cant{opacity:.5;cursor:not-allowed;}
-  .room-card.cant{filter:grayscale(1);}
-  .room-card.owned b{color:#5B9E7E;}
   .decor-card.next{border-color:#C86A8C !important;box-shadow:0 0 0 2px rgba(200,106,140,.22);}
-  #homeStageHint{margin:2px 0 4px;}
   #mask .modal>button{display:block;width:100%;box-sizing:border-box;}
   /* v51 经营失败面板的回家次级入口：ID 特异性压过皮肤 .modal button 黄斜纹 */
   #btnFailHome{display:block;width:100%;box-sizing:border-box;
@@ -3371,13 +3310,6 @@
   #fuji #practiceBar :is(select,button,a){padding:0 2px!important;font-size:11px}
 }
 #fuji #practiceBar button:active{transform:translateY(1px);filter:brightness(.91)}
-#homeScene .scene-foot{max-width:540px;width:100%;align-self:center;gap:5px}
-#homeScene .scene-foot button{flex:1;min-width:0;padding:7px 3px!important;font-size:12px!important}
-#homeScene .scene-foot #btnHomeClose{flex:1.3}
-#fuji #btnPerks{
-  background:linear-gradient(#b9f1e1,#7ad6be)!important;border:2px solid #f9fff4!important;
-  box-shadow:0 3px #458d79!important;color:#184a40!important;text-shadow:none!important
-}
 #perkPanel{
   width:min(94vw,420px);max-height:94dvh;margin:auto;padding:18px 14px 15px;
   background:#fff8e8;color:#62371f;border:3px solid #deb281;border-radius:24px;
@@ -3415,6 +3347,148 @@
   .perk-info p{font-size:11px}
 }
 @media(max-width:350px){.perk-art{display:none}}
+/* 小窝的横向滚动区只包含一张等比房间画布。 */
+.home-scene{
+  display:none;position:fixed;inset:0;z-index:60;overflow:hidden;isolation:isolate;
+  flex-direction:column;color:#fff6dc;background:linear-gradient(#34365f,#716699 24%,#efa994 48%,#746189 70%,#2b2c50);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none
+}
+.home-scene.show{display:flex}
+.room-sky,.room-sky:after{
+  position:absolute;inset:0;pointer-events:none;z-index:-1
+}
+.room-sky{
+  background:radial-gradient(circle at 20% 32%,#fffcde 1px,transparent 1.6px) 0 0/129px 139px,
+    radial-gradient(circle at 45% 18%,#ffefcb99 .8px,transparent 1.5px) 0 0/83px 93px,
+    radial-gradient(circle at 70% 42%,#fff4cf88 1px,transparent 2px) 0 0/179px 147px
+}
+.room-sky i{
+  position:absolute;top:10%;left:10%;width:32px;height:32px;border-radius:50%;
+  box-shadow:-7px 6px 0 0 #fff2c6;transform:rotate(-17deg);filter:drop-shadow(0 0 9px #ffdb89aa)
+}
+.room-sky svg{position:absolute;width:115%;height:43%;top:31%;left:-7%}
+.room-sky:after{
+  content:"";top:54%;z-index:0;
+  background:linear-gradient(#f9bfaa88,transparent 4%,#524c78 41%,#282948),
+    repeating-linear-gradient(175deg,#ad88a3 0 2px,#94799d 3px 7px)
+}
+.room-head,.room-foot{position:relative;flex:none;width:min(100%,560px);margin:0 auto;box-sizing:border-box}
+body.in-wechat .room-head{padding-top:44px}
+.room-head{display:flex;gap:12px;align-items:center;padding:16px 18px 0}
+#homeScene h2{margin:0 0 2px;color:#fff3d7!important;font-size:21px;letter-spacing:2px;text-shadow:0 2px #382841}
+#roomStage{font-size:12px;color:#ffdfbc;font-weight:700}
+.room-fund{
+  margin-left:auto;padding:4px 14px 4px 5px;border-radius:30px;background:#33264699;border:1px solid #fddc9b88;
+  display:flex;align-items:center;gap:6px;color:#ffe39d;font-size:16px
+}
+.room-fund img{width:25px;height:25px}
+#homeScene button{
+  display:flex;align-items:center;justify-content:center;flex:none;gap:5px;
+  min-height:40px;padding:0 12px;font-size:13px;text-shadow:none;
+  color:#fff1d4!important;background:#36294980!important;border:1px solid #ffe2b680!important;
+  box-shadow:none!important
+}
+#homeScene button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#homeScene #btnHomeClose{width:42px;height:42px;padding:0}
+.room-tools{height:43px;display:flex;align-self:center;justify-content:flex-end;gap:8px;width:min(100%,560px);padding:9px 18px 0;box-sizing:border-box}
+#homeScene .room-tools button{min-height:34px;font-size:12px;padding:0 10px}
+#homeScene .room-tools svg{width:17px;height:17px}
+#homeScene button[aria-pressed=true]{color:#573827!important;background:#ffdb91!important}
+#homeScene button[hidden]{display:none}
+.room-view{
+  min-height:0;flex:1;display:flex;overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;scrollbar-width:none
+}
+.room-view::-webkit-scrollbar{display:none}
+.room-view:active{cursor:grabbing}
+.room-canvas{
+  position:relative;flex:none;margin:auto;aspect-ratio:1402/1122;height:100%;max-height:940px;
+  pointer-events:none;isolation:isolate
+}
+.room-view.wide .room-canvas{width:100%;height:auto;max-width:var(--fit-width);max-height:none}
+.room-base,.room-layer,.room-box{position:absolute;pointer-events:none;-webkit-user-drag:none}
+.room-base{inset:0;width:100%;height:100%;filter:drop-shadow(0 9px 6px #25193366)}
+.room-box{left:35.7%;top:44.5%;width:11.4%}
+.room-luggage{position:absolute;left:9.5%;top:54%;width:21%;filter:drop-shadow(0 3px 2px #7a402c36)}
+.has-sofa .room-luggage{display:none}
+.room-canvas:not(.has-desk) [data-id=rm04]{top:37%!important}
+.has-desk .room-box,.room-layer{display:none}
+.room-layer.on{display:block}
+.room-layer[data-id=rm04]{filter:drop-shadow(0 0 12px #ffe06b)}
+.room-canvas:not(.has-cabinet) [data-id=rm33]{top:35%!important}
+.room-layer.new{animation:room-place .85s ease-out}
+@keyframes room-place{
+  0%,35%{translate:0 -10%;filter:drop-shadow(0 0 8px #fff7b6) brightness(1.25)}
+  70%{translate:0 2%}
+}
+.room-foot{padding:0 16px 19px}
+#roomGuide{text-align:center;color:#fff0d6;font-size:13px;font-weight:700;line-height:20px;text-shadow:0 1px 3px #342039}
+.room-nav,.room-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.room-nav{height:42px;margin:0 auto 5px;width:min(100%,340px)}
+#homeScene .room-nav button{background:none!important;border:none!important;width:40px;padding:0}
+#roomRail{position:relative;flex:1;cursor:pointer;height:100%;touch-action:none}
+#roomRail:before,#roomThumb{position:absolute;top:50%;transform:translateY(-50%);border-radius:14px}
+#roomRail:before{content:"";inset-inline:0;height:6px;background:#271d3c;box-shadow:0 1px 1px #ffffff55}
+#roomThumb{height:9px;background:linear-gradient(#fff3c3,#ffba6c);box-shadow:0 1px 4px #341d39}
+#homeScene .room-actions button,#homeScene #btnShopClose{
+  flex:1;min-width:0;min-height:50px;padding:0 4px;font-size:14px;
+  color:#633721!important;background:linear-gradient(#fffaeb,#ffe1b2)!important;
+  border:2px solid #fff5d8!important;box-shadow:0 4px #aa653f,0 6px 8px #17122e55!important;
+  border-radius:17px!important
+}
+#homeScene #roomShopToggle{background:linear-gradient(#ffba78,#f48650)!important;color:#572719!important;border-color:#ffd49e!important}
+.room-actions img{width:26px;height:26px;object-fit:contain;filter:saturate(1.8) contrast(1.3) brightness(.87)}
+#roomShop{
+  max-width:100%;box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,500px);
+  max-height:78%;max-height:78dvh;padding:0 16px calc(18px + env(safe-area-inset-bottom));
+  background:#fff4db;color:#69381f;border:2px solid #f2c38b;border-bottom:none;
+  border-radius:24px 24px 0 0;overflow-y:auto;overscroll-behavior:contain;
+  font-size:13px;line-height:1.5;font-weight:700
+}
+#roomShop::backdrop{background:#20183388}
+#roomShop .shop-head{
+  position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  background:#fff4db;padding:12px 0;font-size:17px
+}
+#homeScene #btnShopClose{flex:none;font-size:13px;min-height:34px;padding:0 15px}
+#homeStageBar{display:flex;gap:4px;margin-bottom:8px}
+#homeStageBar span{flex:1;text-align:center;font-size:11px;border-bottom:4px solid #ecd4b1;padding-bottom:4px}
+#homeStageBar .done{border-color:#96b882}
+#homeStageBar .cur{border-color:#e37945;color:#ac411c}
+#homeSub{color:#835639;font-size:12px}
+#homeStageHint{margin:6px 0 10px;color:#a44a29}
+.room-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+#homeScene .room-card{
+  flex-direction:column;gap:1px;min-width:0;padding:6px 0 8px;
+  border:1px solid #e7c494!important;border-radius:14px!important;
+  background:#fffbf0!important;color:#723e25!important;font-size:12px
+}
+.room-card img{width:100%;height:65px;object-fit:contain}
+#homeScene .room-card.next{background:#ffe2a5!important;border-color:#cf6231!important;box-shadow:inset 0 0 0 2px #ee9c55!important}
+#homeScene .room-card.owned{opacity:1}
+.room-card.owned b{color:#477346}
+@media(max-width:360px){
+  .room-foot{padding-inline:9px}
+  .room-actions{gap:6px}
+  #homeScene .room-actions button{font-size:12px;gap:3px}
+  .room-actions img{width:21px;height:21px}
+  #roomShop{padding-inline:10px}
+  #homeStageBar span{font-size:10px}
+}
+@media(max-height:680px){
+  .room-head{padding-top:8px}
+  .room-tools{height:38px;padding-top:4px}
+  .room-foot{padding-bottom:10px}
+  #homeScene .room-actions button{min-height:42px}
+  .room-nav{margin-bottom:0;height:36px}
+}
+@media(max-height:500px){
+  .room-tools{position:absolute;right:0;top:55px;z-index:1;width:auto}
+  .room-nav{display:none}
+  .room-head{padding-top:4px}
+  #roomGuide{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.room-layer.new{animation:none}}
 /* 小摊改造屋与抽卡共用摊位坐标和透明遮罩。 */
 #shopScene{color:#61290f;font:700 4cqw/1.25 "Microsoft YaHei",sans-serif;text-align:center}
 #fuji #maskShop button{font:inherit;padding:0;margin:0;min-height:0;cursor:pointer;touch-action:manipulation;transition:translate .1s}
@@ -4789,35 +4863,73 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
   </section>
 </div>
 
-<!-- ===== v52：小窝独立全屏场景（房间底图 + 已购家具分层叠加） ===== -->
+<!-- 小窝：竖屏近景可横移，底图和家具共用同一坐标系 -->
 <div class="home-scene" id="homeScene" aria-hidden="true">
-  <div class="scene-head">
-    <h2 id="homeTitle"><img class="ic ic-sm" src="./assets/ico-house.webp" alt=""> 我的小窝</h2>
-    <p class="build-sub" id="homeSub">完成整轮后按总营收兑换金币 ｜ 现有 <b id="homeFund">0</b> 金币</p>
-    <div class="home-stagebar" id="homeStageBar"></div>
+  <div class="room-sky" aria-hidden="true">
+    <i></i>
+    <svg viewBox="0 0 640 300" preserveAspectRatio="none">
+      <path fill="#a88ca9" d="M0 116L88 84 116 89 150 82 219 94Q310 79 379 14L412 14Q472 65 565 86L640 64V300H0Z"/>
+      <path fill="#ffe3d3" d="M302 69Q359 39 379 14L412 14 474 57 434 41 448 56 405 32 398 50 388 27 348 60 365 39Z"/>
+      <path fill="#806f96" d="M0 60Q64 64 113 100L151 94 203 123 263 112 356 121 415 94 479 103 561 73 640 81V300H0Z"/>
+      <path fill="#615a80" d="M0 92L77 117 103 112 184 146 217 140 308 161 376 143 442 151 554 102 588 109 640 83V300H0Z"/>
+      <path stroke="#ffd39b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 17 4 5 1 29 1 8 6 14" d="M0 158H640"/>
+    </svg>
   </div>
-  <div class="room-wrap">
+  <div class="room-head">
+    <button id="btnHomeClose"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7M7 12h13"/></svg></button>
+    <div><h2 id="homeTitle">我的小窝</h2><div id="roomStage"></div></div>
+    <div class="room-fund"><img src="./assets/ico-coin.webp" alt="金币"><b id="homeFund">0</b></div>
+  </div>
+  <div class="room-tools">
+    <button id="roomWide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span id="wideLabel">全景</span></button>
+    <button id="roomTilt" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2M3 8Q0 12 3 16m18-8q3 4 0 8"/></svg>体感</button>
+  </div>
+  <div class="room-view" id="roomView" aria-label="左右滑动看房间" tabindex="0">
     <div class="room-canvas" id="roomCanvas">
-      <img class="room-base" loading="lazy" decoding="async" src="./assets/room-base.webp" alt="秋日小屋">
+      <img class="room-base" id="roomBase" loading="lazy" src="./assets/room-base.webp" alt="秋日小屋">
+      <svg class="room-box" id="movingBox" viewBox="0 0 160 141" aria-hidden="true">
+        <path fill="#693512" opacity=".2" d="M0 100L77 61 160 101 80 141Z"/>
+        <g stroke="#965631" stroke-width="3" stroke-linejoin="round">
+          <path fill="#db955c" d="M8 37L78 4 151 37V99L81 134 8 100Z"/>
+          <path fill="#bc7849" d="M81 72L151 37V99L81 134Z"/>
+          <path fill="#f4bf80" d="M8 37L78 4 151 37 81 72Z"/>
+          <path d="M42 53L113 20"/>
+        </g>
+        <path fill="#ffdc9f" opacity=".88" d="M31 48L102 15 123 25 52 59V81L47 76 42 77 36 71 31 72Z"/>
+        <path fill="#ffe8c2" d="M107 72L138 57V80L107 95Z"/>
+        <path stroke="#a5603e" stroke-width="3" d="M112 77L133 67M112 84L125 78"/>
+      </svg>
+      <svg class="room-luggage" viewBox="0 0 322 252" aria-hidden="true">
+        <use href="#movingBox" width="180" height="159" x="139" y="16"/>
+        <use href="#movingBox" width="214" height="189" y="60"/>
+        <use href="#movingBox" width="144" height="127" x="32" y="12"/>
+        <path d="M55 84l23 11m-23-5 23 11m-23-5 13 6" fill="none" stroke="#925b39" stroke-width="3"/>
+      </svg>
     </div>
-    <div class="room-count" id="roomCount"></div>
   </div>
-  <div class="scene-foot">
-    <button class="ghost weak-btn" id="btnBadgeOpen"><img class="ic ic-sm" src="./assets/ico-medal.png" alt=""> 成就勋章</button>
-    <button id="btnPerks">经营升级</button>
-    <button id="btnHomeClose">回到主界面</button>
+  <div class="room-foot">
+    <div id="roomGuide" role="status"></div>
+    <div class="room-nav">
+      <button id="roomLeft" aria-label="往左看"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="roomRail" role="slider" aria-valuenow="50" aria-label="小窝视角" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="roomThumb"></i></div>
+      <button id="roomRight" aria-label="往右看"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="room-actions">
+      <button id="roomShopToggle"><img src="./assets/ico-sofa.webp" alt="">家具道具</button>
+      <button id="btnPerks"><img src="./assets/ico-sign.webp" alt="">经营升级</button>
+      <button id="btnBadgeOpen"><img src="./assets/ico-medal.png" alt="">成就勋章</button>
+    </div>
   </div>
-  <!-- v52：购置家具从侧面按键折叠展开 -->
-  <button class="room-shop-toggle" id="roomShopToggle"><img class="ic ic-sm" src="./assets/ico-basket.webp" alt=""> 家具道具</button>
-  <aside class="room-shop" id="roomShop">
-    <div class="shop-head"><b id="decorShopTitle">第 2 阶段 · 按顺序解锁</b>
-      <button class="ghost weak-btn" id="btnShopClose">收起</button></div>
-    <div class="lock-note" id="homeStageHint"></div>
+  <dialog class="room-shop" id="roomShop" aria-labelledby="decorShopTitle">
+    <div class="shop-head"><b id="decorShopTitle"></b><button id="btnShopClose">收起</button></div>
+    <div id="homeStageBar"></div>
+    <div id="homeSub"></div>
+    <div id="homeStageHint"></div>
     <div class="room-cards" id="decorShop"></div>
     <div class="den-title"><img class="ic ic-sm" src="./assets/ico-tea.webp" alt=""> 金币道具铺</div>
     <div class="lock-note" id="itemLock"></div>
     <div class="item-shop" id="itemShop"></div>
-  </aside>
+  </dialog>
 </div>
 
 <dialog id="perkPanel" aria-labelledby="perkTitle">
@@ -5493,7 +5605,7 @@ const HOME_STAGES = [
     {id:'rm06',no:'06',name:'木椅',file:'./assets/room-06.webp',price:110,layers:[{x:538,y:485,w:151,h:193,skew:0,rot:0}]},
     {id:'rm03',no:'03',name:'橘格窗帘与窗',file:'./assets/room-03.webp',price:120,layers:[{x:426,y:147,w:220,h:335,skew:0.02,rot:0}]},
     {id:'rm29',no:'29',name:'吊灯',file:'./assets/room-29.webp',price:130,layers:[{x:665,y:75,w:76,h:154,skew:0,rot:0}]},
-    {id:'rm30',no:'30',name:'小灯串',file:'./assets/room-30.webp',price:140,layers:[{x:95,y:367,w:337,h:78,skew:0,rot:-26},{x:904,y:172,w:275,h:77,skew:0,rot:26}]},
+    {id:'rm30',no:'30',name:'小灯串',file:'./assets/room-30.webp',price:140,layers:[{x:95,y:298,w:337,h:78,skew:0,rot:-26},{x:904,y:221,w:275,h:77,skew:0,rot:26}]},
     {id:'rm31',no:'31',name:'壁挂搁板',file:'./assets/room-31.webp',price:150,layers:[{x:994,y:371,w:234,h:127,skew:0.15,rot:0}]},
     {id:'rm08',no:'08',name:'笔记本',file:'./assets/room-08.webp',price:150,layers:[{x:510,y:425,w:80,h:52,skew:0,rot:0}]},
   ]},
@@ -9795,6 +9907,7 @@ function renderPerks(message){
   $('perkStatus').textContent=message||(unlocked?'幸运加成只作用于当天已开放的品质。':'结束一个营业周期后，可用盈利积攒的金币升级。');
 }
 $('btnPerks').onclick=()=>{
+  roomCamera.stopMotion();
   renderPerks();
   $('perkPanel').showModal();
 };
@@ -9889,6 +10002,168 @@ function startPractice(){
   chooseLevel(LEVELS.some(l=>l.id===level)?level:2);
   setMsg('测试不保存 · 切换关卡或刷新可重置','good');
 }
+/* 启动时可以直接从旧档回到小窝。镜头只在本次页面内记忆，不写入经营存档。 */
+const roomCamera=(()=>{
+  const view=$('roomView'),canvas=$('roomCanvas'),rail=$('roomRail'),tilt=$('roomTilt');
+  let position=.66,wide=false,drag=null,notice='',noticeTimer;
+  let active=false,origin=null,anchor=0,target=0,frame=0,lastFrame=0,timeout,session=0;
+  const limit=()=>Math.max(0,canvas.offsetWidth-view.clientWidth);
+  const visible=()=>$('homeScene').classList.contains('show');
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function hint(){
+    $('roomGuide').textContent=notice||(wide?'全景 · 点「近看」回到房间':
+      !limit()?'小窝全景':active?'轻轻向左或向右转动手机':'左右拖动，看看小窝');
+  }
+  function say(message){
+    clearTimeout(noticeTimer);
+    notice=message;hint();
+    if(message)noticeTimer=setTimeout(()=>{notice='';hint()},2600);
+  }
+  function sync(){
+    if(!visible())return;
+    const max=limit(),width=max?view.clientWidth/canvas.offsetWidth:1;
+    if(max&&!wide)position=clamp(view.scrollLeft/max);
+    $('roomThumb').style.width=width*100+'%';
+    $('roomThumb').style.left=position*(1-width)*100+'%';
+    rail.setAttribute('aria-valuenow',Math.round(max?position*100:50));
+    $('roomLeft').disabled=!max||view.scrollLeft<=1;
+    $('roomRight').disabled=!max||view.scrollLeft>=max-1;
+  }
+  function layout(){
+    if(!visible())return;
+    view.style.setProperty('--fit-width',Math.floor(view.clientHeight*ROOM_CANVAS.w/ROOM_CANVAS.h)+'px');
+    view.classList.toggle('wide',wide);
+    $('wideLabel').textContent=wide?'近看':'全景';
+    $('roomWide').setAttribute('aria-pressed',String(wide));
+    const fixed=!wide&&!limit();
+    $('roomWide').hidden=fixed;
+    tilt.hidden=fixed||!window.DeviceOrientationEvent;
+    if(fixed||wide)stopMotion();
+    view.scrollLeft=position*limit();
+    sync();hint();
+  }
+  function move(x,animate=false){
+    if(!limit())return;
+    view.scrollTo({left:clamp(x)*limit(),behavior:animate&&!reduced()?'smooth':'auto'});
+  }
+  function aim(x,animate){
+    stopMotion();
+    if(wide){wide=false;layout()}
+    move(x,animate);
+  }
+  function focus(d){
+    if(!visible())return;
+    const layer=d.layers[0],center=(layer.x+layer.w/2)/ROOM_CANVAS.w;
+    if(wide){wide=false;layout()}
+    aim((center*canvas.offsetWidth-view.clientWidth/2)/Math.max(1,limit()),true);
+    for(const img of canvas.querySelectorAll('.room-layer')){
+      img.classList.toggle('new',img.dataset.id===d.id);
+    }
+    say('已布置「'+d.name+'」 · −'+d.price+' 金币');
+  }
+  $('roomWide').onclick=()=>{wide=!wide;say('');layout()};
+  $('roomLeft').onclick=()=>aim(position-.45,true);
+  $('roomRight').onclick=()=>aim(position+.45,true);
+  rail.onkeydown=e=>{
+    const x={ArrowLeft:position-.1,ArrowRight:position+.1,Home:0,End:1}[e.key];
+    if(typeof x==='number'){e.preventDefault();aim(x,false)}
+  };
+  let grip=0;
+  function seek(e){
+    const rect=rail.getBoundingClientRect();
+    const thumb=$('roomThumb').offsetWidth;
+    if(rect.width>thumb)aim((e.clientX-rect.left-grip)/(rect.width-thumb),false);
+  }
+  rail.onpointerdown=e=>{
+    if(wide){wide=false;layout()}
+    rail.setPointerCapture(e.pointerId);
+    const rect=$('roomThumb').getBoundingClientRect();
+    grip=e.clientX>=rect.left&&e.clientX<=rect.right?e.clientX-rect.left:rect.width/2;
+    seek(e);
+  };
+  rail.onpointermove=e=>{if(rail.hasPointerCapture(e.pointerId))seek(e)};
+  // 触屏保留系统惯性滚动，鼠标用指针捕获拖动。
+  view.addEventListener('scroll',sync,{passive:true});
+  view.onpointerdown=e=>{
+    stopMotion();
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    drag={x:e.clientX,left:view.scrollLeft};
+    view.setPointerCapture(e.pointerId);
+  };
+  view.onpointermove=e=>{if(drag)view.scrollLeft=drag.left+drag.x-e.clientX};
+  view.onlostpointercapture=()=>{drag=null};
+  view.onwheel=view.onkeydown=()=>stopMotion();
+  if(window.ResizeObserver)new ResizeObserver(layout).observe(view);
+  else window.addEventListener('resize',layout);
+
+  function stopMotion(){
+    session++;
+    if(!active)return;
+    active=false;origin=null;
+    clearTimeout(timeout);
+    if(frame)cancelAnimationFrame(frame);
+    frame=lastFrame=0;
+    window.removeEventListener('deviceorientation',onTurn);
+    tilt.setAttribute('aria-pressed','false');
+    hint();
+  }
+  function glide(now){
+    frame=0;
+    if(!active)return;
+    const delta=target*limit()-view.scrollLeft;
+    if(Math.abs(delta)<2||reduced()){lastFrame=0;move(target);return}
+    // 用实际帧间隔平滑，避免低帧率浏览器转头后镜头仍慢慢追赶。
+    const dt=lastFrame?now-lastFrame:16;
+    lastFrame=now;
+    view.scrollLeft+=Math.sign(delta)*Math.max(1,Math.abs(delta)*(1-Math.exp(-dt/64)));
+    frame=requestAnimationFrame(glide);
+  }
+  function heading(alpha,b,g){
+    return -(alpha+Math.atan2(Math.sin(g),Math.sin(b)*Math.cos(g))/rad);
+  }
+  const rad=Math.PI/180;
+  function onTurn(e){
+    if(!visible()||document.hidden){stopMotion();return}
+    if(!Number.isFinite(e.gamma))return;
+    // 竖持时使用屏幕法向在水平面上的投影，避免 beta 越过 90° 时欧拉角跳变。
+    const b=e.beta*rad,g=e.gamma*rad;
+    if(!origin){
+      clearTimeout(timeout);
+      const upright=Math.abs(Math.sin(b))>.45&&Number.isFinite(e.alpha);
+      origin={upright,angle:heading(e.alpha,b,g),gamma:e.gamma};
+      anchor=position;
+      return;
+    }
+    if(origin.upright&&(!Number.isFinite(e.alpha)||!Number.isFinite(e.beta)))return;
+    const turn=origin.upright?heading(e.alpha,b,g)-origin.angle:e.gamma-origin.gamma;
+    const delta=(turn+900)%360-180;
+    target=clamp(anchor+Math.sign(delta)*Math.max(0,Math.abs(delta)-1.5)/46);
+    if(!frame)frame=requestAnimationFrame(glide);
+  }
+  tilt.onclick=async()=>{
+    if(active){stopMotion();return}
+    if(wide){wide=false;layout()}
+    const id=++session;
+    const api=window.DeviceOrientationEvent;
+    try{
+      if(!api||(api.requestPermission&&await api.requestPermission()!=='granted'))throw Error();
+      if(id!==session||!visible()||document.hidden)return;
+      active=true;say('');
+      tilt.setAttribute('aria-pressed','true');
+      window.addEventListener('deviceorientation',onTurn);
+      timeout=setTimeout(()=>{stopMotion();say('未收到体感信号，请左右拖动')},3000);
+    }catch{
+      if(id===session)say('体感未开启，请左右拖动');
+    }
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
+  window.addEventListener('pagehide',stopMotion);
+  return {
+    enter(){wide=false;layout();say('')},
+    stopMotion,focus
+  };
+})();
 /* ================= 启动 ================= */
 const _hadSave=!auditionOnly && loadGame();
 normalizeHome();   // v50：无论新开局还是旧存档续档，都先规范小窝家具
@@ -9937,7 +10212,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v105';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v106';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -10241,13 +10516,14 @@ function openHome(mode){
   FX.sound('page');
   homeMode=mode||'normal';
   $('homeScene').setAttribute('aria-hidden','false');
-  $('roomShop').classList.remove('open');   // 每次进小窝先收起购置抽屉
-  renderHomeScene(); $('homeScene').classList.add('show'); saveGame();
+  $('roomBase').loading='eager';
+  renderHomeScene(); $('homeScene').classList.add('show'); roomCamera.enter(); saveGame();
 }
 function closeHomeScene(){
   $('homeScene').classList.remove('show');
   $('homeScene').setAttribute('aria-hidden','true');
-  $('roomShop').classList.remove('open');
+  roomCamera.stopMotion();
+  if($('roomShop').open)$('roomShop').close();
   $('maskHome').classList.remove('show');
   homeMode='normal'; saveGame();
 }
@@ -10258,7 +10534,7 @@ function buyRelaxItem(){
   if(S.homeFund<RELAX_PRICE){ setMsg(`金币不够（需 ${RELAX_PRICE}）`,'bad'); return; }
   S.homeFund-=RELAX_PRICE;
   S.items.relax=(S.items.relax||0)+1;
-  FX.spend(RELAX_PRICE); FX.sound('coin');
+  FX.sound('coin');
   setMsg(`购入减压道具 ×1（${RELAX_PRICE} 金币）`,'good');
   renderHomeScene(); renderMainMeta(); renderItemBar(); saveGame();
 }
@@ -10287,7 +10563,12 @@ bindTap($('btnUseRelax'),useRelaxItem);
 function buildRoomLayers(){
   if(roomLayersBuilt) return;
   const cv=$('roomCanvas');
-  DECOS.forEach(d=>{
+  // 购买顺序与遮挡顺序分开，先画地面和墙面，再画家具、桌面摆件。
+  const back=['rm21','rm03','rm25','rm26','rm27','rm30','rm31','rm34','rm05'];
+  const layers=DECOS.map(d=>d.id).filter(id=>!back.includes(id)&&id!=='rm45');
+  layers.splice(layers.indexOf('rm35')+1,0,'rm45');
+  for(const id of back.concat(layers)){
+    const d=DECOS.find(x=>x.id===id);
     d.layers.forEach((L,i)=>{
       const el=document.createElement('img');
       el.className='room-layer'; el.src=d.file; el.alt=''; el.dataset.id=d.id;
@@ -10301,7 +10582,7 @@ function buildRoomLayers(){
       if(tr.length) el.style.transform=tr.join(' ');
       cv.appendChild(el);
     });
-  });
+  }
   roomLayersBuilt=true;
 }
 function renderRoom(){
@@ -10309,7 +10590,9 @@ function renderRoom(){
   [...$('roomCanvas').querySelectorAll('.room-layer')].forEach(el=>{
     el.classList.toggle('on',S.decor.includes(el.dataset.id));
   });
-  $('roomCount').textContent=`小屋已摆上 ${S.decor.length}/${DECOS.length} 件家具`;
+  $('roomCanvas').classList.toggle('has-desk',S.decor.includes('rm05'));
+  $('roomCanvas').classList.toggle('has-sofa',S.decor.includes('rm09'));
+  $('roomCanvas').classList.toggle('has-cabinet',S.decor.includes('rm34'));
 }
 function renderBadges(){
   $('badgeCount').textContent=S.achievements.length;
@@ -10327,36 +10610,30 @@ function renderHomeScene(){
   const stage=homeStageIndex(), st=HOME_STAGES[stage], done=homeStageDone();
   const unlocked=homeDecorUnlocked(), cycle=homeMode==='cycle', fail=homeMode==='fail';
   const profit=S.income-S.cost;
-  $('homeTitle').innerHTML=ic('house','ic-sm')+' '+
-    (cycle?`回家 · 第 ${cycleDays()} 天收尾`:(fail?'回家 · 这周期收摊了':'我的小窝'));
-  $('homeSub').innerHTML=(cycle
-      ? `${cycleDaysCN()}天走完了，今天先歇一歇 ｜ 本周期总利润 ${S.totalProfit} · 今日利润 ${profit} ｜ `
-      : (fail ? `这周期没能撑完，先回家歇一歇 ｜ 本局营收 ${S.income} ｜ `
-              : `完整营业每 ${COIN_RATE} 元营收兑 1 金币 ｜ `))
-    + `现有 <b id="homeFund">${S.homeFund}</b> 金币`;
+  $('homeTitle').textContent=cycle?'收摊回家':fail?'回家歇歇':'我的小窝';
+  $('homeFund').textContent=S.homeFund;
+  $('roomStage').textContent=`${st.name} · 家具 ${S.decor.length}/${DECOS.length}`;
+  $('homeSub').textContent=(cycle?`本周期利润 ${S.totalProfit} 元，今日利润 ${profit} 元`
+    :fail?`本局营收 ${S.income} 元`:`完整营业每 ${COIN_RATE} 元营收兑 1 金币`)+` · 余额 ${S.homeFund} 金币`;
   const got=st.items.filter(x=>S.decor.includes(x.id)).length;
-  $('homeStageBar').innerHTML=
-    `<div class="hs-now">第 ${stage+1}/6 阶段 · <b>${st.name}</b> ｜ 本阶段 ${got}/${st.items.length}</div>`+
-    `<div class="hs-desc">${st.desc}</div>`+
-    `<div class="hs-pills">`+HOME_STAGES.map((x,i)=>
-      `<span class="hs-pill ${i<done?'done':(i===stage?'cur':'locked')}">${i<done?'✓ ':''}${x.name}</span>`).join('')+
-    `</div>`+(done===HOME_STAGES.length?'<div class="hs-now">六阶段全部达成 · 梦想实现啦</div>':'');
+  $('homeStageBar').innerHTML=HOME_STAGES.map((x,i)=>
+    `<span class="${i<done?'done':i===stage?'cur':''}">${x.name}</span>`).join('');
   renderRoom(); renderBadges();
-  /* 侧边抽屉：只列当前阶段的家具，顺序解锁 + 金币门槛 */
-  $('decorShopTitle').textContent=`第 ${stage+1} 阶段「${st.name}」· 按顺序解锁`;
+  $('decorShopTitle').textContent=`第 ${stage+1} 阶段 · ${st.name}  ${got}/${st.items.length}`;
   const next=homeNextItem();
   const stageLeft=st.items.filter(x=>!S.decor.includes(x.id)).reduce((a,x)=>a+x.price,0);
   $('homeStageHint').textContent=!unlocked
-    ? `🔒 跑完 ${cycleDays()} 天、结束营业或经营失败后，才能用攒下的金币添置`
+    ? `跑完 ${cycleDays()} 天、结束营业或经营失败后，即可按顺序添置家具。`
     : (!next ? '本阶段已全部布置好，六阶段达成啦'
       : (S.homeFund<next.price
-        ? `金币不够（${next.name} 需 ${next.price}）｜ 本阶段还差 ${stageLeft} 金币，下个周期再攒`
-        : `可以布置「${next.name}」（${next.price} 金币）｜ 本阶段还差 ${stageLeft} 金币`));
+        ? `下一件 · ${next.name}，还差 ${next.price-S.homeFund} 金币`
+        : `点击布置「${next.name}」· 本阶段共需再花 ${stageLeft} 金币`));
   const shop=$('decorShop'); shop.innerHTML='';
   st.items.forEach(d=>{
     const owned=S.decor.includes(d.id), isNext=!!next && next.id===d.id;
     const can=isNext && unlocked && S.homeFund>=d.price;
-    const el=document.createElement('div');
+    const el=document.createElement('button');
+    el.disabled=!can;
     el.className='room-card'+(owned?' owned':(can?' next':' cant'));
     el.innerHTML=roomImg(d,'')+`<span>${d.name}</span><b>${owned?'已布置':d.price+' 金币'}</b>`;
     el.title=owned?'已布置':(!isNext?'先布置本阶段前一件':(!unlocked?'周期结束或经营失败后解锁':(S.homeFund<d.price?'金币不够，下个周期再攒':`用 ${d.price} 金币布置`)));
@@ -10372,7 +10649,7 @@ function renderHomeScene(){
   it.title=`使用一次 −${RELAX_STRESS} 压力`;
   if(canBuy) it.onclick=()=>buyRelaxItem();
   is.appendChild(it);
-  $('btnHomeClose').textContent=cycle?'收好今天，回总账':(fail?'回到失败结算':'回到主界面');
+  $('btnHomeClose').setAttribute('aria-label',cycle?'回总账':fail?'回到失败结算':'返回');
 }
 
 function buyDecor(id){
@@ -10384,12 +10661,14 @@ function buyDecor(id){
   if(S.homeFund<d.price){ setMsg(`金币不够（需 ${d.price}）`,'bad'); return; }
   S.homeFund-=d.price;
   S.decor.push(id);
-  FX.spend(d.price); FX.pickFlash(d);
+  FX.sound('spend');
   const advanced=homeStageIndex()>stage;
   setMsg(advanced
     ? `「${st.name}」全部布置好，进入第 ${homeStageIndex()+1} 阶段「${HOME_STAGES[homeStageIndex()].name}」`
     : `小窝添了「${d.name}」（${d.price} 金币）`,'good');
+  if($('roomShop').open)$('roomShop').close();
   checkAchievements(); renderHomeScene(); renderMainMeta(); saveGame();
+  roomCamera.focus(d);
 }
 $('btnHome').onclick=()=>{
   if(!S.homeOpen){ setMsg(`本周期还没结束，跑完 ${cycleDays()} 天或结束营业后再回小窝～`,'bad'); return; }
@@ -10400,10 +10679,13 @@ $('btnHomeClose').onclick=closeHomeScene;
 for(const id of ['btnHomeClose','roomShopToggle','btnShopClose','btnBadgeOpen','btnBadgeClose','btnNextLevel']){
   $(id).addEventListener('click',()=>FX.sound('tap'));
 }
-/* v52：侧面按键折叠展开购置家具抽屉 */
-$('roomShopToggle').onclick=()=>{ $('roomShop').classList.toggle('open'); saveGame(); };
-$('btnShopClose').onclick=()=>{ $('roomShop').classList.remove('open'); saveGame(); };
-$('btnBadgeOpen').onclick=()=>{ renderBadges(); $('maskHome').classList.add('show'); saveGame(); };
+$('roomShopToggle').onclick=()=>{
+  roomCamera.stopMotion();
+  $('roomShop').showModal();
+  $('roomShop').scrollTop=0;
+};
+$('btnShopClose').onclick=()=>$('roomShop').close();
+$('btnBadgeOpen').onclick=()=>{ roomCamera.stopMotion(); renderBadges(); $('maskHome').classList.add('show'); saveGame(); };
 $('btnBadgeClose').onclick=()=>{ $('maskHome').classList.remove('show'); saveGame(); };
 /* 本难度通关周期的收尾 —— 手账保持打开，关掉场景自然回到手账 */
 $('btnFinalHome').onclick=()=>{ openHome('cycle'); };
