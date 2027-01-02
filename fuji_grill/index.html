@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v101 · 跟做第一单</title>
+<title>烤肠摊日记 · 富士山夜摊 v102 · 夜摊声景</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -67,6 +67,8 @@
   #audioCheck{display:flex;gap:5px;flex-wrap:wrap;max-width:190px}
   #audioStatus{width:100%;font-size:12px;color:#774427;font-weight:700;line-height:1.55}
   #audioCheck button{flex:1;min-height:36px;border:1px solid #d99c69;border-radius:12px;background:#ffebc2;color:#743d21;padding:3px;font-size:13px;font-weight:700}
+  #audioCheck #btnMusic{flex:0 0 100%}
+  #audioCheck #btnMusic[aria-pressed="true"]{background:#ffe2a2}
   #audioCheck button:active{background:#ffd18e}
   .drawer-stats{display:flex;gap:12px;font-size:12px;color:var(--sub);align-items:center;}
   .tools-drawer .board-tools-inner{flex-wrap:wrap;gap:6px;}
@@ -3085,7 +3087,11 @@
 #coverSettings{right:2%;top:0;width:15%;height:8%}
 #coverOptions{position:absolute;right:4%;top:8%;background:#fff0d3;padding:3cqw;border-radius:3cqw;
   box-shadow:0 1cqw 3cqw #43170088;font-size:3.6cqw;z-index:1}
-#fuji #maskLevel #coverSound{position:static;width:100%;font:inherit;color:#a73617;margin-bottom:2cqw!important}
+#fuji #maskLevel #coverOptions button{
+  position:static;display:block;width:100%;min-height:36px!important;margin-bottom:2cqw!important;
+  background:#ffdc9b!important;font:inherit;color:#84350e!important;text-shadow:none!important;
+}
+#fuji #maskLevel #coverOptions button[aria-pressed="false"]{background:#f1e0cc!important;color:#66442e!important}
 #btnMainHome{left:2%;bottom:3%;width:26%;height:15%}
 #openDiary{left:28%;bottom:0;width:55%;height:21%}
 #openDiary::after{content:"出摊日记 ›";position:absolute;left:30%;bottom:12%;transform:rotate(-4deg);
@@ -4013,6 +4019,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
       </div>
     </div>
     <div id="audioCheck">
+      <button id="btnMusic" type="button">营业配乐 · 开</button>
       <span id="audioStatus" role="status">音效试听</span>
       <button id="tryGrill">滋滋声</button><button id="tryGood">好评</button><button id="tryCrit">暴击</button>
     </div>
@@ -4167,7 +4174,7 @@ background:linear-gradient(106deg,var(--wash),var(--panel) 53%,#fff9e9);border:.
     <b id="mainCoin"></b>
     <button id="coverMode" type="button"></button>
     <button id="coverSettings" aria-label="设置" aria-expanded="false"></button>
-    <div id="coverOptions" hidden><button id="coverSound"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
+    <div id="coverOptions" hidden><button id="coverSound"></button><button id="coverMusic"></button><div>小窝布置 <b id="mainDecorCount"></b></div></div>
     <button id="btnMainHome" aria-label="我的小窝"></button>
     <button id="openDiary" aria-label="打开出摊日记"></button>
   </section>
@@ -5789,6 +5796,7 @@ const S = {
   doseHintShown: false,  // 第 4 天营业前的辣度切换指引是否已看过
   contractPool: [],    // 本日抽到的 3 张契约卡 id（刷新可恢复抽卡界面）
   gachaRerolls: 0,     // 当日已重抽次数（决定下一次重抽价，跨天清零）
+  musicOn: true,       // 营业配乐
   fxOn: true,          // 音效开关
   stress: 0,           // 压力值 0~stressMax（跨天累积，不清零）
   ready: [],          // 出餐台预制肠 {taste}
@@ -5880,7 +5888,7 @@ function saveGame(){
       shopPool:S.shopPool.slice(), doseHintShown:!!S.doseHintShown,
       combo:S.combo, sold:S.sold, income:S.income, cost:S.cost, repDelta:S.repDelta,
       critCount:S.critCount, buffLeft:S.buffLeft, buffPool:(S.buffPool||[]).slice(), repackCount:S.repackCount||0, shopBought:S.shopBought,
-      contractPool:S.contractPool.slice(), gachaRerolls:S.gachaRerolls||0, fxOn:S.fxOn,
+      contractPool:S.contractPool.slice(), gachaRerolls:S.gachaRerolls||0, fxOn:S.fxOn, musicOn:S.musicOn,
       dailyContract:S.dailyContract?{...S.dailyContract}:null, contractsSigned:S.contractsSigned||0,
       contractCurses:S.contractCurses.map(x=>({day:x.day,debuffId:x.debuffId,name:x.name,desc:x.desc,mods:x.mods})),
       dayEvents:(S.dayEvents||[]).map(e=>({id:e.id,day:e.day,name:e.name,desc:e.desc,mods:e.mods})),
@@ -5939,6 +5947,7 @@ function loadGame(){
   S.contractPool=Array.isArray(d.contractPool)?d.contractPool.filter(x=>CONTRACTS.some(c=>c.id===x)):[];
   S.gachaRerolls=(typeof d.gachaRerolls==='number' && d.gachaRerolls>=0)?d.gachaRerolls:0;  // 兼容旧存档
   S.fxOn=d.fxOn!==false;
+  S.musicOn=d.musicOn??S.fxOn; // 旧档原先关闭声音时，新增配乐也保持关闭
   /* v31：旧档无日期代价保留至本局结束，按结构恢复；今日契约只在 scope=today 时恢复 */
   S.contractCurses=Array.isArray(d.contractCurses)
     ? d.contractCurses.filter(x=>x&&x.name&&x.mods).map(x=>({...x})) : [];
@@ -6255,7 +6264,10 @@ function syncLastCall(){
     const label=sign.querySelector('span');
     const text='停止营业 · 剩 '+pendingOrders()+' 单';
     if(label.textContent!==text){label.textContent=text;sign.setAttribute('aria-label',text)}
-    if(!_lastCallOn)setMsg(`不再接单，队伍清空后结算。顾客流失额外加 ${CFG.closingStress} 点压力`,'bad');
+    if(!_lastCallOn){
+      FX.sound('closing');
+      setMsg(`不再接单，队伍清空后结算。顾客流失额外加 ${CFG.closingStress} 点压力`,'bad');
+    }
   }
   _lastCallOn=on;
 }
@@ -6372,13 +6384,14 @@ function gearControls(){
    const b=document.createElement('button');
    b.setAttribute('aria-pressed',String(!S.gear[flag]));
    b.textContent=name+'自动补货 '+(S.gear[flag]?'关':'开');
-   b.onclick=()=>{S.gear[flag]=!S.gear[flag];gearControls();saveGame()};
+   b.onclick=()=>{S.gear[flag]=!S.gear[flag];FX.sound('tap');gearControls();saveGame()};
    box.appendChild(b);
  }
 }
 $('ringBell').onclick=()=>{
  if(!owns('bell')||!S.open||frozen()||S.gear.until>S.dayElapsed||!S.gear.bells)return;
  rememberTip('bell');
+ FX.sound('service');
  S.gear.bells--;S.gear.until=S.dayElapsed+4;gearControls();setMsg('服务铃 · 顾客耐心暂停 4 秒','good');saveGame()
 };
 
@@ -6437,9 +6450,9 @@ function buyStock(d){
   if(frozen() || $(d.btn).style.display==='none') return;
   const multiplier=getStats().buyCostMul||1;
   const {qty,cost}=stockOffer(d,multiplier);
-  if(!qty){stockReceipt(d.name+'库存已满',true);return}
+  if(!qty){FX.sound('blocked');stockReceipt(d.name+'库存已满',true);return}
   if(S.cash<cost){
-    stockReceipt(`还差 ¥${cost-S.cash}`,true);
+    FX.sound('blocked');stockReceipt(`还差 ¥${cost-S.cash}`,true);
     return;
   }
   S.cash-=cost;
@@ -6741,7 +6754,7 @@ function beginFling(f){
   f.rect=p.box.getBoundingClientRect();
   f.ghost=makeToss(p,f.rect);
   p.root.classList.add('fling-hold');
-  FX.sound('season');
+  FX.sound('lift');
 }
 function moveFling(f,x,y){
   if(!f.ghost||f.aborted)return;
@@ -6869,7 +6882,7 @@ function bindHoldFling(el,kind,idx,onTap){
 
 /* ================= 赚钱反馈特效 FX =================
    独立模块：只负责视觉/听觉反馈，不写任何玩法状态、不改数值。
-   音效为 Web Audio 实时合成，零音频资源、零外部依赖。 */
+   动作拟音、程序音效和营业配乐共用一个 Web Audio 上下文。 */
 const FX = (()=>{
   const layer=$('fxLayer');
   // One shared oil bed. Its envelope expires if the host stops sending steps.
@@ -6883,8 +6896,60 @@ const FX = (()=>{
     const now=performance.now();
     for(const item of pending.splice(0))if(now-item.time<900)sound(item.kind,item.arg);
   }
+  const track='./assets/audio/lanterns.mp3', wrapper='./assets/audio/wrapper.wav';
+  const localFile=typeof location!=='undefined'&&location.protocol==='file:';
+  let paper,score,limiter,musicBus,player,started=0,offset=0,playing=false;
+  let loadingPaper=false,loadingScore=false,retryAt=0,paperRetryAt=0,inShop=false;
+  async function decode(path){
+    const response=await fetch(path);
+    if(!response.ok)throw Error('Missing audio');
+    const data=await response.arrayBuffer();
+    return new Promise((ok,fail)=>a.decodeAudioData(data,ok,fail));
+  }
+  function loadPaper(){
+    if(localFile||paper||loadingPaper||!S.fxOn||performance.now()<paperRetryAt)return;
+    loadingPaper=true;
+    decode(wrapper).then(b=>paper=b).catch(()=>{loadingPaper=false;paperRetryAt=performance.now()+15000});
+  }
+  function music(active){
+    inShop=active;
+    if(!master)return;
+    const on=!!(active&&S.musicOn&&!document.hidden&&a.state==='running');
+    if(on===playing)return;
+    // 本地双击网页时浏览器禁止 fetch 读取文件，交给原生播放器。
+    if(localFile){
+      if(on){
+        if(!player){player=new Audio(track);player.loop=true;player.volume=.29}
+        if(performance.now()<retryAt)return;
+        playing=true;
+        player.play()?.catch(()=>{playing=false;retryAt=performance.now()+3000});
+      }else{player?.pause();playing=false}
+      return;
+    }
+    const now=a.currentTime;
+    if(!on){
+      offset=(offset+now-started)%score.duration;
+      musicBus.gain.setTargetAtTime(0,now,.035);
+      player.stop(now+.17);player=null;playing=false;
+      return;
+    }
+    if(!score){
+      if(loadingScore||performance.now()<retryAt)return;
+      loadingScore=true;
+      decode(track).then(b=>{score=b;music(inShop)}).catch(()=>{
+        retryAt=performance.now()+15000;
+        status('配乐暂时无法加载');
+      }).finally(()=>{loadingScore=false});
+      return;
+    }
+    player=a.createBufferSource();player.buffer=score;player.loop=true;
+    musicBus=a.createGain();musicBus.gain.value=0;
+    player.connect(musicBus);musicBus.connect(limiter);
+    musicBus.gain.setTargetAtTime(.32,now,.18);
+    player.start(now,offset);started=now;playing=true;
+  }
   function unlock(){
-    if(!S.fxOn||document.hidden)return;
+    if((!S.fxOn&&!S.musicOn)||document.hidden)return;
     try{
       if(!a||!master||a.state==='closed'){
         bed=null;nextMix=0;recent.clear();meter=null;
@@ -6892,37 +6957,55 @@ const FX = (()=>{
         if(!AC){status('当前浏览器不支持音效');return}
         try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
         a=new AC();
-        master=a.createGain();
-        const limiter=a.createDynamicsCompressor();
+        master=a.createGain();master.gain.value=S.fxOn?1:0;
+        playing=false;
+        limiter=a.createDynamicsCompressor();
         limiter.threshold.value=-13; limiter.ratio.value=5;
-        master.connect(limiter);
+        // 试听表只检测音效，避免背景音乐被误判为试听成功。
         if(a.createAnalyser){
           meter=a.createAnalyser();meter.fftSize=1024;
-          limiter.connect(meter);meter.connect(a.destination);
-        }else limiter.connect(a.destination);
-        a.onstatechange=drain;
+          master.connect(meter);meter.connect(limiter);
+        }else master.connect(limiter);
+        limiter.connect(a.destination);
+        a.onstatechange=()=>{drain();music(inShop)};
         noise=a.createBuffer(1,Math.round(a.sampleRate*2.3),a.sampleRate);
         const samples=noise.getChannelData(0);
         for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1;
       }
+      loadPaper();
       if(a.state!=='running'){
         a.resume().then(drain).catch(()=>status('播放受限 · 点下方重试'));
-      }else drain();
+      }else{drain();music(inShop)}
     }catch(e){master=null;status('音效启动失败 · 点下方重试')}
   }
   for(const event of ['pointerdown','pointerup','touchstart','touchend','keydown','click'])
     document.addEventListener(event,unlock,true);
-  function quiet(){
+  function quietEffects(){
     pending.length=0;clearTimeout(previewTimer);
-    if(!S.fxOn){try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto'}catch{}}
+    if(!S.fxOn&&!S.musicOn){try{if(navigator.audioSession?.type==='playback')navigator.audioSession.type='auto'}catch{}}
     if(!master)return;
     master.gain.value=0;
     if(bed){bed.stop();bed=null}
     nextMix=0;recent.clear();
   }
+  function quiet(){quietEffects();music(false)}
   function syncAudio(){
-    if(!S.fxOn||document.hidden)quiet();
-    else if(master){master.gain.value=1;unlock()}
+    if(document.hidden){quiet();return}
+    if(!S.fxOn)quietEffects();
+    else if(master)master.gain.value=1;
+    if(master){unlock();music(inShop)}
+    $('coverSound').textContent=S.fxOn?'音效 · 开':'音效 · 关';
+    $('coverSound').setAttribute('aria-pressed',String(S.fxOn));
+    for(const id of ['btnMusic','coverMusic']){
+      const b=$(id);
+      b.textContent=(id==='btnMusic'?'营业配乐':'配乐')+(S.musicOn?' · 开':' · 关');
+      b.setAttribute('aria-pressed',String(S.musicOn));
+    }
+  }
+  function setMusic(on){
+    S.musicOn=!!on;syncAudio();
+    if(on&&!master)unlock();
+    sound('tap');
   }
   document.addEventListener('visibilitychange',syncAudio);
   window.addEventListener('pagehide',quiet);
@@ -6953,6 +7036,34 @@ const FX = (()=>{
   function bell(hz,t,v=.1,d=.42){
     tone(hz,t,d,'sine',v);tone(hz*2.01,t,d*.47,'sine',v*.28);
   }
+  // 封膜揉动、撕裂、断口、纸牌轻擦、拍落共用一个采样文件，时间单位为秒。
+  function clip(at,len,vol,start=0,rate=1){
+    if(!paper)return false;
+    const src=a.createBufferSource(),g=a.createGain(),t=a.currentTime+start;
+    src.buffer=paper;src.playbackRate.value=rate;
+    src.connect(g);g.connect(master);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.002);
+    g.gain.setValueAtTime(vol,t+len/rate*.72);
+    g.gain.linearRampToValueAtTime(0,t+len/rate);
+    src.start(t,at,len);
+    return true;
+  }
+  function wood(hz,t=0,v=.09){
+    const f=hz*(.98+rand()*.04);
+    tone(f,t,.135,'sine',v,f*.87);
+    tone(f*2.72,t,.065,'sine',v*.44);
+    puff(1700,t,.05,v);
+  }
+  function swipe(t=0,rate=1){
+    clip(1.26,.18,.35,t,rate);
+    puff(1050,t,.23,.14,rate);puff(2300,t+.035,.18,.10);
+  }
+  function crinkle(t,v){
+    for(let i=0;i<5;i++)puff(2200+rand()*4000,t+i*.012,.022+rand()*.03,v*(.5+rand()*.5));
+  }
+  const levels=[392,494,587,740];
+  let nextFlip=0;
   function grillAudio(active){
     if(!master)return;
     try{
@@ -6982,28 +7093,63 @@ const FX = (()=>{
       heat/=count;
       filter.frequency.setTargetAtTime(2350+heat*1700+rand()*500,t,.08);
       oil.gain.cancelScheduledValues(t);
-      oil.gain.setTargetAtTime((.065+.022*Math.sqrt(count)+heat*.036)*(.8+.3*rand()),t,.04);
+      oil.gain.setTargetAtTime((.026+.012*Math.sqrt(count)+heat*.021)*(.8+.3*rand()),t,.04);
       oil.gain.setTargetAtTime(0,t+.23,.035);
-      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.105+rand()*.125);
+      if(rand()<.16+.28*heat+.04*count)puff(1300+rand()*4300,0,.03+rand()*.07,.078+rand()*.085);
     }catch(e){ /* Audio is optional on embedded browsers. */ }
   }
   const SOUND={
+    page:()=>{swipe(0,.75);swipe(.11,.93);wood(286,.23,.065)},
+    shut:()=>{swipe(0,.85);wood(175,.1,.13);puff(500,.11,.23,.18)},
+    level:(id=1)=>{wood(310);clip(1.48,.24,.17);bell(levels[id-1],.022,.095,.31)},
+    start:id=>{wood(220);bell(levels[id-1],.03);bell(880,.13,.08);bell(1175,.23,.065)},
+    grip:()=>{if(!clip(0,.22,.33,0,1.1))crinkle(0,.13)},
+    tear:p=>{
+      // 每段约 70ms，手指停下即收尾；拖动越靠右，薄膜越紧。
+      if(!clip(.44+.37*p,.09,.47,0,.92+p*.28))crinkle(0,.22);
+    },
+    recoil:()=>{clip(.02,.35,.24,0,1.2);puff(1600,0,.22,.11);wood(235,.115,.05)},
+    rip:(p=0)=>{
+      const len=.46*(1-p);
+      if(!clip(.44+.46*p,len,.53))for(let t=0;t<len;t+=.058)crinkle(t,.23);
+    },
+    snap:count=>{
+      const delay=count===0 ? .11 : 0;
+      if(!clip(.94,.28,.48,delay))crinkle(delay,.32);
+      wood(410,delay+.03,.075);
+      for(let i=0;i<count;i++)swipe(.06+i*.095,.95+i*.09);
+    },
+    repack:()=>{swipe();clip(0,.4,.32,.12)},
+    foil:()=>{
+      SOUND.card(3);
+      [1175,1480,1760,2349].forEach((n,i)=>bell(n,.24+i*.078,.057,.61));
+    },
+    lift:()=>{wood(380);puff(1750,.02,.14,.08)},
+    blocked:()=>{wood(202);wood(166,.08)},
+    fridge:()=>{wood(192);puff(520,.02,.49,.27);tone(265,.04,.22,'sine',.07,445)},
+    service:()=>{wood(320);bell(1318,.01,.115,1.25);tone(3520,.012,.56,'sine',.035)},
+    pause:()=>{wood(430);wood(290,.08)},
+    resume:()=>{wood(290);wood(430,.08)},
     sample:()=>{SOUND.place();for(let i=0;i<12;i++)puff(2500+rand()*2200,.06+i*.075,.32,.13)},
     open:()=>{bell(659,0,.12);bell(988,.12,.11)}, 
-    place:()=>{tone(340,0,.12,'triangle',.12,165);puff(3400,.018,.7,.38);puff(1950,.09,.15,.12)},
-    turn:()=>{puff(950,0,.19,.21);tone(820,.03,.08,'triangle',.075,480);puff(4900,.095,.47,.23)},
+    place:kind=>{
+      const f=({sausage:300,fishball:405,ricecake:215,zucchini:355})[kind]||300;
+      wood(f,0,.11);if(kind==='fishball')wood(f*.84,.045,.06);
+      puff(2900+rand()*900,.018,.69,.29);puff(1950,.09,.15,.11);
+    },
+    turn:()=>{wood(570);puff(950,.012,.2,.19);wood(325,.088);puff(4100,.095,.49,.24)},
     cue:()=>{tone(740,0,.09,'triangle',.085);tone(990,.06,.14,'triangle',.06)},
     ready:()=>{bell(1318,0,.095);bell(1760,.105,.07)},
     hot:()=>{puff(5100,0,.36,.2);[0,.135].forEach(t=>tone(830,t,.11,'triangle',.09,620))},
     dish:()=>{puff(820,0,.09,.13);bell(1135,.01,.08,.2);bell(1710,.052,.045,.28)},
     powder:kind=>{for(let i=0;i<5;i++)puff((kind==='spicy'?4600:2900)+rand()*800,i*.039,.075,.125)},
     sauce:()=>{tone(380,0,.13,'sine',.1,150);puff(700,.02,.3,.19);tone(520,.11,.14,'sine',.08,235)},
-    season:()=>tone(690,0,.08,'triangle',.065,930),
+    season:(dose=0)=>{wood(dose===0?310:dose===2?740:540);if(dose===2)wood(880,.054,.065)},
     good:()=>{tone(530,0,.22,'sine',.12,820);bell(784,.085,.085);bell(988,.19,.08,.54)},
     crit:()=>{
-      tone(365,0,.32,'sine',.19,95);puff(2500,0,.48,.23);
-      [523,659,784,1047,1319,1568].forEach((hz,i)=>bell(hz,.03+i*.059,.115,.65));
-      [2093,1568,2637,2093].forEach((hz,i)=>bell(hz,.41+i*.075,.046,.46));
+      tone(365,0,.32,'sine',.145,95);puff(2500,0,.48,.18);
+      [523,659,784,1047,1319,1568].forEach((hz,i)=>bell(hz,.03+i*.059,.083,.58));
+      [2093,1568,2637,2093].forEach((hz,i)=>bell(hz,.41+i*.075,.035,.39));
     },
     burnt:()=>{
       puff(4300,0,.58,.31);puff(810,.045,.74,.25);
@@ -7026,18 +7172,31 @@ const FX = (()=>{
     loss:()=>{tone(445,0,.35,'triangle',.075,280);tone(260,.19,.36,'sine',.08,160)},
     chain:(k=2)=>bell([784,880,988,1175,1319,1568,1760][Math.max(0,Math.min(6,k-2))],.27,.047,.24),
     combo:()=>{bell(1175,.32,.062);bell(1568,.43,.06)},
-    settle:()=>{[440,554,659,880].forEach((hz,i)=>tone(hz,.12+i*.16,.19,'triangle',.08));tone(146,1.1,.12,'triangle',.12)},
-    tap:()=>tone(710,0,.04,'sine',.04),
-    closing: limit=>{for(const [i,n] of (limit===10?[784,988,1175]:[659,880]).entries())tone(n,.16*i,.27,'triangle',.16)},
-    mid:    ()=>{ tone(520,0,.12,'sine',.09); },
-    cakeflip:()=>{ tone(620,0,.05,'triangle',.08); tone(930,.04,.08,'sine',.07); tone(1240,.1,.12,'triangle',.05); },
-    card:   ()=>{ tone(660,0,.1,'triangle',.1); tone(990,.08,.14,'triangle',.1); tone(1480,.16,.22,'sine',.1); },
-    reroll: ()=>{ tone(500,0,.07,'square',.05); tone(700,.06,.09,'square',.05); },
-    seal:   ()=>{ tone(196,0,.18,'sine',.08); tone(294,.09,.22,'triangle',.06); tone(392,.2,.3,'sine',.05); },
-    flip:   ()=>{ tone(720,0,.05,'triangle',.07); tone(1080,.045,.09,'sine',.06); },
+    settle:()=>{wood(217);[440,587,740,880].forEach((hz,i)=>bell(hz,.09+i*.125,.077))},
+    tap:()=>wood(485,0,.067),
+    closing:()=>{wood(275);wood(220,.14);bell(880,.24,.074,.53)},
+    mid:()=>{wood(335);bell(740,.06,.058,.25)},
+    rub:kind=>{
+      const cake=kind==='ricecake';
+      puff((cake?860:1750)+rand()*320,0,.19,.27);
+      puff(cake?1620:3200,.03,.12,.12);wood(cake?275:430,.045,.064);
+    },
+    card:(tier=1)=>{
+      swipe();wood(350,.055);
+      [587,740,880,1175,1480].slice(0,2+Math.min(3,Number(tier)||1))
+        .forEach((hz,i)=>bell(hz,.05+i*.066,.077,.41));
+    },
+    reroll:()=>{for(let i=0;i<3;i++)swipe(.07*i,1.23-i*.12)},
+    seal:()=>{puff(610,0,.18,.17);wood(191,.03,.13);bell(440,.14,.056)},
+    flip:(i=0)=>{
+      // 掉帧时几张牌可能同帧翻面，错开纸牌声，避免重叠。
+      const t=Math.max(0,Math.min(.12,nextFlip-a.currentTime));
+      nextFlip=a.currentTime+t+.052;
+      swipe(t,1.24);clip(1.48,.26,.26,t+.043,1+i*.06);wood(360+55*i,t+.071,.067);
+    },
     gain:   ()=>{ tone(660,0,.12,'sine',.10); tone(990,.09,.16,'sine',.09); tone(1480,.2,.26,'triangle',.07); },
   };
-  const gaps={cue:.3,ready:.26,hot:.42,burnt:.32,stress:.24,impatient:1.4,spend:.12};
+  const gaps={flip:0,tear:.04,rub:.045,blocked:.2,cue:.3,ready:.26,hot:.42,burnt:.32,stress:.24,impatient:1.4,spend:.12};
   function sound(kind,arg){
     if(!S.fxOn||document.hidden)return;
     if(!master||a.state!=='running'){
@@ -7046,7 +7205,7 @@ const FX = (()=>{
       return;
     }
     const t=a.currentTime;
-    if(t-recent.get(kind)<(gaps[kind]||.035))return;
+    if(t-recent.get(kind)<(gaps[kind]??.035))return;
     recent.set(kind,t);
     try{(SOUND[kind]||SOUND.mid)(arg)}catch(e){status('音效异常 · 点下方重试')}
   }
@@ -7054,7 +7213,7 @@ const FX = (()=>{
     if(!S.fxOn){setSound(true);saveGame()}
     unlock();
     clearTimeout(previewTimer);
-    const label={sample:'滋滋声',good:'好评',crit:'暴击',turn:'翻面',burnt:'烤糊',stress:'加压'}[kind];
+    const label={sample:'滋滋声',good:'好评',crit:'暴击',turn:'翻面',burnt:'烤糊',stress:'加压',rip:'撕包',flip:'翻牌',level:'选关',service:'服务铃',powder:'撒料',dish:'装盘'}[kind];
     status('试听 · '+label);
     sound(kind);
     const data=new Uint8Array(1024);
@@ -7166,8 +7325,8 @@ const FX = (()=>{
     floatText(at(anchor||$('cash')),`-¥${amount}`,'spend');
     sound('spend');
   }
-  function pickFlash(card){
-    flash(); sound('card');
+  function pickFlash(card,signing=false){
+    flash(); if(!signing)sound('card');
     floatText({x:window.innerWidth/2,y:window.innerHeight*.3},`契约：${card.name}`,'info');
   }
   function curse(title,desc){
@@ -7178,8 +7337,8 @@ const FX = (()=>{
     d.appendChild(b); d.appendChild(sp);
     add(d,4300);
   }
-  function setSound(on){ S.fxOn=!!on; syncAudio(); status(on?'音效试听':'已静音 · 点试听开启'); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
-  return {sound,preview,grillAudio,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
+  function setSound(on){ S.fxOn=!!on; syncAudio(); status(on?'音效试听':'音效已关 · 点试听开启'); const b=$('btnSound'); b.classList.toggle('muted',!S.fxOn); b.setAttribute('aria-label',S.fxOn?'关闭音效':'开启音效'); }
+  return {sound,preview,music,setMusic,grillAudio,floatText,flash,shake,combo,cashPop,earn,spend,pickFlash,setSound,curse};
 })();
 
 /* ================= 逻辑 ================= */
@@ -7271,6 +7430,7 @@ function putOnGrill(i,k){
         cake=(k||'sausage')==='ricecake' && isCakeMode(),
         zuc=(k||'sausage')==='zucchini' && hasZucchini();
   if(cake||zuc ? (cake?S.cakeInv:S.zucchiniInv)<=0 : (fish ? S.fishInv<=0 : S.inv<=0)){
+    FX.sound('blocked');
     setMsg(cake?'年糕没库存了，先补年糕～':(zuc?'西葫芦没库存了，先补西葫芦～':(fish?'鱼丸没库存了，先补鱼丸～':'没库存了，先补货～')),'bad'); return false; }
   const saved=owns('saveFood1')&&Math.random()<.30;
   if(!saved) S[cake?'cakeInv':zuc?'zucchiniInv':fish?'fishInv':'inv']--;
@@ -7329,7 +7489,7 @@ function rubItem(i,src){
   const root=s.el.root, toRight=!!(s.rubs%2);
   root.classList.remove('rub-left','rub-right','cake-rub-l','cake-rub-r');
   root.classList.add(toRight?'rub-right':'rub-left', toRight?'cake-rub-r':'cake-rub-l');
-  FX.sound('cakeflip');
+  FX.sound('rub',s.kind);
   if(s.rubs>=need){
     rememberTip('rub-'+s.kind);
     s.state=s.late?'over':'done'; s.extra=0; s.progress=getStats().grillTime; FX.sound('ready');
@@ -7691,6 +7851,7 @@ function tick(now){
   syncGuide();
 
   const trading=S.open && !S.paused && !tutHold && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
+  FX.music(S.open&&!S.paused&&(trading||tutHold));
   FX.grillAudio(trading);
   if(trading){
     const st=getStats();
@@ -7815,6 +7976,7 @@ function tick(now){
 function toggleStockPanel(force){
   const p=$('stockPanel');
   const open=force===undefined ? !p.classList.contains('open') : force;
+  if(open!==p.classList.contains('open'))FX.sound(open?'fridge':'shut');
   p.classList.toggle('open',open);
   const entry=$('btnStockEntry');
   if(!open && document.activeElement && p.contains(document.activeElement)) entry.focus({preventScroll:true});
@@ -7845,6 +8007,7 @@ document.addEventListener('click',e=>{
 function toggleTools(force){
   const p=$('toolsDrawer');
   const open = force===undefined ? !p.classList.contains('open') : force;
+  if(open!==p.classList.contains('open'))FX.sound('tap');
   p.classList.toggle('open',open);
   $('btnTools').classList.toggle('active',open);
 }
@@ -7875,6 +8038,7 @@ bindTap($('btnPause'),()=>{
   if(!S.open){ setMsg('开张后才能暂停',''); return; }
   S.paused=!S.paused;if(S.paused)clearFling();
   setMsg(S.paused?'⏸ 已暂停':'▶ 继续营业', S.paused?'':'good');
+  FX.sound(S.paused?'pause':'resume');
   syncPause(); saveGame();
 });
 
@@ -7911,8 +8075,8 @@ function placeProduct(k){
   if(k==='zucchini' && !hasZucchini()) return;
   S.tool=k;
   const i=S.slots.findIndex(x=>x.state==='empty');
-  if(i<0){ setMsg('烤架满了，先出餐，或按住烤肠甩出去丢掉','bad'); return; }
-  if(putOnGrill(i,k)) FX.sound('place');
+  if(i<0){ FX.sound('blocked');setMsg('烤架满了，先出餐，或按住烤肠甩出去丢掉','bad'); return; }
+  if(putOnGrill(i,k)) FX.sound('place',k);
 }
 bindTap($('btnToolSausage'),()=>placeProduct('sausage'));
 bindTap($('btnToolFish'),()=>placeProduct('fishball'));
@@ -7943,7 +8107,7 @@ bindTap($('btnTeriyaki'),()=>{
   S.condiment = S.condiment==='teriyaki' ? 'none' : 'teriyaki';
   S.condDose=1;
   renderCondiment(); renderReady();
-  FX.sound('season');
+  FX.sound('season',S.condiment==='none'?0:S.condDose);
   setMsg(S.condiment==='teriyaki'?'已选照烧，点鱼丸刷酱，撒完自动退出':'已取消小料');
 });
 
@@ -7985,7 +8149,7 @@ bindTap($('btnSpicy'),()=>{
   else if((S.condDose||1)<CFG.maxSpicyDose) S.condDose++;
   else { S.condiment='none'; S.condDose=1; }
   renderCondiment(); renderReady();
-  FX.sound('season');
+  FX.sound('season',S.condiment==='none'?0:S.condDose);
   setMsg(S.condiment==='none' ? '已取消小料'
     : (S.condDose===2 ? '×2 中辣：点一份餐品撒料，撒完自动退出'
                       : '×1：点餐品撒料后自动退出，再点辣椒可加辣'));
@@ -7995,7 +8159,7 @@ bindTap($('btnKetchup'),()=>{
   S.condiment = S.condiment==='ketchup' ? 'none' : 'ketchup';
   S.condDose=1;
   renderCondiment(); renderReady();
-  FX.sound('season');
+  FX.sound('season',S.condiment==='none'?0:S.condDose);
   setMsg(S.condiment==='ketchup'?'已选孜然，点一份餐品撒料，撒完自动退出':'已取消小料');
 });
 
@@ -8524,6 +8688,7 @@ const buffView=(()=>{
     if(phase==='pack'||canPick())showEffects(ownedCards(),true);
   };
   function showEffects(cards,owned){
+    FX.sound('page');
     $('buffDetailTitle').textContent=owned?`本局已选 · ${cards.length} 张`:'本包效果';
     const progress=synergyProgress();
     const stats=getStats();
@@ -8567,6 +8732,7 @@ const buffView=(()=>{
           {duration:130,easing:'ease-in'}).finished;
       }
       el.classList.remove('bc-down');
+      if(!reduced||!i)FX.sound('flip',i);
       if(!reduced)await el.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],
         {duration:170,easing:'ease-out'}).finished;
     }));
@@ -8582,7 +8748,7 @@ const buffView=(()=>{
     $('revealTip').textContent=b.desc;
     overlay.hidden=false;
     row.inert=true;info.hidden=true;repack.style.visibility='hidden';
-    FX.sound(b.foil?'crit':'card');
+    FX.sound(b.foil?'foil':'card',b.tier);
     const to=focus.getBoundingClientRect();
     const dx=from.left+from.width/2-to.left-to.width/2;
     const dy=from.top+from.height/2-to.top-to.height/2;
@@ -8681,6 +8847,7 @@ const buffView=(()=>{
   }
   async function deal(){
     stage.classList.remove('packed');
+    FX.sound('snap',reduced?0:slots.length);
     if(reduced){
       pack.hidden=true;
       await turnOver(470);
@@ -8706,7 +8873,8 @@ const buffView=(()=>{
     if(phase!=='pack')return;
     phase='dealing';grab=null;
     pack.querySelector('span').hidden=true;
-    hint.textContent='';FX.sound('card');
+    hint.textContent='';
+    if(pull<.97)FX.sound('rip',reduced ? .75 : pull);
     if(reduced){deal();return}
     const start=pull;
     tween(450*(1-start)+50,t=>draw(start+(1-start)*t),deal);
@@ -8730,6 +8898,7 @@ const buffView=(()=>{
     S.cash-=price;
     S.gear.packs+=price;
     S.repackCount=(S.repackCount||0)+1;
+    FX.sound('repack');
     FX.spend(price);            // -¥N 飘字 + 顶部金币跳变
     S.buffPool=drawBuffPool();
     renderHeader(); render();            // 刷新金币数、换新一批牌、卡包复原
@@ -8752,12 +8921,17 @@ const buffView=(()=>{
   pack.onpointerdown=e=>{
     if(phase!=='pack'||!e.isPrimary||e.button!==0)return;
     cancelAnimationFrame(frame);pack.setPointerCapture(e.pointerId);
-    grab={x:e.clientX,y:e.clientY,id:e.pointerId};
+    grab={x:e.clientX,y:e.clientY,id:e.pointerId,edge:pull};
+    FX.sound('grip');
     pack.querySelector('span').hidden=true;
   };
   pack.onpointermove=e=>{
     if(!grab||grab.id!==e.pointerId)return;
     pull=clamp((e.clientX-grab.x)/(pack.offsetWidth*.77));
+    if(pull-grab.edge>=.028){
+      FX.sound('tear',pull);
+      grab.edge=pull;
+    }
     draw(pull);
     if(pull>=.97)openPack();
   };
@@ -8767,6 +8941,7 @@ const buffView=(()=>{
     grab=null;
     if(e.type==='pointerup'&&(tap||pull>.56||e.clientX-grabX>pack.offsetWidth*.77*.56)){openPack();return}
     const start=pull;
+    if(start>.02)FX.sound('recoil');
     tween(230,t=>{pull=start*(1-t)**2;draw(pull)},()=>pack.querySelector('span').hidden=false);
   }
   pack.onpointerup=pack.onpointercancel=pack.onlostpointercapture=stop;
@@ -8934,7 +9109,7 @@ function chooseContract(id){
   renderEventBadge();
   $('maskGacha').classList.remove('show');
   clearCtTimers();
-  FX.pickFlash(c);
+  FX.pickFlash(c,true);
   setMsg(`签下「${c.name}」！${c.good} ｜ 代价揭晓：${db.name} · ${db.desc}`,'good');
   renderHeader();
   /* 演出结束后再落代价提示 / 即时压力 / 商店，保证揭示过程完整可读 */
@@ -9031,7 +9206,7 @@ function refreshOffers(){
     pool[Math.max(0,index)]=item.id;
   }
   S.shopPool=pool;
-  S.offerRefreshes++;
+  S.offerRefreshes++;FX.sound('reroll');
   renderShop();
   saveGame();
 }
@@ -9152,7 +9327,7 @@ function playDayTransition(done){
   $('dtDay').textContent=`第 ${S.day} 天`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   dtPlaying=true; dtDone=done;
-  FX.sound('seal');
+  FX.sound('page');
   dtTimer=setTimeout(()=>closeDayTransition(false),DT_MS);
   saveGame();
 }
@@ -9252,6 +9427,7 @@ function closeShop(){
   }
   checkAchievements();
   fillSettlement();
+  FX.sound(profit<0?'loss':'settle');
   $('mask').classList.add('show');
   saveGame();
 }
@@ -9275,6 +9451,7 @@ function failShop(reason='stress'){
   S.failReason=reason;
   S.homeOpen=true;   // v51 出口 3：经营失败（压力满 / 破产）
   showFailModal(reason);
+  FX.sound('loss');
   saveGame();
 }
 
@@ -9343,14 +9520,13 @@ function renderLevels(){
     const b=document.createElement('button');
     b.className='diary-photo';
     b.innerHTML=`<span>0${l.id}</span><i></i>${l.name}<em class="best-stars" aria-label="最佳 ${S.bestStars[l.id]||0} 星">${starText(S.bestStars[l.id]||0)}</em>`;
-    b.onclick=()=>select(l);
+    b.onclick=()=>{select(l);FX.sound('level',l.id)};
     box.appendChild(b);
   });
   select(selected);
   function settings(open){
     $('coverOptions').hidden=!open;
     $('coverSettings').setAttribute('aria-expanded',String(open));
-    $('coverSound').textContent=S.fxOn?'音效 · 开':'音效 · 关';
   }
   function showBook(open){
     settings(false);
@@ -9358,11 +9534,11 @@ function renderLevels(){
     $('levelDiary').hidden=!open;
   }
   showBook(false);
-  $('coverSettings').onclick=()=>settings($('coverOptions').hidden);
+  $('coverSettings').onclick=()=>{settings($('coverOptions').hidden);FX.sound('tap')};
   $('coverSound').onclick=()=>{ $('btnSound').click(); settings(true); };
-  $('openDiary').onclick=()=>showBook(true);
-  $('closeDiary').onclick=()=>showBook(false);
-  $('confirmDiary').onclick=()=>chooseLevel(selected.id);
+  $('openDiary').onclick=()=>{showBook(true);FX.sound('page')};
+  $('closeDiary').onclick=()=>{showBook(false);FX.sound('shut')};
+  $('confirmDiary').onclick=()=>{FX.sound('start',selected.id);chooseLevel(selected.id)};
 }
 function chooseLevel(id){
   S.level=id;
@@ -9553,7 +9729,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='99';
+const MODE_VERSION='102';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9668,6 +9844,7 @@ $('simHead').onclick=()=>$('simPanel').classList.toggle('open');
 /* 微信内置浏览器：为右上角胶囊预留空间 */
 if(/MicroMessenger/i.test(navigator.userAgent)) document.body.classList.add('in-wechat');
 FX.setSound(S.fxOn);
+$('btnMusic').onclick=$('coverMusic').onclick=()=>{FX.setMusic(!S.musicOn);saveGame()};
 $('btnSound').onclick=()=>{ FX.setSound(!S.fxOn); saveGame(); if(S.fxOn)FX.preview('good'); };
 $('tryGrill').onclick=()=>FX.preview('sample');
 $('tryGood').onclick=()=>FX.preview('good');
@@ -9683,12 +9860,13 @@ if(auditionOnly){
   const panel=document.createElement('dialog');
   panel.id='listenPanel';
   panel.innerHTML='<h2>富士山夜摊</h2><p>点一下，听听摊位的声音</p>';
+  $('btnMusic').hidden=true;
   const controls=$('audioCheck');panel.appendChild(controls);
-  for(const [kind,label] of [['turn','翻面'],['burnt','烤糊'],['stress','加压']]){
+  for(const [kind,label] of [['turn','翻面'],['burnt','烤糊'],['stress','加压'],['rip','撕包'],['flip','翻牌'],['level','选关'],['service','服务铃'],['powder','撒料'],['dish','装盘']]){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v101';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v102';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
@@ -9989,6 +10167,7 @@ function renderFinalReport(animate=false){
 /* v51：normal = 周期结束后从主界面/顶栏回家；cycle = 手账周期收尾；fail = 经营失败收尾
    homeMode 声明必须早于启动序列 restoreSession()，否则 phase=home 续档会命中 TDZ 中断启动 */
 function openHome(mode){
+  FX.sound('page');
   homeMode=mode||'normal';
   $('homeScene').setAttribute('aria-hidden','false');
   $('roomShop').classList.remove('open');   // 每次进小窝先收起购置抽屉
@@ -10147,6 +10326,9 @@ $('btnHome').onclick=()=>{
   openHome('normal');
 };
 $('btnHomeClose').onclick=closeHomeScene;
+for(const id of ['btnHomeClose','roomShopToggle','btnShopClose','btnBadgeOpen','btnBadgeClose','btnNextLevel']){
+  $(id).addEventListener('click',()=>FX.sound('tap'));
+}
 /* v52：侧面按键折叠展开购置家具抽屉 */
 $('roomShopToggle').onclick=()=>{ $('roomShop').classList.toggle('open'); saveGame(); };
 $('btnShopClose').onclick=()=>{ $('roomShop').classList.remove('open'); saveGame(); };
