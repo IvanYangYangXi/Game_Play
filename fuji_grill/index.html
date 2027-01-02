@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v104 · 轻柔纸声</title>
+<title>烤肠摊日记 · 富士山夜摊 v105 · 教学停表</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -2776,8 +2776,8 @@
 #tutorial #tutSkip{border:1px solid #d8a468!important;border-radius:12px!important;font-weight:800;font-size:12px;min-height:36px}
 #tutorial .tut-spot{transition:none;box-sizing:border-box;border-radius:13px;box-shadow:0 0 0 100vmax #25130866,0 0 10px #ffdf69!important}
 #tutorial.quick .tut-spot{box-shadow:0 0 8px #ffd456!important}
-#tutorial.quick .tut-tip{pointer-events:none}
-#tutorial.quick #tutSkip{pointer-events:auto}
+#tutorial .tut-tip{pointer-events:none}
+#tutorial #tutSkip{pointer-events:auto}
 #stall #btnGuide{background:#fff0cc!important;color:#70351a!important;min-height:36px}
 </style>
 <style id="food-v57">
@@ -7903,6 +7903,17 @@ function tick(now){
   const trading=S.open && !S.paused && !tutHold && !(practiceMode&&$('maskShop').classList.contains('show')) && !$('maskBuff').classList.contains('show');
   FX.music(S.open&&!S.paused&&(trading||tutHold));
   FX.grillAudio(trading);
+  // 等客和等火候时只推进教学目标，其他炉位、营业钟和耐心保持原值。
+  if(trading && tutCurrent){
+    const st=getStats();
+    if(tutCurrent.el===queueEl){
+      if(!pendingOrders())advanceArrivals(dt,st);
+    }else{
+      const target=S.slots.find(s=>s.el.root===tutCurrent.el);
+      if(target)advanceGrill(Math.min(dt,.25),st,target);
+    }
+    return requestAnimationFrame(liveTick);
+  }
   if(trading){
     const st=getStats();
     const guardsBefore=S.gear.guards,waitedBefore=S.gear.waited;
@@ -7923,12 +7934,7 @@ function tick(now){
     if(S.cash<=0 && noStock){ failShop('bankrupt'); FX.grillAudio(false);return requestAnimationFrame(liveTick); }
 
     /* v38：挂牌后停止新客流（addCustomer 内还有一道硬拦截），队列里已有的客人继续服务 */
-    if(!lastCallActive()){
-      spawnTimer+=dt;
-      if(spawnTimer>=st.spawnGap && S.customers.length<st.maxCust){
-        spawnTimer=0; addCustomer(); renderQueue();
-      }
-    }
+    advanceArrivals(dt,st);
 
     // 只扣除本帧落在服务铃保护期外的时间。
     const elapsed=Math.max(0,Math.min(dt,S.dayElapsed-S.gear.until));
@@ -7955,66 +7961,7 @@ function tick(now){
       }
     }
 
-    S.slots.forEach((s,i)=>{
-      if(s.state==='empty') return;
-      const _before=s.state;
-      s.progress+=dt;
-      /* v55：箭头刚亮起（进入可搓窗口）时提示一次，之后不再刷屏 */
-      if(s.state==='raw' && isRubKind(s.kind) && !(s.auto||freeHand(s.kind)) && !s._rubHinted){
-        const rw=rubWindow(s,st);
-        if(s.progress>=rw[0] && s.progress<=rw[1]){
-          s._rubHinted=true; FX.sound('cue');
-          setMsg(`↔️ 箭头亮了！按住${rubName(s.kind)}左右搓动，每次换向算 1 次～`,'good');
-        }
-      }
-      if(s.state==='raw'){
-        /* v49 解放双手：只免去手动翻面 / 搓动，熟度时间轴与总烤时完全不变；
-           成熟后统一按顺序收串。 */
-        if((s.auto||freeHand(s.kind))){
-          if(isRubKind(s.kind)){
-            if(s.progress>=rubWindow(s,st)[0]+Math.max(1,st.grillTime-st.flipStart)){s.state='done';s.progress=st.grillTime}
-          }else if(s.progress>=st.flipStart){
-            completeFlip(i,st,false);
-          }
-        }
-        // 还没翻面：搓动品类读条走完没搓够才糊；其余品类超翻面截止糊
-        else if(isRubKind(s.kind)){
-          if(s.state==='raw' && s.progress>=rubWindow(s,st)[1]+1e-6 && !protectHeat(s,st)) rubMiss(i,'↔️ 搓动读条走完');
-        }else if(s.queuedFlip&&s.progress>=st.flipStart){completeFlip(i,st);}
-        else if(s.progress>=st.flipDeadline+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
-      }else if(s.state==='half'){
-        // 翻面后：到烤熟时间即 done；v46 火大了/烤焦截止按基准时间，不被快火压缩
-        if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
-        else if(s.progress>=st.overTime) s.state='over';
-        else if(s.progress>=st.grillTime) s.state=s.late?'over':'done';
-      }else if(s.state==='done'){
-        // 熟透久放架上：先进入「火大了」容错段，追加的一小段走完才烤焦
-        if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
-        else if(s.progress>=st.overTime) s.state='over';
-      }else if(s.state==='over'){
-        if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
-      }
-      if(s.state==='raw'&&!(s.auto||freeHand(s.kind))){
-        const w=isRubKind(s.kind)?rubWindow(s,st):[st.flipStart,st.flipDeadline+(s.extra||0)];
-        if(!isRubKind(s.kind)&&s.progress-dt<w[0]&&s.progress>=w[0]){
-          FX.sound('cue');setMsg('金色提示亮起 · 点烤串翻面','good');
-        }
-        if(s.progress>=w[1]-CFG.flipWarning&&!s._warned){s._warned=true;FX.sound('hot')}
-      }
-      if(s.state==='done' && _before!=='done'){s.progress=st.grillTime;FX.sound('ready');}
-      if(s.state==='over' && _before!=='over') FX.sound('hot');
-
-      if(_before!=='over' && s.state==='over'){
-        setMsg('火大了 · 只能得中评，请及时收取','');
-      }
-      /* v40：烤糊时明确告知「按住甩出」；年糕 MISS 已自带音效与文案，不重复覆盖 */
-      if(_before!=='burnt' && s.state==='burnt' && !(_before==='raw' && isRubKind(s.kind))){
-        FX.sound('burnt'); setMsg('烤糊啦，点「丢弃」清理，或按住甩出～','bad');
-      }
-      updateSlot(i,st);
-    });
-
-    if(owns('collect'))collectReady(st);
+    advanceGrill(dt,st);
     // 盘中状态每 2 现实秒自动存档一次，刷新可续（顾客耐心/烤制进度/时钟）
     _saveTick+=dt;
     if(_saveTick>=2||guardsBefore!==S.gear.guards||waitedBefore!==S.gear.waited){ _saveTick=0; saveGame(); }
@@ -8023,6 +7970,78 @@ function tick(now){
 }
 
 /* v34 补货入口：只负责开合与缺货汇总，补货项保持可连点 */
+
+function advanceArrivals(dt,st){
+  if(!lastCallActive()){
+    spawnTimer+=dt;
+    if(spawnTimer>=st.spawnGap && S.customers.length<st.maxCust){
+      spawnTimer=0; addCustomer(); renderQueue();
+    }
+  }
+}
+
+function advanceGrill(dt,st,only=null){
+  S.slots.forEach((s,i)=>{
+    if(s.state==='empty'||(only&&s!==only))return;
+    const _before=s.state;
+    s.progress+=dt;
+    /* v55：箭头刚亮起（进入可搓窗口）时提示一次，之后不再刷屏 */
+    if(s.state==='raw' && isRubKind(s.kind) && !(s.auto||freeHand(s.kind)) && !s._rubHinted){
+      const rw=rubWindow(s,st);
+      if(s.progress>=rw[0] && s.progress<=rw[1]){
+        s._rubHinted=true; FX.sound('cue');
+        setMsg(`↔️ 箭头亮了！按住${rubName(s.kind)}左右搓动，每次换向算 1 次～`,'good');
+      }
+    }
+    if(s.state==='raw'){
+      /* v49 解放双手：只免去手动翻面 / 搓动，熟度时间轴与总烤时完全不变；
+         成熟后统一按顺序收串。 */
+      if((s.auto||freeHand(s.kind))){
+        if(isRubKind(s.kind)){
+          if(s.progress>=rubWindow(s,st)[0]+Math.max(1,st.grillTime-st.flipStart)){s.state='done';s.progress=st.grillTime}
+        }else if(s.progress>=st.flipStart){
+          completeFlip(i,st,false);
+        }
+      }
+      // 还没翻面：搓动品类读条走完没搓够才糊；其余品类超翻面截止糊
+      else if(isRubKind(s.kind)){
+        if(s.state==='raw' && s.progress>=rubWindow(s,st)[1]+1e-6 && !protectHeat(s,st)) rubMiss(i,'↔️ 搓动读条走完');
+      }else if(s.queuedFlip&&s.progress>=st.flipStart){completeFlip(i,st);}
+      else if(s.progress>=st.flipDeadline+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
+    }else if(s.state==='half'){
+      // 翻面后：到烤熟时间即 done；v46 火大了/烤焦截止按基准时间，不被快火压缩
+      if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
+      else if(s.progress>=st.overTime) s.state='over';
+      else if(s.progress>=st.grillTime) s.state=s.late?'over':'done';
+    }else if(s.state==='done'){
+      // 熟透久放架上：先进入「火大了」容错段，追加的一小段走完才烤焦
+      if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
+      else if(s.progress>=st.overTime) s.state='over';
+    }else if(s.state==='over'){
+      if(s.progress>=st.burntTime+(s.extra||0)&&!protectHeat(s,st)) s.state='burnt';
+    }
+    if(s.state==='raw'&&!(s.auto||freeHand(s.kind))){
+      const w=isRubKind(s.kind)?rubWindow(s,st):[st.flipStart,st.flipDeadline+(s.extra||0)];
+      if(!isRubKind(s.kind)&&s.progress-dt<w[0]&&s.progress>=w[0]){
+        FX.sound('cue');setMsg('金色提示亮起 · 点烤串翻面','good');
+      }
+      if(s.progress>=w[1]-CFG.flipWarning&&!s._warned){s._warned=true;FX.sound('hot')}
+    }
+    if(s.state==='done' && _before!=='done'){s.progress=st.grillTime;FX.sound('ready');}
+    if(s.state==='over' && _before!=='over') FX.sound('hot');
+
+    if(_before!=='over' && s.state==='over'){
+      setMsg('火大了 · 只能得中评，请及时收取','');
+    }
+    /* v40：烤糊时明确告知「按住甩出」；年糕 MISS 已自带音效与文案，不重复覆盖 */
+    if(_before!=='burnt' && s.state==='burnt' && !(_before==='raw' && isRubKind(s.kind))){
+      FX.sound('burnt'); setMsg('烤糊啦，点「丢弃」清理，或按住甩出～','bad');
+    }
+    updateSlot(i,st);
+  });
+
+  if(owns('collect'))collectReady(st);
+}
 function toggleStockPanel(force){
   const p=$('stockPanel');
   const open=force===undefined ? !p.classList.contains('open') : force;
@@ -8309,7 +8328,7 @@ function runSimulator(){
 }
 $('simRun').onclick=runSimulator;
 
-/* 首单跟随真实订单。只有当前动作可执行且提示可见时才暂停计时。 */
+/* 操作提示冻结模拟，不设置 S.paused，以保留所有操作。首单等待阶段由主循环单独推进。 */
 const TUT_KEY='shanque_fuji_grill_tutorial_v1';
 const GUIDE_KEY='shanque_fuji_grill_tips_v1';
 const GUIDE_FOOD={
@@ -8353,31 +8372,33 @@ function showGuide(el,title,text,hold=false,key=''){
   if(tutCurrent?.el===el&&tutCurrent.text===text&&tutCurrent.title===title&&tutCurrent.key===key)return;
   const r=el.getBoundingClientRect();
   if(r.width<4||r.height<4||r.bottom<=0||r.top>=innerHeight)return hideGuide();
-  tutHold=tutActive&&hold;
+  tutHold=!tutActive||hold;
   tutCurrent={el,title,text,hold,key};
   const layer=$('tutorial'),spot=$('tutSpot'),tip=$('tutTip');
   layer.classList.toggle('quick',!tutActive);
   layer.classList.add('show');
-  $('tutTitle').textContent=title;
+  $('tutTitle').textContent=title+(tutHold?' · 已停表':'');
   $('tutText').textContent=text;
   $('tutSkip').textContent=tutActive?'跳过':'知道了';
   Object.assign(spot.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'});
   const w=tip.offsetWidth,h=tip.offsetHeight||70;
-  const top=r.top>h+50?r.top-h-14:r.bottom+14;
+  // 提示尽量留在上方窗景，避开烤架、备餐盘和调味瓶。
+  const sceneTop=Math.round(innerHeight*.1);
+  const top=S.open&&sceneTop+h+12<r.top?sceneTop:r.top>h+50?r.top-h-14:r.bottom+14;
   tip.style.top=Math.max(8,Math.min(top,innerHeight-h-8))+'px';
   tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px';
   if(tutActive)rememberTip(key);
-  else tutCurrent.until=performance.now()+6500;
 }
 function positionGuide(){
   const current=tutCurrent;
   if(!current)return;
   hideGuide();
   showGuide(current.el,current.title,current.text,current.hold,current.key);
-  if(tutCurrent)tutCurrent.until=current.until;
 }
 window.addEventListener('resize',positionGuide);
-bindTap($('tutSkip'),()=>{
+$('tutSkip').addEventListener('click',e=>{
+  e.stopPropagation(); // 关闭提示时保留冰箱面板和当前操作
+
   if(tutActive)endTutorial();
   else{rememberTip(tutCurrent?.key);hideGuide()}
 });
@@ -8441,6 +8462,7 @@ function guidePlate(c,i){
 function guideOrder(){
   const orders=visibleOrders();
   const c=orders.find(o=>S.ready.some(r=>orderMatch(r,o)))||orders[0];
+  if(!c&&!pendingOrders()&&lastCallActive())return hideGuide();
   if(!c&&pendingOrders())return showGuide(queueEl,'寻找订单','左右滑动队列，找到还在等餐的客人。');
   if(!c)return showGuide(queueEl,'等客人来','看客人头顶的图标，先认食材，再看调料。');
   const [name,id,inv]=GUIDE_FOOD[c.kind];
@@ -8457,8 +8479,7 @@ function guideOrder(){
 }
 
 // 后续提示按独立键记录。新增机制在此匹配首次可操作的场景，不占用营业时间。
-function guideExtras(now){
-  if(tutCurrent&&now>=tutCurrent.until){rememberTip(tutCurrent.key);hideGuide()}
+function guideExtras(){
   const stock=$('stockPanel').classList.contains('open');
   if(stock){
     const d=STOCK_DEFS.find(d=>$(d.btn).style.display!=='none'&&S[d.key]<=STOCK_LOW);
@@ -8493,12 +8514,12 @@ function syncGuide(){
   const now=performance.now();
   if(!tutActive){
     if(!S.open)return hideGuide();
-    if(now<tutCheck)return;
+    if(now<tutCheck&&!tutCurrent)return;
     tutCheck=now+200;
   }
   const phase=currentPhase();
   if(S.paused||$('toolsDrawer').classList.contains('open')||!['idle','open'].includes(phase))return hideGuide();
-  if(!tutActive)return guideExtras(now);
+  if(!tutActive)return guideExtras();
   if(!S.open&&!S.build)return hideGuide();
   if(!S.open)return showGuide($('btnStart'),'第一单 · 开张','点开始营业，跟着金框做一单。');
   if($('stockPanel').classList.contains('open'))return showGuide($('stockClose'),'补货冰箱','点缺货的格子购买，点这里回到烤架。',true,'buy');
@@ -9916,7 +9937,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v104';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v105';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
