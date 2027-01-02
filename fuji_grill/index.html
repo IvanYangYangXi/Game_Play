@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>烤肠摊日记 · 富士山夜摊 v103 · 轻火听铃</title>
+<title>烤肠摊日记 · 富士山夜摊 v104 · 轻柔纸声</title>
 <link rel="preload" as="image" href="./assets/fuji/diary-cover.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/fuji/window.webp">
 <link rel="preload" as="image" href="./assets/fuji/wood.webp">
@@ -6899,7 +6899,7 @@ const FX = (()=>{
   const track='./assets/audio/lanterns.mp3', wrapper='./assets/audio/wrapper.wav';
   const MUSIC_GAIN=.49;
   const localFile=typeof location!=='undefined'&&location.protocol==='file:';
-  let paper,score,limiter,musicBus,player,started=0,offset=0,playing=false;
+  let paper,paperEQ,score,limiter,musicBus,player,started=0,offset=0,playing=false;
   let loadingPaper=false,loadingScore=false,retryAt=0,paperRetryAt=0,inShop=false;
   async function decode(path){
     const response=await fetch(path);
@@ -6953,7 +6953,7 @@ const FX = (()=>{
     if((!S.fxOn&&!S.musicOn)||document.hidden)return;
     try{
       if(!a||!master||a.state==='closed'){
-        bed=null;nextMix=0;recent.clear();meter=null;
+        bed=null;nextMix=0;recent.clear();meter=null;paperEQ=null;
         const AC=window.AudioContext||window.webkitAudioContext;
         if(!AC){status('当前浏览器不支持音效');return}
         try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
@@ -7038,17 +7038,27 @@ const FX = (()=>{
     tone(hz,t,d,'sine',v);tone(hz*2.01,t,d*.47,'sine',v*.28);
   }
   // 封膜揉动、撕裂、断口、纸牌轻擦、拍落共用一个采样文件，时间单位为秒。
-  function clip(at,len,vol,start=0,rate=1){
+  function clip(at,len,vol,start=0,rate=1,output=master){
     if(!paper)return false;
     const src=a.createBufferSource(),g=a.createGain(),t=a.currentTime+start;
     src.buffer=paper;src.playbackRate.value=rate;
-    src.connect(g);g.connect(master);
+    src.connect(g);g.connect(output);
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(vol,t+.002);
+    g.gain.linearRampToValueAtTime(vol,t+(output===master ? .002 : .006));
     g.gain.setValueAtTime(vol,t+len/rate*.72);
     g.gain.linearRampToValueAtTime(0,t+len/rate);
     src.start(t,at,len);
     return true;
+  }
+  // 只削弱包装膜与翻牌的高频，保留纸面摩擦和落点。拖撕的短片段共用滤波器。
+  function softClip(at,len,vol,start=0,rate=1){
+    if(!paper)return false;
+    if(!paperEQ){
+      paperEQ=a.createBiquadFilter();
+      paperEQ.type='highshelf';paperEQ.frequency.value=3300;paperEQ.gain.value=-4.5;
+      paperEQ.connect(master);
+    }
+    return clip(at,len,vol*.88,start,rate,paperEQ);
   }
   function wood(hz,t=0,v=.09){
     const f=hz*(.98+rand()*.04);
@@ -7056,12 +7066,12 @@ const FX = (()=>{
     tone(f*2.72,t,.065,'sine',v*.44);
     puff(1700,t,.05,v);
   }
-  function swipe(t=0,rate=1){
-    clip(1.26,.18,.35,t,rate);
+  function swipe(t=0,rate=1,play=clip){
+    play(1.26,.18,.35,t,rate);
     puff(1050,t,.23,.14,rate);puff(2300,t+.035,.18,.10);
   }
   function crinkle(t,v){
-    for(let i=0;i<5;i++)puff(2200+rand()*4000,t+i*.012,.022+rand()*.03,v*(.5+rand()*.5));
+    for(let i=0;i<5;i++)puff(1700+rand()*2500,t+i*.012,.026+rand()*.03,v*(.4+rand()*.4));
   }
   // 干脆的按钮行程与关卡木牌共鸣分开，不与炉上的提示共用音色。
   function clickStop(t=0){
@@ -7137,23 +7147,23 @@ const FX = (()=>{
     shut:()=>{swipe(0,.85);wood(175,.1,.13);puff(500,.11,.23,.18)},
     level:(id=1)=>{clickStop();block(levels[id-1],.028,.135)},
     start:(id=1)=>{block(levels[id-1],0,.10);block(195,.094,.14);puff(560,.108,.19,.16)},
-    grip:()=>{if(!clip(0,.22,.33,0,1.1))crinkle(0,.13)},
+    grip:()=>{if(!softClip(0,.22,.33,0,1.1))crinkle(0,.13)},
     tear:p=>{
       // 每段约 70ms，手指停下即收尾；拖动越靠右，薄膜越紧。
-      if(!clip(.44+.37*p,.09,.47,0,.92+p*.28))crinkle(0,.22);
+      if(!softClip(.44+.37*p,.09,.47,0,.92+p*.18))crinkle(0,.22);
     },
-    recoil:()=>{clip(.02,.35,.24,0,1.2);puff(1600,0,.22,.11);wood(235,.115,.05)},
+    recoil:()=>{softClip(.02,.35,.24,0,1.2);puff(1600,0,.22,.11);wood(235,.115,.05)},
     rip:(p=0)=>{
       const len=.46*(1-p);
-      if(!clip(.44+.46*p,len,.53))for(let t=0;t<len;t+=.058)crinkle(t,.23);
+      if(!softClip(.44+.46*p,len,.53))for(let t=0;t<len;t+=.058)crinkle(t,.23);
     },
     snap:count=>{
       const delay=count===0 ? .11 : 0;
-      if(!clip(.94,.28,.48,delay))crinkle(delay,.32);
+      if(!softClip(.94,.28,.48,delay))crinkle(delay,.32);
       wood(410,delay+.03,.075);
-      for(let i=0;i<count;i++)swipe(.06+i*.095,.95+i*.09);
+      for(let i=0;i<count;i++)swipe(.06+i*.095,.95+i*.09,softClip);
     },
-    repack:()=>{swipe();clip(0,.4,.32,.12)},
+    repack:()=>{swipe();softClip(0,.4,.32,.12)},
     foil:()=>{
       SOUND.card(3);
       cardSweep(.22,.38,1700,7100,.074);
@@ -7230,9 +7240,9 @@ const FX = (()=>{
       // 掉帧时几张牌可能同帧翻面，错开纸牌声，避免重叠。
       const t=Math.max(0,Math.min(.12,nextFlip-a.currentTime));
       nextFlip=a.currentTime+t+.052;
-      clip(1.26,.18,.25,t,1.28);
-      cardSweep(t,.094,3100,720,.16);
-      clip(1.48,.26,.235,t+.057,1+i*.065);puff(760,t+.079,.079,.13);
+      softClip(1.26,.18,.25,t,1.14);
+      cardSweep(t,.10,2400,720,.134);
+      softClip(1.48,.26,.235,t+.057,.97+i*.04);puff(760,t+.079,.079,.115);
     },
     gain:()=>{cardSweep(0,.19,1450,410,.17);SOUND.seal();clip(1.48,.26,.32,.12,.84)},
   };
@@ -9769,7 +9779,7 @@ $('btnPerks').onclick=()=>{
 };
 $('closePerks').onclick=()=>$('perkPanel').close();
 // 测试场只在当前页面生效。沿用正式抽卡、购买、打烊和跨日逻辑。
-const MODE_VERSION='103';
+const MODE_VERSION='104';
 function modeURL(test,level){
   return '?v='+MODE_VERSION+(test?'&test=1&level='+level:'');
 }
@@ -9906,7 +9916,7 @@ if(auditionOnly){
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>FX.preview(kind);controls.appendChild(b);
   }
-  const back=document.createElement('a');back.href='./?v=fuji-v103';back.textContent='返回游戏';
+  const back=document.createElement('a');back.href='./?v=fuji-v104';back.textContent='返回游戏';
   panel.appendChild(back);document.body.appendChild(panel);
   panel.addEventListener('cancel',e=>{e.preventDefault();back.click()});
   panel.showModal();
